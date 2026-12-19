@@ -6,6 +6,7 @@ HEADERS += \
     $$PWD/abstractlayout_dialog.h \
     $$PWD/calculator_dialog.h \
     $$PWD/decimalchart_dialog.h \
+    $$PWD/duplicate_draftblock_dialog.h \
     $$PWD/dialogs.h \
     $$PWD/dialogpatternproperties.h \
     $$PWD/dialognewpattern.h \
@@ -35,6 +36,7 @@ SOURCES += \
     $$PWD/abstractlayout_dialog.cpp \
     $$PWD/calculator_dialog.cpp \
     $$PWD/decimalchart_dialog.cpp \
+    $$PWD/duplicate_draftblock_dialog.cpp \
     $$PWD/dialogpatternproperties.cpp \
     $$PWD/dialognewpattern.cpp \
     $$PWD/export_progress_dialog.cpp \

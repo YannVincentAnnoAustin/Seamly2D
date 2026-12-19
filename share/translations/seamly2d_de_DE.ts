@@ -5476,6 +5476,22 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Duplicate Draft Block...</source>
+        <translation>Entwurfsblock duplizieren …</translation>
+    </message>
+    <message>
+        <source>Create a copy of the draft block with new point names (Ctrl+Shift+B)</source>
+        <translation>Kopie des Entwurfsblocks mit neuen Punktnamen anlegen (Ctrl+Shift+B)</translation>
+    </message>
+    <message>
+        <source>Draft block &quot;%1&quot; created: %2 points renamed, %3 formulas adjusted.</source>
+        <translation>Entwurfsblock „%1“ angelegt: %2 Punkte umbenannt, %3 Formeln angepasst.</translation>
+    </message>
+    <message>
+        <source>Formulas also refer to points of other draft blocks (%1); these references still point to the original.</source>
+        <translation>Formeln verweisen auch auf Punkte anderer Entwurfsblöcke (%1); diese Verweise zeigen weiter auf das Original.</translation>
+    </message>
+    <message>
         <source>Seamly2D</source>
         <translation>Seamly2D</translation>
     </message>
@@ -15960,6 +15976,123 @@ Example: fmod(3.3;2) = 1.3</comment>
     <message>
         <source>Information</source>
         <translation>Information</translation>
+    </message>
+</context>
+<context>
+    <name>DraftBlockDuplicator</name>
+    <message>
+        <source>%1 copy</source>
+        <translation>%1 Kopie</translation>
+    </message>
+    <message>
+        <source>%1 copy %2</source>
+        <translation>%1 Kopie %2</translation>
+    </message>
+    <message>
+        <source>Draft block &quot;%1&quot; not found.</source>
+        <translation>Entwurfsblock „%1“ nicht gefunden.</translation>
+    </message>
+    <message>
+        <source>Please enter a name for the new draft block.</source>
+        <translation>Bitte einen Namen für den neuen Entwurfsblock eingeben.</translation>
+    </message>
+    <message>
+        <source>A draft block named &quot;%1&quot; already exists.</source>
+        <translation>Es gibt schon einen Entwurfsblock „%1“.</translation>
+    </message>
+    <message>
+        <source>Please enter an affix for the point names.</source>
+        <translation>Bitte einen Namenszusatz für die Punkte eingeben.</translation>
+    </message>
+    <message>
+        <source>The affix must not contain spaces, dots, commas, brackets or math operators.</source>
+        <translation>Der Namenszusatz darf keine Leerzeichen, Punkte, Kommas, Klammern oder Rechenzeichen enthalten.</translation>
+    </message>
+    <message>
+        <source>An affix in front must not start with a digit, because point names must start with a letter.</source>
+        <translation>Ein Zusatz vorne darf nicht mit einer Ziffer beginnen, weil Punktnamen mit einem Buchstaben anfangen müssen.</translation>
+    </message>
+    <message>
+        <source>These point names already exist in the file: %1. Please choose another affix.</source>
+        <translation>Diese Punktnamen gibt es in der Datei schon: %1. Bitte einen anderen Namenszusatz wählen.</translation>
+    </message>
+    <message>
+        <source>Invalid point names: %1</source>
+        <translation>Ungültige Punktnamen: %1</translation>
+    </message>
+</context>
+<context>
+    <name>DuplicateDraftBlockDialog</name>
+    <message>
+        <source>Append (A1 → A1k)</source>
+        <translation>hinten anhängen (A1 → A1k)</translation>
+    </message>
+    <message>
+        <source>Prepend (A1 → KA1)</source>
+        <translation>vorne anstellen (A1 → KA1)</translation>
+    </message>
+    <message>
+        <source>Copy pattern pieces (internal paths, notches, grainline)</source>
+        <translation>Schnittteile mitkopieren (Innenlinien, Passzeichen, Fadenlauf)</translation>
+    </message>
+    <message>
+        <source>Copy groups</source>
+        <translation>Gruppen mitkopieren</translation>
+    </message>
+    <message>
+        <source>Directly after the original</source>
+        <translation>direkt nach dem Original</translation>
+    </message>
+    <message>
+        <source>At the end</source>
+        <translation>ganz am Ende</translation>
+    </message>
+    <message>
+        <source>Duplicate Draft Block</source>
+        <translation>Entwurfsblock duplizieren</translation>
+    </message>
+    <message>
+        <source> copy</source>
+        <translation> Kopie</translation>
+    </message>
+    <message>
+        <source>Point names must be unique in the whole pattern, so every point of the copy gets this affix. Formulas are adjusted automatically.</source>
+        <translation>Punktnamen müssen im ganzen Schnitt eindeutig sein, deshalb bekommt jeder Punkt der Kopie diesen Zusatz. Formeln werden automatisch angepasst.</translation>
+    </message>
+    <message>
+        <source>Draft block to copy:</source>
+        <translation>Zu kopierender Entwurfsblock:</translation>
+    </message>
+    <message>
+        <source>Name of the new draft block:</source>
+        <translation>Name des neuen Entwurfsblocks:</translation>
+    </message>
+    <message>
+        <source>Point name affix:</source>
+        <translation>Namenszusatz für Punkte:</translation>
+    </message>
+    <message>
+        <source>Piece name suffix:</source>
+        <translation>Zusatz für Schnittteilnamen:</translation>
+    </message>
+    <message>
+        <source>Position:</source>
+        <translation>Position:</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Duplizieren</translation>
+    </message>
+    <message>
+        <source>Example: %1, %2</source>
+        <translation>Beispiel: %1, %2</translation>
+    </message>
+</context>
+<context>
+    <name>DuplicateDraftBlock</name>
+    <message>
+        <source>duplicate draft block %1</source>
+        <translation>Entwurfsblock %1 duplizieren</translation>
     </message>
 </context>
 </TS>

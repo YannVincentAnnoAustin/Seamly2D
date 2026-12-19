@@ -98,6 +98,8 @@
 #include "../vtools/undocommands/addgroup.h"
 #include "../vtools/undocommands/rename_draftblock.h"
 #include "../vtools/undocommands/delete_draftblock.h"
+#include "../vtools/undocommands/duplicate_draftblock.h"
+#include "dialogs/duplicate_draftblock_dialog.h"
 #include "../vtools/undocommands/label/showpointname.h"
 #include "../vwidgets/global.h"
 #include "../vwidgets/mouse_coordinates.h"
@@ -458,6 +460,64 @@ void MainWindow::deleteDraftBlock()
     qApp->getUndoStack()->push(command);
 
     setWidgetsEnabled(true);
+}
+
+/// @brief duplicateDraftBlock Create a copy of a draft block.
+///
+/// Shows a dialog for the new block name and the point name affix. The copy gets new ids and point names,
+/// formulas are rewritten, pieces and groups are copied on request. The action can be undone.
+
+void MainWindow::duplicateDraftBlock()
+{
+    if (doc->draftBlockCount() == 0)
+    {
+        return;
+    }
+
+    qApp->getSceneView()->itemClicked(nullptr);
+    DuplicateDraftBlockDialog dialog(*doc, draft_block_combobox->currentText(), VContainer::getId() + 1, this);
+    if (dialog.exec() != QDialog::Accepted)
+    {
+        return;
+    }
+
+    const DraftBlockDuplicator::Result result = dialog.result();
+    const QString source = dialog.sourceBlock();
+
+    // Insert after the original, behind copies of it that directly follow, or at the end.
+    const QStringList blocks = doc->getPatternPieces();
+    QString insertAfter = source;
+    if (dialog.insertAtEnd())
+    {
+        insertAfter = blocks.last();
+    }
+    else
+    {
+        for (int i = blocks.indexOf(source) + 1; i >= 1 && i < blocks.size(); ++i)
+        {
+            if (!blocks.at(i).startsWith(source + QLatin1Char(' ')))
+            {
+                break;
+            }
+            insertAfter = blocks.at(i);
+        }
+    }
+
+    auto *command = new DuplicateDraftBlock(doc, result.block, source, insertAfter, draft_block_combobox);
+    connect(command, &DuplicateDraftBlock::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
+    qApp->getUndoStack()->push(command);
+
+    setWidgetsEnabled(true);
+    QString message = tr("Draft block \"%1\" created: %2 points renamed, %3 formulas adjusted.")
+                          .arg(result.block.attribute(VAbstractPattern::AttrName))
+                          .arg(result.points).arg(result.formulas);
+    if (!result.foreignNames.isEmpty())
+    {
+        message += QLatin1Char(' ') + tr("Formulas also refer to points of other draft blocks (%1); "
+                                         "these references still point to the original.")
+                                          .arg(result.foreignNames.mid(0, 6).join(QStringLiteral(", ")));
+    }
+    setStatusMessage(message);
 }
 
 /// @brief draftBlockStartPosition Set start position for draft block.
@@ -4636,6 +4696,7 @@ void MainWindow::Clear()
     ui->newDraft_Action->setEnabled(false);
     ui->renameDraft_Action->setEnabled(false);
     ui->delete_draft_action->setEnabled(false);
+    ui->duplicateDraft_Action->setEnabled(false);
 
     ui->save_Action->setEnabled(false);
     ui->saveAs_Action->setEnabled(false);
@@ -5003,6 +5064,7 @@ void MainWindow::setWidgetsEnabled(bool enable)
     ui->newDraft_Action->setEnabled(enable && draftStage);
     ui->renameDraft_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->delete_draft_action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 1));
+    ui->duplicateDraft_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
 
     //enable measurement menu actions
     ui->loadIndividual_Action->setEnabled(enable && designStage);
@@ -6301,6 +6363,7 @@ void MainWindow::createActions()
     });
 
     connect(ui->delete_draft_action, &QAction::triggered, this,&MainWindow::deleteDraftBlock);
+    connect(ui->duplicateDraft_Action, &QAction::triggered, this, &MainWindow::duplicateDraftBlock);
 
     //Tools->Point submenu actions
     connect(ui->midpoint_Action, &QAction::triggered, this, [this]

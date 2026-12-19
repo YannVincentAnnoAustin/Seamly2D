@@ -329,6 +329,7 @@
     </widget>
     <addaction name="newDraft_Action"/>
     <addaction name="renameDraft_Action"/>
+    <addaction name="duplicateDraft_Action"/>
     <addaction name="delete_draft_action"/>
     <addaction name="separator"/>
     <addaction name="points_Menu"/>
@@ -429,6 +430,7 @@
     <bool>false</bool>
    </attribute>
    <addaction name="newDraft_Action"/>
+   <addaction name="duplicateDraft_Action"/>
   </widget>
   <widget class="QToolBar" name="edit_Toolbar">
    <property name="enabled">
@@ -4933,6 +4935,27 @@
    </property>
    <property name="shortcut">
     <string>Del</string>
+   </property>
+  </action>
+  <action name="duplicateDraft_Action">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="../../libs/vmisc/share/resources/icon.qrc">
+     <normaloff>:/icon/32x32/duplicate_draw.png</normaloff>:/icon/32x32/duplicate_draw.png</iconset>
+   </property>
+   <property name="text">
+    <string>Duplicate Draft Block...</string>
+   </property>
+   <property name="toolTip">
+    <string>Create a copy of the draft block with new point names (Ctrl+Shift+B)</string>
+   </property>
+   <property name="shortcut">
+    <string notr="true">Ctrl+Shift+B</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::NoRole</enum>
    </property>
   </action>
   <action name="duplicate_piece_action">

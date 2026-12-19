@@ -6,6 +6,7 @@ HEADERS += \
     $$PWD/individual_size_converter.h \
     $$PWD/multi_size_converter.h \
     $$PWD/vdomdocument.h \
+    $$PWD/draftblock_duplicator.h \
     $$PWD/vpatternconverter.h \
     $$PWD/vtoolrecord.h \
     $$PWD/vabstractpattern.h \
@@ -17,6 +18,7 @@ SOURCES += \
     $$PWD/individual_size_converter.cpp \
     $$PWD/multi_size_converter.cpp \
     $$PWD/vdomdocument.cpp \
+    $$PWD/draftblock_duplicator.cpp \
     $$PWD/vpatternconverter.cpp \
     $$PWD/vtoolrecord.cpp \
     $$PWD/vabstractpattern.cpp \
