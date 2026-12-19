@@ -8131,6 +8131,53 @@ void MainWindow::changeDraftBlock(int index, bool zoom_best_fit)
         toolProperties->itemClicked(nullptr);//hide options for tool in previous pattern piece
         groups_widget->updateGroups();
         updateZoomToObjectComboBox();
+        updateDraftBlockStacking();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief updateDraftBlockStacking keep the active draft block editable when blocks overlap.
+///
+/// Items of inactive draft blocks are disabled. Qt discards mouse events on disabled items instead of passing them
+/// on, so an inactive block lying on top of the active one (e.g. a duplicated block, or blocks that share the same
+/// origin) blocked all clicks. Inactive items are therefore put behind the active block and stop catching mouse
+/// buttons; active items get their original stacking and mouse buttons back.
+//---------------------------------------------------------------------------------------------------------------------
+void MainWindow::updateDraftBlockStacking()
+{
+    constexpr int keyZ = 0x5D01;
+    constexpr int keyButtons = 0x5D02;
+    constexpr qreal inactiveOffset = 10000.0;
+
+    const QList<QGraphicsItem *> items = draftScene->items();
+    for (QGraphicsItem *item : items)
+    {
+        if (!item->data(keyButtons).isValid())
+        {
+            item->setData(keyButtons, static_cast<int>(item->acceptedMouseButtons()));
+        }
+        const bool topLevel = item->parentItem() == nullptr;
+        if (topLevel && !item->data(keyZ).isValid())
+        {
+            item->setData(keyZ, item->zValue());
+        }
+
+        if (item->isEnabled())
+        {
+            item->setAcceptedMouseButtons(static_cast<Qt::MouseButtons>(item->data(keyButtons).toInt()));
+            if (topLevel)
+            {
+                item->setZValue(item->data(keyZ).toReal());
+            }
+        }
+        else
+        {
+            item->setAcceptedMouseButtons(Qt::NoButton);
+            if (topLevel)
+            {
+                item->setZValue(item->data(keyZ).toReal() - inactiveOffset);
+            }
+        }
     }
 }
 

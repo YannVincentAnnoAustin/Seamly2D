@@ -446,6 +446,7 @@ private:
     void               addDraftBlock(const QString &blockName);
     void               deleteDraftBlock();
     void               duplicateDraftBlock();
+    void               updateDraftBlockStacking();
     QPointF            draftBlockStartPosition() const;
 
     void               initializeScenes();
