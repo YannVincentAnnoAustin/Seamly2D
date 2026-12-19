@@ -50,6 +50,12 @@ var namespaces_dup =
       [ "childElements", "dd/da8/namespaceanonymous__namespace_02savetooloptions_8cpp_03.html#a90bc00f8429f2767711cee83fd7c5b09", null ],
       [ "referencesChanged", "dd/da8/namespaceanonymous__namespace_02savetooloptions_8cpp_03.html#a37fef8eec386cdf9b1548406ee1b6175", null ]
     ] ],
+    [ "anonymous_namespace{send_to_illustrator_dialog.cpp}", "d0/d5f/namespaceanonymous__namespace_02send__to__illustrator__dialog_8cpp_03.html", [
+      [ "settingFile", "d0/d5f/namespaceanonymous__namespace_02send__to__illustrator__dialog_8cpp_03.html#a5ca8d976757cab9e565541888e285ec2", null ],
+      [ "settingMargin", "d0/d5f/namespaceanonymous__namespace_02send__to__illustrator__dialog_8cpp_03.html#a46e1166d37b0dcb009a1f2f23f2123f5", null ],
+      [ "settingNew", "d0/d5f/namespaceanonymous__namespace_02send__to__illustrator__dialog_8cpp_03.html#a4137f4200c5a191dfd4d079e9837f12a", null ],
+      [ "settingPointNames", "d0/d5f/namespaceanonymous__namespace_02send__to__illustrator__dialog_8cpp_03.html#a4b86479d0cc23788ea0d88f0302848b3", null ]
+    ] ],
     [ "anonymous_namespace{tst_vdxf.cpp}", "d5/dbd/namespaceanonymous__namespace_02tst__vdxf_8cpp_03.html", [
       [ "configureDevice", "d5/dbd/namespaceanonymous__namespace_02tst__vdxf_8cpp_03.html#af61d27cf3d9e32c58c3ce9cdcaef99ae", null ],
       [ "squarePiece", "d5/dbd/namespaceanonymous__namespace_02tst__vdxf_8cpp_03.html#af9d0656669d047c17d1d80dce4815af0", null ]

@@ -40,6 +40,8 @@ var dir_97d355521c4cf933b349974c8906fc73 =
     [ "piece_info_dialog.h", "d6/deb/piece__info__dialog_8h.html", "d6/deb/piece__info__dialog_8h" ],
     [ "pieces_widget.cpp", "d5/d7b/pieces__widget_8cpp.html", "d5/d7b/pieces__widget_8cpp" ],
     [ "pieces_widget.h", "d7/d18/pieces__widget_8h.html", "d7/d18/pieces__widget_8h" ],
+    [ "send_to_illustrator_dialog.cpp", "d4/d18/send__to__illustrator__dialog_8cpp.html", "d4/d18/send__to__illustrator__dialog_8cpp" ],
+    [ "send_to_illustrator_dialog.h", "d5/d85/send__to__illustrator__dialog_8h.html", "d5/d85/send__to__illustrator__dialog_8h" ],
     [ "shortcuts_dialog.cpp", "dd/d84/shortcuts__dialog_8cpp.html", null ],
     [ "shortcuts_dialog.h", "d9/d49/shortcuts__dialog_8h.html", "d9/d49/shortcuts__dialog_8h" ],
     [ "show_info_dialog.cpp", "d2/df4/show__info__dialog_8cpp.html", null ],

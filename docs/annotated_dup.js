@@ -558,6 +558,7 @@ var annotated_dup =
     [ "SeamlyWelcomeDialog", "d4/d8f/classSeamlyWelcomeDialog.html", "d4/d8f/classSeamlyWelcomeDialog" ],
     [ "SecurityManager", "d0/d59/classSecurityManager.html", "d0/d59/classSecurityManager" ],
     [ "SelectorMatcher", "d8/d98/classSelectorMatcher.html", "d8/d98/classSelectorMatcher" ],
+    [ "SendToIllustratorDialog", "d7/dc9/classSendToIllustratorDialog.html", "d7/dc9/classSendToIllustratorDialog" ],
     [ "SetPieceColor", "dd/d52/classSetPieceColor.html", "dd/d52/classSetPieceColor" ],
     [ "SGXMLScanner", "d3/d06/classSGXMLScanner.html", "d3/d06/classSGXMLScanner" ],
     [ "ShortcutsDialog", "de/d8e/classShortcutsDialog.html", "de/d8e/classShortcutsDialog" ],
