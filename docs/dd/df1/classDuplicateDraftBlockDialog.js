@@ -1,0 +1,26 @@
+var classDuplicateDraftBlockDialog =
+[
+    [ "DuplicateDraftBlockDialog", "dd/df1/classDuplicateDraftBlockDialog.html#a6fb2989bdee03185c5d9828e3894b5f1", null ],
+    [ "accept", "dd/df1/classDuplicateDraftBlockDialog.html#ac685d48c8fd205c3ba24ab6429f99e7e", null ],
+    [ "insertAtEnd", "dd/df1/classDuplicateDraftBlockDialog.html#a59f1337947ba3ba3878bdb94139410f1", null ],
+    [ "result", "dd/df1/classDuplicateDraftBlockDialog.html#aa5d0c987cb0666e2eec9165bbde4d340", null ],
+    [ "sourceBlock", "dd/df1/classDuplicateDraftBlockDialog.html#a6e60d00e3f8b8df790fd0fdee6446852", null ],
+    [ "sourceChanged", "dd/df1/classDuplicateDraftBlockDialog.html#aea73f547d27e7dd01885573810c0f409", null ],
+    [ "updateAffix", "dd/df1/classDuplicateDraftBlockDialog.html#a0599e991bfd40a493e92d1f75cd01c43", null ],
+    [ "updatePreview", "dd/df1/classDuplicateDraftBlockDialog.html#abe60f468d30be6c31c4ad9d829e362fc", null ],
+    [ "m_affix", "dd/df1/classDuplicateDraftBlockDialog.html#ae21052a7dc332792bf15fad2b0a83f10", null ],
+    [ "m_affixEnd", "dd/df1/classDuplicateDraftBlockDialog.html#a1875c65ee58e8528001f66a668c43ff9", null ],
+    [ "m_affixFront", "dd/df1/classDuplicateDraftBlockDialog.html#a769174d911dace316e5fb2fbf78f09a9", null ],
+    [ "m_afterSource", "dd/df1/classDuplicateDraftBlockDialog.html#a2e55bf5f37a25b3bc8d3917c2a401046", null ],
+    [ "m_atEnd", "dd/df1/classDuplicateDraftBlockDialog.html#a210b8c564b9019c4b2cf1c03c662c137", null ],
+    [ "m_doc", "dd/df1/classDuplicateDraftBlockDialog.html#a047223a2501b35f408e324d055926d38", null ],
+    [ "m_error", "dd/df1/classDuplicateDraftBlockDialog.html#a3527b0e68adb8a33e9aaef9312f7a8cb", null ],
+    [ "m_groups", "dd/df1/classDuplicateDraftBlockDialog.html#abbe33fd037918030a87c7a9403d8fd7b", null ],
+    [ "m_minFreeId", "dd/df1/classDuplicateDraftBlockDialog.html#acc18768a8dcce46a1103143ae2d4a7a6", null ],
+    [ "m_name", "dd/df1/classDuplicateDraftBlockDialog.html#a880422b382ddc013e89ebdc717454d32", null ],
+    [ "m_pieces", "dd/df1/classDuplicateDraftBlockDialog.html#aa019eec3652761e7aceae55d5774442b", null ],
+    [ "m_pieceSuffix", "dd/df1/classDuplicateDraftBlockDialog.html#aef5c3c4719dd246184cfca19c1b3e4c0", null ],
+    [ "m_preview", "dd/df1/classDuplicateDraftBlockDialog.html#a74869252627dd569209b0cc79db5c2e9", null ],
+    [ "m_result", "dd/df1/classDuplicateDraftBlockDialog.html#a1f0ed6d6639bd32a38ba0134b01ca967", null ],
+    [ "m_source", "dd/df1/classDuplicateDraftBlockDialog.html#ac351ae2c9aaabd96e4d37d8e83a0d4f5", null ]
+];
