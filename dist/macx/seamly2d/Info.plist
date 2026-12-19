@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Seamly2D controls Adobe Illustrator to place draft blocks on new artboards.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<!-- Start without a Dock icon; GUI mode turns it on in main.cpp, console mode (export / test) stays hidden -->

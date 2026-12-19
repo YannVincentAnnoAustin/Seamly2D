@@ -5474,7 +5474,141 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
     </message>
 </context>
 <context>
+    <name>SendToIllustratorDialog</name>
+    <message>
+        <source>Into this Illustrator file:</source>
+        <translation>In diese Illustrator-Datei:</translation>
+    </message>
+    <message>
+        <source>Into a new Illustrator document</source>
+        <translation>In ein neues Illustrator-Dokument</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Durchsuchen …</translation>
+    </message>
+    <message>
+        <source>Include point names</source>
+        <translation>Punktbezeichnungen mitnehmen</translation>
+    </message>
+    <message>
+        <source>Send to Illustrator</source>
+        <translation>An Illustrator senden</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Keine</translation>
+    </message>
+    <message>
+        <source>Choose an .ai file</source>
+        <translation>Eine .ai-Datei wählen</translation>
+    </message>
+    <message>
+        <source>Every draft block gets its own artboard to the right of the existing ones, at a scale of 1:1. The Illustrator file stays open and is not saved.</source>
+        <translation>Jeder Entwurfsblock bekommt eine eigene Zeichenfläche rechts neben den vorhandenen, im Maßstab 1:1. Die Illustrator-Datei bleibt offen und wird nicht gespeichert.</translation>
+    </message>
+    <message>
+        <source>Draft blocks:</source>
+        <translation>Entwurfsblöcke:</translation>
+    </message>
+    <message>
+        <source>Destination:</source>
+        <translation>Ziel:</translation>
+    </message>
+    <message>
+        <source>Margin around the drawing:</source>
+        <translation>Rand um die Zeichnung:</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Senden</translation>
+    </message>
+    <message>
+        <source>Select at least one draft block.</source>
+        <translation>Wähle mindestens einen Entwurfsblock.</translation>
+    </message>
+    <message>
+        <source>Choose an existing Illustrator file, or send the blocks to a new document.</source>
+        <translation>Wähle eine vorhandene Illustrator-Datei oder sende die Blöcke in ein neues Dokument.</translation>
+    </message>
+    <message>
+        <source>Choose Illustrator File</source>
+        <translation>Illustrator-Datei wählen</translation>
+    </message>
+    <message>
+        <source>Illustrator files (*.ai)</source>
+        <translation>Illustrator-Dateien (*.ai)</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
+    <message>
+        <source>Send to Illustrator...</source>
+        <translation>An Illustrator senden …</translation>
+    </message>
+    <message>
+        <source>Place draft blocks at 1:1 on new artboards in an Illustrator file (E, I)</source>
+        <translation>Entwurfsblöcke im Maßstab 1:1 auf neue Zeichenflächen einer Illustrator-Datei legen (E, I)</translation>
+    </message>
+    <message>
+        <source>Send to Illustrator</source>
+        <translation>An Illustrator senden</translation>
+    </message>
+    <message>
+        <source>Could not create the folder %1.</source>
+        <translation>Der Ordner %1 konnte nicht angelegt werden.</translation>
+    </message>
+    <message>
+        <source>No draft block could be exported.</source>
+        <translation>Es konnte kein Entwurfsblock exportiert werden.</translation>
+    </message>
+    <message>
+        <source>Could not write %1.</source>
+        <translation>%1 konnte nicht geschrieben werden.</translation>
+    </message>
+    <message>
+        <source>Not exported: %1</source>
+        <translation>Nicht exportiert: %1</translation>
+    </message>
+    <message>
+        <source>You can also run the script by hand: in Illustrator choose File &gt; Scripts &gt; Other Script... and open
+%1</source>
+        <translation>Du kannst das Skript auch von Hand starten: In Illustrator Datei › Skripten › Anderes Skript … wählen und diese Datei öffnen:
+%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n draft block(s) placed in Illustrator. The document is not saved yet.</source>
+        <translation>
+            <numerusform>%n Entwurfsblock in Illustrator eingefügt. Das Dokument ist noch nicht gespeichert.</numerusform>
+            <numerusform>%n Entwurfsblöcke in Illustrator eingefügt. Das Dokument ist noch nicht gespeichert.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Seamly2D may not control Illustrator. Allow it in System Settings &gt; Privacy &amp; Security &gt; Automation.</source>
+        <translation>Seamly2D darf Illustrator nicht steuern. Erlaube es unter Systemeinstellungen › Datenschutz &amp; Sicherheit › Automation.</translation>
+    </message>
+    <message>
+        <source>Adobe Illustrator was not found.</source>
+        <translation>Adobe Illustrator wurde nicht gefunden.</translation>
+    </message>
+    <message>
+        <source>Illustrator reported a problem:
+%1</source>
+        <translation>Illustrator meldet ein Problem:
+%1</translation>
+    </message>
+    <message>
+        <source>Sending to Illustrator...</source>
+        <translation>Wird an Illustrator gesendet …</translation>
+    </message>
+    <message>
+        <source>Illustrator can only be controlled automatically on macOS.</source>
+        <translation>Illustrator lässt sich nur unter macOS automatisch steuern.</translation>
+    </message>
     <message>
         <source>Arrange Draft Blocks Side by Side...</source>
         <translation>Entwurfsblöcke nebeneinander anordnen …</translation>

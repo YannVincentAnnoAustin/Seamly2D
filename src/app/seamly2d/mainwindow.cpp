@@ -100,6 +100,7 @@
 #include "../vtools/undocommands/delete_draftblock.h"
 #include "../vtools/undocommands/duplicate_draftblock.h"
 #include "../vtools/undocommands/arrange_draftblocks.h"
+#include "dialogs/send_to_illustrator_dialog.h"
 #include "dialogs/duplicate_draftblock_dialog.h"
 #include "../vtools/undocommands/label/showpointname.h"
 #include "../vwidgets/global.h"
@@ -145,6 +146,14 @@
 #include <QtDebug>
 #include <QtGlobal>
 #include <QUndoStack>
+#include <QBuffer>
+#include <QDir>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QPainter>
+#include <QStandardPaths>
+#include <QSvgGenerator>
 
 // compiler directives
 #if defined(Q_OS_MAC)
@@ -4728,6 +4737,7 @@ void MainWindow::Clear()
     ui->delete_draft_action->setEnabled(false);
     ui->duplicateDraft_Action->setEnabled(false);
     ui->arrangeDraftBlocks_Action->setEnabled(false);
+    ui->sendToIllustrator_Action->setEnabled(false);
     ui->showOnlyActiveDraftBlock_Action->setEnabled(false);
 
     ui->save_Action->setEnabled(false);
@@ -5098,6 +5108,7 @@ void MainWindow::setWidgetsEnabled(bool enable)
     ui->delete_draft_action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 1));
     ui->duplicateDraft_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->arrangeDraftBlocks_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 1));
+    ui->sendToIllustrator_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->showOnlyActiveDraftBlock_Action->setEnabled(enable && draftStage);
 
     //enable measurement menu actions
@@ -6408,6 +6419,7 @@ void MainWindow::createActions()
     connect(ui->delete_draft_action, &QAction::triggered, this,&MainWindow::deleteDraftBlock);
     connect(ui->duplicateDraft_Action, &QAction::triggered, this, &MainWindow::duplicateDraftBlock);
     connect(ui->arrangeDraftBlocks_Action, &QAction::triggered, this, &MainWindow::arrangeDraftBlocks);
+    connect(ui->sendToIllustrator_Action, &QAction::triggered, this, &MainWindow::sendToIllustrator);
 
     //Tools->Point submenu actions
     connect(ui->midpoint_Action, &QAction::triggered, this, [this]
@@ -7812,7 +7824,7 @@ void MainWindow::exportDraftBlocksAs()
         .arg(ExportLayoutDialog::exportFormatSuffix(dialog.format())); //3
 
         QRectF rect;
-        rect = draftScene->itemsBoundingRect();
+        rect = draftScene->visibleItemsBoundingRect();
         draftScene->update(rect);
         QGraphicsRectItem *paper = new QGraphicsRectItem(rect);
         QMarginsF margins = QMarginsF(0, 0, 0, 0);
@@ -8236,6 +8248,274 @@ void MainWindow::updateDraftBlockStacking()
         const qreal normalOpacity = m_disabled_tool_ids.contains(tool->getId()) ? 0.35 : 1.0;
         item->setOpacity(!active && onlyActive ? 0.0 : normalOpacity);
     }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief draftBlockSvg render a part of the draft scene as SVG for Illustrator.
+ * The SVG gets an invisible frame the size of @p rect, so Illustrator can scale it to exactly 1:1.
+ */
+QByteArray MainWindow::draftBlockSvg(const QRectF &rect, bool pointNames) const
+{
+    QByteArray bytes;
+    QBuffer buffer(&bytes);
+    buffer.open(QIODevice::WriteOnly);
+
+    QSvgGenerator generator;
+    generator.setOutputDevice(&buffer);
+    generator.setSize(rect.size().toSize());
+    generator.setViewBox(rect);
+    generator.setResolution(static_cast<int>(PrintDPI));
+
+    QPainter painter;
+    painter.begin(&generator);
+    painter.setRenderHint(QPainter::Antialiasing, true);
+    draftScene->render(&painter, rect, rect, Qt::IgnoreAspectRatio);
+    painter.end();
+    buffer.close();
+
+    QDomDocument svg;
+    if (!svg.setContent(bytes))
+    {
+        return bytes;
+    }
+
+    QDomElement root = svg.documentElement();
+    if (!pointNames)
+    {
+        const QDomNodeList texts = root.elementsByTagName(QStringLiteral("text"));
+        for (int i = texts.size() - 1; i >= 0; --i)
+        {
+            QDomNode text = texts.at(i);
+            text.parentNode().removeChild(text);
+        }
+    }
+
+    // "Sans Serif" is a Qt alias that Illustrator does not know. Point names are drawn fully opaque.
+    std::function<void(QDomElement)> adjust = [&adjust](QDomElement element)
+    {
+        if (element.attribute(QStringLiteral("font-family")) == QLatin1String("Sans Serif"))
+        {
+            element.setAttribute(QStringLiteral("font-family"), QStringLiteral("Helvetica"));
+        }
+        if (element.tagName() == QLatin1String("text") && element.hasAttribute(QStringLiteral("fill-opacity")))
+        {
+            element.setAttribute(QStringLiteral("fill-opacity"), QStringLiteral("1"));
+        }
+        for (QDomElement child = element.firstChildElement(); !child.isNull(); child = child.nextSiblingElement())
+        {
+            adjust(child);
+        }
+    };
+    adjust(root);
+
+    QDomElement frame = svg.createElement(QStringLiteral("rect"));
+    frame.setAttribute(QStringLiteral("id"), QStringLiteral("SeamlyFrame"));
+    frame.setAttribute(QStringLiteral("x"), QString::number(rect.x(), 'f', 4));
+    frame.setAttribute(QStringLiteral("y"), QString::number(rect.y(), 'f', 4));
+    frame.setAttribute(QStringLiteral("width"), QString::number(rect.width(), 'f', 4));
+    frame.setAttribute(QStringLiteral("height"), QString::number(rect.height(), 'f', 4));
+    frame.setAttribute(QStringLiteral("fill"), QStringLiteral("none"));
+    frame.setAttribute(QStringLiteral("stroke"), QStringLiteral("none"));
+    root.appendChild(frame);
+
+    return svg.toByteArray(1);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief sendToIllustrator export draft blocks as 1:1 SVG and place each on a new artboard in Adobe Illustrator.
+ * On macOS Illustrator is driven through AppleScript; the document stays open and is not saved.
+ */
+void MainWindow::sendToIllustrator()
+{
+    const QStringList blocks = doc->getPatternPieces();
+    if (blocks.isEmpty())
+    {
+        return;
+    }
+
+    qApp->getSceneView()->itemClicked(nullptr);
+    const QString activeBlock = doc->getActiveDraftBlockName();
+    SendToIllustratorDialog dialog(blocks, activeBlock, UnitsToStr(qApp->patternUnit(), true),
+                                   UnitConvertor(2, Unit::Cm, qApp->patternUnit()), this);
+    if (dialog.exec() != QDialog::Accepted)
+    {
+        return;
+    }
+
+    const QString folder = QDir(QStandardPaths::writableLocation(QStandardPaths::TempLocation))
+        .filePath(QStringLiteral("Seamly2D-Illustrator/")
+                  + QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss")));
+    if (!QDir().mkpath(folder))
+    {
+        QMessageBox::warning(this, tr("Send to Illustrator"), tr("Could not create the folder %1.").arg(folder));
+        return;
+    }
+
+    // Draw every block like the active one: black on nothing, without selection and origins.
+    draftScene->clearSelection();
+    if (isDarkBackground())
+    {
+        setDarkBackground(false);
+    }
+    draftScene->setBackgroundBrush(Qt::NoBrush);
+    draftScene->setOriginsVisible(false);
+
+    QList<VDrawTool *> tools;
+    QList<QGraphicsItem *> toolItems;
+    const QList<QGraphicsItem *> items = draftScene->items();
+    for (QGraphicsItem *item : items)
+    {
+        if (auto *tool = dynamic_cast<VDrawTool *>(item))
+        {
+            tools.append(tool);
+            toolItems.append(item);
+            tool->activeBlockChanged(tool->getDraftBlockName());
+        }
+    }
+
+    const QMap<QString, QRectF> rects = draftBlockSceneRects();
+    const qreal marginPx = qApp->toPixel(dialog.margin());
+    const qreal pointsPerPixel = 72.0 / PrintDPI;
+    QJsonArray jsonBlocks;
+    QStringList failed;
+    const QStringList selected = dialog.selectedBlocks();
+    for (int n = 0; n < selected.size(); ++n)
+    {
+        const QString &block = selected.at(n);
+        QRectF rect = rects.value(block);
+        if (rect.isNull())
+        {
+            failed.append(block);
+            continue;
+        }
+        rect.adjust(-marginPx, -marginPx, marginPx, marginPx);
+
+        for (int i = 0; i < tools.size(); ++i)
+        {
+            toolItems.at(i)->setOpacity(tools.at(i)->getDraftBlockName() == block ? 1.0 : 0.0);
+        }
+
+        const QString svgPath = QDir(folder).filePath(QStringLiteral("block_%1.svg").arg(n + 1, 2, 10, QLatin1Char('0')));
+        QFile svgFile(svgPath);
+        if (!svgFile.open(QIODevice::WriteOnly) || svgFile.write(draftBlockSvg(rect, dialog.pointNames())) < 0)
+        {
+            failed.append(block);
+            continue;
+        }
+        svgFile.close();
+
+        QJsonObject jsonBlock;
+        jsonBlock.insert(QStringLiteral("name"), block);
+        jsonBlock.insert(QStringLiteral("svg"), svgPath);
+        jsonBlock.insert(QStringLiteral("width"), rect.width() * pointsPerPixel);
+        jsonBlock.insert(QStringLiteral("height"), rect.height() * pointsPerPixel);
+        jsonBlocks.append(jsonBlock);
+    }
+
+    // Back to the normal view.
+    for (VDrawTool *tool : qAsConst(tools))
+    {
+        tool->activeBlockChanged(activeBlock);
+    }
+    for (int i = 0; i < tools.size(); ++i)
+    {
+        if (m_disabled_tool_ids.contains(tools.at(i)->getId()))
+        {
+            toolItems.at(i)->setEnabled(false);
+        }
+    }
+    setSceneBackgroundColor();
+    draftScene->setOriginsVisible(qApp->Settings()->getShowAxisOrigin());
+    updateDraftBlockStacking();
+
+    if (jsonBlocks.isEmpty())
+    {
+        QMessageBox::warning(this, tr("Send to Illustrator"), tr("No draft block could be exported."));
+        return;
+    }
+
+    QJsonObject config;
+    config.insert(QStringLiteral("newDocument"), dialog.newDocument());
+    config.insert(QStringLiteral("file"), dialog.illustratorFile());
+    config.insert(QStringLiteral("gap"), qApp->toPixel(UnitConvertor(2, Unit::Cm, qApp->patternUnit())) * pointsPerPixel);
+    config.insert(QStringLiteral("blocks"), jsonBlocks);
+
+    QFile scriptResource(QStringLiteral(":/illustrator/seamly_to_illustrator.jsx"));
+    scriptResource.open(QIODevice::ReadOnly);
+    QString script = QString::fromUtf8(scriptResource.readAll());
+    script.replace(QStringLiteral("/*@CONFIG@*/null"),
+                   QString::fromUtf8(QJsonDocument(config).toJson(QJsonDocument::Compact)));
+    const QString scriptPath = QDir(folder).filePath(QStringLiteral("seamly_to_illustrator.jsx"));
+    QFile scriptFile(scriptPath);
+    if (!scriptFile.open(QIODevice::WriteOnly) || scriptFile.write(script.toUtf8()) < 0)
+    {
+        QMessageBox::warning(this, tr("Send to Illustrator"), tr("Could not write %1.").arg(scriptPath));
+        return;
+    }
+    scriptFile.close();
+
+    const QString skipped = failed.isEmpty()
+        ? QString()
+        : QStringLiteral("\n\n") + tr("Not exported: %1").arg(failed.join(QStringLiteral(", ")));
+    const QString manual = tr("You can also run the script by hand: in Illustrator choose File > Scripts > "
+                              "Other Script... and open\n%1").arg(scriptPath);
+
+#ifdef Q_OS_MACOS
+    const QString appleScriptPath = QString(scriptPath).replace(QLatin1Char('\\'), QStringLiteral("\\\\"))
+                                                       .replace(QLatin1Char('"'), QStringLiteral("\\\""));
+    const QStringList arguments {
+        QStringLiteral("-e"), QStringLiteral("with timeout of 900 seconds"),
+        QStringLiteral("-e"), QStringLiteral("tell application id \"com.adobe.illustrator\""),
+        QStringLiteral("-e"), QStringLiteral("activate"),
+        QStringLiteral("-e"), QStringLiteral("do javascript (read (POSIX file \"%1\") as \u00ABclass utf8\u00BB)")
+                                  .arg(appleScriptPath),
+        QStringLiteral("-e"), QStringLiteral("end tell"),
+        QStringLiteral("-e"), QStringLiteral("end timeout")
+    };
+
+    auto *process = new QProcess(this);
+    connect(process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished), this,
+            [this, process, skipped, manual](int exitCode, QProcess::ExitStatus status)
+    {
+        const QString output = QString::fromUtf8(process->readAllStandardOutput()).trimmed();
+        const QString errors = QString::fromUtf8(process->readAllStandardError()).trimmed();
+        process->deleteLater();
+
+        if (status == QProcess::NormalExit && exitCode == 0 && output.startsWith(QLatin1String("OK:")))
+        {
+            setStatusMessage(tr("%n draft block(s) placed in Illustrator. The document is not saved yet.", "",
+                                output.mid(3).toInt()));
+            if (!skipped.isEmpty())
+            {
+                QMessageBox::warning(this, tr("Send to Illustrator"), skipped.trimmed());
+            }
+            return;
+        }
+
+        QString reason = output.startsWith(QLatin1String("ERR:")) ? output.mid(4) : errors;
+        if (errors.contains(QLatin1String("-1743")))
+        {
+            reason = tr("Seamly2D may not control Illustrator. Allow it in System Settings > Privacy & Security > "
+                        "Automation.");
+        }
+        else if (errors.contains(QLatin1String("-1728")) || errors.contains(QLatin1String("-2700"))
+                 || errors.contains(QLatin1String("com.adobe.illustrator")))
+        {
+            reason = tr("Adobe Illustrator was not found.") + QStringLiteral("\n") + errors;
+        }
+        QMessageBox::warning(this, tr("Send to Illustrator"),
+                             tr("Illustrator reported a problem:\n%1").arg(reason) + skipped
+                             + QStringLiteral("\n\n") + manual);
+    });
+    process->start(QStringLiteral("/usr/bin/osascript"), arguments);
+    setStatusMessage(tr("Sending to Illustrator..."));
+#else
+    QMessageBox::information(this, tr("Send to Illustrator"),
+                             tr("Illustrator can only be controlled automatically on macOS.") + skipped
+                             + QStringLiteral("\n\n") + manual);
+#endif
 }
 
 //---------------------------------------------------------------------------------------------------------------------

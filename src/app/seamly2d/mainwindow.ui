@@ -103,6 +103,7 @@
     <addaction name="preview_Menu"/>
     <addaction name="separator"/>
     <addaction name="exportAs_Action"/>
+    <addaction name="sendToIllustrator_Action"/>
     <addaction name="separator"/>
     <addaction name="appPreferences_Action"/>
     <addaction name="patternPreferences_Action"/>
@@ -211,6 +212,7 @@
      <addaction name="move_Action"/>
      <addaction name="trueDarts_Action"/>
      <addaction name="exportDraftBlocks_Action"/>
+     <addaction name="sendToIllustrator_Action"/>
     </widget>
     <widget class="QMenu" name="points_Menu">
      <property name="title">
@@ -4956,6 +4958,27 @@
    </property>
    <property name="shortcut">
     <string notr="true">Ctrl+Shift+B</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::NoRole</enum>
+   </property>
+  </action>
+  <action name="sendToIllustrator_Action">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="share/resources/toolicon.qrc">
+     <normaloff>:/toolicon/32x32/export.png</normaloff>:/toolicon/32x32/export.png</iconset>
+   </property>
+   <property name="text">
+    <string>Send to Illustrator...</string>
+   </property>
+   <property name="toolTip">
+    <string>Place draft blocks at 1:1 on new artboards in an Illustrator file (E, I)</string>
+   </property>
+   <property name="shortcut">
+    <string notr="true">E, I</string>
    </property>
    <property name="menuRole">
     <enum>QAction::NoRole</enum>

@@ -451,6 +451,8 @@ private:
     QMap<QString, QRectF> draftBlockSceneRects() const;
     QVector<ArrangeDraftBlocks::PointMove> basePointMoves(const QDomElement &block, qreal dx, qreal dy) const;
     void               arrangeDraftBlocks();
+    QByteArray         draftBlockSvg(const QRectF &rect, bool pointNames) const;
+    void               sendToIllustrator();
     QPointF            draftBlockStartPosition() const;
 
     void               initializeScenes();

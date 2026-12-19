@@ -48,6 +48,8 @@ RESOURCES += \
     share/resources/toolicon.qrc
     share/resources/sounds.qrc
 
+RESOURCES += share/resources/illustrator.qrc
+
 # Compilation will fail without this files after we added them to this section.
 OTHER_FILES += \
     share/resources/icon/64x64/icon64x64.ico # Seamly2D's logo.

@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/illustrator">
+        <file alias="seamly_to_illustrator.jsx">illustrator/seamly_to_illustrator.jsx</file>
+    </qresource>
+</RCC>
