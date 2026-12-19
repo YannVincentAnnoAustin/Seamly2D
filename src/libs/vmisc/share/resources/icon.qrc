@@ -7,6 +7,8 @@
         <file>icon/32x32/arrow_cursor@2x.png</file>
         <file>icon/32x32/new_draw.png</file>
         <file>icon/32x32/duplicate_draw.png</file>
+        <file>icon/32x32/arrange_draw.png</file>
+        <file>icon/32x32/only_active_draw.png</file>
         <file>icon/32x32/option_draw.png</file>
         <file>icon/32x32/table.png</file>
         <file>icon/24x24/putHere.png</file>

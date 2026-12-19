@@ -59,6 +59,7 @@
 #include "mainwindowsnogui.h"
 #include "core/command_line.h"
 #include "../vmisc/vlockguard.h"
+#include "../vtools/undocommands/arrange_draftblocks.h"
 
 #include <QMap>
 #include <QPointer>
@@ -447,6 +448,9 @@ private:
     void               deleteDraftBlock();
     void               duplicateDraftBlock();
     void               updateDraftBlockStacking();
+    QMap<QString, QRectF> draftBlockSceneRects() const;
+    QVector<ArrangeDraftBlocks::PointMove> basePointMoves(const QDomElement &block, qreal dx, qreal dy) const;
+    void               arrangeDraftBlocks();
     QPointF            draftBlockStartPosition() const;
 
     void               initializeScenes();

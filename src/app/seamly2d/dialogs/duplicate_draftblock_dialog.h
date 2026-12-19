@@ -41,6 +41,7 @@ public:
     DraftBlockDuplicator::Result result() const { return m_result; }
     QString sourceBlock() const;
     bool    insertAtEnd() const;
+    bool    placeBeside() const;
 
 protected:
     virtual void accept() override;
@@ -61,6 +62,7 @@ private:
     QLineEdit    *m_pieceSuffix;
     QRadioButton *m_afterSource;
     QRadioButton *m_atEnd;
+    QCheckBox    *m_placeBeside;
     QLabel       *m_error;
 
     void sourceChanged();

@@ -525,6 +525,9 @@ public:
     bool                 getShowAxisOrigin() const;
     void                 setShowAxisOrigin(bool value);
 
+    bool                 getShowOnlyActiveDraftBlock() const;
+    void                 setShowOnlyActiveDraftBlock(bool value);
+
     bool                 isWireframe() const;
     void                 setWireframe(bool value);
 

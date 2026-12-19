@@ -5476,6 +5476,58 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Arrange Draft Blocks Side by Side...</source>
+        <translation>Entwurfsblöcke nebeneinander anordnen …</translation>
+    </message>
+    <message>
+        <source>Place all draft blocks next to each other so they do not overlap</source>
+        <translation>Alle Entwurfsblöcke nebeneinander legen, damit sie sich nicht überlappen</translation>
+    </message>
+    <message>
+        <source>Show Only Active Draft Block</source>
+        <translation>Nur aktiven Entwurfsblock zeigen</translation>
+    </message>
+    <message>
+        <source>Hide the other draft blocks (V, B)</source>
+        <translation>Die anderen Entwurfsblöcke ausblenden (V, B)</translation>
+    </message>
+    <message>
+        <source>There is only one draft block.</source>
+        <translation>Es gibt nur einen Entwurfsblock.</translation>
+    </message>
+    <message>
+        <source>Arrange Draft Blocks Side by Side</source>
+        <translation>Entwurfsblöcke nebeneinander anordnen</translation>
+    </message>
+    <message>
+        <source>Space between the draft blocks (%1):</source>
+        <translation>Abstand zwischen den Entwurfsblöcken (%1):</translation>
+    </message>
+    <message>
+        <source>These draft blocks use points of other draft blocks:
+
+%1
+
+The parts built on those points move together with the other block. Arrange anyway?</source>
+        <translation>Diese Entwurfsblöcke benutzen Punkte aus anderen Entwurfsblöcken:
+
+%1
+
+Die Teile, die auf diesen Punkten aufbauen, wandern mit dem anderen Block mit. Trotzdem anordnen?</translation>
+    </message>
+    <message>
+        <source>The draft blocks are already arranged.</source>
+        <translation>Die Entwurfsblöcke sind schon angeordnet.</translation>
+    </message>
+    <message>
+        <source>arrange draft blocks</source>
+        <translation>Entwurfsblöcke anordnen</translation>
+    </message>
+    <message>
+        <source>Draft blocks arranged side by side.</source>
+        <translation>Entwurfsblöcke nebeneinander angeordnet.</translation>
+    </message>
+    <message>
         <source>Duplicate Draft Block...</source>
         <translation>Entwurfsblock duplizieren …</translation>
     </message>
@@ -16023,6 +16075,14 @@ Example: fmod(3.3;2) = 1.3</comment>
 </context>
 <context>
     <name>DuplicateDraftBlockDialog</name>
+    <message>
+        <source>Place the copy to the right of the other draft blocks</source>
+        <translation>Kopie rechts neben die anderen Entwurfsblöcke legen</translation>
+    </message>
+    <message>
+        <source>Moves the base points of the copy so it does not lie on top of the original.</source>
+        <translation>Verschiebt die Startpunkte der Kopie, damit sie nicht auf dem Original liegt.</translation>
+    </message>
     <message>
         <source>Append (A1 → A1k)</source>
         <translation>hinten anhängen (A1 → A1k)</translation>

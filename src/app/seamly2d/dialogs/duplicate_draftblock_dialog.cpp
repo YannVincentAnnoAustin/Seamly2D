@@ -49,6 +49,7 @@ DuplicateDraftBlockDialog::DuplicateDraftBlockDialog(const QDomDocument &doc, co
     , m_pieceSuffix(new QLineEdit(this))
     , m_afterSource(new QRadioButton(tr("Directly after the original"), this))
     , m_atEnd(new QRadioButton(tr("At the end"), this))
+    , m_placeBeside(new QCheckBox(tr("Place the copy to the right of the other draft blocks"), this))
     , m_error(new QLabel(this))
 {
     setWindowTitle(tr("Duplicate Draft Block"));
@@ -106,6 +107,9 @@ DuplicateDraftBlockDialog::DuplicateDraftBlockDialog(const QDomDocument &doc, co
     form->addRow(tr("Piece name suffix:"), m_pieceSuffix);
     form->addRow(QString(), m_groups);
     form->addRow(tr("Position:"), posRow);
+    form->addRow(QString(), m_placeBeside);
+    m_placeBeside->setChecked(true);
+    m_placeBeside->setToolTip(tr("Moves the base points of the copy so it does not lie on top of the original."));
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
     buttons->button(QDialogButtonBox::Ok)->setText(tr("Duplicate"));
@@ -137,6 +141,12 @@ QString DuplicateDraftBlockDialog::sourceBlock() const
 bool DuplicateDraftBlockDialog::insertAtEnd() const
 {
     return m_atEnd->isChecked();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+bool DuplicateDraftBlockDialog::placeBeside() const
+{
+    return m_placeBeside->isChecked();
 }
 
 //---------------------------------------------------------------------------------------------------------------------

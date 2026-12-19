@@ -7,6 +7,7 @@ HEADERS += \
     $$PWD/addtocalc.h \
     $$PWD/delete_draftblock.h \
     $$PWD/duplicate_draftblock.h \
+    $$PWD/arrange_draftblocks.h \
     $$PWD/label/moveoperationlabel.h \
     $$PWD/label/showoperationpointname.h \
     $$PWD/move_groupitem.h \
@@ -42,6 +43,7 @@ SOURCES += \
     $$PWD/addtocalc.cpp \
     $$PWD/delete_draftblock.cpp \
     $$PWD/duplicate_draftblock.cpp \
+    $$PWD/arrange_draftblocks.cpp \
     $$PWD/label/moveoperationlabel.cpp \
     $$PWD/label/showoperationpointname.cpp \
     $$PWD/move_groupitem.cpp \

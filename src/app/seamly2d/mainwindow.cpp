@@ -99,6 +99,7 @@
 #include "../vtools/undocommands/rename_draftblock.h"
 #include "../vtools/undocommands/delete_draftblock.h"
 #include "../vtools/undocommands/duplicate_draftblock.h"
+#include "../vtools/undocommands/arrange_draftblocks.h"
 #include "dialogs/duplicate_draftblock_dialog.h"
 #include "../vtools/undocommands/label/showpointname.h"
 #include "../vwidgets/global.h"
@@ -500,6 +501,35 @@ void MainWindow::duplicateDraftBlock()
                 break;
             }
             insertAfter = blocks.at(i);
+        }
+    }
+
+    if (dialog.placeBeside())
+    {
+        // Move the copy to the right of all draft blocks, at the height of the original.
+        const QMap<QString, QRectF> rects = draftBlockSceneRects();
+        const QRectF sourceRect = rects.value(source);
+        if (!sourceRect.isNull())
+        {
+            qreal right = sourceRect.right();
+            for (const QRectF &rect : rects)
+            {
+                right = qMax(right, rect.right());
+            }
+            const qreal dx = right + qApp->toPixel(UnitConvertor(5, Unit::Cm, qApp->patternUnit())) - sourceRect.left();
+            const QVector<ArrangeDraftBlocks::PointMove> moves = basePointMoves(result.block, dx, 0);
+            const QDomNodeList points = result.block.elementsByTagName(VAbstractPattern::TagPoint);
+            for (int i = 0; i < points.size(); ++i)
+            {
+                QDomElement point = points.at(i).toElement();
+                for (const ArrangeDraftBlocks::PointMove &move : moves)
+                {
+                    if (point.attribute(VAbstractPattern::AttrId).toUInt() == move.id)
+                    {
+                        point.setAttribute(AttrX, move.newX);
+                    }
+                }
+            }
         }
     }
 
@@ -4697,6 +4727,8 @@ void MainWindow::Clear()
     ui->renameDraft_Action->setEnabled(false);
     ui->delete_draft_action->setEnabled(false);
     ui->duplicateDraft_Action->setEnabled(false);
+    ui->arrangeDraftBlocks_Action->setEnabled(false);
+    ui->showOnlyActiveDraftBlock_Action->setEnabled(false);
 
     ui->save_Action->setEnabled(false);
     ui->saveAs_Action->setEnabled(false);
@@ -5065,6 +5097,8 @@ void MainWindow::setWidgetsEnabled(bool enable)
     ui->renameDraft_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->delete_draft_action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 1));
     ui->duplicateDraft_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
+    ui->arrangeDraftBlocks_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 1));
+    ui->showOnlyActiveDraftBlock_Action->setEnabled(enable && draftStage);
 
     //enable measurement menu actions
     ui->loadIndividual_Action->setEnabled(enable && designStage);
@@ -5240,6 +5274,7 @@ void MainWindow::disableFutureTools(quint32 cursor_id)
 
     if (cursor_id == NULL_ID)
     {
+        updateDraftBlockStacking();
         return;
     }
 
@@ -5256,6 +5291,7 @@ void MainWindow::disableFutureTools(quint32 cursor_id)
 
     if (cursor_index == -1)
     {
+        updateDraftBlockStacking();
         return;
     }
 
@@ -5276,6 +5312,7 @@ void MainWindow::disableFutureTools(quint32 cursor_id)
             Q_UNUSED(error)
         }
     }
+    updateDraftBlockStacking();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -6287,6 +6324,12 @@ void MainWindow::createActions()
         draftScene->enablePiecesMode(checked);
     });
 
+    connect(ui->showOnlyActiveDraftBlock_Action, &QAction::triggered, this, [this](bool checked)
+    {
+        qApp->Settings()->setShowOnlyActiveDraftBlock(checked);
+        updateDraftBlockStacking();
+    });
+
     connect(ui->toggleAxisOrigin_Action, &QAction::triggered, this, [this](bool checked)
     {
         qApp->Seamly2DSettings()->setShowAxisOrigin(checked);
@@ -6364,6 +6407,7 @@ void MainWindow::createActions()
 
     connect(ui->delete_draft_action, &QAction::triggered, this,&MainWindow::deleteDraftBlock);
     connect(ui->duplicateDraft_Action, &QAction::triggered, this, &MainWindow::duplicateDraftBlock);
+    connect(ui->arrangeDraftBlocks_Action, &QAction::triggered, this, &MainWindow::arrangeDraftBlocks);
 
     //Tools->Point submenu actions
     connect(ui->midpoint_Action, &QAction::triggered, this, [this]
@@ -8149,36 +8193,200 @@ void MainWindow::updateDraftBlockStacking()
     constexpr int keyButtons = 0x5D02;
     constexpr qreal inactiveOffset = 10000.0;
 
-    const QList<QGraphicsItem *> items = draftScene->items();
-    for (QGraphicsItem *item : items)
+    const QString activeBlock = doc->getActiveDraftBlockName();
+    const bool onlyActive = qApp->Settings()->getShowOnlyActiveDraftBlock();
+
+    std::function<void(QGraphicsItem *, bool)> applyMouseButtons = [&](QGraphicsItem *item, bool active)
     {
         if (!item->data(keyButtons).isValid())
         {
             item->setData(keyButtons, static_cast<int>(item->acceptedMouseButtons()));
         }
-        const bool topLevel = item->parentItem() == nullptr;
-        if (topLevel && !item->data(keyZ).isValid())
+        item->setAcceptedMouseButtons(active ? static_cast<Qt::MouseButtons>(item->data(keyButtons).toInt())
+                                             : Qt::NoButton);
+        const QList<QGraphicsItem *> children = item->childItems();
+        for (QGraphicsItem *child : children)
         {
-            item->setData(keyZ, item->zValue());
+            applyMouseButtons(child, active);
+        }
+    };
+
+    const QList<QGraphicsItem *> items = draftScene->items();
+    for (QGraphicsItem *item : items)
+    {
+        auto *tool = dynamic_cast<VDrawTool *>(item);
+        if (tool == nullptr)
+        {
+            continue;
         }
 
-        if (item->isEnabled())
+        const bool active = tool->getDraftBlockName() == activeBlock;
+        applyMouseButtons(item, active);
+
+        if (item->parentItem() == nullptr)
         {
-            item->setAcceptedMouseButtons(static_cast<Qt::MouseButtons>(item->data(keyButtons).toInt()));
-            if (topLevel)
+            if (!item->data(keyZ).isValid())
             {
-                item->setZValue(item->data(keyZ).toReal());
+                item->setData(keyZ, item->zValue());
             }
+            item->setZValue(item->data(keyZ).toReal() - (active ? 0.0 : inactiveOffset));
         }
-        else
+
+        // Tools after the history cursor are shown faded, see disableFutureTools().
+        const qreal normalOpacity = m_disabled_tool_ids.contains(tool->getId()) ? 0.35 : 1.0;
+        item->setOpacity(!active && onlyActive ? 0.0 : normalOpacity);
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief draftBlockSceneRects return the area each draft block covers in the draft scene, point names included.
+ * Objects hidden through groups are left out.
+ */
+QMap<QString, QRectF> MainWindow::draftBlockSceneRects() const
+{
+    QMap<QString, QRectF> rects;
+    const QList<QGraphicsItem *> items = draftScene->items();
+    for (QGraphicsItem *item : items)
+    {
+        if (item->parentItem() != nullptr || !item->isVisible())
         {
-            item->setAcceptedMouseButtons(Qt::NoButton);
-            if (topLevel)
-            {
-                item->setZValue(item->data(keyZ).toReal() - inactiveOffset);
-            }
+            continue;
+        }
+        auto *tool = dynamic_cast<VDrawTool *>(item);
+        if (tool == nullptr)
+        {
+            continue;
+        }
+        const QRectF itemRect = item->mapRectToScene(item->boundingRect() | item->childrenBoundingRect());
+        QRectF &blockRect = rects[tool->getDraftBlockName()];
+        blockRect = blockRect.isNull() ? itemRect : blockRect.united(itemRect);
+    }
+    return rects;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief basePointMoves return the changes that move all base points of a draft block by @p dx, @p dy (pixels).
+ */
+QVector<ArrangeDraftBlocks::PointMove> MainWindow::basePointMoves(const QDomElement &block, qreal dx, qreal dy) const
+{
+    QVector<ArrangeDraftBlocks::PointMove> moves;
+    const qreal unitDx = qApp->fromPixel(dx);
+    const qreal unitDy = qApp->fromPixel(dy);
+    const QDomNodeList points = block.elementsByTagName(VAbstractPattern::TagPoint);
+    for (int i = 0; i < points.size(); ++i)
+    {
+        const QDomElement point = points.at(i).toElement();
+        if (point.attribute(VAbstractPattern::AttrType) != BasePointTool::ToolType)
+        {
+            continue;
+        }
+        ArrangeDraftBlocks::PointMove move;
+        move.id = point.attribute(VAbstractPattern::AttrId).toUInt();
+        move.oldX = point.attribute(AttrX);
+        move.oldY = point.attribute(AttrY);
+        move.newX = QString::number(move.oldX.toDouble() + unitDx, 'f', 4);
+        move.newY = QString::number(move.oldY.toDouble() + unitDy, 'f', 4);
+        moves.append(move);
+    }
+    return moves;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief arrangeDraftBlocks place all draft blocks next to each other from left to right, aligned at the top.
+ * Only the base points move; everything else follows. One undo step.
+ */
+void MainWindow::arrangeDraftBlocks()
+{
+    const QStringList blocks = doc->getPatternPieces();
+    if (blocks.size() < 2)
+    {
+        setStatusMessage(tr("There is only one draft block."));
+        return;
+    }
+
+    qApp->getSceneView()->itemClicked(nullptr);
+
+    bool ok = false;
+    const qreal spacing = QInputDialog::getDouble(this, tr("Arrange Draft Blocks Side by Side"),
+                                                  tr("Space between the draft blocks (%1):")
+                                                      .arg(UnitsToStr(qApp->patternUnit(), true)),
+                                                  UnitConvertor(5, Unit::Cm, qApp->patternUnit()), 0, 100000, 2, &ok);
+    if (!ok)
+    {
+        return;
+    }
+
+    // Blocks that build on points of other blocks partly move with those blocks.
+    QStringList linked;
+    for (const QString &block : blocks)
+    {
+        DraftBlockDuplicator::Options options;
+        options.sourceBlock = block;
+        options.newBlock = DraftBlockDuplicator::suggestBlockName(*doc, block);
+        options.affix = DraftBlockDuplicator::suggestAffix(*doc, block, false);
+        options.copyPieces = false;
+        options.copyGroups = false;
+        const DraftBlockDuplicator::Result check = DraftBlockDuplicator::duplicate(*doc, options,
+                                                                                   VContainer::getId() + 1);
+        if (check.error.isEmpty() && check.foreignIds > 0)
+        {
+            linked.append(block);
         }
     }
+    if (!linked.isEmpty())
+    {
+        const auto answer = QMessageBox::question(this, tr("Arrange Draft Blocks Side by Side"),
+            tr("These draft blocks use points of other draft blocks:\n\n%1\n\n"
+               "The parts built on those points move together with the other block. Arrange anyway?")
+                .arg(linked.join(QStringLiteral("\n"))));
+        if (answer != QMessageBox::Yes)
+        {
+            return;
+        }
+    }
+
+    const QMap<QString, QRectF> rects = draftBlockSceneRects();
+    const qreal spacingPx = qApp->toPixel(spacing);
+    QVector<ArrangeDraftBlocks::PointMove> moves;
+    bool first = true;
+    qreal cursor = 0;
+    qreal top = 0;
+    for (const QString &block : blocks)
+    {
+        const QRectF rect = rects.value(block);
+        if (rect.isNull())
+        {
+            continue;
+        }
+        if (first)
+        {
+            cursor = rect.left();
+            top = rect.top();
+            first = false;
+        }
+        const qreal dx = cursor - rect.left();
+        const qreal dy = top - rect.top();
+        if (!qFuzzyIsNull(dx) || !qFuzzyIsNull(dy))
+        {
+            moves += basePointMoves(doc->getDraftBlockElement(block), dx, dy);
+        }
+        cursor += rect.width() + spacingPx;
+    }
+
+    if (moves.isEmpty())
+    {
+        setStatusMessage(tr("The draft blocks are already arranged."));
+        return;
+    }
+
+    auto *command = new ArrangeDraftBlocks(doc, moves, tr("arrange draft blocks"));
+    connect(command, &ArrangeDraftBlocks::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
+    qApp->getUndoStack()->push(command);
+    ui->view->zoomToFit();
+    setStatusMessage(tr("Draft blocks arranged side by side."));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -8547,6 +8755,7 @@ void MainWindow::updateViewToolbar()
     ui->toggleWireframe_Action->setChecked(qApp->Settings()->isWireframe());
     ui->toggleControlPoints_Action->setChecked(qApp->Settings()->getShowControlPoints());
     ui->toggleAxisOrigin_Action->setChecked(qApp->Settings()->getShowAxisOrigin());
+    ui->showOnlyActiveDraftBlock_Action->setChecked(qApp->Settings()->getShowOnlyActiveDraftBlock());
     ui->toggleGrainLines_Action->setChecked(qApp->Settings()->showGrainlines());
     ui->toggleSeamAllowances_Action->setChecked(qApp->Settings()->showSeamAllowances());
     ui->toggleLabels_Action->setChecked(qApp->Settings()->showLabels());

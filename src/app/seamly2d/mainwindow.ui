@@ -175,6 +175,8 @@
     <addaction name="toggleWireframe_Action"/>
     <addaction name="toggleControlPoints_Action"/>
     <addaction name="toggleAxisOrigin_Action"/>
+   <addaction name="showOnlyActiveDraftBlock_Action"/>
+    <addaction name="showOnlyActiveDraftBlock_Action"/>
     <addaction name="toggleSeamAllowances_Action"/>
     <addaction name="toggleGrainLines_Action"/>
     <addaction name="toggleLabels_Action"/>
@@ -330,6 +332,7 @@
     <addaction name="newDraft_Action"/>
     <addaction name="renameDraft_Action"/>
     <addaction name="duplicateDraft_Action"/>
+    <addaction name="arrangeDraftBlocks_Action"/>
     <addaction name="delete_draft_action"/>
     <addaction name="separator"/>
     <addaction name="points_Menu"/>
@@ -4953,6 +4956,51 @@
    </property>
    <property name="shortcut">
     <string notr="true">Ctrl+Shift+B</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::NoRole</enum>
+   </property>
+  </action>
+  <action name="arrangeDraftBlocks_Action">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="../../libs/vmisc/share/resources/icon.qrc">
+     <normaloff>:/icon/32x32/arrange_draw.png</normaloff>:/icon/32x32/arrange_draw.png</iconset>
+   </property>
+   <property name="text">
+    <string>Arrange Draft Blocks Side by Side...</string>
+   </property>
+   <property name="toolTip">
+    <string>Place all draft blocks next to each other so they do not overlap</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::NoRole</enum>
+   </property>
+  </action>
+  <action name="showOnlyActiveDraftBlock_Action">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>false</bool>
+   </property>
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="../../libs/vmisc/share/resources/icon.qrc">
+     <normaloff>:/icon/32x32/only_active_draw.png</normaloff>:/icon/32x32/only_active_draw.png</iconset>
+   </property>
+   <property name="text">
+    <string>Show Only Active Draft Block</string>
+   </property>
+   <property name="toolTip">
+    <string>Hide the other draft blocks (V, B)</string>
+   </property>
+   <property name="shortcut">
+    <string notr="true">V, B</string>
    </property>
    <property name="menuRole">
     <enum>QAction::NoRole</enum>

@@ -174,6 +174,7 @@ const QString settingGraphicsViewPointNameSize           = QStringLiteral("graph
 const QString settingGraphicsViewGuiFontSize             = QStringLiteral("graphicsview/guiFontSize");
 const QString settingGraphicsViewHidePointNames          = QStringLiteral("graphicsview/hidePointNames");
 const QString settingGraphicsViewShowAxisOrigin          = QStringLiteral("graphicsview/showAxisOrigin");
+const QString settingGraphicsViewShowOnlyActiveBlock     = QStringLiteral("graphicsview/showOnlyActiveDraftBlock");
 const QString settingGraphicsViewWireframe               = QStringLiteral("graphicsview/wireframe");
 const QString settingGraphicsViewShowControlPoints       = QStringLiteral("graphicsview/showControlPoints");
 const QString settingGraphicsViewShowAnchorPoints        = QStringLiteral("graphicsview/showAnchorPoints");
@@ -2408,6 +2409,18 @@ bool VCommonSettings::getShowAxisOrigin() const
 void VCommonSettings::setShowAxisOrigin(bool value)
 {
     setValue(settingGraphicsViewShowAxisOrigin, value);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+bool VCommonSettings::getShowOnlyActiveDraftBlock() const
+{
+    return value(settingGraphicsViewShowOnlyActiveBlock, false).toBool();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VCommonSettings::setShowOnlyActiveDraftBlock(bool value)
+{
+    setValue(settingGraphicsViewShowOnlyActiveBlock, value);
 }
 
 //---------------------------------------------------------------------------------------------------------------------

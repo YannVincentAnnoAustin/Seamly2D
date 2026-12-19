@@ -260,7 +260,8 @@ QRectF VMainGraphicsScene::visibleItemsBoundingRect() const
     QRectF rect;
     foreach(QGraphicsItem *item, items())
     {
-        if(not item->isVisible())
+        // Fully transparent items (e.g. hidden inactive draft blocks) are not visible to the user either.
+        if(not item->isVisible() || qFuzzyIsNull(item->effectiveOpacity()))
         {
             continue;
         }

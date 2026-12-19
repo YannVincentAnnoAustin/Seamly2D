@@ -114,6 +114,8 @@ public:
     virtual bool     isPointNameVisible(quint32 id) const;
     virtual bool     isUsed() const override;
 
+    QString          getDraftBlockName() const;
+
 signals:
     void             ChangedToolSelection(bool selected, quint32 object, quint32 tool);
 
@@ -175,6 +177,13 @@ private:
     Q_DISABLE_COPY(VDrawTool)
 
 };
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief getDraftBlockName return the name of the draft block the tool belongs to.
+inline QString VDrawTool::getDraftBlockName() const
+{
+    return m_active_block_name;
+}
 
 //---------------------------------------------------------------------------------------------------------------------
 /// @brief ContextMenu show context menu for tool.
