@@ -26,6 +26,8 @@ var classVAbstractOperation =
     [ "EnableToolMove", "d7/d15/classVAbstractOperation.html#a81db9b8b057d97c0d671b91ee6a87036", null ],
     [ "ExtractData", "d7/d15/classVAbstractOperation.html#a69af12f2a15653bbb7cbb47e796448d5", null ],
     [ "FullUpdateFromFile", "d7/d15/classVAbstractOperation.html#ae5d0798a8fbb76b67210b9e8f59fa5f8", null ],
+    [ "getDestinationObjects", "d7/d15/classVAbstractOperation.html#a4ec8a3cc635275dcf67997d4db644ad1", null ],
+    [ "getSourceObjects", "d7/d15/classVAbstractOperation.html#a151e7318c1689eab73a7a1a6e2dc54fd", null ],
     [ "getTagName", "d7/d15/classVAbstractOperation.html#aac6758ed06756c550400d4fc1bf1f2bb", null ],
     [ "GroupVisibility", "d7/d15/classVAbstractOperation.html#a2e30b2b9b354b5cae98de0e3e7782800", null ],
     [ "InitCurve", "d7/d15/classVAbstractOperation.html#af557ca3465b2a72087d3ccee5d32f0b1", null ],

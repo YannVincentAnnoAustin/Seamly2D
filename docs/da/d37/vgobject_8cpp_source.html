@@ -343,8 +343,8 @@ $(document).ready(function(){initNavTree('da/d37/vgobject_8cpp_source.html','../
 <div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span><span class="comment">//---------------------------------------------------------------------------------------------------------------------</span></div>
 <div class="line"><a id="l00241" name="l00241"></a><span class="lineno"><a class="line" href="../../d1/de7/classVGObject.html#aab2d01aac093c13430d5119abbd52764">  241</a></span>QLineF <a class="code hl_function" href="../../d1/de7/classVGObject.html#aab2d01aac093c13430d5119abbd52764">VGObject::BuildLine</a>(<span class="keyword">const</span> QPointF &amp;p1, <span class="keyword">const</span> qreal &amp;length, <span class="keyword">const</span> qreal &amp;angle)</div>
 <div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>{</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    QLineF line = QLineF();</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    line.setP1(p1);</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    <span class="comment">// Start from a unit line: on a zero-length line (e.g. p1 at the origin) setAngle() and setLength() do nothing.</span></div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    QLineF line(p1, QPointF(p1.x() + 1, p1.y()));</div>
 <div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    line.setAngle(angle);<span class="comment">// First set angle then length. Length can have negative value.</span></div>
 <div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    line.setLength(length);</div>
 <div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keywordflow">return</span> line;</div>

@@ -31,6 +31,7 @@ var classDialogMove =
     [ "setSuffix", "d0/df1/classDialogMove.html#a45a5f2f1d4d1cdd57b346ca095a6307d", null ],
     [ "ShowDialog", "d0/df1/classDialogMove.html#a9a584ecac6d058870bff45ef64f37e78", null ],
     [ "ShowVisualization", "d0/df1/classDialogMove.html#ab862ca86d55117a973d7ec706134cd1d", null ],
+    [ "snap", "d0/df1/classDialogMove.html#a527b25c982040f0d1c9b0bcb12514e84", null ],
     [ "suffixChanged", "d0/df1/classDialogMove.html#a353b957dedb519261085e15e4967a57c", null ],
     [ "angleFlag", "d0/df1/classDialogMove.html#ab156dedc8f4fb8aa8fbb366df20c47a9", null ],
     [ "angleFormula", "d0/df1/classDialogMove.html#a2012d315499aae2c4d2e785320b57615", null ],

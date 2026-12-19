@@ -7,9 +7,11 @@ var classVisToolRotation =
     [ "RefreshGeometry", "d6/d62/classVisToolRotation.html#ab1b0e5fa27a10d8ef477378eada4f747", null ],
     [ "SetAngle", "d6/d62/classVisToolRotation.html#a0aeda35c51b176c37ee32252fa84d80b", null ],
     [ "SetOriginPointId", "d6/d62/classVisToolRotation.html#ad114bb059d595f472ce68eb08501ae9b", null ],
+    [ "snap", "d6/d62/classVisToolRotation.html#a4f161cd6c99882cb1baa400736d69716", null ],
     [ "type", "d6/d62/classVisToolRotation.html#ab14bba5f8238e5dfaf74d04d762a989a", null ],
     [ "angle", "d6/d62/classVisToolRotation.html#a7e20288319c3bbf813d6d1afaa353ecb", null ],
     [ "angleArc", "d6/d62/classVisToolRotation.html#a8cd99d8c82047ffdec4f27b8b927f2e2", null ],
+    [ "m_snap", "d6/d62/classVisToolRotation.html#a4ff2b957a3933bd624cf391d8483ece7", null ],
     [ "point", "d6/d62/classVisToolRotation.html#aa8f50c1d6eb9d5ffb850e3389999e1a1", null ],
     [ "xAxis", "d6/d62/classVisToolRotation.html#a0d4b9283b4209fae3424299553f3badb", null ]
 ];

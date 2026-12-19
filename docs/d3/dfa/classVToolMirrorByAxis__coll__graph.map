@@ -1,7 +1,7 @@
 <map id="VToolMirrorByAxis" name="VToolMirrorByAxis">
-<area shape="rect" id="node1" title=" " alt="" coords="574,5114,753,5521"/>
-<area shape="rect" id="node2" href="$d3/dba/classVAbstractMirror.html" title=" " alt="" coords="552,4776,776,5065"/>
-<area shape="rect" id="node3" href="$d7/d15/classVAbstractOperation.html" title=" " alt="" coords="545,3980,782,4727"/>
+<area shape="rect" id="node1" title=" " alt="" coords="574,5148,753,5555"/>
+<area shape="rect" id="node2" href="$d3/dba/classVAbstractMirror.html" title=" " alt="" coords="552,4810,776,5099"/>
+<area shape="rect" id="node3" href="$d7/d15/classVAbstractOperation.html" title=" " alt="" coords="545,3980,782,4761"/>
 <area shape="rect" id="node4" href="$d2/df2/classVDrawTool.html" title="The VDrawTool abstract class for all draw tool." alt="" coords="360,3337,567,3915"/>
 <area shape="rect" id="node5" href="$d4/d36/classVInteractiveTool.html" title=" " alt="" coords="360,3102,568,3288"/>
 <area shape="rect" id="node6" href="$d4/d36/classVAbstractTool.html" title=" " alt="" coords="246,2289,447,3037"/>

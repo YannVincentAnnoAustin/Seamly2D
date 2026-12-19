@@ -965,64 +965,60 @@ var sectionId = 'dynsection-0';
 <g id="node24" class="node">
 <title>Node24</title>
 <g id="a_node24"><a xlink:href="../../d0/df1/classDialogMove.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="3321.5,-19.62 3321.5,-655.62 3451.5,-655.62 3451.5,-19.62 3321.5,-19.62"/>
-<text xml:space="preserve" text-anchor="middle" x="3386.5" y="-642.12" font-family="Helvetica,sans-Serif" font-size="10.00">DialogMove</text>
-<polyline fill="none" stroke="#666666" points="3321.5,-634.88 3451.5,-634.88"/>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-621.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ui</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-608.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleFlag</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-595.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleFormula</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-583.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleTimer</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-570.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; lengthFlag</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-557.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; lengthFormula</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-544.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; lengthTimer</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-532.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; rotationFlag</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-519.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; rotationFormula</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-506.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; rotationTimer</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-493.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_objects</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-481.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; stage1</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-468.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; stage2</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-455.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_suffix</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-442.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; useOriginPoint</text>
-<polyline fill="none" stroke="#666666" points="3321.5,-435.62 3451.5,-435.62"/>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-422.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ DialogMove()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-409.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~DialogMove()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-396.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetAngle()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-383.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetAngle()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-371.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetLength()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-358.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetLength()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-345.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getRotation()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-332.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ setRotation()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-320.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSuffix()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-307.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ setSuffix()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-294.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getOriginPointId()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-281.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ setOriginPointId()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-269.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowDialog()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-256.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSourceObjects()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-243.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ setSourceObjects()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-230.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ ChosenObject()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-218.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ SelectedObject()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-205.38" font-family="Helvetica,sans-Serif" font-size="10.00"># CheckState()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-192.62" font-family="Helvetica,sans-Serif" font-size="10.00"># ShowVisualization()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-179.88" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveData()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-167.12" font-family="Helvetica,sans-Serif" font-size="10.00"># closeEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-154.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; evaluateAngle()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-141.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; evaluateLength()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-128.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; evaluateRotation()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-116.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleChanged()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-103.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; lengthChanged()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-90.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; rotationChanged()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-77.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; editAngleFormula()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-65.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; editLengthFormula()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-52.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; editRotationFormula()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-39.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; suffixChanged()</text>
-<text xml:space="preserve" text-anchor="start" x="3329.5" y="-26.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; originChanged()</text>
+<polygon fill="white" stroke="#666666" points="3321.5,-45.12 3321.5,-630.12 3451.5,-630.12 3451.5,-45.12 3321.5,-45.12"/>
+<text xml:space="preserve" text-anchor="middle" x="3386.5" y="-616.62" font-family="Helvetica,sans-Serif" font-size="10.00">DialogMove</text>
+<polyline fill="none" stroke="#666666" points="3321.5,-609.38 3451.5,-609.38"/>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-595.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ui</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-583.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleFlag</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-570.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleFormula</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-557.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleTimer</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-544.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; lengthFlag</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-532.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; lengthFormula</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-519.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; lengthTimer</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-506.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; rotationFlag</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-493.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; rotationFormula</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-481.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; rotationTimer</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-468.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_objects</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-455.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; stage1</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-442.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; stage2</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-430.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_suffix</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-417.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; useOriginPoint</text>
+<polyline fill="none" stroke="#666666" points="3321.5,-410.12 3451.5,-410.12"/>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-396.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ snap()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-383.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ DialogMove()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-371.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~DialogMove()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-358.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetAngle()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-345.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetAngle()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-332.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetLength()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-320.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetLength()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-307.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ getRotation()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-294.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ setRotation()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-281.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSuffix()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-269.12" font-family="Helvetica,sans-Serif" font-size="10.00">and 6 more...</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-256.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ChosenObject()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-243.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ SelectedObject()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-230.88" font-family="Helvetica,sans-Serif" font-size="10.00"># CheckState()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-218.12" font-family="Helvetica,sans-Serif" font-size="10.00"># ShowVisualization()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-205.38" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveData()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-192.62" font-family="Helvetica,sans-Serif" font-size="10.00"># closeEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-179.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; evaluateAngle()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-167.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; evaluateLength()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-154.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; evaluateRotation()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-141.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleChanged()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-128.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; lengthChanged()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-116.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; rotationChanged()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-103.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; editAngleFormula()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-90.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; editLengthFormula()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-77.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; editRotationFormula()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-65.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; suffixChanged()</text>
+<text xml:space="preserve" text-anchor="start" x="3329.5" y="-52.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; originChanged()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node24 -->
 <g id="edge23" class="edge">
 <title>Node1&#45;&gt;Node24</title>
-<path fill="none" stroke="#63b8ff" d="M3421.19,-700.14C3419.76,-685.31 3418.35,-670.54 3416.94,-655.92"/>
+<path fill="none" stroke="#63b8ff" d="M3421.2,-700.28C3418.94,-676.69 3416.69,-653.27 3414.49,-630.36"/>
 <polygon fill="none" stroke="#63b8ff" points="3417.69,-700.37 3422.13,-709.99 3424.66,-699.7 3417.69,-700.37"/>
 </g>
 <!-- Node25 -->
@@ -1168,47 +1164,48 @@ var sectionId = 'dynsection-0';
 <g id="node29" class="node">
 <title>Node29</title>
 <g id="a_node29"><a xlink:href="../../d5/dc7/classDialogRotation.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="4199.5,-128 4199.5,-547.25 4323.5,-547.25 4323.5,-128 4199.5,-128"/>
-<text xml:space="preserve" text-anchor="middle" x="4261.5" y="-533.75" font-family="Helvetica,sans-Serif" font-size="10.00">DialogRotation</text>
-<polyline fill="none" stroke="#666666" points="4199.5,-526.5 4323.5,-526.5"/>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-513" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ui</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-500.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleFlag</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-487.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleTimer</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-474.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleFormula</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-462" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_objects</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-449.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; stage1</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-436.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_suffix</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-423.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_firstRelease</text>
-<polyline fill="none" stroke="#666666" points="4199.5,-416.5 4323.5,-416.5"/>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-403" font-family="Helvetica,sans-Serif" font-size="10.00">+ DialogRotation()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-390.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~DialogRotation()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-377.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getOriginPointId()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-364.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ setOriginPointId()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-352" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetAngle()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-339.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetAngle()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-326.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSuffix()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-313.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ setSuffix()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-301" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSourceObjects()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-288.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ setSourceObjects()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-275.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowDialog()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-262.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ ChosenObject()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-250" font-family="Helvetica,sans-Serif" font-size="10.00">+ SelectedObject()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-237.25" font-family="Helvetica,sans-Serif" font-size="10.00"># CheckState()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-224.5" font-family="Helvetica,sans-Serif" font-size="10.00"># ShowVisualization()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-211.75" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveData()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-199" font-family="Helvetica,sans-Serif" font-size="10.00"># closeEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-186.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; evaluateAngle()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-173.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleChanged()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-160.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; editAngleFormula()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-148" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; suffixChanged()</text>
-<text xml:space="preserve" text-anchor="start" x="4207.5" y="-135.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; pointChanged()</text>
+<polygon fill="white" stroke="#666666" points="4199.5,-121.62 4199.5,-553.62 4323.5,-553.62 4323.5,-121.62 4199.5,-121.62"/>
+<text xml:space="preserve" text-anchor="middle" x="4261.5" y="-540.12" font-family="Helvetica,sans-Serif" font-size="10.00">DialogRotation</text>
+<polyline fill="none" stroke="#666666" points="4199.5,-532.88 4323.5,-532.88"/>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-519.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ui</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-506.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleFlag</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-493.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleTimer</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-481.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleFormula</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-468.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_objects</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-455.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; stage1</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-442.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_suffix</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-430.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_firstRelease</text>
+<polyline fill="none" stroke="#666666" points="4199.5,-422.88 4323.5,-422.88"/>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-409.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ snap()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-396.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ DialogRotation()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-383.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~DialogRotation()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-371.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ getOriginPointId()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-358.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ setOriginPointId()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-345.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetAngle()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-332.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetAngle()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-320.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSuffix()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-307.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ setSuffix()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-294.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSourceObjects()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-281.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ setSourceObjects()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-269.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowDialog()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-256.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ChosenObject()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-243.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ SelectedObject()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-230.88" font-family="Helvetica,sans-Serif" font-size="10.00"># CheckState()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-218.12" font-family="Helvetica,sans-Serif" font-size="10.00"># ShowVisualization()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-205.38" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveData()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-192.62" font-family="Helvetica,sans-Serif" font-size="10.00"># closeEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-179.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; evaluateAngle()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-167.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; angleChanged()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-154.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; editAngleFormula()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-141.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; suffixChanged()</text>
+<text xml:space="preserve" text-anchor="start" x="4207.5" y="-128.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; pointChanged()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node29 -->
 <g id="edge28" class="edge">
 <title>Node1&#45;&gt;Node29</title>
-<path fill="none" stroke="#63b8ff" d="M3558.28,-1098.97C3716.55,-1041.25 4030.98,-903.6 4190.5,-675.25 4216.75,-637.67 4233.65,-592.37 4244.43,-547.35"/>
+<path fill="none" stroke="#63b8ff" d="M3558.28,-1098.97C3716.55,-1041.25 4030.98,-903.6 4190.5,-675.25 4215.47,-639.51 4231.97,-596.78 4242.81,-553.95"/>
 <polygon fill="none" stroke="#63b8ff" points="3557.26,-1095.62 3549.05,-1102.31 3559.64,-1102.2 3557.26,-1095.62"/>
 </g>
 <!-- Node30 -->

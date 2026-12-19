@@ -38,6 +38,10 @@ var namespaces_dup =
     [ "anonymous_namespace{measurements.cpp}", "dc/d48/namespaceanonymous__namespace_02measurements_8cpp_03.html", [
       [ "FileComment", "dc/d48/namespaceanonymous__namespace_02measurements_8cpp_03.html#a6cfc6f484e575ef4a1ed713c707803ef", null ]
     ] ],
+    [ "anonymous_namespace{operation_lines.cpp}", "df/d7d/namespaceanonymous__namespace_02operation__lines_8cpp_03.html", [
+      [ "layoutContaining", "df/d7d/namespaceanonymous__namespace_02operation__lines_8cpp_03.html#ac2304be36b43c4a4a6b4a00b22e6ef77", null ],
+      [ "settingKeepLines", "df/d7d/namespaceanonymous__namespace_02operation__lines_8cpp_03.html#a358612f1e1a4781f1628e7e2a21a7a18", null ]
+    ] ],
     [ "anonymous_namespace{pattern_piece_dialog.cpp}", "d7/d49/namespaceanonymous__namespace_02pattern__piece__dialog_8cpp_03.html", [
       [ "enableDefaultButton", "d7/d49/namespaceanonymous__namespace_02pattern__piece__dialog_8cpp_03.html#af04aa336f20ec8424e3ff06065363df1", null ],
       [ "getFormulaFromUser", "d7/d49/namespaceanonymous__namespace_02pattern__piece__dialog_8cpp_03.html#a6e4259470f736c8f847d8d04b3fef36d", null ]

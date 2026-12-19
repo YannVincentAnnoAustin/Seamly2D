@@ -21,6 +21,7 @@ var classDialogRotation =
     [ "setSuffix", "d5/dc7/classDialogRotation.html#a6c3f3702eeaf3d3ae4eecf3aae724cda", null ],
     [ "ShowDialog", "d5/dc7/classDialogRotation.html#a9dfc334450dc3edab1b67a76483d27d7", null ],
     [ "ShowVisualization", "d5/dc7/classDialogRotation.html#aec8a7fd1d9be46a6bd92d4171c6fcbba", null ],
+    [ "snap", "d5/dc7/classDialogRotation.html#a8439207f19b1eb095609eeeaa8ec155a", null ],
     [ "suffixChanged", "d5/dc7/classDialogRotation.html#a524b280a4f31c40d1b8180b5e7c5d9ec", null ],
     [ "angleFlag", "d5/dc7/classDialogRotation.html#ae27bbe09d964f3436830ce1422db1061", null ],
     [ "angleFormula", "d5/dc7/classDialogRotation.html#adfce045dee124b09439421c44c3eadb2", null ],

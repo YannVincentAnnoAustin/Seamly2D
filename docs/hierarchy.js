@@ -278,6 +278,9 @@ var hierarchy =
     [ "std::numpunct", null, [
       [ "qmu::QmuParserBase::change_dec_sep< TChar >", "d4/d39/classqmu_1_1QmuParserBase_1_1change__dec__sep.html", null ]
     ] ],
+    [ "OperationLine", "dd/d40/structOperationLine.html", null ],
+    [ "OperationLines", "d5/da6/classOperationLines.html", null ],
+    [ "OperationSnap", "d2/dc8/structOperationSnap.html", null ],
     [ "DraftBlockDuplicator::Options", "d8/ddb/structDraftBlockDuplicator_1_1Options.html", null ],
     [ "PanicHandler", "d5/de4/classPanicHandler.html", [
       [ "DefaultPanicHandler", "d8/d85/classDefaultPanicHandler.html", null ]

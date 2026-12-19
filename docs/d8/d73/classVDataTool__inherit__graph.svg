@@ -647,52 +647,54 @@ var sectionId = 'dynsection-0';
 <g id="node16" class="node">
 <title>Node16</title>
 <g id="a_node16"><a xlink:href="../../d7/d15/classVAbstractOperation.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="559.88,-1305.5 559.88,-1877.75 737.88,-1877.75 737.88,-1305.5 559.88,-1305.5"/>
-<text xml:space="preserve" text-anchor="middle" x="648.88" y="-1864.25" font-family="Helvetica,sans-Serif" font-size="10.00">VAbstractOperation</text>
-<polyline fill="none" stroke="#666666" points="559.88,-1857 737.88,-1857"/>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1843.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagItem</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1830.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagSource</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1818" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagDestination</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1805.25" font-family="Helvetica,sans-Serif" font-size="10.00"># suffix</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1792.5" font-family="Helvetica,sans-Serif" font-size="10.00"># source</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1779.75" font-family="Helvetica,sans-Serif" font-size="10.00"># destination</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1767" font-family="Helvetica,sans-Serif" font-size="10.00"># operatedObjects</text>
-<polyline fill="none" stroke="#666666" points="559.88,-1759.75 737.88,-1759.75"/>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1746.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VAbstractOperation()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1733.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getTagName()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1720.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ Suffix()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1708" font-family="Helvetica,sans-Serif" font-size="10.00">+ setSuffix()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1695.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ GroupVisibility()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1682.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ paint()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1669.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ isPointNameVisible()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1657" font-family="Helvetica,sans-Serif" font-size="10.00">+ setPointNameVisiblity()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1644.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ setPointNamePosition()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1631.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ExtractData()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1618.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ FullUpdateFromFile()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1606" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowHover()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1593.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowSelecting()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1580.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ EnableToolMove()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1567.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowPointHover()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1555" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowPointSelecting()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1542.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowPointLabelHover()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1529.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowPointLabelSelecting()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1516.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowSplineHover()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1504" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowSplineSelecting()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1491.25" font-family="Helvetica,sans-Serif" font-size="10.00">and 12 more...</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1478.5" font-family="Helvetica,sans-Serif" font-size="10.00"># VAbstractOperation()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1465.75" font-family="Helvetica,sans-Serif" font-size="10.00"># AddToFile()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1453" font-family="Helvetica,sans-Serif" font-size="10.00"># ReadToolAttributes()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1440.25" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveOptions()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1427.5" font-family="Helvetica,sans-Serif" font-size="10.00"># updatePointNamePosition()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1414.75" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveSourceDestination()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1402" font-family="Helvetica,sans-Serif" font-size="10.00"># ShowToolVisualization()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1389.25" font-family="Helvetica,sans-Serif" font-size="10.00"># InitCurve()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1376.5" font-family="Helvetica,sans-Serif" font-size="10.00"># InitOperatedObjects()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1363.75" font-family="Helvetica,sans-Serif" font-size="10.00"># complexPointToolTip()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1351" font-family="Helvetica,sans-Serif" font-size="10.00"># complexCurveToolTip()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1338.25" font-family="Helvetica,sans-Serif" font-size="10.00"># initOperationToolConnections()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1325.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; AllowCurveHover()</text>
-<text xml:space="preserve" text-anchor="start" x="567.88" y="-1312.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; AllowCurveSelecting()</text>
+<polygon fill="white" stroke="#666666" points="559.88,-1292.75 559.88,-1890.5 737.88,-1890.5 737.88,-1292.75 559.88,-1292.75"/>
+<text xml:space="preserve" text-anchor="middle" x="648.88" y="-1877" font-family="Helvetica,sans-Serif" font-size="10.00">VAbstractOperation</text>
+<polyline fill="none" stroke="#666666" points="559.88,-1869.75 737.88,-1869.75"/>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1856.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagItem</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1843.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagSource</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1830.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagDestination</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1818" font-family="Helvetica,sans-Serif" font-size="10.00"># suffix</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1805.25" font-family="Helvetica,sans-Serif" font-size="10.00"># source</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1792.5" font-family="Helvetica,sans-Serif" font-size="10.00"># destination</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1779.75" font-family="Helvetica,sans-Serif" font-size="10.00"># operatedObjects</text>
+<polyline fill="none" stroke="#666666" points="559.88,-1772.5 737.88,-1772.5"/>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1759" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VAbstractOperation()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1746.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ getTagName()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1733.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ Suffix()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1720.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ setSuffix()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1708" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSourceObjects()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1695.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ getDestinationObjects()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1682.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ GroupVisibility()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1669.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ paint()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1657" font-family="Helvetica,sans-Serif" font-size="10.00">+ isPointNameVisible()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1644.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ setPointNameVisiblity()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1631.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ setPointNamePosition()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1618.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ ExtractData()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1606" font-family="Helvetica,sans-Serif" font-size="10.00">+ FullUpdateFromFile()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1593.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowHover()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1580.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowSelecting()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1567.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ EnableToolMove()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1555" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowPointHover()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1542.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowPointSelecting()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1529.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowPointLabelHover()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1516.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowPointLabelSelecting()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1504" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowSplineHover()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1491.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ AllowSplineSelecting()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1478.5" font-family="Helvetica,sans-Serif" font-size="10.00">and 12 more...</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1465.75" font-family="Helvetica,sans-Serif" font-size="10.00"># VAbstractOperation()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1453" font-family="Helvetica,sans-Serif" font-size="10.00"># AddToFile()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1440.25" font-family="Helvetica,sans-Serif" font-size="10.00"># ReadToolAttributes()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1427.5" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveOptions()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1414.75" font-family="Helvetica,sans-Serif" font-size="10.00"># updatePointNamePosition()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1402" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveSourceDestination()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1389.25" font-family="Helvetica,sans-Serif" font-size="10.00"># ShowToolVisualization()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1376.5" font-family="Helvetica,sans-Serif" font-size="10.00"># InitCurve()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1363.75" font-family="Helvetica,sans-Serif" font-size="10.00"># InitOperatedObjects()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1351" font-family="Helvetica,sans-Serif" font-size="10.00"># complexPointToolTip()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1338.25" font-family="Helvetica,sans-Serif" font-size="10.00"># complexCurveToolTip()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1325.5" font-family="Helvetica,sans-Serif" font-size="10.00"># initOperationToolConnections()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1312.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; AllowCurveHover()</text>
+<text xml:space="preserve" text-anchor="start" x="567.88" y="-1300" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; AllowCurveSelecting()</text>
 </a>
 </g>
 </g>
@@ -927,8 +929,8 @@ var sectionId = 'dynsection-0';
 <!-- Node16&#45;&gt;Node20 -->
 <g id="edge19" class="edge">
 <title>Node16&#45;&gt;Node20</title>
-<path fill="none" stroke="#63b8ff" d="M603.47,-1293.99C601.53,-1281.32 599.59,-1268.64 597.66,-1256.06"/>
-<polygon fill="none" stroke="#63b8ff" points="599.97,-1294.28 604.95,-1303.63 606.89,-1293.22 599.97,-1294.28"/>
+<path fill="none" stroke="#63b8ff" d="M601.54,-1281.38C600.25,-1272.93 598.95,-1264.49 597.67,-1256.09"/>
+<polygon fill="none" stroke="#63b8ff" points="598.04,-1281.65 603.01,-1291.01 604.96,-1280.59 598.04,-1281.65"/>
 </g>
 <!-- Node21 -->
 <g id="node21" class="node">
@@ -975,8 +977,8 @@ var sectionId = 'dynsection-0';
 <!-- Node16&#45;&gt;Node21 -->
 <g id="edge20" class="edge">
 <title>Node16&#45;&gt;Node21</title>
-<path fill="none" stroke="#63b8ff" d="M694.27,-1294.03C698.54,-1266.15 702.81,-1238.26 706.93,-1211.35"/>
-<polygon fill="none" stroke="#63b8ff" points="690.86,-1293.22 692.8,-1303.63 697.78,-1294.28 690.86,-1293.22"/>
+<path fill="none" stroke="#63b8ff" d="M696.23,-1281.28C699.84,-1257.66 703.44,-1234.14 706.93,-1211.33"/>
+<polygon fill="none" stroke="#63b8ff" points="692.79,-1280.59 694.74,-1291.01 699.71,-1281.65 692.79,-1280.59"/>
 </g>
 <!-- Node18 -->
 <g id="node18" class="node">

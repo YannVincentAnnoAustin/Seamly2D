@@ -1,5 +1,12 @@
 var NAVTREEINDEX83 =
 {
+"d5/d05/classDOMLSSerializer.html#abc804fc58e71e48715f0f0eb9348da25":[3,0,196,28],
+"d5/d05/classDOMLSSerializer.html#ac93b8a3110ef92e4bc34cc229370472e":[3,0,196,44],
+"d5/d05/classDOMLSSerializer.html#ac93b8a3110ef92e4bc34cc229370472e":[3,0,196,45],
+"d5/d05/classDOMLSSerializer.html#ac93b8a3110ef92e4bc34cc229370472e":[3,0,196,46],
+"d5/d05/classDOMLSSerializer.html#ac93b8a3110ef92e4bc34cc229370472e":[3,0,196,47],
+"d5/d05/msvc-arm64_2include_2xercesc_2framework_2XMLElementDecl_8hpp.html":[4,0,0,1,15,3,0,0,1,21],
+"d5/d05/msvc-arm64_2include_2xercesc_2framework_2XMLElementDecl_8hpp_source.html":[4,0,0,1,15,3,0,0,1,21],
 "d5/d08/classLiteParseEvent.html":[3,0,343],
 "d5/d08/classLiteParseEvent.html#a863941a00e627c3c4cf0f2395462099e":[3,0,343,0],
 "d5/d08/classLiteParseEvent.html#aaf2d240c868c8b79d88cc6af638c0f9f":[3,0,343,1],
@@ -103,10 +110,10 @@ var NAVTREEINDEX83 =
 "d5/d24/msvc-arm64_2include_2xercesc_2dom_2DOM_8hpp_source.html":[4,0,0,1,15,3,0,0,0,1],
 "d5/d27/msvc-arm64_2include_2xercesc_2util_2regx_2Token_8hpp.html":[4,0,0,1,15,3,0,0,6,3,19],
 "d5/d27/msvc-arm64_2include_2xercesc_2util_2regx_2Token_8hpp_source.html":[4,0,0,1,15,3,0,0,6,3,19],
-"d5/d29/classTST__VPointF.html":[3,0,549],
-"d5/d29/classTST__VPointF.html#a42fc754abe7b778f30e8206e2550323a":[3,0,549,1],
-"d5/d29/classTST__VPointF.html#a6b54f6969c4b5ae568865290c833d2bd":[3,0,549,2],
-"d5/d29/classTST__VPointF.html#ad01c7f6d2a0d59e09de5e054d1ed9a54":[3,0,549,0],
+"d5/d29/classTST__VPointF.html":[3,0,552],
+"d5/d29/classTST__VPointF.html#a42fc754abe7b778f30e8206e2550323a":[3,0,552,1],
+"d5/d29/classTST__VPointF.html#a6b54f6969c4b5ae568865290c833d2bd":[3,0,552,2],
+"d5/d29/classTST__VPointF.html#ad01c7f6d2a0d59e09de5e054d1ed9a54":[3,0,552,0],
 "d5/d2a/msvc_2include_2xercesc_2dom_2DOMLSException_8hpp.html":[4,0,0,1,15,2,0,0,0,24],
 "d5/d2a/msvc_2include_2xercesc_2dom_2DOMLSException_8hpp_source.html":[4,0,0,1,15,2,0,0,0,24],
 "d5/d2b/macx_2include_2xercesc_2framework_2psvi_2XSValue_8hpp.html":[4,0,0,1,15,0,0,0,1,0,26],
@@ -242,12 +249,5 @@ var NAVTREEINDEX83 =
 "d5/d2c/vpatternconverter_8cpp.html#ae8474bd922e16d87801026bd745ddd24":[4,0,0,1,1,1,16,105],
 "d5/d2c/vpatternconverter_8cpp.html#ae8f6dfbf8da3a46986abefb50dc0a20f":[4,0,0,1,1,1,16,11],
 "d5/d2c/vpatternconverter_8cpp.html#aeb4f272586c35900e89eb88936c490d4":[4,0,0,1,1,1,16,82],
-"d5/d2c/vpatternconverter_8cpp.html#aeb70a144be8c0ca7dd52d68da4e2c00b":[4,0,0,1,1,1,16,90],
-"d5/d2c/vpatternconverter_8cpp.html#aecceb58e245cbea7585e0ed753c43d21":[4,0,0,1,1,1,16,53],
-"d5/d2c/vpatternconverter_8cpp.html#aedfabacac72898b9f356b1f18607e08c":[4,0,0,1,1,1,16,46],
-"d5/d2c/vpatternconverter_8cpp.html#af1617e82c1797171031a982c44071929":[4,0,0,1,1,1,16,2],
-"d5/d2c/vpatternconverter_8cpp.html#af2f61058a0d701169870cc011f58f479":[4,0,0,1,1,1,16,88],
-"d5/d2c/vpatternconverter_8cpp.html#af3da513a1ae750c3e7c1d7b0b21706c5":[4,0,0,1,1,1,16,13],
-"d5/d2c/vpatternconverter_8cpp.html#af5a8caa600391da0bd244afcd3f1c76c":[4,0,0,1,1,1,16,135],
-"d5/d2c/vpatternconverter_8cpp.html#af5ebed3dd6a880a4a02977e3378f63a2":[4,0,0,1,1,1,16,124]
+"d5/d2c/vpatternconverter_8cpp.html#aeb70a144be8c0ca7dd52d68da4e2c00b":[4,0,0,1,1,1,16,90]
 };
