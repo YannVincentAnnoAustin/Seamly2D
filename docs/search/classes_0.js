@@ -24,11 +24,12 @@ var searchData=
   ['anyuridatatypevalidator_21',['AnyURIDatatypeValidator',['../d5/d7b/classAnyURIDatatypeValidator.html',1,'']]],
   ['application2d_22',['Application2D',['../da/db1/classApplication2D.html',1,'']]],
   ['applicationme_23',['ApplicationME',['../d0/d17/classApplicationME.html',1,'']]],
-  ['arrayjanitor_24',['ArrayJanitor',['../dc/db3/classArrayJanitor.html',1,'']]],
-  ['arrayjanitor_3c_20xmlbyte_20_3e_25',['ArrayJanitor&lt; XMLByte &gt;',['../dc/db3/classArrayJanitor.html',1,'']]],
-  ['arrayjanitor_3c_20xmlch_20_3e_26',['ArrayJanitor&lt; XMLCh &gt;',['../dc/db3/classArrayJanitor.html',1,'']]],
-  ['arrowedlineitem_27',['ArrowedLineItem',['../d6/d43/classArrowedLineItem.html',1,'']]],
-  ['asciirangefactory_28',['ASCIIRangeFactory',['../d9/d83/classASCIIRangeFactory.html',1,'']]],
-  ['attributelist_29',['AttributeList',['../d3/d8d/classAttributeList.html',1,'']]],
-  ['attributes_30',['Attributes',['../d0/ddf/classAttributes.html',1,'']]]
+  ['arrangedraftblocks_24',['ArrangeDraftBlocks',['../dd/dd4/classArrangeDraftBlocks.html',1,'']]],
+  ['arrayjanitor_25',['ArrayJanitor',['../dc/db3/classArrayJanitor.html',1,'']]],
+  ['arrayjanitor_3c_20xmlbyte_20_3e_26',['ArrayJanitor&lt; XMLByte &gt;',['../dc/db3/classArrayJanitor.html',1,'']]],
+  ['arrayjanitor_3c_20xmlch_20_3e_27',['ArrayJanitor&lt; XMLCh &gt;',['../dc/db3/classArrayJanitor.html',1,'']]],
+  ['arrowedlineitem_28',['ArrowedLineItem',['../d6/d43/classArrowedLineItem.html',1,'']]],
+  ['asciirangefactory_29',['ASCIIRangeFactory',['../d9/d83/classASCIIRangeFactory.html',1,'']]],
+  ['attributelist_30',['AttributeList',['../d3/d8d/classAttributeList.html',1,'']]],
+  ['attributes_31',['Attributes',['../d0/ddf/classAttributes.html',1,'']]]
 ];

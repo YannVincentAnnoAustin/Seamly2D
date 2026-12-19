@@ -94,6 +94,7 @@ var annotated_dup =
     [ "AnyURIDatatypeValidator", "d5/d7b/classAnyURIDatatypeValidator.html", "d5/d7b/classAnyURIDatatypeValidator" ],
     [ "Application2D", "da/db1/classApplication2D.html", "da/db1/classApplication2D" ],
     [ "ApplicationME", "d0/d17/classApplicationME.html", "d0/d17/classApplicationME" ],
+    [ "ArrangeDraftBlocks", "dd/dd4/classArrangeDraftBlocks.html", "dd/dd4/classArrangeDraftBlocks" ],
     [ "ArrayJanitor", "dc/db3/classArrayJanitor.html", "dc/db3/classArrayJanitor" ],
     [ "ArrowedLineItem", "d6/d43/classArrowedLineItem.html", "d6/d43/classArrowedLineItem" ],
     [ "ASCIIRangeFactory", "d9/d83/classASCIIRangeFactory.html", "d9/d83/classASCIIRangeFactory" ],

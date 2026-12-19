@@ -1,8 +1,8 @@
 <map id="VToolMirrorByAxis" name="VToolMirrorByAxis">
-<area shape="rect" id="node1" title=" " alt="" coords="574,5097,753,5504"/>
-<area shape="rect" id="node2" href="$d3/dba/classVAbstractMirror.html" title=" " alt="" coords="552,4759,776,5048"/>
-<area shape="rect" id="node3" href="$d7/d15/classVAbstractOperation.html" title=" " alt="" coords="545,3963,782,4710"/>
-<area shape="rect" id="node4" href="$d2/df2/classVDrawTool.html" title="The VDrawTool abstract class for all draw tool." alt="" coords="360,3337,567,3898"/>
+<area shape="rect" id="node1" title=" " alt="" coords="574,5114,753,5521"/>
+<area shape="rect" id="node2" href="$d3/dba/classVAbstractMirror.html" title=" " alt="" coords="552,4776,776,5065"/>
+<area shape="rect" id="node3" href="$d7/d15/classVAbstractOperation.html" title=" " alt="" coords="545,3980,782,4727"/>
+<area shape="rect" id="node4" href="$d2/df2/classVDrawTool.html" title="The VDrawTool abstract class for all draw tool." alt="" coords="360,3337,567,3915"/>
 <area shape="rect" id="node5" href="$d4/d36/classVInteractiveTool.html" title=" " alt="" coords="360,3102,568,3288"/>
 <area shape="rect" id="node6" href="$d4/d36/classVAbstractTool.html" title=" " alt="" coords="246,2289,447,3037"/>
 <area shape="rect" id="node7" href="$d5/d68/classVDataTool.html" title="The VDataTool class need for getting access to data container of tool." alt="" coords="138,1468,312,1689"/>
@@ -15,6 +15,6 @@
 <area shape="rect" id="node14" href="$d0/d4c/classQMap.html" title=" " alt="" coords="350,469,570,554"/>
 <area shape="rect" id="node15" href="$da/da1/classQHash.html" title=" " alt="" coords="594,469,822,554"/>
 <area shape="rect" id="node16" href="$dd/daa/classQSharedPointer.html" title=" " alt="" coords="471,2621,691,2705"/>
-<area shape="rect" id="node17" title=" " alt="" coords="591,3575,736,3660"/>
-<area shape="rect" id="node18" href="$d0/d4c/classQMap.html" title=" " alt="" coords="760,3567,954,3668"/>
+<area shape="rect" id="node17" title=" " alt="" coords="591,3584,736,3668"/>
+<area shape="rect" id="node18" href="$d0/d4c/classQMap.html" title=" " alt="" coords="760,3575,954,3677"/>
 </map>

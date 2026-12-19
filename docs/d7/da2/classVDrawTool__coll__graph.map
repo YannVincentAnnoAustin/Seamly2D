@@ -1,5 +1,5 @@
 <map id="VDrawTool" name="VDrawTool">
-<area shape="rect" id="node1" title="The VDrawTool abstract class for all draw tool." alt="" coords="360,3337,567,3898"/>
+<area shape="rect" id="node1" title="The VDrawTool abstract class for all draw tool." alt="" coords="360,3337,567,3915"/>
 <area shape="rect" id="node2" href="$d4/d36/classVInteractiveTool.html" title=" " alt="" coords="360,3102,568,3288"/>
 <area shape="rect" id="node3" href="$d4/d36/classVAbstractTool.html" title=" " alt="" coords="246,2289,447,3037"/>
 <area shape="rect" id="node4" href="$d5/d68/classVDataTool.html" title="The VDataTool class need for getting access to data container of tool." alt="" coords="138,1468,312,1689"/>

@@ -182,6 +182,7 @@ var namespaces_dup =
       [ "settingGraphicsViewShowIsoOnly", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#ab98fe1827c68c22c0301ad9028e9374e", null ],
       [ "settingGraphicsViewShowLayoutToolBar", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#ac968aa01a75b47acdecc3ead728257a5", null ],
       [ "settingGraphicsViewShowLineToolBar", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a56eb3da564e20732adc8ffda862775fd", null ],
+      [ "settingGraphicsViewShowOnlyActiveBlock", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a7c219935e879a6a36954707704246b70", null ],
       [ "settingGraphicsViewShowOpsToolBar", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#ab5175c23b7faa49b4d95eff20c9a534a", null ],
       [ "settingGraphicsViewShowPieceToolBar", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a57ab752e9b5c7d42a0f3e83191f2c878", null ],
       [ "settingGraphicsViewShowPointToolBar", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#ae3d3cf522e32ba262b6cf21277f307b6", null ],

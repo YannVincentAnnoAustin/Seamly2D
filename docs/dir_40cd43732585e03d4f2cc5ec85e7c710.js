@@ -15,6 +15,8 @@ var dir_40cd43732585e03d4f2cc5ec85e7c710 =
     [ "addpiece.h", "d2/de0/addpiece_8h.html", "d2/de0/addpiece_8h" ],
     [ "addtocalc.cpp", "d4/d97/addtocalc_8cpp.html", null ],
     [ "addtocalc.h", "d1/d4c/addtocalc_8h.html", "d1/d4c/addtocalc_8h" ],
+    [ "arrange_draftblocks.cpp", "d9/d92/arrange__draftblocks_8cpp.html", null ],
+    [ "arrange_draftblocks.h", "d2/de2/arrange__draftblocks_8h.html", "d2/de2/arrange__draftblocks_8h" ],
     [ "delete_draftblock.cpp", "d5/da0/delete__draftblock_8cpp.html", null ],
     [ "delete_draftblock.h", "d5/de4/delete__draftblock_8h.html", "d5/de4/delete__draftblock_8h" ],
     [ "deletepiece.cpp", "da/d5c/deletepiece_8cpp.html", null ],

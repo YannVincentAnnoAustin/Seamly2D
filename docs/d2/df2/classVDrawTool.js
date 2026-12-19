@@ -20,6 +20,7 @@ var classVDrawTool =
     [ "CorrectDisable", "d2/df2/classVDrawTool.html#a01191c16cddc8f287f4baa4007638793", null ],
     [ "Disable", "d2/df2/classVDrawTool.html#adf92d2e63c2ebbd3d62b6808b86c9955", null ],
     [ "EnableToolMove", "d2/df2/classVDrawTool.html#aca2af1e53b9b874b3a7be74c27f29d21", null ],
+    [ "getDraftBlockName", "d2/df2/classVDrawTool.html#ace4570d235032b2dc8f2aa6b70a0a409", null ],
     [ "getLineType", "d2/df2/classVDrawTool.html#af6d5ab19af2fd9a5aecff46054634f56", null ],
     [ "getLineWeight", "d2/df2/classVDrawTool.html#ac887c6ccdbf647bf9adf3d49976b37f6", null ],
     [ "InitDrawToolConnections", "d2/df2/classVDrawTool.html#a6d590439bfc06504ba7f7aa0cda0fed5", null ],

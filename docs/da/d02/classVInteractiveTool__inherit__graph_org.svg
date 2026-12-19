@@ -147,47 +147,48 @@
 <g id="node6" class="node">
 <title>Node6</title>
 <g id="a_node6"><a xlink:href="../../d2/df2/classVDrawTool.html" target="_top" xlink:title="The VDrawTool abstract class for all draw tool.">
-<polygon fill="white" stroke="#666666" points="1434.12,-2507.62 1434.12,-2926.88 1589.62,-2926.88 1589.62,-2507.62 1434.12,-2507.62"/>
-<text xml:space="preserve" text-anchor="middle" x="1511.88" y="-2913.38" font-family="Helvetica,sans-Serif" font-size="10.00">VDrawTool</text>
-<polyline fill="none" stroke="#666666" points="1434.12,-2906.12 1589.62,-2906.12"/>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2892.62" font-family="Helvetica,sans-Serif" font-size="10.00"># m_active_block_name</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2879.88" font-family="Helvetica,sans-Serif" font-size="10.00"># m_lineType</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2867.12" font-family="Helvetica,sans-Serif" font-size="10.00"># m_lineWeight</text>
-<polyline fill="none" stroke="#666666" points="1434.12,-2859.88 1589.62,-2859.88"/>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2846.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ VDrawTool()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2833.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VDrawTool()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2820.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getLineType()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2808.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ setLineType()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2795.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ getLineWeight()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2782.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ setLineWeight()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2769.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ isPointNameVisible()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2757.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ isUsed()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2744.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowTool()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2731.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ activeBlockChanged()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2718.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ blockNameChanged()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2706.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ EnableToolMove()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2693.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ Disable()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2680.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ piecesMode()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2667.88" font-family="Helvetica,sans-Serif" font-size="10.00"># AddToCalculation()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2655.12" font-family="Helvetica,sans-Serif" font-size="10.00"># addDependence()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2642.38" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveDialog()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2629.62" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveDialogChange()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2616.88" font-family="Helvetica,sans-Serif" font-size="10.00"># AddToFile()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2604.12" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveOption()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2591.38" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveOptions()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2578.62" font-family="Helvetica,sans-Serif" font-size="10.00"># makeToolTip()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2565.88" font-family="Helvetica,sans-Serif" font-size="10.00"># CorrectDisable()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2553.12" font-family="Helvetica,sans-Serif" font-size="10.00"># ReadAttributes()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2540.38" font-family="Helvetica,sans-Serif" font-size="10.00">and 6 more...</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2527.62" font-family="Helvetica,sans-Serif" font-size="10.00"># InitDrawToolConnections()</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2514.88" font-family="Helvetica,sans-Serif" font-size="10.00"># showContextMenu()</text>
+<polygon fill="white" stroke="#666666" points="1434.12,-2501.25 1434.12,-2933.25 1589.62,-2933.25 1589.62,-2501.25 1434.12,-2501.25"/>
+<text xml:space="preserve" text-anchor="middle" x="1511.88" y="-2919.75" font-family="Helvetica,sans-Serif" font-size="10.00">VDrawTool</text>
+<polyline fill="none" stroke="#666666" points="1434.12,-2912.5 1589.62,-2912.5"/>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2899" font-family="Helvetica,sans-Serif" font-size="10.00"># m_active_block_name</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2886.25" font-family="Helvetica,sans-Serif" font-size="10.00"># m_lineType</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2873.5" font-family="Helvetica,sans-Serif" font-size="10.00"># m_lineWeight</text>
+<polyline fill="none" stroke="#666666" points="1434.12,-2866.25 1589.62,-2866.25"/>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2852.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ VDrawTool()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2840" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VDrawTool()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2827.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ getLineType()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2814.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ setLineType()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2801.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ getLineWeight()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2789" font-family="Helvetica,sans-Serif" font-size="10.00">+ setLineWeight()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2776.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ isPointNameVisible()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2763.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ isUsed()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2750.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ getDraftBlockName()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2738" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowTool()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2725.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ activeBlockChanged()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2712.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ blockNameChanged()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2699.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ EnableToolMove()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2687" font-family="Helvetica,sans-Serif" font-size="10.00">+ Disable()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2674.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ piecesMode()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2661.5" font-family="Helvetica,sans-Serif" font-size="10.00"># AddToCalculation()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2648.75" font-family="Helvetica,sans-Serif" font-size="10.00"># addDependence()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2636" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveDialog()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2623.25" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveDialogChange()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2610.5" font-family="Helvetica,sans-Serif" font-size="10.00"># AddToFile()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2597.75" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveOption()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2585" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveOptions()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2572.25" font-family="Helvetica,sans-Serif" font-size="10.00"># makeToolTip()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2559.5" font-family="Helvetica,sans-Serif" font-size="10.00"># CorrectDisable()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2546.75" font-family="Helvetica,sans-Serif" font-size="10.00"># ReadAttributes()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2534" font-family="Helvetica,sans-Serif" font-size="10.00">and 6 more...</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2521.25" font-family="Helvetica,sans-Serif" font-size="10.00"># InitDrawToolConnections()</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-2508.5" font-family="Helvetica,sans-Serif" font-size="10.00"># showContextMenu()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node6 -->
 <g id="edge5" class="edge">
 <title>Node1&#45;&gt;Node6</title>
-<path fill="none" stroke="#63b8ff" d="M1430.52,-3392.26C1443.76,-3282.54 1468.06,-3081.27 1486.66,-2927.13"/>
+<path fill="none" stroke="#63b8ff" d="M1430.5,-3392.42C1443.55,-3284.28 1467.36,-3087 1485.87,-2933.68"/>
 <polygon fill="none" stroke="#63b8ff" points="1427.06,-3391.71 1429.33,-3402.06 1434.01,-3392.55 1427.06,-3391.71"/>
 </g>
 <!-- Node2 -->
@@ -352,8 +353,8 @@
 <!-- Node6&#45;&gt;Node7 -->
 <g id="edge6" class="edge">
 <title>Node6&#45;&gt;Node7</title>
-<path fill="none" stroke="#63b8ff" d="M1543.67,-2495.94C1550.87,-2354.83 1533.23,-2178.02 1424.88,-2067.25 1352.52,-1993.29 1292.84,-2064.55 1194.88,-2031.25 1023.57,-1973.01 842.69,-1863.25 738.1,-1794.32"/>
-<polygon fill="none" stroke="#63b8ff" points="1540.18,-2495.64 1543.11,-2505.82 1547.17,-2496.03 1540.18,-2495.64"/>
+<path fill="none" stroke="#63b8ff" d="M1543.98,-2489.49C1550.31,-2349.48 1531.59,-2176.34 1424.88,-2067.25 1352.52,-1993.29 1292.84,-2064.55 1194.88,-2031.25 1023.57,-1973.01 842.69,-1863.25 738.1,-1794.32"/>
+<polygon fill="none" stroke="#63b8ff" points="1540.49,-2489.12 1543.48,-2499.28 1547.48,-2489.47 1540.49,-2489.12"/>
 </g>
 <!-- Node13 -->
 <g id="node13" class="node">
@@ -379,8 +380,8 @@
 <!-- Node6&#45;&gt;Node13 -->
 <g id="edge12" class="edge">
 <title>Node6&#45;&gt;Node13</title>
-<path fill="none" stroke="#63b8ff" d="M1496.85,-2496.03C1484.6,-2369.04 1462.87,-2207.3 1424.88,-2067.25 1400.61,-1977.81 1357.94,-1880.63 1326.07,-1814.21"/>
-<polygon fill="none" stroke="#63b8ff" points="1493.35,-2496.3 1497.78,-2505.92 1500.32,-2495.63 1493.35,-2496.3"/>
+<path fill="none" stroke="#63b8ff" d="M1496.21,-2489.48C1483.85,-2363.51 1462.22,-2204.9 1424.88,-2067.25 1400.61,-1977.81 1357.94,-1880.63 1326.07,-1814.21"/>
+<polygon fill="none" stroke="#63b8ff" points="1492.71,-2489.67 1497.16,-2499.29 1499.68,-2489 1492.71,-2489.67"/>
 </g>
 <!-- Node41 -->
 <g id="node41" class="node">
@@ -440,8 +441,8 @@
 <!-- Node6&#45;&gt;Node41 -->
 <g id="edge40" class="edge">
 <title>Node6&#45;&gt;Node41</title>
-<path fill="none" stroke="#63b8ff" d="M1562.86,-2496.35C1594.67,-2359.15 1636.02,-2180.79 1670.76,-2030.97"/>
-<polygon fill="none" stroke="#63b8ff" points="1559.49,-2495.39 1560.64,-2505.93 1566.31,-2496.98 1559.49,-2495.39"/>
+<path fill="none" stroke="#63b8ff" d="M1564.32,-2490.07C1595.92,-2353.76 1636.54,-2178.58 1670.74,-2031.05"/>
+<polygon fill="none" stroke="#63b8ff" points="1560.96,-2489.05 1562.11,-2499.58 1567.78,-2490.63 1560.96,-2489.05"/>
 </g>
 <!-- Node49 -->
 <g id="node49" class="node">

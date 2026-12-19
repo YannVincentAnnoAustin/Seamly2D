@@ -113,6 +113,7 @@ var vcommonsettings_8cpp =
     [ "settingGraphicsViewShowIsoOnly", "d4/d11/vcommonsettings_8cpp.html#ab98fe1827c68c22c0301ad9028e9374e", null ],
     [ "settingGraphicsViewShowLayoutToolBar", "d4/d11/vcommonsettings_8cpp.html#ac968aa01a75b47acdecc3ead728257a5", null ],
     [ "settingGraphicsViewShowLineToolBar", "d4/d11/vcommonsettings_8cpp.html#a56eb3da564e20732adc8ffda862775fd", null ],
+    [ "settingGraphicsViewShowOnlyActiveBlock", "d4/d11/vcommonsettings_8cpp.html#a7c219935e879a6a36954707704246b70", null ],
     [ "settingGraphicsViewShowOpsToolBar", "d4/d11/vcommonsettings_8cpp.html#ab5175c23b7faa49b4d95eff20c9a534a", null ],
     [ "settingGraphicsViewShowPieceToolBar", "d4/d11/vcommonsettings_8cpp.html#a57ab752e9b5c7d42a0f3e83191f2c878", null ],
     [ "settingGraphicsViewShowPointToolBar", "d4/d11/vcommonsettings_8cpp.html#ae3d3cf522e32ba262b6cf21277f307b6", null ],
