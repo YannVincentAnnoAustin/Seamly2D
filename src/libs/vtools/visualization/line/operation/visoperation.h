@@ -54,8 +54,11 @@
 
 #include <QtGlobal>
 
+#include <functional>
+
 #include "../visline.h"
 #include "../vpatterndb/vcontainer.h"
+#include "../../../tools/drawTools/operation/operation_lines.h"
 
 class VisOperation : public VisLine
 {
@@ -85,7 +88,15 @@ protected:
     int                       addFlippedCurve(const QPointF &firstPoint, const QPointF &secondPoint, quint32 id, int i);
 
     void                      refreshMirroredObjects(const QPointF &firstPoint, const QPointF &secondPoint);
+
+    /** Preview of the lines that "Keep lines" will add between the copied points. */
+    void                      drawKeptLines(const std::function<QPointF(const QPointF &)> &transform);
+    void                      hideKeptLines();
 private:
+    QVector<VScaledLine *>    keptLines{};
+    QVector<OperationLine>    operationLines{};
+    bool                      operationLinesFound{false};
+
     Q_DISABLE_COPY(VisOperation)
 };
 

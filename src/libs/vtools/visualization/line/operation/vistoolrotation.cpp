@@ -128,6 +128,47 @@ void VisToolRotation::RefreshGeometry()
 
             rLine.setP2(Ray(static_cast<QPointF>(*origin), rLine.angle()));
             tempAngle = rLine.angle();
+
+            // Option/Alt: snap a rotated point onto an existing point.
+            m_snap = OperationSnap();
+            if (OperationLines::snapKeyDown())
+            {
+                const QPointF center = static_cast<QPointF>(*origin);
+                const qreal cursorAngle = tempAngle;
+                quint32 moving = NULL_ID;
+                quint32 target = NULL_ID;
+                if (OperationLines::findSnap(Visualization::data, scene(), objects,
+                                             [center, cursorAngle](const QPointF &p)
+                                             { QLineF l(center, p); l.setAngle(l.angle() + cursorAngle); return l.p2(); },
+                                             moving, target))
+                {
+                    const QPointF movingPoint =
+                        static_cast<QPointF>(*Visualization::data->GeometricObject<VPointF>(moving));
+                    const QPointF targetPoint =
+                        static_cast<QPointF>(*Visualization::data->GeometricObject<VPointF>(target));
+                    const QLineF toMoving(center, movingPoint);
+                    const QLineF toTarget(center, targetPoint);
+                    if (toMoving.length() > 0 && toTarget.length() > 0)
+                    {
+                        qreal snapped = toTarget.angle() - toMoving.angle();
+                        while (snapped < 0)
+                        {
+                            snapped += 360;
+                        }
+                        while (snapped >= 360)
+                        {
+                            snapped -= 360;
+                        }
+                        tempAngle = snapped;
+                        rLine.setAngle(snapped);
+                        rLine.setP2(Ray(center, snapped));
+                        m_snap.valid = true;
+                        m_snap.moving = moving;
+                        m_snap.target = target;
+                        m_snap.angle = snapped;
+                    }
+                }
+            }
         }
         else
         {
@@ -144,6 +185,17 @@ void VisToolRotation::RefreshGeometry()
 
         Visualization::toolTip = tr("Rotating angle = %1°, Hold <b>SHIFT</b> to constrain angle, "
                                     "<b>Mouse click</b> - finish creation").arg(tempAngle);
+        Visualization::toolTip += QLatin1Char(' ') + (m_snap.valid
+            ? tr("Snapped onto point %1.").arg(Visualization::data->GetGObject(m_snap.target)->name())
+            : tr("Hold <b>Option</b> to snap onto a point."));
+
+        const qreal rotation = tempAngle;
+        drawKeptLines([origin, rotation](const QPointF &p)
+                      { return static_cast<QPointF>(VPointF(p).Rotate(static_cast<QPointF>(*origin), rotation)); });
+    }
+    else
+    {
+        hideKeptLines();
     }
 
     int iPoint = -1;
@@ -227,6 +279,12 @@ void VisToolRotation::SetOriginPointId(quint32 value)
 QString VisToolRotation::Angle() const
 {
     return QString::number(line().angle());
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+OperationSnap VisToolRotation::snap() const
+{
+    return m_snap;
 }
 
 //---------------------------------------------------------------------------------------------------------------------

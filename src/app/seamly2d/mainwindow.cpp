@@ -101,6 +101,7 @@
 #include "../vtools/undocommands/duplicate_draftblock.h"
 #include "../vtools/undocommands/arrange_draftblocks.h"
 #include "dialogs/send_to_illustrator_dialog.h"
+#include "../vtools/tools/drawTools/operation/operation_lines.h"
 #include "dialogs/duplicate_draftblock_dialog.h"
 #include "../vtools/undocommands/label/showpointname.h"
 #include "../vwidgets/global.h"
@@ -1073,7 +1074,26 @@ void MainWindow::ApplyDialog(VMainGraphicsScene *scene)
     {
         SCASSERT(scene != nullptr)
 
-        dialogTool->SetAssociatedTool(DrawTool::Create(dialogTool, scene, doc, pattern));
+        // Rotation, mirror and move: snapped formulas, the operation and the kept lines are one undo step.
+        const bool operation = isOperationDialog();
+        if (operation)
+        {
+            qApp->getUndoStack()->beginMacro(tr("add operation"));
+            applyOperationSnap(scene);
+        }
+
+        DrawTool *tool = DrawTool::Create(dialogTool, scene, doc, pattern);
+        dialogTool->SetAssociatedTool(tool);
+
+        if (operation)
+        {
+            if (tool != nullptr)
+            {
+                advanceHistoryCursor(tool->getId());
+                addKeptLines(dynamic_cast<VAbstractOperation *>(tool), scene);
+            }
+            qApp->getUndoStack()->endMacro();
+        }
     }
     else
     { // Or update associated tool with data
@@ -8247,6 +8267,143 @@ void MainWindow::updateDraftBlockStacking()
         // Tools after the history cursor are shown faded, see disableFutureTools().
         const qreal normalOpacity = m_disabled_tool_ids.contains(tool->getId()) ? 0.35 : 1.0;
         item->setOpacity(!active && onlyActive ? 0.0 : normalOpacity);
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief isOperationDialog true for the rotation, mirror and move dialogs.
+bool MainWindow::isOperationDialog() const
+{
+    QObject *dialog = dialogTool.data();
+    return qobject_cast<DialogRotation *>(dialog) != nullptr || qobject_cast<DialogMove *>(dialog) != nullptr
+           || qobject_cast<DialogMirrorByLine *>(dialog) != nullptr
+           || qobject_cast<DialogMirrorByAxis *>(dialog) != nullptr;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief advanceHistoryCursor keep tools that are added one after the other in order when the history cursor is set.
+void MainWindow::advanceHistoryCursor(quint32 toolId)
+{
+    if (doc->getCursorId() != NULL_ID)
+    {
+        doc->setCursorId(toolId);
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief lineVariable return a formula for the length (@p angle false) or angle of the line from @p first to
+ * @p second. Uses the line variables of an existing line; otherwise adds an invisible helper line.
+ */
+QString MainWindow::lineVariable(quint32 first, quint32 second, bool angle, VMainGraphicsScene *scene)
+{
+    const QString firstName = pattern->GeometricObject<VPointF>(first)->name();
+    const QString secondName = pattern->GeometricObject<VPointF>(second)->name();
+    const QString prefix = angle ? angleLine_ : line_;
+    const QString forward = prefix + firstName + QLatin1Char('_') + secondName;
+    const QString backward = prefix + secondName + QLatin1Char('_') + firstName;
+
+    if (!pattern->DataVariables()->contains(forward) && !pattern->DataVariables()->contains(backward))
+    {
+        VToolLine *helper = VToolLine::Create(0, first, second, LineTypeNone, DefaultLineWeight, ColorBlack, scene,
+                                              doc, pattern, Document::FullParse, Source::FromGui);
+        if (helper == nullptr)
+        {
+            return QString();
+        }
+        advanceHistoryCursor(helper->getId());
+    }
+
+    // Ask again: adding the helper line detaches the variable table, an earlier pointer would be stale.
+    const auto *variables = pattern->DataVariables();
+    if (variables->contains(forward))
+    {
+        return forward;
+    }
+    if (variables->contains(backward))
+    {
+        return angle ? QStringLiteral("(%1 - 180)").arg(backward) : backward;
+    }
+    return QString();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief applyOperationSnap replace the numbers of a snapped rotation or move by formulas, so the copied point
+ * stays on the point it was snapped to when measurements change. Only when the user kept the snapped value.
+ */
+void MainWindow::applyOperationSnap(VMainGraphicsScene *scene)
+{
+    auto sameNumber = [](const QString &formula, qreal value)
+    {
+        bool ok = false;
+        const qreal number = formula.trimmed().toDouble(&ok);
+        return ok && qAbs(number - value) <= 1e-4 * qMax(1.0, qAbs(value));
+    };
+
+    if (auto *rotation = qobject_cast<DialogRotation *>(dialogTool.data()))
+    {
+        const OperationSnap snap = rotation->snap();
+        if (!snap.valid || !sameNumber(rotation->GetAngle(), snap.angle))
+        {
+            return;
+        }
+        const quint32 origin = rotation->getOriginPointId();
+        const QString toTarget = lineVariable(origin, snap.target, true, scene);
+        const QString toMoving = lineVariable(origin, snap.moving, true, scene);
+        if (!toTarget.isEmpty() && !toMoving.isEmpty())
+        {
+            rotation->SetAngle(QStringLiteral("%1 - %2").arg(toTarget, toMoving));
+        }
+    }
+    else if (auto *move = qobject_cast<DialogMove *>(dialogTool.data()))
+    {
+        const OperationSnap snap = move->snap();
+        if (!snap.valid || !sameNumber(move->GetAngle(), snap.angle) || !sameNumber(move->GetLength(), snap.length))
+        {
+            return;
+        }
+        const QString angle = lineVariable(snap.moving, snap.target, true, scene);
+        const QString length = lineVariable(snap.moving, snap.target, false, scene);
+        if (!angle.isEmpty() && !length.isEmpty())
+        {
+            move->SetAngle(angle);
+            move->SetLength(length);
+        }
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief addKeptLines draw the lines that connect the source points of an operation again between the copies.
+ */
+void MainWindow::addKeptLines(VAbstractOperation *operation, VMainGraphicsScene *scene)
+{
+    if (operation == nullptr || !OperationLines::keepLines())
+    {
+        return;
+    }
+
+    const QVector<SourceItem> sources = operation->getSourceObjects();
+    const QVector<DestinationItem> destinations = operation->getDestinationObjects();
+    QHash<quint32, quint32> copies;
+    QVector<quint32> ids;
+    for (int i = 0; i < sources.size() && i < destinations.size(); ++i)
+    {
+        copies.insert(sources.at(i).id, destinations.at(i).id);
+        ids.append(sources.at(i).id);
+    }
+
+    const QVector<OperationLine> lines = OperationLines::find(scene, ids);
+    for (const OperationLine &line : lines)
+    {
+        VToolLine *tool = VToolLine::Create(0, copies.value(line.first), copies.value(line.second), line.lineType,
+                                            line.lineWeight, line.lineColor, scene, doc, pattern,
+                                            Document::FullParse, Source::FromGui);
+        if (tool != nullptr)
+        {
+            advanceHistoryCursor(tool->getId());
+        }
     }
 }
 

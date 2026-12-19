@@ -49,6 +49,10 @@
 
 #include "dialogmirrorbyline.h"
 
+#include <QCheckBox>
+
+#include "../../tools/drawTools/operation/operation_lines.h"
+
 #include <QColor>
 #include <QComboBox>
 #include <QDialog>
@@ -87,6 +91,14 @@ DialogMirrorByLine::DialogMirrorByLine(const VContainer *data, const quint32 &to
     , m_suffix()
 {
     ui->setupUi(this);
+    QCheckBox *keepLines = OperationLines::addKeepLinesCheckBox(this, ui->buttonBox);
+    connect(keepLines, &QCheckBox::toggled, this, [this]()
+    {
+        if (!vis.isNull())
+        {
+            vis->RefreshGeometry();
+        }
+    });
     setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint);
     setWindowIcon(QIcon(":/toolicon/32x32/mirror_by_line.png"));
 

@@ -110,6 +110,9 @@ public:
     QString              Suffix() const;
     void                 setSuffix(const QString &suffix);
 
+    QVector<SourceItem>      getSourceObjects() const { return source; }
+    QVector<DestinationItem> getDestinationObjects() const { return destination; }
+
     virtual void         GroupVisibility(quint32 object, bool visible) override;
     virtual void         paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 

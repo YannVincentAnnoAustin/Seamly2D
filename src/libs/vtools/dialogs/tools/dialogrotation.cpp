@@ -49,6 +49,10 @@
 
 #include "dialogrotation.h"
 
+#include <QCheckBox>
+
+#include "../../tools/drawTools/operation/operation_lines.h"
+
 #include <QColor>
 #include <QComboBox>
 #include <QDialog>
@@ -96,6 +100,14 @@ DialogRotation::DialogRotation(const VContainer *data, const quint32 &toolId, QW
     , m_firstRelease(false)
 {
     ui->setupUi(this);
+    QCheckBox *keepLines = OperationLines::addKeepLinesCheckBox(this, ui->buttonBox);
+    connect(keepLines, &QCheckBox::toggled, this, [this]()
+    {
+        if (!vis.isNull())
+        {
+            vis->RefreshGeometry();
+        }
+    });
     setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint);
     setWindowIcon(QIcon(":/toolicon/32x32/rotation.png"));
 
@@ -470,4 +482,11 @@ void DialogRotation::evaluateAngle()
 {
     labelEditFormula = ui->editAngle_Label;
     Eval(ui->plainTextEditFormula->toPlainText(), angleFlag, ui->resultAngle_Label, degreeSymbol, false);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+OperationSnap DialogRotation::snap() const
+{
+    const auto *operation = qobject_cast<const VisToolRotation *>(vis.data());
+    return operation != nullptr ? operation->snap() : OperationSnap();
 }

@@ -49,6 +49,10 @@
 
 #include "dialogmove.h"
 
+#include <QCheckBox>
+
+#include "../../tools/drawTools/operation/operation_lines.h"
+
 #include <QColor>
 #include <QComboBox>
 #include <QDialog>
@@ -104,6 +108,14 @@ DialogMove::DialogMove(const VContainer *data, quint32 toolId, QWidget *parent)
     , useOriginPoint(false)
 {
     ui->setupUi(this);
+    QCheckBox *keepLines = OperationLines::addKeepLinesCheckBox(this, ui->buttonBox);
+    connect(keepLines, &QCheckBox::toggled, this, [this]()
+    {
+        if (!vis.isNull())
+        {
+            vis->RefreshGeometry();
+        }
+    });
     setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint);
     setWindowIcon(QIcon(":/toolicon/32x32/move.png"));
 
@@ -581,4 +593,11 @@ void DialogMove::evaluateRotation()
 {
     labelEditFormula = ui->editRotation_Label;
     Eval(ui->rotation_PlainTextEdit->toPlainText(), rotationFlag, ui->rotationResult_Label, degreeSymbol, false);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+OperationSnap DialogMove::snap() const
+{
+    const auto *operation = qobject_cast<const VisToolMove *>(vis.data());
+    return operation != nullptr ? operation->snap() : OperationSnap();
 }

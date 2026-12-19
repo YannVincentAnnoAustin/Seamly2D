@@ -73,6 +73,7 @@ namespace Ui
 class VToolOptionsPropertyBrowser;
 class MeasurementDoc;
 class QFileSystemWatcher;
+class VAbstractOperation;
 class QLabel;
 class VariablesDialog;
 class FinalMeasurementsDialog;
@@ -453,6 +454,11 @@ private:
     void               arrangeDraftBlocks();
     QByteArray         draftBlockSvg(const QRectF &rect, bool pointNames) const;
     void               sendToIllustrator();
+    bool               isOperationDialog() const;
+    void               advanceHistoryCursor(quint32 toolId);
+    QString            lineVariable(quint32 first, quint32 second, bool angle, VMainGraphicsScene *scene);
+    void               applyOperationSnap(VMainGraphicsScene *scene);
+    void               addKeptLines(VAbstractOperation *operation, VMainGraphicsScene *scene);
     QPointF            draftBlockStartPosition() const;
 
     void               initializeScenes();

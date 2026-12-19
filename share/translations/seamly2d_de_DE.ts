@@ -5547,6 +5547,10 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
 <context>
     <name>MainWindow</name>
     <message>
+        <source>add operation</source>
+        <translation>Operation hinzufügen</translation>
+    </message>
+    <message>
         <source>Send to Illustrator...</source>
         <translation>An Illustrator senden …</translation>
     </message>
@@ -16047,7 +16051,26 @@ Example: fmod(3.3;2) = 1.3</comment>
     </message>
 </context>
 <context>
+    <name>OperationLines</name>
+    <message>
+        <source>Keep lines between the copied points</source>
+        <translation>Linien zwischen den kopierten Punkten mitnehmen</translation>
+    </message>
+    <message>
+        <source>Draws the lines that connect the selected points again between their copies.</source>
+        <translation>Zeichnet die Linien zwischen den ausgewählten Punkten auch zwischen ihren Kopien.</translation>
+    </message>
+</context>
+<context>
     <name>VisToolMove</name>
+    <message>
+        <source>Snapped onto point %1.</source>
+        <translation>Auf Punkt %1 eingerastet.</translation>
+    </message>
+    <message>
+        <source>Hold &lt;b&gt;Option&lt;/b&gt; to snap onto a point.</source>
+        <translation>&lt;b&gt;Option&lt;/b&gt; halten, um auf einen Punkt einzurasten.</translation>
+    </message>
     <message>
         <source>Length = %1%2, angle = %3°, &lt;b&gt;Shift&lt;/b&gt; to constrain angle, &lt;b&gt;Mouse click&lt;/b&gt; - finish selecting a position</source>
         <translation>Länge = %1%2, Winkel = %3°, &lt;b&gt;Shift&lt;/b&gt; um Winkel einzuschränken, &lt;b&gt;Maus click&lt;/b&gt; - Auswahl einer Position abschließen</translation>
@@ -16059,6 +16082,14 @@ Example: fmod(3.3;2) = 1.3</comment>
 </context>
 <context>
     <name>VisToolRotation</name>
+    <message>
+        <source>Snapped onto point %1.</source>
+        <translation>Auf Punkt %1 eingerastet.</translation>
+    </message>
+    <message>
+        <source>Hold &lt;b&gt;Option&lt;/b&gt; to snap onto a point.</source>
+        <translation>&lt;b&gt;Option&lt;/b&gt; halten, um auf einen Punkt einzurasten.</translation>
+    </message>
     <message>
         <source>Rotating angle = %1°, Hold &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle, &lt;b&gt;Mouse click&lt;/b&gt; - finish creation</source>
         <translation>Winkel drehen = %1°, SHIFT &lt;b&gt;halten&lt;/b&gt; um Winkel einzuschränken, &lt;b&gt;Maus click&lt;/b&gt; - Erstellung abschließen</translation>

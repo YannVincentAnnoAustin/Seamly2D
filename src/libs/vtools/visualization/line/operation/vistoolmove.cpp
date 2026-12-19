@@ -149,6 +149,32 @@ void VisToolMove::RefreshGeometry()
 
         tempAngle  = line.angle();
         tempLength = line.length();
+
+        // Option/Alt: snap a moved point onto an existing point.
+        m_snap = OperationSnap();
+        if (OperationLines::snapKeyDown())
+        {
+            const QPointF offset = line.p2() - line.p1();
+            quint32 moving = NULL_ID;
+            quint32 target = NULL_ID;
+            if (OperationLines::findSnap(Visualization::data, scene(), objects,
+                                         [offset](const QPointF &p) { return p + offset; }, moving, target))
+            {
+                const QPointF movingPoint = static_cast<QPointF>(*Visualization::data->GeometricObject<VPointF>(moving));
+                const QPointF targetPoint = static_cast<QPointF>(*Visualization::data->GeometricObject<VPointF>(target));
+                line = QLineF(m_origin, m_origin + (targetPoint - movingPoint));
+                if (line.length() > 0)
+                {
+                    tempAngle  = line.angle();
+                    tempLength = line.length();
+                    m_snap.valid = true;
+                    m_snap.moving = moving;
+                    m_snap.target = target;
+                    m_snap.angle = tempAngle;
+                    m_snap.length = qApp->fromPixel(tempLength);
+                }
+            }
+        }
     }
     else
     {
@@ -227,7 +253,24 @@ void VisToolMove::RefreshGeometry()
                                 .arg(tempAngle)
                                 .arg(tempRotation);
     }
+    if (qFuzzyIsNull(length))
+    {
+        Visualization::toolTip += QLatin1Char(' ') + (m_snap.valid
+            ? tr("Snapped onto point %1.").arg(Visualization::data->GetGObject(m_snap.target)->name())
+            : tr("Hold <b>Option</b> to snap onto a point."));
+    }
     createRotatedObjects(iPoint, iCurve, tempLength, tempAngle, tempRotation, m_rotationPoint);
+
+    const QPointF rotationOrigin = m_rotationPoint;
+    drawKeptLines([tempLength, tempAngle, tempRotation, rotationOrigin](const QPointF &p)
+                  { return static_cast<QPointF>(VPointF(p).Move(tempLength, tempAngle).Rotate(rotationOrigin,
+                                                                                               tempRotation)); });
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+OperationSnap VisToolMove::snap() const
+{
+    return m_snap;
 }
 
 //---------------------------------------------------------------------------------------------------------------------

@@ -87,6 +87,9 @@ public:
 
     void                     setOriginPointId(quint32 value);
 
+    /** The point snapped with the Option/Alt key while choosing where to move, if any. */
+    OperationSnap            snap() const;
+
     virtual int              type() const override {return Type;}
     enum { Type = UserType + static_cast<int>(Vis::ToolMove)};
 
@@ -102,6 +105,7 @@ private:
     VScaledLine             *rotationLineItem;
     QPointF                  m_origin;
     QPointF                  m_rotationPoint;
+    OperationSnap            m_snap{};
 
     template <class Item>
     QGraphicsPathItem       *AddOriginCurve(quint32 id, int &i);

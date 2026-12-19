@@ -63,6 +63,7 @@
 #include "../vmisc/def.h"
 #include "../../tools/drawTools/operation/vabstractoperation.h"
 #include "dialogtool.h"
+#include "../../tools/drawTools/operation/operation_lines.h"
 
 namespace Ui
 {
@@ -73,6 +74,7 @@ class DialogRotation : public DialogTool
 {
     Q_OBJECT
 public:
+    OperationSnap    snap() const;
     explicit            DialogRotation(const VContainer *data, const quint32 &toolId, QWidget *parent = nullptr);
     virtual            ~DialogRotation();
 

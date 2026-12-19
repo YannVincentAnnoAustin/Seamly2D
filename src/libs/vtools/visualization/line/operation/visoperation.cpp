@@ -79,12 +79,56 @@ VisOperation::~VisOperation()
 {
     qDeleteAll(points);
     qDeleteAll(curves);
+    qDeleteAll(keptLines);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
 void VisOperation::setObjects(QVector<quint32> objects)
 {
     this->objects = objects;
+    operationLinesFound = false;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VisOperation::drawKeptLines(const std::function<QPointF(const QPointF &)> &transform)
+{
+    if (!OperationLines::keepLines())
+    {
+        hideKeptLines();
+        return;
+    }
+
+    if (!operationLinesFound)
+    {
+        QGraphicsScene *currentScene = scene() != nullptr ? scene() : qApp->getCurrentScene();
+        operationLines = OperationLines::find(currentScene, objects);
+        operationLinesFound = currentScene != nullptr;
+    }
+
+    for (int i = 0; i < operationLines.size(); ++i)
+    {
+        if (i >= keptLines.size())
+        {
+            keptLines.append(InitItem<VScaledLine>(supportColor, this));
+        }
+        const OperationLine &line = operationLines.at(i);
+        const QPointF p1 = static_cast<QPointF>(*Visualization::data->GeometricObject<VPointF>(line.first));
+        const QPointF p2 = static_cast<QPointF>(*Visualization::data->GeometricObject<VPointF>(line.second));
+        DrawLine(keptLines.at(i), QLineF(transform(p1), transform(p2)), supportColor, lineWeight);
+    }
+    for (int i = operationLines.size(); i < keptLines.size(); ++i)
+    {
+        keptLines.at(i)->setVisible(false);
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VisOperation::hideKeptLines()
+{
+    for (VScaledLine *line : qAsConst(keptLines))
+    {
+        line->setVisible(false);
+    }
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -127,6 +171,16 @@ QT_WARNING_PUSH
 QT_WARNING_DISABLE_GCC("-Wswitch-default")
 void VisOperation::refreshMirroredObjects(const QPointF &firstPoint, const QPointF &secondPoint)
 {
+    if (object1Id != NULL_ID)
+    {
+        const QLineF axis(firstPoint, secondPoint);
+        drawKeptLines([axis](const QPointF &p) { return static_cast<QPointF>(VPointF(p).Flip(axis)); });
+    }
+    else
+    {
+        hideKeptLines();
+    }
+
     int iPoint = -1;
     int iCurve = -1;
     for (int i = 0; i < objects.size(); ++i)

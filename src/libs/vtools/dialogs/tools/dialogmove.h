@@ -63,6 +63,7 @@
 #include "../../tools/drawTools/operation/vabstractoperation.h"
 #include "../vmisc/def.h"
 #include "dialogtool.h"
+#include "../../tools/drawTools/operation/operation_lines.h"
 
 namespace Ui
 {
@@ -74,6 +75,7 @@ class DialogMove : public DialogTool
     Q_OBJECT
 
 public:
+    OperationSnap    snap() const;
     explicit         DialogMove(const VContainer *data, quint32 toolId, QWidget *parent = nullptr);
     virtual         ~DialogMove();
 

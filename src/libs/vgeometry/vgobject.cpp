@@ -240,8 +240,8 @@ quint32 VGObject::getIdTool() const
 //---------------------------------------------------------------------------------------------------------------------
 QLineF VGObject::BuildLine(const QPointF &p1, const qreal &length, const qreal &angle)
 {
-    QLineF line = QLineF();
-    line.setP1(p1);
+    // Start from a unit line: on a zero-length line (e.g. p1 at the origin) setAngle() and setLength() do nothing.
+    QLineF line(p1, QPointF(p1.x() + 1, p1.y()));
     line.setAngle(angle);// First set angle then length. Length can have negative value.
     line.setLength(length);
     return line;

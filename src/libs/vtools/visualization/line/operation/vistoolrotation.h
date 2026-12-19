@@ -80,11 +80,15 @@ public:
     QString Angle() const;
     void    SetAngle(const QString &expression);
 
+    /** The point snapped with the Option/Alt key while choosing the angle, if any. */
+    OperationSnap snap() const;
+
     virtual int type() const override {return Type;}
     enum { Type = UserType + static_cast<int>(Vis::ToolRotation)};
 private:
     Q_DISABLE_COPY(VisToolRotation)
     qreal           angle;
+    OperationSnap   m_snap{};
     VScaledEllipse *point;
     VCurvePathItem *angleArc;
     VScaledLine    *xAxis;
