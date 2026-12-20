@@ -21,6 +21,24 @@
 #include <QPen>
 
 //---------------------------------------------------------------------------------------------------------------------
+/** The scene may delete the box itself (QGraphicsScene::clear() when the pattern is rebuilt). The box then tells
+ *  its label, so the label never touches a deleted item. */
+class HoverLabel::Box : public QGraphicsRectItem
+{
+public:
+    explicit Box(HoverLabel *owner) : m_owner(owner) {}
+    ~Box() override
+    {
+        if (m_owner != nullptr)
+        {
+            m_owner->m_box = nullptr;
+            m_owner->m_text = nullptr;
+        }
+    }
+    HoverLabel *m_owner;
+};
+
+//---------------------------------------------------------------------------------------------------------------------
 HoverLabel::~HoverLabel()
 {
     destroy();
@@ -41,7 +59,7 @@ void HoverLabel::show(QGraphicsScene *scene, const QPointF &scenePos, const QStr
     }
     if (m_box == nullptr)
     {
-        m_box = new QGraphicsRectItem();
+        m_box = new Box(this);
         m_box->setFlag(QGraphicsItem::ItemIgnoresTransformations, true);
         m_box->setPen(QPen(QColor(255, 0, 170)));
         m_box->setBrush(QColor(255, 255, 255, 230));
@@ -79,11 +97,13 @@ void HoverLabel::destroy()
 {
     if (m_box != nullptr)
     {
-        if (m_scene != nullptr && m_box->scene() == m_scene)
+        Box *box = m_box;
+        box->m_owner = nullptr;
+        if (box->scene() != nullptr)
         {
-            m_scene->removeItem(m_box);
+            box->scene()->removeItem(box);
         }
-        delete m_box;
+        delete box;
     }
     m_box = nullptr;
     m_text = nullptr;

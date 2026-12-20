@@ -3,6 +3,8 @@
 #include "../vwidgets/dependency_graph.h"
 #include "../vwidgets/selection_rules.h"
 #include "../vwidgets/smart_guides.h"
+#include "../vwidgets/hover_label.h"
+#include <QGraphicsScene>
 
 #include <QDomDocument>
 #include <QtTest>
@@ -136,4 +138,20 @@ void TST_IllustratorControls::nothingOutsideTolerance() const
     const GuideHit hit = SmartGuides::align(QPointF(10, 10), {QPointF(30, 30)}, 1.0);
     QVERIFY(!hit.hasX && !hit.hasY);
     QCOMPARE(hit.apply(QPointF(10, 10)), QPointF(10, 10));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// The pattern is rebuilt after baking: the scene deletes every item, the label must not keep a dead pointer.
+void TST_IllustratorControls::hoverLabelSurvivesSceneClear() const
+{
+    QGraphicsScene scene;
+    HoverLabel label;
+    label.show(&scene, QPointF(1, 1), QStringLiteral("Point A1"));
+    QCOMPARE(scene.items().size(), 2);
+    scene.clear();
+    label.show(&scene, QPointF(2, 2), QStringLiteral("Point A2"));
+    QCOMPARE(scene.items().size(), 2);
+    label.hide();
+    scene.clear();
+    label.hide();
 }

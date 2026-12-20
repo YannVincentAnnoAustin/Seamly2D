@@ -18,6 +18,7 @@
 #include <QDomElement>
 #include <QPointF>
 #include <QString>
+#include <QStringList>
 #include <QVector>
 
 #include <functional>
@@ -46,7 +47,7 @@ public:
     static bool canFree(const QString &toolType);
 
     /** The attribute holding the point the tool draws its line from, empty if it draws no line. */
-    static QString lineBaseAttribute(const QString &toolType);
+    static QStringList lineBaseAttributes(const QString &toolType);
 
     /**
      * Rewrites point @p pointId inside @p calculation (a cloned calculation element). @p nextId gives the id of a
@@ -58,6 +59,15 @@ public:
     /** The swap of @p draftBlock with all @p requests applied; empty if nothing was rewritten. */
     static QVector<DraftBlockSwap> swaps(const QDomElement &draftBlock, const QVector<FreePointRequest> &requests,
                                          const std::function<quint32()> &nextId);
+
+    /** Ids of the plain line objects that start or end at point @p pointId. */
+    static QVector<quint32> plainLinesOf(const QDomElement &calculation, quint32 pointId);
+
+    /** Removes point @p pointId and its plain lines from @p calculation. @return false if the point is missing. */
+    static bool removeWithLines(QDomElement &calculation, quint32 pointId);
+
+    /** Deletes a free point of the active draft block together with its plain lines, in one undo step. */
+    static bool deleteWithLines(VAbstractPattern *doc, quint32 pointId);
 
     /** Frees the points of the active draft block in one undo step. @return false if nothing changed. */
     static bool run(VAbstractPattern *doc, const QVector<FreePointRequest> &requests);

@@ -13,7 +13,9 @@ private slots:
     void keepsIdNameAndLabel() const;
     void keepsVisibleLine() const;
     void noLineWhenInvisible() const;
+    void keepsBothLinesOfIntersectXY() const;
     void refusesExcludedTypes() const;
+    void removesPointWithItsLines() const;
     void undoRestoresOriginal() const;
     void originIsFirstPoint() const;
 };

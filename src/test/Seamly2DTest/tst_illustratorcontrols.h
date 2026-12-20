@@ -22,6 +22,7 @@ private slots:
     void alignsHorizontally() const;
     void alignsBothAxes() const;
     void nothingOutsideTolerance() const;
+    void hoverLabelSurvivesSceneClear() const;
 };
 
 #endif // TST_ILLUSTRATORCONTROLS_H

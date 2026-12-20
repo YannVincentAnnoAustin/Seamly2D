@@ -59,26 +59,30 @@ bool FreePoint::canFree(const QString &toolType)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-QString FreePoint::lineBaseAttribute(const QString &toolType)
+QStringList FreePoint::lineBaseAttributes(const QString &toolType)
 {
     if (toolType == QLatin1String("endLine") || toolType == QLatin1String("height")
         || toolType == QLatin1String("lineIntersectAxis"))
     {
-        return AttrBasePoint;
+        return {AttrBasePoint};
     }
     if (toolType == QLatin1String("alongLine") || toolType == QLatin1String("normal"))
     {
-        return AttrFirstPoint;
+        return {AttrFirstPoint};
     }
     if (toolType == QLatin1String("bisector"))
     {
-        return AttrSecondPoint;
+        return {AttrSecondPoint};
     }
     if (toolType == QLatin1String("shoulder"))
     {
-        return AttrP1Line;
+        return {AttrP1Line};
     }
-    return QString();
+    if (toolType == QLatin1String("intersectXY"))
+    {
+        return {AttrFirstPoint, AttrSecondPoint};
+    }
+    return {};
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -110,29 +114,38 @@ bool FreePoint::rewrite(QDomElement &calculation, quint32 pointId, QPointF posit
     point.setAttribute(AttrX, BakeFormulas::number(positionInUnits.x()));
     point.setAttribute(AttrY, BakeFormulas::number(positionInUnits.y()));
 
-    const QString baseAttribute = lineBaseAttribute(type);
     const QString lineType = old.attribute(AttrLineType, lineTypeNone);
-    QDomElement line;
-    if (!baseAttribute.isEmpty() && old.hasAttribute(baseAttribute) && lineType != lineTypeNone)
+    QVector<QDomElement> lines;
+    if (lineType != lineTypeNone)
     {
-        line = doc.createElement(tagLine);
-        line.setAttribute(attrId, QString::number(nextId()));
-        line.setAttribute(AttrFirstPoint, old.attribute(baseAttribute));
-        line.setAttribute(AttrSecondPoint, old.attribute(attrId));
-        line.setAttribute(AttrLineType, lineType);
-        for (const QString &attribute : {AttrLineWeight, AttrLineColor})
+        for (const QString &baseAttribute : lineBaseAttributes(type))
         {
-            if (old.hasAttribute(attribute))
+            if (!old.hasAttribute(baseAttribute))
             {
-                line.setAttribute(attribute, old.attribute(attribute));
+                continue;
             }
+            QDomElement line = doc.createElement(tagLine);
+            line.setAttribute(attrId, QString::number(nextId()));
+            line.setAttribute(AttrFirstPoint, old.attribute(baseAttribute));
+            line.setAttribute(AttrSecondPoint, old.attribute(attrId));
+            line.setAttribute(AttrLineType, lineType);
+            for (const QString &attribute : {AttrLineWeight, AttrLineColor})
+            {
+                if (old.hasAttribute(attribute))
+                {
+                    line.setAttribute(attribute, old.attribute(attribute));
+                }
+            }
+            lines.append(line);
         }
     }
 
     calculation.replaceChild(point, old);
-    if (!line.isNull())
+    QDomElement after = point;
+    for (const QDomElement &line : lines)
     {
-        calculation.insertAfter(line, point);
+        calculation.insertAfter(line, after);
+        after = line;
     }
     return true;
 }
@@ -173,6 +186,72 @@ bool FreePoint::run(VAbstractPattern *doc, const QVector<FreePointRequest> &requ
         return false;
     }
     auto *command = new ReplaceBlockContent(doc, list, tr("make point independent"));
+    QObject::connect(command, &ReplaceBlockContent::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
+    qApp->getUndoStack()->push(command);
+    return true;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QVector<quint32> FreePoint::plainLinesOf(const QDomElement &calculation, quint32 pointId)
+{
+    QVector<quint32> ids;
+    const QString id = QString::number(pointId);
+    for (QDomElement line = calculation.firstChildElement(tagLine); !line.isNull();
+         line = line.nextSiblingElement(tagLine))
+    {
+        if (line.attribute(AttrFirstPoint) == id || line.attribute(AttrSecondPoint) == id)
+        {
+            ids.append(line.attribute(attrId).toUInt());
+        }
+    }
+    return ids;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+bool FreePoint::removeWithLines(QDomElement &calculation, quint32 pointId)
+{
+    QDomElement point = findPoint(calculation, pointId);
+    if (point.isNull())
+    {
+        return false;
+    }
+    const QVector<quint32> lines = plainLinesOf(calculation, pointId);
+    QList<QDomElement> doomed{point};
+    for (QDomElement line = calculation.firstChildElement(tagLine); !line.isNull();
+         line = line.nextSiblingElement(tagLine))
+    {
+        if (lines.contains(line.attribute(attrId).toUInt()))
+        {
+            doomed.append(line);
+        }
+    }
+    for (QDomElement &element : doomed)
+    {
+        calculation.removeChild(element);
+    }
+    return true;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+bool FreePoint::deleteWithLines(VAbstractPattern *doc, quint32 pointId)
+{
+    if (doc == nullptr)
+    {
+        return false;
+    }
+    const QDomElement block = doc->getDraftBlockElement(doc->getActiveDraftBlockName());
+    if (block.isNull())
+    {
+        return false;
+    }
+    QDomElement after = block.cloneNode(true).toElement();
+    QDomElement calculation = after.firstChildElement(VAbstractPattern::TagCalculation);
+    if (!removeWithLines(calculation, pointId))
+    {
+        return false;
+    }
+    const QVector<DraftBlockSwap> list{{block.attribute(AttrName), block.cloneNode(true).toElement(), after}};
+    auto *command = new ReplaceBlockContent(doc, list, tr("delete point"));
     QObject::connect(command, &ReplaceBlockContent::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
     qApp->getUndoStack()->push(command);
     return true;

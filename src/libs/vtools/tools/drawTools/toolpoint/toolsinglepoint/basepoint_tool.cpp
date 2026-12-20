@@ -49,6 +49,7 @@
 //---------------------------------------------------------------------------------------------------------------------
 
 #include "basepoint_tool.h"
+#include "../free_point.h"
 
 #include <QApplication>
 #include <QDomElement>
@@ -286,7 +287,22 @@ void BasePointTool::deleteTool(bool ask)
 {
     if (!isBlockOrigin(doc->elementById(m_id, VAbstractPattern::TagPoint)))
     {
-        // A free point: delete it like any other point, never the draft block.
+        // A free point: delete it like any other point, never the draft block. Plain lines that only hang on
+        // this point go with it (one undo step); anything else using it still blocks the delete.
+        if (isUsed() && onlyPlainLinesUse())
+        {
+            qApp->getSceneView()->itemClicked(nullptr);
+            if (ask && ConfirmDeletion() == QMessageBox::No)
+            {
+                return;
+            }
+            if (FreePoint::deleteWithLines(doc, m_id))
+            {
+                VExceptionToolWasDeleted e("Tool was used after deleting.");
+                throw e;
+            }
+            return;
+        }
         VAbstractTool::deleteTool(ask);
         return;
     }
@@ -310,6 +326,31 @@ void BasePointTool::deleteTool(bool ask)
     // Throw exception, this will help prevent case when we forget to immediately quit function.
     VExceptionToolWasDeleted e("Tool was used after deleting.");
     throw e;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief onlyPlainLinesUse true if every reference to this point comes from a line object nobody else uses.
+bool BasePointTool::onlyPlainLinesUse() const
+{
+    const QDomElement point = doc->elementById(m_id, VAbstractPattern::TagPoint);
+    if (point.isNull())
+    {
+        return false;
+    }
+    const QVector<quint32> lines = FreePoint::plainLinesOf(point.parentNode().toElement(), m_id);
+    if (lines.isEmpty() || static_cast<quint32>(lines.size()) != referens())
+    {
+        return false;
+    }
+    for (quint32 lineId : lines)
+    {
+        const VDataTool *line = VAbstractPattern::getTool(lineId);
+        if (line == nullptr || line->isUsed())
+        {
+            return false;
+        }
+    }
+    return true;
 }
 
 //---------------------------------------------------------------------------------------------------------------------

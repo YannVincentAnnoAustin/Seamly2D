@@ -99,6 +99,54 @@ void TST_FreePoint::noLineWhenInvisible() const
     QCOMPARE(byId(calc, QStringLiteral("4")).nextSiblingElement().attribute(QStringLiteral("id")), QStringLiteral("5"));
 }
 
+void TST_FreePoint::keepsBothLinesOfIntersectXY() const
+{
+    QDomDocument doc;
+    doc.setContent(QStringLiteral(
+        "<draftBlock name=\"B\"><calculation>"
+        "<point id=\"1\" type=\"single\" name=\"A\" x=\"0\" y=\"0\" mx=\"0\" my=\"0\"/>"
+        "<point id=\"2\" type=\"single\" name=\"B\" x=\"5\" y=\"5\" mx=\"0\" my=\"0\"/>"
+        "<point id=\"3\" type=\"intersectXY\" name=\"C\" firstPoint=\"1\" secondPoint=\"2\""
+        " lineType=\"dashLine\" lineWeight=\"0.35\" lineColor=\"black\" mx=\"0\" my=\"0\"/>"
+        "</calculation></draftBlock>"));
+    QDomElement calc = doc.documentElement().firstChildElement();
+    quint32 next = 100;
+    QVERIFY(FreePoint::rewrite(calc, 3, QPointF(1, 2), [&next]() { return next++; }));
+    const QDomElement first = byId(calc, QStringLiteral("3")).nextSiblingElement();
+    const QDomElement second = first.nextSiblingElement();
+    QCOMPARE(first.tagName(), QStringLiteral("line"));
+    QCOMPARE(first.attribute(QStringLiteral("firstPoint")), QStringLiteral("1"));
+    QCOMPARE(first.attribute(QStringLiteral("secondPoint")), QStringLiteral("3"));
+    QCOMPARE(second.tagName(), QStringLiteral("line"));
+    QCOMPARE(second.attribute(QStringLiteral("firstPoint")), QStringLiteral("2"));
+    QCOMPARE(second.attribute(QStringLiteral("secondPoint")), QStringLiteral("3"));
+    QCOMPARE(second.attribute(QStringLiteral("lineType")), QStringLiteral("dashLine"));
+    QVERIFY(first.attribute(QStringLiteral("id")) != second.attribute(QStringLiteral("id")));
+}
+
+void TST_FreePoint::removesPointWithItsLines() const
+{
+    QDomDocument doc;
+    doc.setContent(QStringLiteral(
+        "<draftBlock name=\"B\"><calculation>"
+        "<point id=\"1\" type=\"single\" name=\"A\" x=\"0\" y=\"0\" mx=\"0\" my=\"0\"/>"
+        "<point id=\"2\" type=\"single\" name=\"B\" x=\"5\" y=\"5\" mx=\"0\" my=\"0\"/>"
+        "<point id=\"3\" type=\"single\" name=\"C\" x=\"1\" y=\"2\" mx=\"0\" my=\"0\"/>"
+        "<line id=\"4\" firstPoint=\"1\" secondPoint=\"3\" lineType=\"dashLine\"/>"
+        "<line id=\"5\" firstPoint=\"3\" secondPoint=\"2\" lineType=\"dashLine\"/>"
+        "<line id=\"6\" firstPoint=\"1\" secondPoint=\"2\" lineType=\"dashLine\"/>"
+        "</calculation></draftBlock>"));
+    QDomElement calc = doc.documentElement().firstChildElement();
+    QCOMPARE(FreePoint::plainLinesOf(calc, 3), QVector<quint32>({4, 5}));
+    QVERIFY(FreePoint::removeWithLines(calc, 3));
+    QVERIFY(byId(calc, QStringLiteral("3")).isNull());
+    QVERIFY(byId(calc, QStringLiteral("4")).isNull());
+    QVERIFY(byId(calc, QStringLiteral("5")).isNull());
+    QVERIFY(!byId(calc, QStringLiteral("6")).isNull());
+    QVERIFY(!byId(calc, QStringLiteral("1")).isNull());
+    QVERIFY(!FreePoint::removeWithLines(calc, 3));
+}
+
 void TST_FreePoint::refusesExcludedTypes() const
 {
     QDomDocument doc;

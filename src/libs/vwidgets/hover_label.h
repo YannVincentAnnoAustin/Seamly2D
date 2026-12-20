@@ -32,8 +32,10 @@ public:
 
 private:
     Q_DISABLE_COPY(HoverLabel)
+    class Box;
+    friend class Box;
     QGraphicsScene          *m_scene{nullptr};
-    QGraphicsRectItem       *m_box{nullptr};
+    Box                     *m_box{nullptr};
     QGraphicsSimpleTextItem *m_text{nullptr};
 
     void destroy();
