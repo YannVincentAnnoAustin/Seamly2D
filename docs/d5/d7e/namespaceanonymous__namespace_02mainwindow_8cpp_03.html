@@ -103,13 +103,65 @@ $(document).ready(function(){initNavTree('d5/d7e/namespaceanonymous__namespace_0
   <div class="headertitle"><div class="title">anonymous_namespace{mainwindow.cpp} Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Seamly2D <a class="el" href="../../d6/d1a/classMainWindow.html" title="The MainWindow class main windows.">MainWindow</a> constructor.  
+<a href="../../d5/d7e/namespaceanonymous__namespace_02mainwindow_8cpp_03.html#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:af2e6edd74c2704fac53c387b74b07885"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d7e/namespaceanonymous__namespace_02mainwindow_8cpp_03.html#af2e6edd74c2704fac53c387b74b07885">applyIconScheme</a> (QWidget *root, bool dark)</td></tr>
+<tr class="memdesc:af2e6edd74c2704fac53c387b74b07885"><td class="mdescLeft">&#160;</td><td class="mdescRight">applyIconScheme use the dark-mode icons (light strokes) in 32x32_dark when <code>dark</code>, else the normal ones.  <br /></td></tr>
+<tr class="separator:af2e6edd74c2704fac53c387b74b07885"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0e81ee96beeda9d7272b6554d811ba1"><td class="memItemLeft" align="right" valign="top">QByteArray&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d7e/namespaceanonymous__namespace_02mainwindow_8cpp_03.html#aa0e81ee96beeda9d7272b6554d811ba1">iconKey</a> (const QIcon &amp;icon)</td></tr>
+<tr class="separator:aa0e81ee96beeda9d7272b6554d811ba1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa672cc5f9f74762e570e44eb7b72db15"><td class="memItemLeft" align="right" valign="top">QStringList&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d7e/namespaceanonymous__namespace_02mainwindow_8cpp_03.html#aa672cc5f9f74762e570e44eb7b72db15">crossBlockUsers</a> (<a class="el" href="../../d8/dba/classVAbstractPattern.html">VAbstractPattern</a> *doc, const QString &amp;blockName)</td></tr>
 <tr class="separator:aa672cc5f9f74762e570e44eb7b72db15"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Seamly2D <a class="el" href="../../d6/d1a/classMainWindow.html" title="The MainWindow class main windows.">MainWindow</a> constructor. </p>
+<p>This is the constructor for the Mainwindow class.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">parent</td><td>parent widget. </td></tr>
+  </table>
+  </dd>
+</dl>
+</div><h2 class="groupheader">Function Documentation</h2>
+<a id="af2e6edd74c2704fac53c387b74b07885" name="af2e6edd74c2704fac53c387b74b07885"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2e6edd74c2704fac53c387b74b07885">&#9670;&#160;</a></span>applyIconScheme()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void anonymous_namespace{mainwindow.cpp}::applyIconScheme </td>
+          <td>(</td>
+          <td class="paramtype">QWidget *&#160;</td>
+          <td class="paramname"><em>root</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>dark</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>applyIconScheme use the dark-mode icons (light strokes) in 32x32_dark when <code>dark</code>, else the normal ones. </p>
+<p>Icons are set by resource path in the .ui file, and a QIcon does not remember its path, so an icon is recognised by its picture. Every icon that has a dark twin is listed in :/toolicon/32x32_dark and :/icon/32x32_dark. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l00500">500</a> of file <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html">mainwindow.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l00484">iconKey()</a>.</p>
+
+</div>
+</div>
 <a id="aa672cc5f9f74762e570e44eb7b72db15" name="aa672cc5f9f74762e570e44eb7b72db15"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa672cc5f9f74762e570e44eb7b72db15">&#9670;&#160;</a></span>crossBlockUsers()</h2>
 
@@ -137,9 +189,31 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Names of the objects in other draft blocks that refer to objects of draft block <code>blockName</code> (at most 10). </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l00465">465</a> of file <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html">mainwindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l00539">539</a> of file <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html">mainwindow.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00533">VAbstractPattern::getDraftBlockElement()</a>.</p>
+
+</div>
+</div>
+<a id="aa0e81ee96beeda9d7272b6554d811ba1" name="aa0e81ee96beeda9d7272b6554d811ba1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0e81ee96beeda9d7272b6554d811ba1">&#9670;&#160;</a></span>iconKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QByteArray anonymous_namespace{mainwindow.cpp}::iconKey </td>
+          <td>(</td>
+          <td class="paramtype">const QIcon &amp;&#160;</td>
+          <td class="paramname"><em>icon</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l00484">484</a> of file <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html">mainwindow.cpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l00500">applyIconScheme()</a>.</p>
 
 </div>
 </div>

@@ -41,7 +41,9 @@ var namespaces_dup =
       [ "settingsGroup", "df/d46/namespaceanonymous__namespace_02line__style__presets_8cpp_03.html#ad2cbde43a1117bcd30e5eadcc1a7adf1", null ]
     ] ],
     [ "anonymous_namespace{mainwindow.cpp}", "d5/d7e/namespaceanonymous__namespace_02mainwindow_8cpp_03.html", [
-      [ "crossBlockUsers", "d5/d7e/namespaceanonymous__namespace_02mainwindow_8cpp_03.html#aa672cc5f9f74762e570e44eb7b72db15", null ]
+      [ "applyIconScheme", "d5/d7e/namespaceanonymous__namespace_02mainwindow_8cpp_03.html#af2e6edd74c2704fac53c387b74b07885", null ],
+      [ "crossBlockUsers", "d5/d7e/namespaceanonymous__namespace_02mainwindow_8cpp_03.html#aa672cc5f9f74762e570e44eb7b72db15", null ],
+      [ "iconKey", "d5/d7e/namespaceanonymous__namespace_02mainwindow_8cpp_03.html#aa0e81ee96beeda9d7272b6554d811ba1", null ]
     ] ],
     [ "anonymous_namespace{mainwindowsnogui.cpp}", "df/da0/namespaceanonymous__namespace_02mainwindowsnogui_8cpp_03.html", [
       [ "CreateLayoutPath", "df/da0/namespaceanonymous__namespace_02mainwindowsnogui_8cpp_03.html#adc02e3f28db0229af91f2077610c4b9d", null ],

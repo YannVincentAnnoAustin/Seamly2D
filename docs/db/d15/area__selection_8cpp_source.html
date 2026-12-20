@@ -674,7 +674,7 @@ $(document).ready(function(){initNavTree('db/d15/area__selection_8cpp_source.htm
 <div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>    <span class="keyword">auto</span> nearest = [&amp;contour](<span class="keyword">const</span> QPoint &amp;pixel, <span class="keywordtype">int</span> &amp;distance2)</div>
 <div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>    {</div>
 <div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>        <span class="keywordtype">int</span> best = 0;</div>
-<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>        distance2 = std::numeric_limits&lt;int&gt;::max();</div>
+<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>        distance2 = (std::numeric_limits&lt;int&gt;::max)();</div>
 <div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; contour.size(); ++i)</div>
 <div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>        {</div>
 <div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>            <span class="keyword">const</span> QPoint d = contour.at(i) - pixel;</div>

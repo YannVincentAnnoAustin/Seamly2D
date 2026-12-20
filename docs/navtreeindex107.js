@@ -1,5 +1,7 @@
 var NAVTREEINDEX107 =
 {
+"d6/d0b/def_8cpp.html":[4,0,0,1,8,5],
+"d6/d0b/def_8cpp.html#a002c4f84a6530c008248951a9211dfd2":[4,0,0,1,8,5,90],
 "d6/d0b/def_8cpp.html#a044d36af6892145441cb33fed7540e6a":[4,0,0,1,8,5,36],
 "d6/d0b/def_8cpp.html#a04c369e60fdf2488a7673979551ce03c":[4,0,0,1,8,5,69],
 "d6/d0b/def_8cpp.html#a066169b6c24aec89a790711c082e6432":[4,0,0,1,8,5,24],
@@ -247,7 +249,5 @@ var NAVTREEINDEX107 =
 "d6/d1a/classMainWindow.html#a3bc2889ec0ac754a3e7f7d99f7d51c53":[3,0,363,11],
 "d6/d1a/classMainWindow.html#a3be986e782d2c4b24c74fe9e257002fe":[3,0,363,295],
 "d6/d1a/classMainWindow.html#a3c563e193ea5a6d37e0441ca1482f790":[3,0,363,220],
-"d6/d1a/classMainWindow.html#a3e0426b08a8e5d4143a739ffe2b97f04":[3,0,363,169],
-"d6/d1a/classMainWindow.html#a3f597eaf11b4f89a6d424d86fcde4f5e":[3,0,363,259],
-"d6/d1a/classMainWindow.html#a3fa146e5219257978c4981a382c2d770":[3,0,363,2]
+"d6/d1a/classMainWindow.html#a3e0426b08a8e5d4143a739ffe2b97f04":[3,0,363,169]
 };
