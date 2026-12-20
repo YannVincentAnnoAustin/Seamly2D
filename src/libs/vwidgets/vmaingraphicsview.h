@@ -188,6 +188,8 @@ signals:
      */
     void                  mouseRelease();
     void                  itemClicked(QGraphicsItem *item);
+    /** Ask to show the properties of @p item in the docked panel. */
+    void                  propertiesRequested(QGraphicsItem *item);
     void                  signalZoomScaleChanged(qreal scale);
 
 
@@ -224,6 +226,7 @@ private:
     bool                  isRubberBandColorSet;
     bool                  isZoomPanActive;
     bool                  isPanDragActive;
+    QPoint                m_pressPos;          // where the left button went down (rubber band direction)
     bool                  m_spacePan{false};   // pan while the space bar is held, like in Illustrator
     QRubberBand          *rubberBand;
     QRect                *rubberBandRect;

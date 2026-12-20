@@ -49,6 +49,7 @@
 //---------------------------------------------------------------------------------------------------------------------
 
 #include "vmaingraphicsview.h"
+#include "selection_rules.h"
 #include "global.h"
 
 #include <QApplication>
@@ -633,6 +634,7 @@ void VMainGraphicsView::setRubberBandColor(QRubberBand *band, const QColor &colo
  */
 void VMainGraphicsView::mousePressEvent(QMouseEvent *event)
 {
+    m_pressPos = event->pos();
     switch (event->button())
     {
         case Qt::LeftButton:
@@ -794,6 +796,11 @@ void VMainGraphicsView::mouseMoveEvent(QMouseEvent *event)
     }
     else
     {
+        if (dragMode() == QGraphicsView::RubberBandDrag && (event->buttons() & Qt::LeftButton))
+        {
+            // Illustrator-like: dragging to the right selects what is inside, to the left what is touched.
+            setRubberBandSelectionMode(SelectionRules::rubberBandMode(m_pressPos, event->pos()));
+        }
         QGraphicsView::mouseMoveEvent(event);
     }
 }

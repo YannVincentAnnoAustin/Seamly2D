@@ -58,6 +58,9 @@ SOURCES += \
     tst_curvefit.cpp \
     tst_splinetocurve.cpp \
     tst_svgframe.cpp \
+    tst_illustratorcontrols.cpp \
+    tst_freepoint.cpp \
+    tst_bakedetect.cpp \
     tst_areaoutline.cpp
 
 *msvc*:SOURCES += stable.cpp
@@ -93,6 +96,9 @@ HEADERS += \
     tst_curvefit.h \
     tst_splinetocurve.h \
     tst_svgframe.h \
+    tst_illustratorcontrols.h \
+    tst_freepoint.h \
+    tst_bakedetect.h \
     tst_areaoutline.h
 
 include(warnings.pri)
