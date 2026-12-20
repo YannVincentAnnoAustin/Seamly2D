@@ -89,6 +89,8 @@ public:
     enum { Type = UserType + static_cast<int>(Tool::Line)};
     virtual QString   getTagName() const override;
 
+    virtual QPainterPath shape() const override;
+    virtual QRectF    boundingRect() const override;
     virtual void      paint(QPainter *painter, const QStyleOptionGraphicsItem *option,
                             QWidget *widget = nullptr) override;
 

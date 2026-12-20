@@ -71,13 +71,20 @@ public:
     virtual void    paint(QPainter *painter, const QStyleOptionGraphicsItem *option,
                           QWidget *widget = nullptr) override;
 
+    virtual QPainterPath shape() const override;
+    virtual QRectF  boundingRect() const override;
+
     qreal           getDefaultWidth() const;
     void            setDefaultWidth(const qreal &value);
+
+    /** Makes the line easy to hit with the mouse (for lines the user works with, not for helper lines). */
+    void            setHitArea(bool enabled);
 
 private:
     Q_DISABLE_COPY(VScaledLine)
 
     qreal           m_defaultWidth;
+    bool            m_hitArea{false};
 };
 
 class ArrowedLineItem : public QGraphicsLineItem

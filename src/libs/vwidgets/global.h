@@ -78,5 +78,9 @@ void         scaleCircleSize(QGraphicsEllipseItem *item, qreal scale);
 void         scaleRectSize(QGraphicsRectItem *item, qreal scale);
 qreal        scaleWidth(qreal width, qreal scale);
 QPainterPath itemShapeFromPath(const QPainterPath &path, const QPen &pen);
+/// @brief hitShapeFromPath outline of @p path at least hitAreaWidth() screen pixels wide, so thin lines are easy to hit.
+QPainterPath hitShapeFromPath(const QPainterPath &path, const QPen &pen, qreal sceneScale);
+/// @brief hitAreaWidth width in screen pixels of the area around a line or point that reacts to the mouse.
+constexpr qreal hitAreaWidth() { return 8.0; }
 
 #endif // GLOBAL_H

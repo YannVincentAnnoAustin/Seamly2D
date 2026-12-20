@@ -246,3 +246,21 @@ QPainterPath itemShapeFromPath(const QPainterPath &path, const QPen &pen)
     newPath.addPath(path);
     return newPath;
 }
+
+//---------------------------------------------------------------------------------------------------------------------
+QPainterPath hitShapeFromPath(const QPainterPath &path, const QPen &pen, qreal sceneScale)
+{
+    if (path.isEmpty())
+    {
+        return path;
+    }
+    QPainterPathStroker stroke;
+    stroke.setCapStyle(Qt::RoundCap);
+    stroke.setJoinStyle(Qt::RoundJoin);
+    // Screen pixels, at every zoom level (scaleWidth() keeps the scene width below 100 %).
+    const qreal width = sceneScale > 0 ? hitAreaWidth() / sceneScale : hitAreaWidth();
+    stroke.setWidth(qMax(pen.widthF(), width));
+    QPainterPath newPath = stroke.createStroke(path);
+    newPath.addPath(path);
+    return newPath;
+}

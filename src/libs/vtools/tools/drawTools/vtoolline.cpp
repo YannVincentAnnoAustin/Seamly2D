@@ -75,6 +75,7 @@
 #include "../vwidgets/vmaingraphicsscene.h"
 #include "../vabstracttool.h"
 #include "vdrawtool.h"
+#include "../../vwidgets/global.h"
 
 template <class T> class QSharedPointer;
 
@@ -221,6 +222,21 @@ VToolLine * VToolLine::Create(const quint32 &_id, const quint32 &firstPoint, con
 QString VToolLine::getTagName() const
 {
     return VAbstractPattern::TagLine;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QPainterPath VToolLine::shape() const
+{
+    QPainterPath path;
+    path.moveTo(line().p1());
+    path.lineTo(line().p2());
+    return hitShapeFromPath(path, pen(), sceneScale(scene()));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QRectF VToolLine::boundingRect() const
+{
+    return shape().boundingRect();
 }
 
 //---------------------------------------------------------------------------------------------------------------------

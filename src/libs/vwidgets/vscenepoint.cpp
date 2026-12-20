@@ -242,3 +242,19 @@ void VScenePoint::setPointPen(qreal scale)
 
     }
 }
+
+//---------------------------------------------------------------------------------------------------------------------
+QPainterPath VScenePoint::shape() const
+{
+    // A round area of hitAreaWidth() screen pixels in diameter at least, so small points are easy to grab.
+    const qreal radius = qMax(rect().width() / 2.0, hitAreaWidth() * 0.75 / qMax(0.01, sceneScale(scene())));
+    QPainterPath path;
+    path.addEllipse(rect().center(), radius, radius);
+    return path;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QRectF VScenePoint::boundingRect() const
+{
+    return QGraphicsEllipseItem::boundingRect().united(shape().boundingRect());
+}

@@ -72,6 +72,8 @@ public:
     virtual void             paint(QPainter *painter, const QStyleOptionGraphicsItem *option,
                                    QWidget *widget = nullptr) override;
     virtual void             refreshPointGeometry(const VPointF &point);
+    virtual QPainterPath     shape() const override;
+    virtual QRectF           boundingRect() const override;
 
     void                     refreshLeader();
 

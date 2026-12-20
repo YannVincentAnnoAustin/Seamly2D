@@ -107,7 +107,13 @@ QPainterPath VAbstractSpline::shape() const
                                                               sceneScale(scene()))));
     }
     path.setFillRule(Qt::WindingFill);
-    return itemShapeFromPath(path, pen());
+    return hitShapeFromPath(path, pen(), sceneScale(scene()));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QRectF VAbstractSpline::boundingRect() const
+{
+    return shape().boundingRect();
 }
 
 //---------------------------------------------------------------------------------------------------------------------

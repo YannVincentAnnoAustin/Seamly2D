@@ -110,6 +110,7 @@ VToolLinePoint::VToolLinePoint(VAbstractPattern *doc, VContainer *data, const qu
     mainLine = new VScaledLine(QLineF(point1 - point2, QPointF()), this);
     mainLine->setDefaultWidth(ToPixel(m_lineWeight.toDouble(), Unit::Mm));
     mainLine->setFlag(QGraphicsItem::ItemStacksBehindParent, true);
+    mainLine->setHitArea(true);
 }
 
 //---------------------------------------------------------------------------------------------------------------------

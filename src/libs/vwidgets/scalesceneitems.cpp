@@ -78,6 +78,32 @@ void VScaledLine::paint(QPainter *painter, const QStyleOptionGraphicsItem *optio
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+QPainterPath VScaledLine::shape() const
+{
+    if (!m_hitArea)
+    {
+        return QGraphicsLineItem::shape();
+    }
+    QPainterPath path;
+    path.moveTo(line().p1());
+    path.lineTo(line().p2());
+    return hitShapeFromPath(path, pen(), sceneScale(scene()));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QRectF VScaledLine::boundingRect() const
+{
+    return m_hitArea ? shape().boundingRect() : QGraphicsLineItem::boundingRect();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VScaledLine::setHitArea(bool enabled)
+{
+    prepareGeometryChange();
+    m_hitArea = enabled;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 qreal VScaledLine::getDefaultWidth() const
 {
     return m_defaultWidth;
