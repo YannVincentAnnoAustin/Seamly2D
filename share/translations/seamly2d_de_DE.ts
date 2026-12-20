@@ -5691,6 +5691,13 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
 </context>
 <context>
     <name>MainWindow</name>
+    <message numerus="yes">
+        <source>The draft blocks did not fit on one Illustrator canvas, so they were spread over %n documents. None of them is saved yet.</source>
+        <translation>
+            <numerusform>Die Entwurfsblöcke passten nicht auf eine Illustrator-Arbeitsfläche und wurden auf %n Dokument verteilt. Keins davon ist gespeichert.</numerusform>
+            <numerusform>Die Entwurfsblöcke passten nicht auf eine Illustrator-Arbeitsfläche und wurden auf %n Dokumente verteilt. Keins davon ist gespeichert.</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Area Selection: Border Lines…</source>
         <translation>Flächenauswahl: Randlinien …</translation>

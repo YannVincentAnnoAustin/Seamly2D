@@ -8853,8 +8853,17 @@ void MainWindow::sendToIllustrator()
 
         if (status == QProcess::NormalExit && exitCode == 0 && output.startsWith(QLatin1String("OK:")))
         {
+            const QStringList counts = output.mid(3).split(QLatin1Char(':'));
+            const int placed = counts.value(0).toInt();
+            const int documents = qMax(1, counts.value(1).toInt());
             setStatusMessage(tr("%n draft block(s) placed in Illustrator. The document is not saved yet.", "",
-                                output.mid(3).toInt()));
+                                placed));
+            if (documents > 1)
+            {
+                QMessageBox::information(this, tr("Send to Illustrator"),
+                                         tr("The draft blocks did not fit on one Illustrator canvas, so they were "
+                                            "spread over %n documents. None of them is saved yet.", "", documents));
+            }
             if (!skipped.isEmpty())
             {
                 QMessageBox::warning(this, tr("Send to Illustrator"), skipped.trimmed());

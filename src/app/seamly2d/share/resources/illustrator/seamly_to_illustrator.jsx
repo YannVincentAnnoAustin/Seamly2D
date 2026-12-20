@@ -94,36 +94,99 @@ var SEAMLY_CONFIG = /*@CONFIG@*/null;
         return false;
     }
 
-    // Free place right of all artboards, in the row of the first artboard. Starts a new row below
-    // when the canvas is full.
-    function addArtboard(doc, name, width, height, gap, fresh) {
+    // Illustrator's canvas is 16383 pt wide. A row of artboards wraps before that, and an artboard that
+    // Illustrator still refuses (the canvas does not start where the first artboard does) also starts a new row.
+    var MAX_ROW_WIDTH = 16000;
+    var CANVAS_HALF = 16383 / 2;
+    var CANVAS_MARGIN = 100;
+
+    // Lays artboards out in rows, left to right and top to bottom, with the same gap everywhere.
+    function Layout(doc, gap, fresh) {
+        this.doc = doc;
+        this.gap = gap;
+        this.fresh = fresh;
+        this.rowHeight = 0;
         if (fresh) {
-            var first = doc.artboards[0];
-            var r0 = first.artboardRect;
-            first.artboardRect = [r0[0], r0[1], r0[0] + width, r0[1] - height];
+            // A new document's artboard sits in the middle of the canvas: start in the canvas' top left corner.
+            var r0 = doc.artboards[0].artboardRect;
+            var cx = (r0[0] + r0[2]) / 2;
+            var cy = (r0[1] + r0[3]) / 2;
+            this.x0 = cx - CANVAS_HALF + CANVAS_MARGIN;
+            this.top = cy + CANVAS_HALF - CANVAS_MARGIN;
+        } else {
+            // Below everything that is already there.
+            var left = null;
+            var bottom = null;
+            for (var i = 0; i < doc.artboards.length; i++) {
+                var r = doc.artboards[i].artboardRect;
+                left = (left === null || r[0] < left) ? r[0] : left;
+                bottom = (bottom === null || r[3] < bottom) ? r[3] : bottom;
+            }
+            this.x0 = left;
+            this.top = bottom - gap;
+        }
+        this.x = this.x0;
+    }
+
+    Layout.prototype.newRow = function () {
+        this.top = this.top - this.rowHeight - this.gap;
+        this.x = this.x0;
+        this.rowHeight = 0;
+    };
+
+    Layout.prototype.tryAdd = function (name, rect) {
+        if (this.fresh) {
+            // The new document's own first artboard takes the first block.
+            var first = this.doc.artboards[0];
+            first.artboardRect = rect;
             first.name = name;
-            return first.artboardRect;
+            this.fresh = false;
+            return true;
         }
-        var top = doc.artboards[0].artboardRect[1];
-        var right = null;
-        var left = null;
-        var bottom = null;
-        for (var i = 0; i < doc.artboards.length; i++) {
-            var r = doc.artboards[i].artboardRect;
-            right = (right === null || r[2] > right) ? r[2] : right;
-            left = (left === null || r[0] < left) ? r[0] : left;
-            bottom = (bottom === null || r[3] < bottom) ? r[3] : bottom;
-        }
-        var rect = [right + gap, top, right + gap + width, top - height];
-        var board;
         try {
-            board = doc.artboards.add(rect);
+            var board = this.doc.artboards.add(rect);
+            board.name = name;
+            return true;
         } catch (e) {
-            rect = [left, bottom - gap, left + width, bottom - gap - height];
-            board = doc.artboards.add(rect);
+            return false;
         }
-        board.name = name;
+    };
+
+    // The rectangle of the new artboard, or null when the canvas is full.
+    Layout.prototype.place = function (name, width, height) {
+        if (this.x > this.x0 && this.x - this.x0 + width > MAX_ROW_WIDTH) {
+            this.newRow();
+        }
+        var rect = [this.x, this.top, this.x + width, this.top - height];
+        if (!this.tryAdd(name, rect)) {
+            if (this.x === this.x0) {
+                return null;
+            }
+            this.newRow();
+            rect = [this.x, this.top, this.x + width, this.top - height];
+            if (!this.tryAdd(name, rect)) {
+                return null;
+            }
+        }
+        this.x += width + this.gap;
+        this.rowHeight = Math.max(this.rowHeight, height);
         return rect;
+    };
+
+    // Largest blocks first, so the rows waste the least space. Same height keeps the Seamly2D order.
+    function sortedBlocks(blocks) {
+        var list = [];
+        for (var i = 0; i < blocks.length; i++) {
+            list.push({index: i, block: blocks[i]});
+        }
+        list.sort(function (a, b) {
+            return (b.block.height - a.block.height) || (a.index - b.index);
+        });
+        var out = [];
+        for (var k = 0; k < list.length; k++) {
+            out.push(list[k].block);
+        }
+        return out;
     }
 
     var result;
@@ -149,9 +212,23 @@ var SEAMLY_CONFIG = /*@CONFIG@*/null;
         app.coordinateSystem = CoordinateSystem.DOCUMENTCOORDINATESYSTEM;
 
         var done = 0;
-        for (var b = 0; b < cfg.blocks.length; b++) {
-            var block = cfg.blocks[b];
-            var rect = addArtboard(doc, block.name, block.width, block.height, cfg.gap, fresh && b === 0);
+        var documents = 1;
+        var layout = new Layout(doc, cfg.gap, fresh);
+        var blocks = sortedBlocks(cfg.blocks);
+        for (var b = 0; b < blocks.length; b++) {
+            var block = blocks[b];
+            var rect = layout.place(block.name, block.width, block.height);
+            if (rect === null) {
+                // The canvas is full: go on in a new document.
+                doc = app.documents.add(DocumentColorSpace.RGB);
+                doc.activate();
+                documents++;
+                layout = new Layout(doc, cfg.gap, true);
+                rect = layout.place(block.name, block.width, block.height);
+                if (rect === null) {
+                    throw new Error("the draft block \"" + block.name + "\" is larger than the Illustrator canvas");
+                }
+            }
 
             var layer = layerNamed(doc, block.name);
             var group = importSvg(layer, new File(block.svg));
@@ -171,7 +248,7 @@ var SEAMLY_CONFIG = /*@CONFIG@*/null;
             removeFrame(group);
             done++;
         }
-        result = "OK:" + done;
+        result = "OK:" + done + ":" + documents;
     } catch (e) {
         result = "ERR:" + e.message;
     } finally {
