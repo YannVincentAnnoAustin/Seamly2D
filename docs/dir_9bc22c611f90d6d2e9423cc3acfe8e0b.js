@@ -1,6 +1,8 @@
 var dir_9bc22c611f90d6d2e9423cc3acfe8e0b =
 [
     [ "mirror", "dir_354d20b0c67e02df61fe14ff77a24737.html", "dir_354d20b0c67e02df61fe14ff77a24737" ],
+    [ "area_selection.cpp", "db/d15/area__selection_8cpp.html", "db/d15/area__selection_8cpp" ],
+    [ "area_selection.h", "d3/d9d/area__selection_8h.html", "d3/d9d/area__selection_8h" ],
     [ "operation_lines.cpp", "df/d96/operation__lines_8cpp.html", "df/d96/operation__lines_8cpp" ],
     [ "operation_lines.h", "d5/d2e/operation__lines_8h.html", "d5/d2e/operation__lines_8h" ],
     [ "vabstractoperation.cpp", "d8/de3/vabstractoperation_8cpp.html", "d8/de3/vabstractoperation_8cpp" ],

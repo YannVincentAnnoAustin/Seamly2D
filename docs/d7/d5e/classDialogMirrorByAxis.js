@@ -9,6 +9,7 @@ var classDialogMirrorByAxis =
     [ "getOriginPointId", "d7/d5e/classDialogMirrorByAxis.html#a2f022285bbb3081c7cc5a3095127bf00", null ],
     [ "getSourceObjects", "d7/d5e/classDialogMirrorByAxis.html#a8b1c4c4bded18adb5851dff31a610e8c", null ],
     [ "getSuffix", "d7/d5e/classDialogMirrorByAxis.html#a5867161d7c553ef9cddb968767734ebb", null ],
+    [ "isSelectingObjects", "d7/d5e/classDialogMirrorByAxis.html#a06684152113b4ebfbbb9c2b6808f5d60", null ],
     [ "pointChanged", "d7/d5e/classDialogMirrorByAxis.html#a25bc9079c44431773e9c8751393c1693", null ],
     [ "SaveData", "d7/d5e/classDialogMirrorByAxis.html#abbba4ad4e0c581986d25bd51b252b614", null ],
     [ "SelectedObject", "d7/d5e/classDialogMirrorByAxis.html#a683cd6d2505b309c86bd12f57d6d8a57", null ],

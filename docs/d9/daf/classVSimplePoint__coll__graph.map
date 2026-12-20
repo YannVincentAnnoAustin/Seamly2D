@@ -1,9 +1,9 @@
 <map id="VSimplePoint" name="VSimplePoint">
-<area shape="rect" id="node1" title=" " alt="" coords="280,1305,505,1798"/>
-<area shape="rect" id="node2" href="$dc/de5/classVAbstractSimple.html" title=" " alt="" coords="517,723,682,910"/>
+<area shape="rect" id="node1" title=" " alt="" coords="280,1322,505,1815"/>
+<area shape="rect" id="node2" href="$dc/de5/classVAbstractSimple.html" title=" " alt="" coords="517,723,682,927"/>
 <area shape="rect" id="node3" title=" " alt="" coords="595,5,668,90"/>
 <area shape="rect" id="node6" href="$de/dbc/classVGraphicsSimpleTextItem.html" title="The VGraphicsSimpleTextItem class pointer label." alt="" coords="368,139,593,699"/>
-<area shape="rect" id="node4" href="$dc/d3b/classVScenePoint.html" title=" " alt="" coords="190,934,380,1256"/>
+<area shape="rect" id="node4" href="$dc/d3b/classVScenePoint.html" title=" " alt="" coords="190,951,380,1273"/>
 <area shape="rect" id="node5" title=" " alt="" coords="183,377,344,461"/>
 <area shape="rect" id="node7" title=" " alt="" coords="380,5,570,90"/>
 <area shape="rect" id="node8" href="$dd/da2/classVScaledLine.html" title=" " alt="" coords="5,326,159,512"/>

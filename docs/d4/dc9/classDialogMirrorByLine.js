@@ -8,6 +8,7 @@ var classDialogMirrorByLine =
     [ "getSecondLinePointId", "d4/dc9/classDialogMirrorByLine.html#a9d302fcbc894447192b42cc9dad52053", null ],
     [ "getSourceObjects", "d4/dc9/classDialogMirrorByLine.html#adc961b6c80cfb9156fc9e53ca938f3a9", null ],
     [ "getSuffix", "d4/dc9/classDialogMirrorByLine.html#a48360f3a80048c87c618d69864e5caa4", null ],
+    [ "isSelectingObjects", "d4/dc9/classDialogMirrorByLine.html#a955b9325e56aabb1f147b1d4b879c5a8", null ],
     [ "pointChanged", "d4/dc9/classDialogMirrorByLine.html#adcd4f9708bc4f2ac14bb94229fd4f994", null ],
     [ "SaveData", "d4/dc9/classDialogMirrorByLine.html#af7c20327c4be99683d79986e9a869dda", null ],
     [ "SelectedObject", "d4/dc9/classDialogMirrorByLine.html#a227bb0b84eff177cb42a28170ff387c2", null ],

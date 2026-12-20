@@ -95,26 +95,27 @@ var sectionId = 'dynsection-0';
 <g id="node2" class="node">
 <title>Node2</title>
 <g id="a_node2"><a xlink:href="../../dc/de5/classVAbstractSimple.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="0,-469.5 0,-608.25 123.25,-608.25 123.25,-469.5 0,-469.5"/>
-<text xml:space="preserve" text-anchor="middle" x="61.62" y="-594.75" font-family="Helvetica,sans-Serif" font-size="10.00">VAbstractSimple</text>
-<polyline fill="none" stroke="#666666" points="0,-587.5 123.25,-587.5"/>
-<text xml:space="preserve" text-anchor="start" x="8" y="-574" font-family="Helvetica,sans-Serif" font-size="10.00"># id</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-561.25" font-family="Helvetica,sans-Serif" font-size="10.00"># selectionType</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-548.5" font-family="Helvetica,sans-Serif" font-size="10.00"># type</text>
-<polyline fill="none" stroke="#666666" points="0,-541.25 123.25,-541.25"/>
-<text xml:space="preserve" text-anchor="start" x="8" y="-527.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ VAbstractSimple()</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-515" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VAbstractSimple()</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-502.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ToolSelectionType()</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-489.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetType()</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-476.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetType()</text>
+<polygon fill="white" stroke="#666666" points="0,-463.12 0,-614.62 123.25,-614.62 123.25,-463.12 0,-463.12"/>
+<text xml:space="preserve" text-anchor="middle" x="61.62" y="-601.12" font-family="Helvetica,sans-Serif" font-size="10.00">VAbstractSimple</text>
+<polyline fill="none" stroke="#666666" points="0,-593.88 123.25,-593.88"/>
+<text xml:space="preserve" text-anchor="start" x="8" y="-580.38" font-family="Helvetica,sans-Serif" font-size="10.00"># id</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-567.62" font-family="Helvetica,sans-Serif" font-size="10.00"># selectionType</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-554.88" font-family="Helvetica,sans-Serif" font-size="10.00"># type</text>
+<polyline fill="none" stroke="#666666" points="0,-547.62 123.25,-547.62"/>
+<text xml:space="preserve" text-anchor="start" x="8" y="-534.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ VAbstractSimple()</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-521.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VAbstractSimple()</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-508.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ToolSelectionType()</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-495.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetType()</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-483.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ getObjectId()</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-470.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetType()</text>
 </a>
 </g>
 </g>
 <!-- Node2&#45;&gt;Node1 -->
 <g id="edge1" class="edge">
 <title>Node2&#45;&gt;Node1</title>
-<path fill="none" stroke="#63b8ff" d="M78.64,-457.95C84.33,-431.25 90.92,-400.3 97.57,-369.04"/>
-<polygon fill="none" stroke="#63b8ff" points="75.24,-457.13 76.58,-467.64 82.08,-458.59 75.24,-457.13"/>
+<path fill="none" stroke="#63b8ff" d="M79.96,-451.75C85.34,-426.48 91.44,-397.83 97.6,-368.93"/>
+<polygon fill="none" stroke="#63b8ff" points="76.6,-450.75 77.94,-461.26 83.44,-452.21 76.6,-450.75"/>
 </g>
 <!-- Node3 -->
 <g id="node3" class="node">
@@ -132,7 +133,7 @@ var sectionId = 'dynsection-0';
 <!-- Node3&#45;&gt;Node2 -->
 <g id="edge2" class="edge">
 <title>Node3&#45;&gt;Node2</title>
-<path fill="none" stroke="#63b8ff" d="M61.62,-697.63C61.62,-671.87 61.62,-638.13 61.62,-608.47"/>
+<path fill="none" stroke="#63b8ff" d="M61.62,-697.38C61.62,-673.48 61.62,-642.78 61.62,-614.84"/>
 <polygon fill="none" stroke="#63b8ff" points="58.13,-697.35 61.63,-707.35 65.13,-697.35 58.13,-697.35"/>
 </g>
 <!-- Node4 -->

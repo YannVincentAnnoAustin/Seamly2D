@@ -1517,43 +1517,45 @@ var sectionId = 'dynsection-0';
 <g id="node36" class="node">
 <title>Node37</title>
 <g id="a_node36"><a xlink:href="../../dc/d1d/classVToolLinePoint.html" target="_top" xlink:title="The VToolLinePoint class parent for all tools what create point with line.">
-<polygon fill="#fff0f0" stroke="red" points="1610.25,-297.38 1610.25,-665.62 1739.5,-665.62 1739.5,-297.38 1610.25,-297.38"/>
-<text xml:space="preserve" text-anchor="middle" x="1674.88" y="-652.12" font-family="Helvetica,sans-Serif" font-size="10.00">VToolLinePoint</text>
-<polyline fill="none" stroke="red" points="1610.25,-644.88 1739.5,-644.88"/>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-631.38" font-family="Helvetica,sans-Serif" font-size="10.00"># formulaLength</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-618.62" font-family="Helvetica,sans-Serif" font-size="10.00"># angle</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-605.88" font-family="Helvetica,sans-Serif" font-size="10.00"># basePointId</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-593.12" font-family="Helvetica,sans-Serif" font-size="10.00"># mainLine</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-580.38" font-family="Helvetica,sans-Serif" font-size="10.00"># lineColor</text>
-<polyline fill="none" stroke="red" points="1610.25,-573.12 1739.5,-573.12"/>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-559.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ VToolLinePoint()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-546.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VToolLinePoint()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-534.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ type()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-521.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ paint()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-508.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetFormulaLength()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-495.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetFormulaLength()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-483.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ BasePointName()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-470.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetBasePointId()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-457.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetBasePointId()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-444.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetAngle()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-432.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetAngle()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-419.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ getLineColor()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-406.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ setLineColor()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-393.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ Disable()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-381.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ FullUpdateFromFile()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-368.38" font-family="Helvetica,sans-Serif" font-size="10.00"># RefreshGeometry()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-355.62" font-family="Helvetica,sans-Serif" font-size="10.00"># RemoveReferens()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-342.88" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveOptions()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-330.12" font-family="Helvetica,sans-Serif" font-size="10.00"># hoverEnterEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00"># hoverLeaveEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="1618.25" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00"># makeToolTip()</text>
+<polygon fill="#fff0f0" stroke="red" points="1610.25,-284.62 1610.25,-678.38 1739.5,-678.38 1739.5,-284.62 1610.25,-284.62"/>
+<text xml:space="preserve" text-anchor="middle" x="1674.88" y="-664.88" font-family="Helvetica,sans-Serif" font-size="10.00">VToolLinePoint</text>
+<polyline fill="none" stroke="red" points="1610.25,-657.62 1739.5,-657.62"/>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-644.12" font-family="Helvetica,sans-Serif" font-size="10.00"># formulaLength</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-631.38" font-family="Helvetica,sans-Serif" font-size="10.00"># angle</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-618.62" font-family="Helvetica,sans-Serif" font-size="10.00"># basePointId</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-605.88" font-family="Helvetica,sans-Serif" font-size="10.00"># mainLine</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-593.12" font-family="Helvetica,sans-Serif" font-size="10.00"># lineColor</text>
+<polyline fill="none" stroke="red" points="1610.25,-585.88 1739.5,-585.88"/>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-572.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ VToolLinePoint()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-559.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VToolLinePoint()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-546.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ type()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-534.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ paint()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-521.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetFormulaLength()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-508.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetFormulaLength()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-495.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ BasePointName()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-483.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetBasePointId()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-470.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetBasePointId()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-457.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetAngle()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-444.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetAngle()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-432.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ getLineColor()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-419.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ setLineColor()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-406.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ Disable()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-393.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ FullUpdateFromFile()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-381.12" font-family="Helvetica,sans-Serif" font-size="10.00"># RefreshGeometry()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-368.38" font-family="Helvetica,sans-Serif" font-size="10.00"># RemoveReferens()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-355.62" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveOptions()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-342.88" font-family="Helvetica,sans-Serif" font-size="10.00"># hoverEnterEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-330.12" font-family="Helvetica,sans-Serif" font-size="10.00"># sceneEventFilter()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00"># itemChange()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00"># hoverLeaveEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="1618.25" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00"># makeToolTip()</text>
 </a>
 </g>
 </g>
 <!-- Node25&#45;&gt;Node37 -->
 <g id="edge35" class="edge">
 <title>Node25&#45;&gt;Node37</title>
-<path fill="none" stroke="#63b8ff" d="M1345.5,-769.49C1354.79,-756.32 1365.51,-744.27 1377.88,-734 1455.42,-669.55 1524.87,-763.09 1601.88,-698 1612.74,-688.82 1621.98,-677.96 1629.86,-666.07"/>
+<path fill="none" stroke="#63b8ff" d="M1345.5,-769.49C1354.79,-756.32 1365.51,-744.27 1377.88,-734 1455.42,-669.55 1524.87,-763.09 1601.88,-698 1608.81,-692.13 1615.09,-685.58 1620.78,-678.52"/>
 <polygon fill="none" stroke="#63b8ff" points="1342.78,-767.26 1340.13,-777.52 1348.6,-771.15 1342.78,-767.26"/>
 </g>
 <!-- Node46 -->

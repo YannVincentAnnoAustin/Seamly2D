@@ -1,6 +1,6 @@
 <map id="VToolShoulderPoint" name="VToolShoulderPoint">
-<area shape="rect" id="node1" title="The VToolShoulderPoint class tool for creation of point Length to Line. This tool for special situati..." alt="" coords="139,3665,314,4106"/>
-<area shape="rect" id="node2" href="$dc/d1d/classVToolLinePoint.html" title="The VToolLinePoint class parent for all tools what create point with line." alt="" coords="140,3125,312,3617"/>
+<area shape="rect" id="node1" title="The VToolShoulderPoint class tool for creation of point Length to Line. This tool for special situati..." alt="" coords="139,3699,314,4140"/>
+<area shape="rect" id="node2" href="$dc/d1d/classVToolLinePoint.html" title="The VToolLinePoint class parent for all tools what create point with line." alt="" coords="140,3125,312,3651"/>
 <area shape="rect" id="node3" href="$da/dbc/classVToolSinglePoint.html" title="The VToolSinglePoint class parent for all tools what create points." alt="" coords="114,2499,339,3077"/>
 <area shape="rect" id="node4" href="$da/da4/classVAbstractPoint.html" title=" " alt="" coords="5,2163,221,2383"/>
 <area shape="rect" id="node5" href="$d2/df2/classVDrawTool.html" title="The VDrawTool abstract class for all draw tool." alt="" coords="9,1470,217,2047"/>

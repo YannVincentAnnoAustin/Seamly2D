@@ -3,6 +3,7 @@ var classVAbstractSimple =
     [ "VAbstractSimple", "dc/de5/classVAbstractSimple.html#a240b504d51a9cb5786672328a1ffea01", null ],
     [ "~VAbstractSimple", "dc/de5/classVAbstractSimple.html#a2c14483b7f080dc0b243c815f64350a8", null ],
     [ "Delete", "dc/de5/classVAbstractSimple.html#a1d69e439569d116982bd572079080b6e", null ],
+    [ "getObjectId", "dc/de5/classVAbstractSimple.html#a439790fd4c1a179909dbbc796baa7215", null ],
     [ "GetType", "dc/de5/classVAbstractSimple.html#a1a87f6fd8438aee3b08f79c9e19d2d9e", null ],
     [ "SetType", "dc/de5/classVAbstractSimple.html#ad54bea21519adc2087e9bb52c87323de", null ],
     [ "showContextMenu", "dc/de5/classVAbstractSimple.html#a30c74479311fc07820f8c53f63dac65b", null ],

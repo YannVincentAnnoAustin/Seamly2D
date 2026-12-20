@@ -1,5 +1,6 @@
 var hierarchy =
 [
+    [ "AreaSelection", "dc/d5f/classAreaSelection.html", null ],
     [ "AttributeList", "d3/d8d/classAttributeList.html", [
       [ "VecAttrListImpl", "d8/ddc/classVecAttrListImpl.html", null ]
     ] ],
@@ -9,6 +10,7 @@ var hierarchy =
     [ "Base64", "d8/d3a/classBase64.html", null ],
     [ "BitOps", "da/d87/classBitOps.html", null ],
     [ "DraftBlockDuplicator::BlockNames", "d8/d57/structDraftBlockDuplicator_1_1BlockNames.html", null ],
+    [ "BakeFormulas::Change", "d7/db4/structBakeFormulas_1_1Change.html", null ],
     [ "Utils::CheckableMessageBoxPrivate", "dc/d2a/classUtils_1_1CheckableMessageBoxPrivate.html", null ],
     [ "CMDynamicBuffer", "df/d1b/structCMDynamicBuffer.html", null ],
     [ "ContentHandler", "d8/de7/classContentHandler.html", [
@@ -266,6 +268,8 @@ var hierarchy =
     [ "LexicalHandler", "d6/dad/classLexicalHandler.html", [
       [ "DefaultHandler", "d2/d4a/classDefaultHandler.html", null ]
     ] ],
+    [ "LineStylePreset", "d1/d57/structLineStylePreset.html", null ],
+    [ "LineStylePresets", "db/d51/classLineStylePresets.html", null ],
     [ "Locator", "d3/d50/classLocator.html", [
       [ "ReaderMgr", "d4/d1c/classReaderMgr.html", null ],
       [ "XSDLocator", "dd/d47/classXSDLocator.html", null ]
@@ -760,6 +764,7 @@ var hierarchy =
         [ "AddPiece", "dc/d9d/classAddPiece.html", null ],
         [ "AddToCalc", "d6/db3/classAddToCalc.html", null ],
         [ "ArrangeDraftBlocks", "dd/dd4/classArrangeDraftBlocks.html", null ],
+        [ "BakeFormulas", "d4/db6/classBakeFormulas.html", null ],
         [ "DelGroup", "d5/dbd/classDelGroup.html", null ],
         [ "DelTool", "d9/d22/classDelTool.html", null ],
         [ "DeleteDraftBlock", "d4/d10/classDeleteDraftBlock.html", null ],
@@ -854,6 +859,7 @@ var hierarchy =
       [ "VVariableData", "d5/d81/classVVariableData.html", null ]
     ] ],
     [ "QSharedPointer< T >", "dd/daa/classQSharedPointer.html", null ],
+    [ "QSharedPointer< AreaSelection >", "dd/daa/classQSharedPointer.html", null ],
     [ "QSharedPointer< DialogTool >", "dd/daa/classQSharedPointer.html", null ],
     [ "QSharedPointer< dx_iface >", "dd/daa/classQSharedPointer.html", null ],
     [ "QSharedPointer< MeasurementDoc >", "dd/daa/classQSharedPointer.html", null ],

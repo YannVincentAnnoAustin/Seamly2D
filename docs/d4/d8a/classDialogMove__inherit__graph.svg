@@ -80,14 +80,14 @@ var sectionId = 'dynsection-0';
 <text xml:space="preserve" text-anchor="start" x="27.88" y="-352" font-family="Helvetica,sans-Serif" font-size="10.00">+ snap()</text>
 <text xml:space="preserve" text-anchor="start" x="27.88" y="-339.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ DialogMove()</text>
 <text xml:space="preserve" text-anchor="start" x="27.88" y="-326.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~DialogMove()</text>
-<text xml:space="preserve" text-anchor="start" x="27.88" y="-313.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetAngle()</text>
-<text xml:space="preserve" text-anchor="start" x="27.88" y="-301" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetAngle()</text>
-<text xml:space="preserve" text-anchor="start" x="27.88" y="-288.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetLength()</text>
-<text xml:space="preserve" text-anchor="start" x="27.88" y="-275.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetLength()</text>
-<text xml:space="preserve" text-anchor="start" x="27.88" y="-262.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ getRotation()</text>
-<text xml:space="preserve" text-anchor="start" x="27.88" y="-250" font-family="Helvetica,sans-Serif" font-size="10.00">+ setRotation()</text>
-<text xml:space="preserve" text-anchor="start" x="27.88" y="-237.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSuffix()</text>
-<text xml:space="preserve" text-anchor="start" x="27.88" y="-224.5" font-family="Helvetica,sans-Serif" font-size="10.00">and 6 more...</text>
+<text xml:space="preserve" text-anchor="start" x="27.88" y="-313.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ isSelectingObjects()</text>
+<text xml:space="preserve" text-anchor="start" x="27.88" y="-301" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetAngle()</text>
+<text xml:space="preserve" text-anchor="start" x="27.88" y="-288.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetAngle()</text>
+<text xml:space="preserve" text-anchor="start" x="27.88" y="-275.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetLength()</text>
+<text xml:space="preserve" text-anchor="start" x="27.88" y="-262.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetLength()</text>
+<text xml:space="preserve" text-anchor="start" x="27.88" y="-250" font-family="Helvetica,sans-Serif" font-size="10.00">+ getRotation()</text>
+<text xml:space="preserve" text-anchor="start" x="27.88" y="-237.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ setRotation()</text>
+<text xml:space="preserve" text-anchor="start" x="27.88" y="-224.5" font-family="Helvetica,sans-Serif" font-size="10.00">and 7 more...</text>
 <text xml:space="preserve" text-anchor="start" x="27.88" y="-211.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ ChosenObject()</text>
 <text xml:space="preserve" text-anchor="start" x="27.88" y="-199" font-family="Helvetica,sans-Serif" font-size="10.00">+ SelectedObject()</text>
 <text xml:space="preserve" text-anchor="start" x="27.88" y="-186.25" font-family="Helvetica,sans-Serif" font-size="10.00"># CheckState()</text>

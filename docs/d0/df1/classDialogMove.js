@@ -18,6 +18,7 @@ var classDialogMove =
     [ "getRotation", "d0/df1/classDialogMove.html#a1f94b16fd43eb82ca6f426283e590eeb", null ],
     [ "getSourceObjects", "d0/df1/classDialogMove.html#ab54d82ca888a94484d1c9a162ddf924a", null ],
     [ "getSuffix", "d0/df1/classDialogMove.html#ad548cfd39566ae2fb2f8f89a7b534669", null ],
+    [ "isSelectingObjects", "d0/df1/classDialogMove.html#a213d3de17771825ddac35cc58efbac80", null ],
     [ "lengthChanged", "d0/df1/classDialogMove.html#a92daae74ac02036d6a771e96bf804f7f", null ],
     [ "originChanged", "d0/df1/classDialogMove.html#a0eebe5f70b7bb7095b76e35f3381f953", null ],
     [ "rotationChanged", "d0/df1/classDialogMove.html#a5829c08fa664da2ae7ab0a517aeaa69b", null ],

@@ -12,6 +12,7 @@ var classDialogRotation =
     [ "getOriginPointId", "d5/dc7/classDialogRotation.html#af2c71f68c8013542607583c0784e2b02", null ],
     [ "getSourceObjects", "d5/dc7/classDialogRotation.html#a35dddc9e112104af2926a33744df87cc", null ],
     [ "getSuffix", "d5/dc7/classDialogRotation.html#ac25c220a63bf90600d747be4da517354", null ],
+    [ "isSelectingObjects", "d5/dc7/classDialogRotation.html#a8e7ea002e3e7ed5dde61802dd0af56ea", null ],
     [ "pointChanged", "d5/dc7/classDialogRotation.html#a69e65c87f16de8a0a9470f87ab726d68", null ],
     [ "SaveData", "d5/dc7/classDialogRotation.html#a7505a6f9b6c317bdb75fdde76a25da3c", null ],
     [ "SelectedObject", "d5/dc7/classDialogRotation.html#afdbdc4997719c4fff7ea87ce9d078852", null ],

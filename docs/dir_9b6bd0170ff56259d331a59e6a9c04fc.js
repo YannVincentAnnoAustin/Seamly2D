@@ -4,6 +4,8 @@ var dir_9b6bd0170ff56259d331a59e6a9c04fc =
     [ "toolcurve", "dir_a1dbbf4e2455ea04da13f8b7f34b2655.html", "dir_a1dbbf4e2455ea04da13f8b7f34b2655" ],
     [ "toolpoint", "dir_6a3c028641a1575fc592a8b79d90d210.html", "dir_6a3c028641a1575fc592a8b79d90d210" ],
     [ "drawtools.h", "d4/d56/drawtools_8h.html", null ],
+    [ "line_style_presets.cpp", "de/d0e/line__style__presets_8cpp.html", "de/d0e/line__style__presets_8cpp" ],
+    [ "line_style_presets.h", "d2/da0/line__style__presets_8h.html", "d2/da0/line__style__presets_8h" ],
     [ "vdrawtool.cpp", "d7/d66/vdrawtool_8cpp.html", null ],
     [ "vdrawtool.h", "d2/dba/vdrawtool_8h.html", "d2/dba/vdrawtool_8h" ],
     [ "vtoolline.cpp", "de/dd6/vtoolline_8cpp.html", null ],

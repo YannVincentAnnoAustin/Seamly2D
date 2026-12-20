@@ -1,6 +1,6 @@
 <map id="VToolEndLine" name="VToolEndLine">
-<area shape="rect" id="node1" title="The VToolEndLine class tool for creation point on the line end." alt="" coords="988,5518,1157,5841"/>
-<area shape="rect" id="node2" href="$dc/d1d/classVToolLinePoint.html" title="The VToolLinePoint class parent for all tools what create point with line." alt="" coords="986,4994,1159,5469"/>
+<area shape="rect" id="node1" title="The VToolEndLine class tool for creation point on the line end." alt="" coords="988,5552,1157,5875"/>
+<area shape="rect" id="node2" href="$dc/d1d/classVToolLinePoint.html" title="The VToolLinePoint class parent for all tools what create point with line." alt="" coords="986,4994,1159,5503"/>
 <area shape="rect" id="node3" href="$da/dbc/classVToolSinglePoint.html" title="The VToolSinglePoint class parent for all tools what create points." alt="" coords="885,4367,1111,4944"/>
 <area shape="rect" id="node4" href="$da/da4/classVAbstractPoint.html" title=" " alt="" coords="896,4031,1111,4251"/>
 <area shape="rect" id="node5" href="$d2/df2/classVDrawTool.html" title="The VDrawTool abstract class for all draw tool." alt="" coords="1078,3337,1286,3915"/>

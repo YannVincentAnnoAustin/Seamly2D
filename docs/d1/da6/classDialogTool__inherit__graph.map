@@ -19,30 +19,30 @@
 <area shape="rect" id="node19" href="$d5/dd7/classDialogLine.html" title=" " alt="" coords="3372,1562,3547,1952"/>
 <area shape="rect" id="node20" href="$d1/d35/classDialogLineIntersect.html" title="The DialogLineIntersect class dialog for ToolLineIntersect. Help create point and edit option." alt="" coords="3572,1562,3755,1952"/>
 <area shape="rect" id="node21" href="$d2/d43/classDialogLineIntersectAxis.html" title=" " alt="" coords="3779,1545,3990,1969"/>
-<area shape="rect" id="node22" href="$d7/d5e/classDialogMirrorByAxis.html" title=" " alt="" coords="4015,1536,4200,1978"/>
-<area shape="rect" id="node23" href="$d4/dc9/classDialogMirrorByLine.html" title=" " alt="" coords="4224,1545,4410,1969"/>
+<area shape="rect" id="node22" href="$d7/d5e/classDialogMirrorByAxis.html" title=" " alt="" coords="4015,1528,4200,1986"/>
+<area shape="rect" id="node23" href="$d4/dc9/classDialogMirrorByLine.html" title=" " alt="" coords="4224,1536,4410,1978"/>
 <area shape="rect" id="node24" href="$d0/df1/classDialogMove.html" title=" " alt="" coords="4434,1366,4607,2148"/>
 <area shape="rect" id="node25" href="$de/d67/classDialogNormal.html" title=" " alt="" coords="4632,1554,4815,1961"/>
 <area shape="rect" id="node26" href="$d0/da0/classDialogPointFromArcAndTangent.html" title=" " alt="" coords="4839,1622,5101,1893"/>
 <area shape="rect" id="node27" href="$dd/d0c/classDialogPointOfIntersectionArcs.html" title=" " alt="" coords="5126,1588,5342,1927"/>
 <area shape="rect" id="node28" href="$da/d11/classDialogPointOfIntersectionCurves.html" title=" " alt="" coords="5367,1562,5581,1952"/>
-<area shape="rect" id="node29" href="$d5/dc7/classDialogRotation.html" title=" " alt="" coords="5605,1468,5770,2046"/>
-<area shape="rect" id="node30" href="$d1/dd5/classDialogShoulderPoint.html" title=" " alt="" coords="5794,1562,5983,1952"/>
-<area shape="rect" id="node31" href="$de/d10/classDialogSpline.html" title="The DialogSpline class dialog for ToolSpline. Help create spline and edit option." alt="" coords="6008,1307,6233,2207"/>
-<area shape="rect" id="node32" href="$df/d5e/classDialogSplinePath.html" title="The DialogSplinePath class dialog for ToolSplinePath. Help create spline path and edit option." alt="" coords="6258,1350,6434,2165"/>
-<area shape="rect" id="node33" href="$d1/d40/classDialogTriangle.html" title=" " alt="" coords="6458,1596,6634,1918"/>
-<area shape="rect" id="node34" href="$d7/d8c/classDialogTrueDarts.html" title=" " alt="" coords="6658,1494,6903,2020"/>
-<area shape="rect" id="node35" href="$d1/d7d/classEditFormulaDialog.html" title="The EditFormulaDialog class dialog for editing wrong formula." alt="" coords="6927,1324,7125,2190"/>
-<area shape="rect" id="node36" href="$d3/da7/classEditGroupDialog.html" title=" " alt="" coords="7148,1562,7312,1952"/>
-<area shape="rect" id="node37" href="$d1/d42/classHistoryDialog.html" title=" " alt="" coords="7335,1502,7525,2012"/>
-<area shape="rect" id="node38" href="$d6/d55/classInsertNodesDialog.html" title=" " alt="" coords="7548,1562,7730,1952"/>
-<area shape="rect" id="node39" href="$d9/d71/classInternalPathDialog.html" title=" " alt="" coords="7755,1341,8017,2173"/>
-<area shape="rect" id="node40" href="$d3/dfc/classIntersectArcLineDialog.html" title=" " alt="" coords="8041,1562,8246,1952"/>
-<area shape="rect" id="node41" href="$dc/dfe/classIntersectCircleTangentDialog.html" title=" " alt="" coords="8269,1528,8514,1986"/>
-<area shape="rect" id="node42" href="$d0/d09/classIntersectCirclesDialog.html" title=" " alt="" coords="8538,1426,8746,2088"/>
-<area shape="rect" id="node43" href="$d5/d41/classPatternPieceDialog.html" title=" " alt="" coords="8771,1307,9033,2207"/>
-<area shape="rect" id="node44" href="$d1/d64/classPointIntersectXYDialog.html" title="The PointIntersectXYDialog class dialog for ToolPointOfIntersection. Help create point and edit optio..." alt="" coords="9058,1579,9264,1935"/>
-<area shape="rect" id="node45" href="$d0/dc3/classUnionDialog.html" title="The UnionDialog class dialog for Union Tool." alt="" coords="9288,1562,9434,1952"/>
-<area shape="rect" id="node46" href="$d0/d09/classVariablesDialog.html" title="The VariablesDialog class show Variables dialog. Tables of all variables in program will be here." alt="" coords="9458,1409,9645,2105"/>
+<area shape="rect" id="node29" href="$d5/dc7/classDialogRotation.html" title=" " alt="" coords="5606,1460,5772,2054"/>
+<area shape="rect" id="node30" href="$d1/dd5/classDialogShoulderPoint.html" title=" " alt="" coords="5795,1562,5985,1952"/>
+<area shape="rect" id="node31" href="$de/d10/classDialogSpline.html" title="The DialogSpline class dialog for ToolSpline. Help create spline and edit option." alt="" coords="6009,1307,6235,2207"/>
+<area shape="rect" id="node32" href="$df/d5e/classDialogSplinePath.html" title="The DialogSplinePath class dialog for ToolSplinePath. Help create spline path and edit option." alt="" coords="6259,1350,6436,2165"/>
+<area shape="rect" id="node33" href="$d1/d40/classDialogTriangle.html" title=" " alt="" coords="6460,1596,6635,1918"/>
+<area shape="rect" id="node34" href="$d7/d8c/classDialogTrueDarts.html" title=" " alt="" coords="6659,1494,6905,2020"/>
+<area shape="rect" id="node35" href="$d1/d7d/classEditFormulaDialog.html" title="The EditFormulaDialog class dialog for editing wrong formula." alt="" coords="6929,1324,7126,2190"/>
+<area shape="rect" id="node36" href="$d3/da7/classEditGroupDialog.html" title=" " alt="" coords="7150,1562,7313,1952"/>
+<area shape="rect" id="node37" href="$d1/d42/classHistoryDialog.html" title=" " alt="" coords="7337,1502,7526,2012"/>
+<area shape="rect" id="node38" href="$d6/d55/classInsertNodesDialog.html" title=" " alt="" coords="7550,1562,7732,1952"/>
+<area shape="rect" id="node39" href="$d9/d71/classInternalPathDialog.html" title=" " alt="" coords="7756,1341,8018,2173"/>
+<area shape="rect" id="node40" href="$d3/dfc/classIntersectArcLineDialog.html" title=" " alt="" coords="8042,1562,8247,1952"/>
+<area shape="rect" id="node41" href="$dc/dfe/classIntersectCircleTangentDialog.html" title=" " alt="" coords="8270,1528,8515,1986"/>
+<area shape="rect" id="node42" href="$d0/d09/classIntersectCirclesDialog.html" title=" " alt="" coords="8539,1426,8748,2088"/>
+<area shape="rect" id="node43" href="$d5/d41/classPatternPieceDialog.html" title=" " alt="" coords="8772,1307,9034,2207"/>
+<area shape="rect" id="node44" href="$d1/d64/classPointIntersectXYDialog.html" title="The PointIntersectXYDialog class dialog for ToolPointOfIntersection. Help create point and edit optio..." alt="" coords="9059,1579,9265,1935"/>
+<area shape="rect" id="node45" href="$d0/dc3/classUnionDialog.html" title="The UnionDialog class dialog for Union Tool." alt="" coords="9289,1562,9435,1952"/>
+<area shape="rect" id="node46" href="$d0/d09/classVariablesDialog.html" title="The VariablesDialog class show Variables dialog. Tables of all variables in program will be here." alt="" coords="9459,1409,9646,2105"/>
 <area shape="rect" id="node2" title=" " alt="" coords="4585,5,4659,90"/>
 </map>

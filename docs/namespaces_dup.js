@@ -1,5 +1,12 @@
 var namespaces_dup =
 [
+    [ "anonymous_namespace{area_selection.cpp}", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html", [
+      [ "curveStyle", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html#a0eb41d22bfac6bf0a0722d7a40dc1f1c", null ],
+      [ "toolOf", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html#a3fdb376e9da5cc87c7a77ccd394919fe", null ],
+      [ "borderRadius", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html#ae84cf69658f4f6c16cfc698f1b30b5e1", null ],
+      [ "maxImageSide", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html#a5f2fcb1975e3fe38543005b67b8ae22e", null ],
+      [ "settingThickOnly", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html#a89e9a16c30783a39bc27cc81ea310ae4", null ]
+    ] ],
     [ "anonymous_namespace{dialogexporttocsv.cpp}", "d2/d4e/namespaceanonymous__namespace_02dialogexporttocsv_8cpp_03.html", [
       [ "encodingName", "d2/d4e/namespaceanonymous__namespace_02dialogexporttocsv_8cpp_03.html#a6f7c62063135531346d419500b1f7894", null ]
     ] ],
@@ -30,6 +37,13 @@ var namespaces_dup =
     ] ],
     [ "anonymous_namespace{internal_path_dialog.cpp}", "df/de6/namespaceanonymous__namespace_02internal__path__dialog_8cpp_03.html", [
       [ "cutLinePath", "df/de6/namespaceanonymous__namespace_02internal__path__dialog_8cpp_03.html#a394f1f735699f1b1d0e822cf8d3af1d3", null ]
+    ] ],
+    [ "anonymous_namespace{line_style_presets.cpp}", "df/d46/namespaceanonymous__namespace_02line__style__presets_8cpp_03.html", [
+      [ "styleAttributes", "df/d46/namespaceanonymous__namespace_02line__style__presets_8cpp_03.html#a71c453fcd2bf953303d604aea34322df", null ],
+      [ "toolOf", "df/d46/namespaceanonymous__namespace_02line__style__presets_8cpp_03.html#a1b7cfeb57b10c919fe42d98c9f2e4ec5", null ],
+      [ "editAction", "df/d46/namespaceanonymous__namespace_02line__style__presets_8cpp_03.html#a98036fd2ec98a216c6c50fbb83f79c68", null ],
+      [ "presetAction", "df/d46/namespaceanonymous__namespace_02line__style__presets_8cpp_03.html#a3b7993b2b1749dbb715b72b89d4487d3", null ],
+      [ "settingsGroup", "df/d46/namespaceanonymous__namespace_02line__style__presets_8cpp_03.html#ad2cbde43a1117bcd30e5eadcc1a7adf1", null ]
     ] ],
     [ "anonymous_namespace{mainwindowsnogui.cpp}", "df/da0/namespaceanonymous__namespace_02mainwindowsnogui_8cpp_03.html", [
       [ "CreateLayoutPath", "df/da0/namespaceanonymous__namespace_02mainwindowsnogui_8cpp_03.html#adc02e3f28db0229af91f2077610c4b9d", null ],
