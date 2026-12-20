@@ -65,6 +65,8 @@
 #include <QUndoStack>
 #include <Qt>
 #include <new>
+#include <QApplication>
+#include <QLocale>
 
 #include "../../../../undocommands/label/movelabel.h"
 #include "../../../../undocommands/label/showpointname.h"
@@ -83,6 +85,10 @@
 #include "../../../vabstracttool.h"
 #include "../../vdrawtool.h"
 #include "../vabstractpoint.h"
+#include "../point_drag.h"
+#include "../point_drag_overlay.h"
+#include "../vwidgets/global.h"
+#include "../vmisc/def.h"
 
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_CLANG("-Wmissing-prototypes")
@@ -111,6 +117,12 @@ VToolSinglePoint::VToolSinglePoint(VAbstractPattern *doc, VContainer *data, quin
     connect(m_pointName, &VGraphicsSimpleTextItem::pointSelected,       this, &VToolSinglePoint::pointSelected);
     connect(m_pointName, &VGraphicsSimpleTextItem::nameChangedPosition, this, &VToolSinglePoint::pointnameChangedPosition);
     refreshPointGeometry(*VAbstractTool::data.GeometricObject<VPointF>(id));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+VToolSinglePoint::~VToolSinglePoint()
+{
+    delete m_overlay;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -218,6 +230,14 @@ void VToolSinglePoint::updatePointNamePosition(quint32 id, const QPointF &pos)
 //---------------------------------------------------------------------------------------------------------------------
 void VToolSinglePoint::mousePressEvent(QGraphicsSceneMouseEvent *event)
 {
+    m_pressed = event->button() == Qt::LeftButton && m_dragEnabled;
+    if (m_pressed)
+    {
+        setFocus(); // arrow keys nudge the clicked point
+    }
+    m_dragging = false;
+    m_dragForbidden = false;
+
     // Special for not selectable item first need to call standard mousePressEvent then accept event
     VScenePoint::mousePressEvent(event);
 
@@ -252,6 +272,7 @@ void VToolSinglePoint::Disable(bool disable, const QString &draftBlockName)
 void VToolSinglePoint::EnableToolMove(bool move)
 {
     m_pointName->setFlag(QGraphicsItem::ItemIsMovable, move);
+    m_dragEnabled = move;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -284,6 +305,19 @@ void VToolSinglePoint::FullUpdateFromFile()
  */
 void VToolSinglePoint::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
 {
+    if (m_dragging && event->button() == Qt::LeftButton)
+    {
+        finishDrag(event->modifiers());
+        event->accept();
+        return;
+    }
+    m_pressed = false;
+    if (m_dragForbidden)
+    {
+        m_dragForbidden = false;
+        unsetCursor();
+    }
+
     if (selectionType == SelectionType::ByMouseRelease)
     {
         if (event->button() == Qt::LeftButton)
@@ -398,4 +432,256 @@ void VToolSinglePoint::ToolSelectionType(const SelectionType &type)
 {
     VAbstractTool::ToolSelectionType(type);
     m_pointName->textSelectionType(type);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VToolSinglePoint::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
+{
+    if (m_pressed && !m_dragging && !m_dragForbidden)
+    {
+        const QPoint moved = event->screenPos() - event->buttonDownScreenPos(Qt::LeftButton);
+        if (moved.manhattanLength() >= QApplication::startDragDistance())
+        {
+            if (!startDrag())
+            {
+                m_dragForbidden = true;
+                setCursor(Qt::ForbiddenCursor);
+            }
+        }
+    }
+    if (m_dragging)
+    {
+        updateDrag(event->scenePos(), event->modifiers());
+        event->accept();
+        return;
+    }
+    if (m_dragForbidden)
+    {
+        event->accept();
+        return;
+    }
+    VScenePoint::mouseMoveEvent(event);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VToolSinglePoint::keyPressEvent(QKeyEvent *event)
+{
+    if (m_dragging && event->key() == Qt::Key_Escape)
+    {
+        cancelDrag();
+        event->accept();
+        return;
+    }
+    if (m_dragEnabled && (isSelected() || hasFocus()))
+    {
+        const qreal step = ToPixel(event->modifiers() & Qt::ShiftModifier ? 10.0 : 1.0, Unit::Mm);
+        QPointF delta;
+        switch (event->key())
+        {
+            case Qt::Key_Left:  delta = QPointF(-step, 0); break;
+            case Qt::Key_Right: delta = QPointF(step, 0);  break;
+            case Qt::Key_Up:    delta = QPointF(0, -step); break;
+            case Qt::Key_Down:  delta = QPointF(0, step);  break;
+            default: break;
+        }
+        if (!delta.isNull())
+        {
+            nudge(delta);
+            event->accept();
+            return;
+        }
+    }
+    VScenePoint::keyPressEvent(event);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief startDrag begins dragging if this kind of point can be dragged. The base point has its own dragging.
+ */
+bool VToolSinglePoint::startDrag()
+{
+    const QDomElement tool = doc->elementById(m_id, VAbstractPattern::TagPoint);
+    const QString type = tool.attribute(AttrType);
+    if (type == QLatin1String("single"))
+    {
+        m_pressed = false;
+        return true; // handled by BasePointTool
+    }
+    if (!PointDrag::canDrag(type) || scene() == nullptr)
+    {
+        return false;
+    }
+    m_dragging = true;
+    m_dragStart = pos();
+    m_dragTarget = pos();
+    m_overlay = new PointDragOverlay(scene());
+    setFocus(); // Escape cancels the drag
+    return true;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+bool VToolSinglePoint::snapTarget(const QPointF &scenePos, QPointF &target) const
+{
+    const qreal radius = hitAreaWidth() / qMax(0.01, sceneScale(scene()));
+    const QList<QGraphicsItem *> near = scene()->items(QRectF(scenePos - QPointF(radius, radius),
+                                                              QSizeF(2 * radius, 2 * radius)));
+    qreal best = radius;
+    bool found = false;
+    for (QGraphicsItem *item : near)
+    {
+        auto *point = dynamic_cast<VScenePoint *>(item);
+        if (point == nullptr || point == this || !point->isVisible() || !point->isEnabled())
+        {
+            continue;
+        }
+        const qreal distance = QLineF(point->scenePos(), scenePos).length();
+        if (distance <= best)
+        {
+            best = distance;
+            target = point->scenePos();
+            found = true;
+        }
+    }
+    return found;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VToolSinglePoint::updateDrag(const QPointF &scenePos, Qt::KeyboardModifiers modifiers)
+{
+    QPointF target = scenePos;
+    bool snapped = false;
+    if (modifiers & Qt::AltModifier)
+    {
+        snapped = snapTarget(scenePos, target);
+    }
+    m_dragSnap45 = (modifiers & Qt::ShiftModifier) && !snapped;
+    m_dragTarget = target;
+
+    const QDomElement tool = doc->elementById(m_id, VAbstractPattern::TagPoint);
+    const QPointF anchor = PointDrag::anchor(tool, &(VAbstractTool::data));
+    const QPointF landed = PointDrag::previewPosition(tool, &(VAbstractTool::data), target, m_dragSnap45);
+    const Unit unit = *VAbstractTool::data.GetPatternUnit();
+    const QLocale locale;
+    const QLineF line(anchor, landed);
+    const QString text = tr("Length %1 %5 · Angle %2°\nΔx %3 · Δy %4")
+                             .arg(locale.toString(FromPixel(line.length(), unit), 'f', 2))
+                             .arg(locale.toString(line.angle(), 'f', 1))
+                             .arg(locale.toString(FromPixel(landed.x() - m_dragStart.x(), unit), 'f', 2))
+                             .arg(locale.toString(FromPixel(landed.y() - m_dragStart.y(), unit), 'f', 2))
+                             .arg(UnitsToStr(unit, true));
+    m_overlay->update(anchor, landed, text, snapped);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VToolSinglePoint::cancelDrag()
+{
+    delete m_overlay;
+    m_overlay = nullptr;
+    m_dragging = false;
+    m_pressed = false;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VToolSinglePoint::finishDrag(Qt::KeyboardModifiers modifiers)
+{
+    const QPointF target = m_dragTarget;
+    const bool snap45 = m_dragSnap45;
+    cancelDrag();
+
+    QDomElement tool = doc->elementById(m_id, VAbstractPattern::TagPoint);
+    const QMap<QString, QString> values = PointDrag::attributesFor(tool, &(VAbstractTool::data), target, snap45);
+    if (values.isEmpty())
+    {
+        return;
+    }
+    if (!PointDrag::formulaAttributes(tool, values).isEmpty() && !PointDrag::askReplaceFormula(qApp->getMainWindow()))
+    {
+        return;
+    }
+
+    QVector<PointAttributeChange> changes;
+    for (auto i = values.constBegin(); i != values.constEnd(); ++i)
+    {
+        if (tool.attribute(i.key()) != i.value())
+        {
+            changes.append({m_id, i.key(), tool.attribute(i.key()), i.value()});
+        }
+    }
+    if (modifiers & Qt::ControlModifier)
+    {
+        const QPointF landed = PointDrag::previewPosition(tool, &(VAbstractTool::data), target, snap45);
+        changes += PointDrag::keepChildren(doc->documentElement(), m_id, landed, &(VAbstractTool::data),
+                                           [](quint32 id)
+                                           {
+                                               const VContainer childData = VAbstractPattern::getTool(id)->getData();
+                                               return static_cast<QPointF>(*childData.GeometricObject<VPointF>(id));
+                                           });
+    }
+    if (changes.isEmpty())
+    {
+        return;
+    }
+    auto *command = new MovePoints(doc, changes, false);
+    connect(command, &MovePoints::NeedLiteParsing, doc, &VAbstractPattern::LiteParseTree);
+    qApp->getUndoStack()->push(command);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief nudge moves all selected draggable points by @p delta (pixels). Quick presses merge into one undo step.
+ */
+void VToolSinglePoint::nudge(const QPointF &delta)
+{
+    if (scene() == nullptr)
+    {
+        return;
+    }
+    // The clicked point (it has the keyboard focus) and all selected points move together.
+    QList<VToolSinglePoint *> points{this};
+    const QList<QGraphicsItem *> selected = scene()->selectedItems();
+    for (QGraphicsItem *item : selected)
+    {
+        auto *point = dynamic_cast<VToolSinglePoint *>(item);
+        if (point != nullptr && !points.contains(point))
+        {
+            points.append(point);
+        }
+    }
+
+    QVector<PointAttributeChange> changes;
+    for (VToolSinglePoint *point : qAsConst(points))
+    {
+        const QDomElement tool = doc->elementById(point->getId(), VAbstractPattern::TagPoint);
+        if (!PointDrag::canDrag(tool.attribute(AttrType)))
+        {
+            continue;
+        }
+        // Each tool's own container: this tool's container does not hold points created after it.
+        const VContainer *pointData = point->getData();
+        const QMap<QString, QString> values = PointDrag::attributesFor(tool, pointData, point->pos() + delta, false);
+        for (auto i = values.constBegin(); i != values.constEnd(); ++i)
+        {
+            changes.append({point->getId(), i.key(), tool.attribute(i.key()), i.value()});
+        }
+    }
+    if (changes.isEmpty())
+    {
+        return;
+    }
+    for (const PointAttributeChange &change : qAsConst(changes))
+    {
+        bool ok = false;
+        change.oldValue.toDouble(&ok);
+        if (!ok)
+        {
+            if (!PointDrag::askReplaceFormula(qApp->getMainWindow()))
+            {
+                return;
+            }
+            break;
+        }
+    }
+    auto *command = new MovePoints(doc, changes, true);
+    connect(command, &MovePoints::NeedLiteParsing, doc, &VAbstractPattern::LiteParseTree);
+    qApp->getUndoStack()->push(command);
 }

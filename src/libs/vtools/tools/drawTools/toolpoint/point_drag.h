@@ -28,6 +28,8 @@
 #include <QString>
 #include <QVector>
 
+#include <functional>
+
 #include "../../../undocommands/move_points.h"
 
 class VAbstractPattern;
@@ -55,9 +57,14 @@ public:
     /** The point the dragged point hangs on (base point, first point, shoulder point, curve start ...). */
     static QPointF anchor(const QDomElement &tool, const VContainer *data);
 
-    /** Changes that keep the endLine points built directly on @p toolId where they are when it moves. */
-    static QVector<PointAttributeChange> keepChildren(VAbstractPattern *doc, const VContainer *data, quint32 toolId,
-                                                      QPointF newPosition);
+    /**
+     * Changes that keep the endLine points built directly on @p toolId where they are when it moves. The points are
+     * searched below @p root. @p positionOf gives a child's current scene position: the dragged tool's own container
+     * does not hold points created after it.
+     */
+    static QVector<PointAttributeChange> keepChildren(const QDomElement &root, quint32 toolId, QPointF newPosition,
+                                                      const VContainer *data,
+                                                      const std::function<QPointF(quint32)> &positionOf);
 
     /** Attributes of @p changes whose current value in @p tool is a formula rather than a plain number. */
     static QStringList formulaAttributes(const QDomElement &tool, const QMap<QString, QString> &changes);

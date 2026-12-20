@@ -113,3 +113,27 @@ void TST_PointDrag::intersectionsCannotBeDragged() const
     QVERIFY(PointDrag::canDrag(QStringLiteral("endLine")));
     QVERIFY(PointDrag::canDrag(QStringLiteral("cutArc")));
 }
+
+void TST_PointDrag::keepChildrenUsesChildPositionLookup() const
+{
+    // The dragged tool's own container does not know points created after it, so child positions come from a lookup.
+    Fixture f;
+    QDomElement root = f.doc.createElement(QStringLiteral("draftBlock"));
+    f.doc.appendChild(root);
+    QDomElement child = f.doc.createElement(QStringLiteral("point"));
+    child.setAttribute(QStringLiteral("id"), QStringLiteral("11"));
+    child.setAttribute(QStringLiteral("type"), QStringLiteral("endLine"));
+    child.setAttribute(QStringLiteral("basePoint"), QStringLiteral("10"));
+    child.setAttribute(QStringLiteral("length"), QStringLiteral("Line_A_B"));
+    child.setAttribute(QStringLiteral("angle"), QStringLiteral("0"));
+    root.appendChild(child);
+
+    const auto changes = PointDrag::keepChildren(root, 10, cmPoint(0, 0), f.data.data(),
+                                                 [](quint32 id) { return id == 11 ? cmPoint(0, 10) : QPointF(); });
+    QCOMPARE(changes.size(), 2);
+    QCOMPARE(changes.at(0).toolId, quint32(11));
+    QCOMPARE(changes.at(0).attribute, QStringLiteral("length"));
+    QCOMPARE(changes.at(0).oldValue, QStringLiteral("Line_A_B"));
+    QCOMPARE(changes.at(0).newValue, QStringLiteral("10"));
+    QCOMPARE(changes.at(1).newValue, QStringLiteral("270"));
+}

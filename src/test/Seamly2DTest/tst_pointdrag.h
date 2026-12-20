@@ -17,6 +17,7 @@ private slots:
     void shoulderLengthFromShoulderPoint() const;
     void cutSplineBackwardMeasuresFromEnd() const;
     void intersectionsCannotBeDragged() const;
+    void keepChildrenUsesChildPositionLookup() const;
 };
 
 #endif // TST_POINTDRAG_H

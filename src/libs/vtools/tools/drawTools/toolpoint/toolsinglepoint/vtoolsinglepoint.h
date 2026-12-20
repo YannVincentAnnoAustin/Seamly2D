@@ -66,6 +66,7 @@
 #include "../vwidgets/vscenepoint.h"
 
 template <class T> class QSharedPointer;
+class PointDragOverlay;
 
 /**
  * @brief The VToolSinglePoint class parent for all tools what create points.
@@ -76,7 +77,7 @@ class VToolSinglePoint: public VAbstractPoint, public VScenePoint
 public:
                      VToolSinglePoint(VAbstractPattern *doc, VContainer *data, quint32 id,
                                       const QColor &lineColor, QGraphicsItem * parent = nullptr);
-    virtual         ~VToolSinglePoint() Q_DECL_EQ_DEFAULT;
+    virtual         ~VToolSinglePoint() override;
 
     virtual int      type() const override {return Type;}
     enum { Type = UserType + static_cast<int>(Tool::SinglePoint)};
@@ -109,6 +110,8 @@ protected:
     virtual void     updatePointNamePosition(quint32 id, const QPointF &pos) override;
     virtual void     mousePressEvent(QGraphicsSceneMouseEvent *event) override;
     virtual void     mouseReleaseEvent ( QGraphicsSceneMouseEvent * event ) override;
+    virtual void     mouseMoveEvent(QGraphicsSceneMouseEvent *event) override;
+    virtual void     keyPressEvent(QKeyEvent *event) override;
     virtual void     hoverEnterEvent(QGraphicsSceneHoverEvent *event) override;
     virtual QVariant itemChange ( GraphicsItemChange change, const QVariant &value ) override;
     virtual void     keyReleaseEvent(QKeyEvent * event) override;
@@ -117,6 +120,23 @@ protected:
 
 private:
     Q_DISABLE_COPY(VToolSinglePoint)
+
+    // Dragging the point with the mouse (only while the arrow tool is active).
+    bool              m_dragEnabled{true}; // the app starts in arrow mode, like the label
+    bool              m_pressed{false};
+    bool              m_dragging{false};
+    bool              m_dragForbidden{false};
+    QPointF           m_dragStart;
+    QPointF           m_dragTarget;
+    bool              m_dragSnap45{false};
+    PointDragOverlay *m_overlay{nullptr};
+
+    bool              startDrag();
+    void              updateDrag(const QPointF &scenePos, Qt::KeyboardModifiers modifiers);
+    void              finishDrag(Qt::KeyboardModifiers modifiers);
+    void              cancelDrag();
+    bool              snapTarget(const QPointF &scenePos, QPointF &target) const;
+    void              nudge(const QPointF &delta);
 };
 
 #endif // VTOOLSINGLEPOINT_H

@@ -290,11 +290,12 @@ QPointF PointDrag::anchor(const QDomElement &tool, const VContainer *data)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-QVector<PointAttributeChange> PointDrag::keepChildren(VAbstractPattern *doc, const VContainer *data, quint32 toolId,
-                                                      QPointF newPosition)
+QVector<PointAttributeChange> PointDrag::keepChildren(const QDomElement &root, quint32 toolId, QPointF newPosition,
+                                                      const VContainer *data,
+                                                      const std::function<QPointF(quint32)> &positionOf)
 {
     QVector<PointAttributeChange> changes;
-    const QDomNodeList points = doc->elementsByTagName(VAbstractPattern::TagPoint);
+    const QDomNodeList points = root.elementsByTagName(VAbstractPattern::TagPoint);
     for (int i = 0; i < points.size(); ++i)
     {
         const QDomElement child = points.at(i).toElement();
@@ -303,8 +304,7 @@ QVector<PointAttributeChange> PointDrag::keepChildren(VAbstractPattern *doc, con
             continue;
         }
         const quint32 childId = child.attribute(VDomDocument::AttrId).toUInt();
-        const QPointF childPosition = static_cast<QPointF>(*data->GeometricObject<VPointF>(childId));
-        const QLineF line(newPosition, childPosition);
+        const QLineF line(newPosition, positionOf(childId));
         changes.append({childId, AttrLength, child.attribute(AttrLength), unitValue(data, line.length())});
         changes.append({childId, AttrAngle, child.attribute(AttrAngle), BakeFormulas::number(line.angle())});
     }

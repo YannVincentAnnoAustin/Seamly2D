@@ -21,6 +21,7 @@
 #include "move_points.h"
 
 #include <QDomElement>
+#include <QSet>
 
 #include "../ifc/xml/vabstractpattern.h"
 #include "../vmisc/logging.h"
@@ -38,7 +39,12 @@ MovePoints::MovePoints(VAbstractPattern *doc, const QVector<PointAttributeChange
     , m_mergeable(mergeable)
     , m_timer()
 {
-    setText(changes.size() > 1 ? tr("move points") : tr("move point"));
+    QSet<quint32> tools;
+    for (const PointAttributeChange &change : changes)
+    {
+        tools.insert(change.toolId);
+    }
+    setText(tools.size() > 1 ? tr("move points") : tr("move point"));
     if (!changes.isEmpty())
     {
         nodeId = changes.first().toolId;
