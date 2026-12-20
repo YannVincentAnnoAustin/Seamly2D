@@ -5485,7 +5485,7 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
     </message>
     <message>
         <source>Browse...</source>
-        <translation>Durchsuchen …</translation>
+        <translation>Durchsuchen...</translation>
     </message>
     <message>
         <source>Include point names</source>
@@ -5572,7 +5572,7 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
     </message>
     <message>
         <source>Edit line styles...</source>
-        <translation>Linienarten bearbeiten …</translation>
+        <translation>Linienarten bearbeiten...</translation>
     </message>
     <message>
         <source>Line styles</source>
@@ -5762,7 +5762,7 @@ Lösche oder ändere sie zuerst.</translation>
     </message>
     <message>
         <source>Bake Measurements...</source>
-        <translation>Maße backen …</translation>
+        <translation>Maße backen...</translation>
     </message>
     <message>
         <source>Replace every formula by its value for the current measurements</source>
@@ -5778,7 +5778,7 @@ Lösche oder ändere sie zuerst.</translation>
     </message>
     <message>
         <source>Line Styles...</source>
-        <translation>Linienarten …</translation>
+        <translation>Linienarten...</translation>
     </message>
     <message>
         <source>Edit the ready-made line styles of the right-click menu</source>
@@ -5889,7 +5889,7 @@ Es wurde nichts geändert.</translation>
     </message>
     <message>
         <source>Send to Illustrator...</source>
-        <translation>An Illustrator senden …</translation>
+        <translation>An Illustrator senden...</translation>
     </message>
     <message>
         <source>Place draft blocks at 1:1 on new artboards in an Illustrator file (E, I)</source>
@@ -5944,7 +5944,7 @@ Es wurde nichts geändert.</translation>
     </message>
     <message>
         <source>Sending to Illustrator...</source>
-        <translation>Wird an Illustrator gesendet …</translation>
+        <translation>Wird an Illustrator gesendet...</translation>
     </message>
     <message>
         <source>Illustrator can only be controlled automatically on macOS.</source>
@@ -5952,7 +5952,7 @@ Es wurde nichts geändert.</translation>
     </message>
     <message>
         <source>Arrange Draft Blocks Side by Side...</source>
-        <translation>Entwurfsblöcke nebeneinander anordnen …</translation>
+        <translation>Entwurfsblöcke nebeneinander anordnen...</translation>
     </message>
     <message>
         <source>Place all draft blocks next to each other so they do not overlap</source>
@@ -6004,7 +6004,7 @@ Die Teile, die auf diesen Punkten aufbauen, wandern mit dem anderen Block mit. T
     </message>
     <message>
         <source>Duplicate Draft Block...</source>
-        <translation>Entwurfsblock duplizieren …</translation>
+        <translation>Entwurfsblock duplizieren...</translation>
     </message>
     <message>
         <source>Create a copy of the draft block with new point names (Ctrl+Shift+B)</source>
