@@ -5616,7 +5616,143 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
     </message>
 </context>
 <context>
+    <name>MovePoints</name>
+    <message>
+        <source>move points</source>
+        <translation>Punkte verschieben</translation>
+    </message>
+    <message>
+        <source>move point</source>
+        <translation>Punkt verschieben</translation>
+    </message>
+</context>
+<context>
+    <name>PointDrag</name>
+    <message>
+        <source>Replace formula</source>
+        <translation>Formel ersetzen</translation>
+    </message>
+    <message>
+        <source>This point is calculated with a formula. Moving it replaces the formula by a number, so it no longer follows measurement changes.</source>
+        <translation>Dieser Punkt wird mit einer Formel berechnet. Beim Verschieben wird die Formel durch eine Zahl ersetzt, danach folgt er Maßänderungen nicht mehr.</translation>
+    </message>
+    <message>
+        <source>Replace formula by number</source>
+        <translation>Formel durch Zahl ersetzen</translation>
+    </message>
+    <message>
+        <source>Don't ask again until Seamly2D is closed</source>
+        <translation>Für diese Sitzung nicht mehr fragen</translation>
+    </message>
+</context>
+<context>
+    <name>SplineToCurve</name>
+    <message>
+        <source>This spline is moved, rotated or mirrored by an operation. Remove it from the operation first.</source>
+        <translation>Diese Spline wird durch einen Ablauf verschoben, gedreht oder gespiegelt. Nimm sie zuerst aus dem Ablauf heraus.</translation>
+    </message>
+    <message>
+        <source>A formula uses a single segment of this spline (%1). Change that formula first.</source>
+        <translation>Eine Formel verwendet ein einzelnes Segment dieser Spline (%1). Ändere diese Formel zuerst.</translation>
+    </message>
+    <message>
+        <source>The spline is replaced by one curve from its first to its last point, with the same start and end direction. The pink line shows the curve.</source>
+        <translation>Die Spline wird durch eine Kurve vom ersten bis zum letzten Punkt ersetzt, mit derselben Anfangs- und Endrichtung. Die pinke Linie zeigt die Kurve.</translation>
+    </message>
+    <message>
+        <source>The handle lengths become fixed numbers.</source>
+        <translation>Die Längen der Anfasser werden zu festen Zahlen.</translation>
+    </message>
+    <message>
+        <source>Largest deviation: %1 mm</source>
+        <translation>Größte Abweichung: %1 mm</translation>
+    </message>
+    <message>
+        <source>Convert to curve</source>
+        <translation>In Kurve umwandeln</translation>
+    </message>
+    <message>
+        <source>Convert</source>
+        <translation>Umwandeln</translation>
+    </message>
+    <message>
+        <source>convert spline to curve</source>
+        <translation>Spline in Kurve umwandeln</translation>
+    </message>
+</context>
+<context>
+    <name>VToolSinglePoint</name>
+    <message>
+        <source>Length %1 %5 · Angle %2°
+Δx %3 · Δy %4</source>
+        <translation>Länge %1 %5 · Winkel %2°
+Δx %3 · Δy %4</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
+    <message>
+        <source>Area Selection: Border Lines…</source>
+        <translation>Flächenauswahl: Randlinien …</translation>
+    </message>
+    <message>
+        <source>Choose which line weights border a shape for Option+click; other lines inside are skipped</source>
+        <translation>Wählt, welche Linienstärken eine Fläche für Option+Klick begrenzen; andere Linien darin werden übersprungen</translation>
+    </message>
+    <message>
+        <source>The draft block "%1" cannot be deleted. These objects in other draft blocks use its points: %2
+
+Delete or change them first.</source>
+        <translation>Der Entwurfsblock „%1“ kann nicht gelöscht werden. Diese Objekte in anderen Entwurfsblöcken verwenden seine Punkte: %2
+
+Lösche oder ändere sie zuerst.</translation>
+    </message>
+    <message>
+        <source>Delete the draft block "%1" with all its points, lines, curves and pieces?</source>
+        <translation>Den Entwurfsblock „%1“ mit allen Punkten, Linien, Kurven und Schnittteilen löschen?</translation>
+    </message>
+    <message>
+        <source>border: %1 mm</source>
+        <translation>Rand: %1 mm</translation>
+    </message>
+    <message>
+        <source> - &lt;b&gt;%1+click&lt;/b&gt; into a closed shape adds its border to the piece (%2)</source>
+        <translation> - &lt;b&gt;%1+Klick&lt;/b&gt; in eine geschlossene Fläche fügt ihren Rand zum Schnittteil hinzu (%2)</translation>
+    </message>
+    <message>
+        <source>Area Selection: Border Lines</source>
+        <translation>Flächenauswahl: Randlinien</translation>
+    </message>
+    <message>
+        <source>Option+click fills the shape bordered by these lines. Other lines inside the shape are skipped.</source>
+        <translation>Option+Klick füllt die Fläche, die von diesen Linien begrenzt wird. Andere Linien in der Fläche werden übersprungen.</translation>
+    </message>
+    <message>
+        <source>All lines</source>
+        <translation>Alle Linien</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 mm (%n line(s))</source>
+        <translation>
+            <numerusform>%1 mm (%n Linie)</numerusform>
+            <numerusform>%1 mm (%n Linien)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No closed shape found here. The outline must be drawn with the chosen border lines (Tools &gt; Area Selection: Border Lines…).</source>
+        <translation>Hier wurde keine geschlossene Fläche gefunden. Der Umriss muss mit den gewählten Randlinien gezeichnet sein (Werkzeuge &gt; Flächenauswahl: Randlinien …).</translation>
+    </message>
+    <message>
+        <source>No points or curves found on the border of this shape.</source>
+        <translation>Auf dem Rand dieser Fläche wurden keine Punkte oder Kurven gefunden.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n object(s) of the border added to the piece. Press ENTER to finish.</source>
+        <translation>
+            <numerusform>%n Objekt des Rands zum Schnittteil hinzugefügt. Mit ENTER abschließen.</numerusform>
+            <numerusform>%n Objekte des Rands zum Schnittteil hinzugefügt. Mit ENTER abschließen.</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Bake Measurements...</source>
         <translation>Maße backen …</translation>
@@ -13351,6 +13487,10 @@ wie gewohnt in SeamlyME laden können.
 </context>
 <context>
     <name>VDrawTool</name>
+    <message>
+        <source>Convert to Curve…</source>
+        <translation>In Kurve umwandeln …</translation>
+    </message>
     <message>
         <source>Delete</source>
         <translation>Löschen</translation>
