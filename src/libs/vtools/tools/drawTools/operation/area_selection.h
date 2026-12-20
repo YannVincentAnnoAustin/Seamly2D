@@ -25,9 +25,11 @@
 #include <QCoreApplication>
 #include <QImage>
 #include <QList>
+#include <QMap>
 #include <QPointF>
 #include <QRectF>
 #include <QString>
+#include <QStringList>
 #include <QVector>
 
 class QGraphicsItem;
@@ -46,11 +48,15 @@ class AreaSelection
     Q_DECLARE_TR_FUNCTIONS(AreaSelection)
 
 public:
-    AreaSelection(QGraphicsScene *scene, const VContainer *data, const QString &draftBlock, bool thickOnly);
+    /** @p borderWeights: line weights (mm, as in the pattern file) that count as border. Empty = all lines. */
+    AreaSelection(QGraphicsScene *scene, const VContainer *data, const QString &draftBlock,
+                  const QStringList &borderWeights);
 
-    static bool  thickOnly();
-    static void  setThickOnly(bool thick);
-    static qreal thickLineWeight();
+    static QStringList borderWeights();
+    static void        setBorderWeights(const QStringList &weights);
+
+    /** @brief weightsInBlock visible lines and curves of @p draftBlock per line weight. */
+    static QMap<QString, int> weightsInBlock(QGraphicsScene *scene, const VContainer *data, const QString &draftBlock);
 
     /** @brief find the area around @p scenePos. False if the click is not inside a closed shape. */
     bool                   find(const QPointF &scenePos);
@@ -63,7 +69,7 @@ private:
     QGraphicsScene    *m_scene;
     const VContainer  *m_data;
     QString            m_block;
-    bool               m_thickOnly;
+    QStringList        m_borderWeights;
 
     QRectF             m_rect;       // scene area covered by the image
     qreal              m_scale{1};   // image pixels per scene unit

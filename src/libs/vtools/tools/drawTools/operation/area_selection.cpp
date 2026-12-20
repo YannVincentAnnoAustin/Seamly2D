@@ -21,6 +21,8 @@
 
 #include "area_selection.h"
 
+#include <algorithm>
+
 #include <QGraphicsLineItem>
 #include <QGraphicsPathItem>
 #include <QGraphicsScene>
@@ -40,7 +42,7 @@
 
 namespace
 {
-const QString settingThickOnly = QStringLiteral("operations/areaSelectionThickOnly");
+const QString settingWeights   = QStringLiteral("operations/areaSelectionWeights");
 const int     maxImageSide     = 2400;   // pixels
 const int     borderRadius     = 3;      // pixels a point may sit away from the filled area
 
@@ -86,44 +88,18 @@ bool curveStyle(QGraphicsItem *item, VDrawTool *tool, const VContainer *data, QS
         return false;
     }
 }
-} // namespace
 
-//---------------------------------------------------------------------------------------------------------------------
-AreaSelection::AreaSelection(QGraphicsScene *scene, const VContainer *data, const QString &draftBlock, bool thickOnly)
-    : m_scene(scene)
-    , m_data(data)
-    , m_block(draftBlock)
-    , m_thickOnly(thickOnly)
+struct DrawnLine
 {
-    drawWalls();
-}
+    QPainterPath path;
+    QString      weight;
+};
 
-//---------------------------------------------------------------------------------------------------------------------
-bool AreaSelection::thickOnly()
+/// @brief drawnLines visible lines and curves of @p block with their line weight, without lines of type "none".
+QVector<DrawnLine> drawnLines(QGraphicsScene *scene, const VContainer *data, const QString &block)
 {
-    return QSettings().value(settingThickOnly, false).toBool();
-}
-
-//---------------------------------------------------------------------------------------------------------------------
-void AreaSelection::setThickOnly(bool thick)
-{
-    QSettings().setValue(settingThickOnly, thick);
-}
-
-//---------------------------------------------------------------------------------------------------------------------
-/// @brief thickLineWeight lines at least this thick (mm) count as border when only thick lines are used.
-qreal AreaSelection::thickLineWeight()
-{
-    return 0.5;
-}
-
-//---------------------------------------------------------------------------------------------------------------------
-void AreaSelection::drawWalls()
-{
-    QVector<QPainterPath> walls;
-    QRectF bounds;
-
-    const QList<QGraphicsItem *> all = m_scene->items();
+    QVector<DrawnLine> lines;
+    const QList<QGraphicsItem *> all = scene->items();
     for (QGraphicsItem *item : all)
     {
         if (!item->isVisible())
@@ -131,7 +107,7 @@ void AreaSelection::drawWalls()
             continue;
         }
         VDrawTool *tool = toolOf(item);
-        if (tool == nullptr || tool->getDraftBlockName() != m_block)
+        if (tool == nullptr || tool->getDraftBlockName() != block)
         {
             continue;
         }
@@ -154,7 +130,7 @@ void AreaSelection::drawWalls()
         }
         else if (auto *curve = dynamic_cast<QGraphicsPathItem *>(item))
         {
-            if (!curveStyle(item, tool, m_data, type, weight))
+            if (!curveStyle(item, tool, data, type, weight))
             {
                 continue;
             }
@@ -169,12 +145,70 @@ void AreaSelection::drawWalls()
         {
             continue;
         }
-        if (m_thickOnly && weight.toDouble() + 1e-6 < thickLineWeight())
+        lines.append({path, QString::number(weight.toDouble())});
+    }
+    return lines;
+}
+
+bool sameWeight(const QString &a, const QString &b)
+{
+    return qAbs(a.toDouble() - b.toDouble()) < 1e-6;
+}
+} // namespace
+
+//---------------------------------------------------------------------------------------------------------------------
+AreaSelection::AreaSelection(QGraphicsScene *scene, const VContainer *data, const QString &draftBlock,
+                             const QStringList &borderWeights)
+    : m_scene(scene)
+    , m_data(data)
+    , m_block(draftBlock)
+    , m_borderWeights(borderWeights)
+{
+    drawWalls();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QStringList AreaSelection::borderWeights()
+{
+    return QSettings().value(settingWeights, QStringList()).toStringList();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void AreaSelection::setBorderWeights(const QStringList &weights)
+{
+    QSettings().setValue(settingWeights, weights);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QMap<QString, int> AreaSelection::weightsInBlock(QGraphicsScene *scene, const VContainer *data,
+                                                 const QString &draftBlock)
+{
+    QMap<QString, int> counts;
+    const QVector<DrawnLine> lines = drawnLines(scene, data, draftBlock);
+    for (const DrawnLine &line : lines)
+    {
+        ++counts[line.weight];
+    }
+    return counts;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void AreaSelection::drawWalls()
+{
+    QVector<QPainterPath> walls;
+    QRectF bounds;
+
+    const QVector<DrawnLine> lines = drawnLines(m_scene, m_data, m_block);
+    for (const DrawnLine &line : lines)
+    {
+        if (!m_borderWeights.isEmpty()
+            && std::none_of(m_borderWeights.cbegin(), m_borderWeights.cend(),
+                            [&line](const QString &weight) { return sameWeight(weight, line.weight); }))
         {
             continue;
         }
-        walls.append(path);
-        bounds = bounds.isNull() ? path.boundingRect() : bounds.united(path.boundingRect());
+        walls.append(line.path);
+        bounds = bounds.isNull() ? line.path.boundingRect() : bounds.united(line.path.boundingRect());
     }
 
     if (walls.isEmpty() || bounds.isNull())

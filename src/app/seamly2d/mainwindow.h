@@ -313,6 +313,7 @@ private:
     QGraphicsPixmapItem              *m_areaHighlight{nullptr};
     bool               isSelectingOperationObjects() const;
     void               enableAreaSelection(bool enable);
+    bool               chooseAreaBorderWeights();
     QString            areaSelectionHint() const;
     QPointer<HistoryDialog>           historyDialog;
     /// @brief ids of tools disabled because the history cursor puts them chronologically after the

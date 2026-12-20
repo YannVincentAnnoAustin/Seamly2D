@@ -339,7 +339,7 @@
     <addaction name="separator"/>
     <addaction name="bakeMeasurements_Action"/>
     <addaction name="lineStylePresets_Action"/>
-    <addaction name="areaSelectionThickOnly_Action"/>
+    <addaction name="areaSelectionBorders_Action"/>
     <addaction name="separator"/>
     <addaction name="points_Menu"/>
     <addaction name="lines_Menu"/>
@@ -5000,15 +5000,12 @@
     <string>Replace every formula by its value for the current measurements</string>
    </property>
   </action>
-  <action name="areaSelectionThickOnly_Action">
-   <property name="checkable">
-    <bool>true</bool>
-   </property>
+  <action name="areaSelectionBorders_Action">
    <property name="text">
-    <string>Area Selection: Thick Lines Only</string>
+    <string>Area Selection: Border Lines…</string>
    </property>
    <property name="toolTip">
-    <string>Option+click selects a shape bordered by thick lines only, thin lines inside are skipped</string>
+    <string>Choose which line weights border a shape for Option+click; other lines inside are skipped</string>
    </property>
   </action>
   <action name="lineStylePresets_Action">

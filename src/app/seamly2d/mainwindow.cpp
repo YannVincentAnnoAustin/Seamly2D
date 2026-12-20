@@ -118,7 +118,9 @@
 #include <QInputDialog>
 #include <QRadioButton>
 #include <QSet>
+#include <QCheckBox>
 #include <QDialogButtonBox>
+#include <QVBoxLayout>
 #include <QtDebug>
 #include <QMessageBox>
 #include <QShowEvent>
@@ -6558,10 +6560,12 @@ void MainWindow::createActions()
     connect(ui->sendToIllustrator_Action, &QAction::triggered, this, &MainWindow::sendToIllustrator);
     connect(ui->bakeMeasurements_Action, &QAction::triggered, this, &MainWindow::bakeMeasurements);
     connect(ui->lineStylePresets_Action, &QAction::triggered, this, [this]() { LineStylePresets::edit(this); });
-    ui->areaSelectionThickOnly_Action->setChecked(AreaSelection::thickOnly());
-    connect(ui->areaSelectionThickOnly_Action, &QAction::toggled, this, [this](bool thick)
+    connect(ui->areaSelectionBorders_Action, &QAction::triggered, this, [this]()
     {
-        AreaSelection::setThickOnly(thick);
+        if (!chooseAreaBorderWeights())
+        {
+            return;
+        }
         m_areaSelection.clear();
         if (m_areaHighlight != nullptr)
         {
@@ -8894,7 +8898,73 @@ QString MainWindow::areaSelectionHint() const
     const QString key = tr("Alt");
 #endif
     return tr(" - <b>%1+click</b> into a closed shape selects everything on and inside it (%2)")
-        .arg(key, AreaSelection::thickOnly() ? tr("border: thick lines only") : tr("border: all lines"));
+        .arg(key, AreaSelection::borderWeights().isEmpty()
+                      ? tr("border: all lines")
+                      : tr("border: %1 mm").arg(AreaSelection::borderWeights().join(QStringLiteral(", "))));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief chooseAreaBorderWeights lets the user pick the line weights that border a shape for Option+click.
+ * @return true if the choice was saved.
+ */
+bool MainWindow::chooseAreaBorderWeights()
+{
+    const QMap<QString, int> counts = AreaSelection::weightsInBlock(draftScene, pattern,
+                                                                     doc->getActiveDraftBlockName());
+    const QStringList saved = AreaSelection::borderWeights();
+
+    QDialog dialog(this);
+    dialog.setWindowTitle(tr("Area Selection: Border Lines"));
+    auto *layout = new QVBoxLayout(&dialog);
+    layout->addWidget(new QLabel(tr("Option+click fills the shape bordered by these lines. Other lines inside the "
+                                    "shape are skipped."), &dialog));
+    auto *all = new QCheckBox(tr("All lines"), &dialog);
+    all->setChecked(saved.isEmpty());
+    layout->addWidget(all);
+
+    QList<QCheckBox *> boxes;
+    for (auto i = counts.constBegin(); i != counts.constEnd(); ++i)
+    {
+        auto *box = new QCheckBox(tr("%1 mm (%n line(s))", "", i.value())
+                                      .arg(QLocale().toString(i.key().toDouble(), 'f', 2)), &dialog);
+        box->setProperty("weight", i.key());
+        box->setChecked(std::any_of(saved.cbegin(), saved.cend(), [&i](const QString &weight)
+                                    { return qAbs(weight.toDouble() - i.key().toDouble()) < 1e-6; }));
+        box->setEnabled(!all->isChecked());
+        layout->addWidget(box);
+        boxes.append(box);
+    }
+    connect(all, &QCheckBox::toggled, &dialog, [&boxes](bool checked)
+    {
+        for (QCheckBox *box : qAsConst(boxes))
+        {
+            box->setEnabled(!checked);
+        }
+    });
+
+    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
+    connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    layout->addWidget(buttons);
+
+    if (dialog.exec() != QDialog::Accepted)
+    {
+        return false;
+    }
+    QStringList weights;
+    if (!all->isChecked())
+    {
+        for (QCheckBox *box : qAsConst(boxes))
+        {
+            if (box->isChecked())
+            {
+                weights.append(box->property("weight").toString());
+            }
+        }
+    }
+    AreaSelection::setBorderWeights(weights); // nothing ticked = all lines
+    return true;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -8928,7 +8998,7 @@ void MainWindow::areaSelectionHover(const QPointF &scenePos, bool active)
     if (m_areaSelection.isNull())
     {
         m_areaSelection.reset(new AreaSelection(draftScene, pattern, doc->getActiveDraftBlockName(),
-                                                AreaSelection::thickOnly()));
+                                                AreaSelection::borderWeights()));
     }
     if (m_areaHighlight != nullptr && m_areaHighlight->isVisible() && m_areaSelection->contains(scenePos))
     {
@@ -8978,12 +9048,12 @@ void MainWindow::areaSelectionClicked(const QPointF &scenePos, bool *handled)
     if (m_areaSelection.isNull())
     {
         m_areaSelection.reset(new AreaSelection(draftScene, pattern, doc->getActiveDraftBlockName(),
-                                                AreaSelection::thickOnly()));
+                                                AreaSelection::borderWeights()));
     }
     if (!m_areaSelection->contains(scenePos) && !m_areaSelection->find(scenePos))
     {
-        ui->statusBar->showMessage(tr("No closed shape found here. With \"thick lines only\" the outline must be "
-                                      "drawn with thick lines."), 5000);
+        ui->statusBar->showMessage(tr("No closed shape found here. The outline must be drawn with the chosen border "
+                                      "lines (Tools > Area Selection: Border Lines…)."), 5000);
         return;
     }
 
