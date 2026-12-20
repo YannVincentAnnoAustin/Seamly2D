@@ -1104,7 +1104,7 @@ void MainWindow::SetToolButton(bool checked, Tool t, const QString &cursor, cons
 {
     if (checked)
     {
-        m_preselected = selectedToolIds();
+        m_preselected = settledSelection();
         CancelTool();
         emit EnableItemMove(false);
         currentTool = lastUsedTool = t;
@@ -1150,7 +1150,19 @@ void MainWindow::SetToolButton(bool checked, Tool t, const QString &cursor, cons
         connect(dialogTool.data(), &DialogTool::DialogClosed, this, closeDialogSlot);
         connect(dialogTool.data(), &DialogTool::ToolTip, this, &MainWindow::setStatusMessage);
         emit ui->view->itemClicked(nullptr);  // Clear Property Editor with non valid tool selection
-        prefillToolFromSelection(t);
+        // After the caller finished wiring the dialog (SetToolButtonWithApply connects more signals): the
+        // preselected objects may complete the tool right away.
+        QTimer::singleShot(0, this, [this, t]()
+        {
+            if (currentTool == t)
+            {
+                prefillToolFromSelection(t);
+            }
+            else
+            {
+                m_preselected.clear();
+            }
+        });
     }
     else
     {
@@ -4224,14 +4236,7 @@ void  MainWindow::handleArrowTool(bool checked)
         emit ItemsSelection(SelectionType::ByMouseRelease);
         VAbstractTool::m_suppressContextMenu = false;
 
-        // Only true for rubber band selection
-        emit EnableLabelSelection(true);
-        emit EnablePointSelection(false);
-        emit EnableLineSelection(false);
-        emit EnableArcSelection(false);
-        emit EnableElArcSelection(false);
-        emit EnableSplineSelection(false);
-        emit EnableSplinePathSelection(false);
+        enableArrowObjectSelection();
         emit EnableNodeLabelSelection(true);
         emit EnableNodePointSelection(true);
         emit EnableImageSelection(true);
@@ -5206,6 +5211,26 @@ void MainWindow::fullParseFile()
 
     VMainGraphicsView::NewSceneRect(draftScene, qApp->getSceneView());
     VMainGraphicsView::NewSceneRect(pieceScene, qApp->getSceneView());
+
+    // The rebuilt tools start unselectable; give them the arrow's selection rules again.
+    if (currentTool == Tool::Arrow)
+    {
+        enableArrowObjectSelection();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief enableArrowObjectSelection Illustrator-like: the arrow selects points, lines and curves too (click and
+/// rubber band), not only labels.
+void MainWindow::enableArrowObjectSelection()
+{
+    emit EnableLabelSelection(true);
+    emit EnablePointSelection(true);
+    emit EnableLineSelection(true);
+    emit EnableArcSelection(true);
+    emit EnableElArcSelection(true);
+    emit EnableSplineSelection(true);
+    emit EnableSplinePathSelection(true);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -10221,6 +10246,12 @@ void MainWindow::initIllustratorControls()
 
     // Selection: whole groups or single objects, parents/children, selection undo.
     connect(draftScene, &QGraphicsScene::selectionChanged, this, &MainWindow::draftSelectionChanged);
+    // One click changes the selection in several small steps (label, then point). Record only the settled state,
+    // so one click is one step of selection undo.
+    m_selectionRecordTimer = new QTimer(this);
+    m_selectionRecordTimer->setSingleShot(true);
+    m_selectionRecordTimer->setInterval(150);
+    connect(m_selectionRecordTimer, &QTimer::timeout, this, &MainWindow::recordSelection);
 
     auto *modes = new QActionGroup(this);
     m_selectGroupsAction = new QAction(QIcon::fromTheme("edit-select-all"), tr("Select Whole Groups"), this);
@@ -10383,7 +10414,10 @@ void MainWindow::draftSelectionChanged()
     }
 
     const QList<quint32> ids = selectedToolIds();
-    m_selectionHistory.record(ids, qApp->getUndoStack()->index());
+    if (!m_selectionHistory.isPaused())
+    {
+        m_selectionRecordTimer->start();
+    }
 
     // Parents and children of the selection.
     if (ids.isEmpty() || currentTool != Tool::Arrow)
@@ -10428,9 +10462,43 @@ void MainWindow::draftSelectionChanged()
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+QList<quint32> MainWindow::settledSelection() const
+{
+    // Starting a tool first switches selection off, which empties the selection. The last settled selection is
+    // still in the history while the record of that change is pending.
+    if (m_selectionRecordTimer != nullptr && m_selectionRecordTimer->isActive())
+    {
+        return m_selectionHistory.current();
+    }
+    return selectedToolIds();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void MainWindow::recordSelection()
+{
+    m_selectionHistory.record(selectedToolIds(), qApp->getUndoStack()->index());
+    updateUndoForSelection();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief updateUndoForSelection Undo stays active while a selection change can be stepped back, even when the
+/// pattern itself has nothing to undo.
+void MainWindow::updateUndoForSelection()
+{
+    QUndoStack *stack = qApp->getUndoStack();
+    const bool selectionStep = currentTool == Tool::Arrow && m_selectionHistory.canStepBack(stack->index());
+    undoAction->setEnabled(stack->canUndo() || selectionStep);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 void MainWindow::undoOrStepBackSelection()
 {
     QUndoStack *stack = qApp->getUndoStack();
+    if (m_selectionRecordTimer != nullptr && m_selectionRecordTimer->isActive())
+    {
+        m_selectionRecordTimer->stop();
+        recordSelection();
+    }
     if (currentTool == Tool::Arrow && m_selectionHistory.canStepBack(stack->index()))
     {
         const QList<quint32> ids = m_selectionHistory.stepBack();
@@ -10450,6 +10518,20 @@ void MainWindow::undoOrStepBackSelection()
             }
         }
         m_selectionHistory.setPaused(false);
+        // The property panel follows the restored selection.
+        QGraphicsItem *single = nullptr;
+        if (ids.size() == 1)
+        {
+            try
+            {
+                single = dynamic_cast<QGraphicsItem *>(VAbstractPattern::getTool(ids.first()));
+            }
+            catch (const VExceptionBadId &)
+            {
+            }
+        }
+        ui->view->itemClicked(single);
+        updateUndoForSelection();
         return;
     }
     m_dependencyOverlay.clear();
