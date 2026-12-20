@@ -290,18 +290,18 @@
 <path fill="none" stroke="#63b8ff" d="M2608.64,-217.51C2689.78,-209.81 2819.06,-195.24 2929.12,-172.5 2933.38,-171.62 2937.79,-170.58 2942.17,-169.46"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2942.71,-172.94 2951.45,-166.96 2940.89,-166.18 2942.71,-172.94"/>
 </g>
-<!-- Node52 -->
+<!-- Node45 -->
 <g id="node34" class="node">
-<title>Node52</title>
+<title>Node45</title>
 <g id="a_node34"><a xlink:title=" ">
 <polygon fill="#e0e0e0" stroke="#999999" points="3117.75,-166.12 3048.5,-166.12 3048.5,-145.38 3117.75,-145.38 3117.75,-166.12"/>
 <text xml:space="preserve" text-anchor="middle" x="3083.12" y="-152.62" font-family="Helvetica,sans-Serif" font-size="10.00">QStringList</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node52 -->
+<!-- Node1&#45;&gt;Node45 -->
 <g id="edge59" class="edge">
-<title>Node1&#45;&gt;Node52</title>
+<title>Node1&#45;&gt;Node45</title>
 <path fill="none" stroke="#63b8ff" d="M2608.71,-222.13C2709.88,-218.09 2889.39,-206.37 3039.12,-172.5 3042.14,-171.82 3045.23,-170.99 3048.3,-170.08"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="3049.38,-173.41 3057.79,-166.96 3047.2,-166.76 3049.38,-173.41"/>
 </g>
@@ -848,18 +848,18 @@
 <path fill="none" stroke="#63b8ff" d="M127.84,-56.4C105.26,-46.3 79.27,-34.69 59.35,-25.78"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="60.91,-22.64 50.35,-21.76 58.05,-29.03 60.91,-22.64"/>
 </g>
-<!-- Node45 -->
+<!-- Node46 -->
 <g id="node29" class="node">
-<title>Node45</title>
+<title>Node46</title>
 <g id="a_node29"><a xlink:title=" ">
 <polygon fill="#e0e0e0" stroke="#999999" points="137.5,-20.75 72.75,-20.75 72.75,0 137.5,0 137.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="105.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">functional</text>
 </a>
 </g>
 </g>
-<!-- Node82&#45;&gt;Node45 -->
+<!-- Node82&#45;&gt;Node46 -->
 <g id="edge45" class="edge">
-<title>Node82&#45;&gt;Node45</title>
+<title>Node82&#45;&gt;Node46</title>
 <path fill="none" stroke="#63b8ff" d="M153.82,-56.4C144.11,-47.42 133.11,-37.25 124.02,-28.84"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="126.52,-26.39 116.8,-22.17 121.76,-31.53 126.52,-26.39"/>
 </g>

@@ -1,5 +1,6 @@
 var NAVTREEINDEX84 =
 {
+"d5/d10/classColorComboBox.html#a3a3ad3fa09c938920de113f6e18226e2":[3,0,78,4],
 "d5/d10/classColorComboBox.html#a422be7364d16e790d521daa1537bcd18":[3,0,78,2],
 "d5/d10/classColorComboBox.html#a51ecd4d67cb2d1c46ae64777089c523b":[3,0,78,3],
 "d5/d10/classColorComboBox.html#a6f5f9ee2c091828b98a6629694eb7d7f":[3,0,78,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX84 =
 "d5/d2e/msvc_2include_2xercesc_2util_2RefArrayVectorOf_8hpp_source.html":[4,0,0,1,15,2,0,0,6,51],
 "d5/d2e/operation__lines_8h.html":[4,0,0,1,13,1,0,0,4],
 "d5/d2e/operation__lines_8h_source.html":[4,0,0,1,13,1,0,0,4],
-"d5/d2f/msvc_2include_2xercesc_2framework_2XMLAttDefList_8hpp.html":[4,0,0,1,15,2,0,0,1,14],
-"d5/d2f/msvc_2include_2xercesc_2framework_2XMLAttDefList_8hpp_source.html":[4,0,0,1,15,2,0,0,1,14]
+"d5/d2f/msvc_2include_2xercesc_2framework_2XMLAttDefList_8hpp.html":[4,0,0,1,15,2,0,0,1,14]
 };

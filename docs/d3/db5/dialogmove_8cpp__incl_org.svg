@@ -154,18 +154,18 @@
 <path fill="none" stroke="#63b8ff" d="M1791.61,-212.81C1768.04,-205.29 1743.21,-192.89 1727.83,-172.5 1696.42,-130.85 1701.06,-65.06 1706.01,-31.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1709.4,-32.86 1707.6,-22.42 1702.5,-31.7 1709.4,-32.86"/>
 </g>
-<!-- Node26 -->
+<!-- Node27 -->
 <g id="node21" class="node">
-<title>Node26</title>
+<title>Node27</title>
 <g id="a_node21"><a xlink:title=" ">
 <polygon fill="#e0e0e0" stroke="#999999" points="1918.71,-20.75 1766.96,-20.75 1766.96,0 1918.71,0 1918.71,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1842.83" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">../ifc/xml/vabstractpattern.h</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node26 -->
+<!-- Node1&#45;&gt;Node27 -->
 <g id="edge88" class="edge">
-<title>Node1&#45;&gt;Node26</title>
+<title>Node1&#45;&gt;Node27</title>
 <path fill="none" stroke="#63b8ff" d="M1791.39,-210.97C1770.77,-203.3 1750.02,-191.28 1737.83,-172.5 1714.23,-136.13 1768.91,-64.9 1775.83,-56.75 1786.1,-44.67 1800.33,-34.42 1813.04,-26.74"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1814.55,-29.91 1821.48,-21.9 1811.07,-23.83 1814.55,-29.91"/>
 </g>
@@ -336,18 +336,18 @@
 <path fill="none" stroke="#63b8ff" d="M1916.01,-221.79C2015.12,-217.05 2214.67,-204.18 2380.83,-172.5 2385.21,-171.67 2389.74,-170.64 2394.23,-169.52"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2395.02,-172.93 2403.77,-166.96 2393.21,-166.17 2395.02,-172.93"/>
 </g>
-<!-- Node31 -->
+<!-- Node22 -->
 <g id="node35" class="node">
-<title>Node31</title>
+<title>Node22</title>
 <g id="a_node35"><a xlink:title=" ">
 <polygon fill="#e0e0e0" stroke="#999999" points="2569.46,-166.12 2500.21,-166.12 2500.21,-145.38 2569.46,-145.38 2569.46,-166.12"/>
 <text xml:space="preserve" text-anchor="middle" x="2534.83" y="-152.62" font-family="Helvetica,sans-Serif" font-size="10.00">QStringList</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node31 -->
+<!-- Node1&#45;&gt;Node22 -->
 <g id="edge61" class="edge">
-<title>Node1&#45;&gt;Node31</title>
+<title>Node1&#45;&gt;Node22</title>
 <path fill="none" stroke="#63b8ff" d="M1916.11,-224.58C2031.04,-223.99 2283.67,-217.18 2490.83,-172.5 2493.85,-171.85 2496.95,-171.04 2500.03,-170.14"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2501.1,-173.48 2509.52,-167.05 2498.93,-166.82 2501.1,-173.48"/>
 </g>
@@ -852,9 +852,9 @@
 <path fill="none" stroke="#63b8ff" d="M1431.24,-69.06C1491.92,-56.5 1596.63,-34.81 1658.94,-21.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1659.5,-25.37 1668.58,-19.92 1658.08,-18.52 1659.5,-25.37"/>
 </g>
-<!-- Node40&#45;&gt;Node26 -->
+<!-- Node40&#45;&gt;Node27 -->
 <g id="edge32" class="edge">
-<title>Node40&#45;&gt;Node26</title>
+<title>Node40&#45;&gt;Node27</title>
 <path fill="none" stroke="#63b8ff" d="M1450.58,-69.06C1533.94,-56.8 1676.35,-35.86 1764.71,-22.86"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1765.13,-26.34 1774.51,-21.42 1764.11,-19.41 1765.13,-26.34"/>
 </g>
@@ -921,18 +921,18 @@
 <path fill="none" stroke="#63b8ff" d="M986.21,-57.15C958.38,-46.65 925.82,-34.37 901.44,-25.18"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="902.86,-21.97 892.27,-21.72 900.39,-28.52 902.86,-21.97"/>
 </g>
-<!-- Node22 -->
+<!-- Node23 -->
 <g id="node28" class="node">
-<title>Node22</title>
+<title>Node23</title>
 <g id="a_node28"><a xlink:title=" ">
 <polygon fill="#e0e0e0" stroke="#999999" points="819.21,-20.75 754.46,-20.75 754.46,0 819.21,0 819.21,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="786.83" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">functional</text>
 </a>
 </g>
 </g>
-<!-- Node82&#45;&gt;Node22 -->
+<!-- Node82&#45;&gt;Node23 -->
 <g id="edge43" class="edge">
-<title>Node82&#45;&gt;Node22</title>
+<title>Node82&#45;&gt;Node23</title>
 <path fill="none" stroke="#63b8ff" d="M986.19,-59.5C983.03,-58.54 979.9,-57.62 976.83,-56.75 949.71,-49.05 877.65,-32.21 830.48,-21.35"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="831.37,-17.96 820.84,-19.13 829.8,-24.78 831.37,-17.96"/>
 </g>

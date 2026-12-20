@@ -1181,43 +1181,44 @@
 <g id="node26" class="node">
 <title>Node26</title>
 <g id="a_node26"><a xlink:href="../../d2/d5d/classBasePointTool.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="458.62,-297.38 458.62,-665.62 593.12,-665.62 593.12,-297.38 458.62,-297.38"/>
-<text xml:space="preserve" text-anchor="middle" x="525.88" y="-652.12" font-family="Helvetica,sans-Serif" font-size="10.00">BasePointTool</text>
-<polyline fill="none" stroke="#666666" points="458.62,-644.88 593.12,-644.88"/>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-631.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ToolType</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-618.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_draft_block_name</text>
-<polyline fill="none" stroke="#666666" points="458.62,-611.38 593.12,-611.38"/>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-597.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~BasePointTool()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-585.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ setDialog()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-572.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ type()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-559.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowVisualization()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-546.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetBasePointPos()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-534.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetBasePointPos()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-521.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ isBlockOrigin()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-508.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ Create()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-495.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ FullUpdateFromFile()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-483.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ EnableToolMove()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-470.38" font-family="Helvetica,sans-Serif" font-size="10.00"># AddToFile()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-457.62" font-family="Helvetica,sans-Serif" font-size="10.00"># itemChange()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-444.88" font-family="Helvetica,sans-Serif" font-size="10.00"># deleteTool()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-432.12" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveDialog()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-419.38" font-family="Helvetica,sans-Serif" font-size="10.00"># hoverEnterEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-406.62" font-family="Helvetica,sans-Serif" font-size="10.00"># hoverLeaveEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-393.88" font-family="Helvetica,sans-Serif" font-size="10.00"># mousePressEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-381.12" font-family="Helvetica,sans-Serif" font-size="10.00"># mouseReleaseEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-368.38" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveOptions()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-355.62" font-family="Helvetica,sans-Serif" font-size="10.00"># ReadToolAttributes()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-342.88" font-family="Helvetica,sans-Serif" font-size="10.00"># SetVisualization()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-330.12" font-family="Helvetica,sans-Serif" font-size="10.00"># makeToolTip()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00"># showContextMenu()</text>
-<text xml:space="preserve" text-anchor="start" x="466.62" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; BasePointTool()</text>
+<polygon fill="white" stroke="#666666" points="458.62,-291 458.62,-672 593.12,-672 593.12,-291 458.62,-291"/>
+<text xml:space="preserve" text-anchor="middle" x="525.88" y="-658.5" font-family="Helvetica,sans-Serif" font-size="10.00">BasePointTool</text>
+<polyline fill="none" stroke="#666666" points="458.62,-651.25 593.12,-651.25"/>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-637.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ ToolType</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-625" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_draft_block_name</text>
+<polyline fill="none" stroke="#666666" points="458.62,-617.75 593.12,-617.75"/>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-604.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ onlyPlainLinesUse()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-591.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~BasePointTool()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-578.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ setDialog()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-566" font-family="Helvetica,sans-Serif" font-size="10.00">+ type()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-553.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowVisualization()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-540.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetBasePointPos()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-527.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetBasePointPos()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-515" font-family="Helvetica,sans-Serif" font-size="10.00">+ isBlockOrigin()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-502.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ Create()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-489.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ FullUpdateFromFile()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-476.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ EnableToolMove()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-464" font-family="Helvetica,sans-Serif" font-size="10.00"># AddToFile()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-451.25" font-family="Helvetica,sans-Serif" font-size="10.00"># itemChange()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-438.5" font-family="Helvetica,sans-Serif" font-size="10.00"># deleteTool()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-425.75" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveDialog()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-413" font-family="Helvetica,sans-Serif" font-size="10.00"># hoverEnterEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-400.25" font-family="Helvetica,sans-Serif" font-size="10.00"># hoverLeaveEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-387.5" font-family="Helvetica,sans-Serif" font-size="10.00"># mousePressEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-374.75" font-family="Helvetica,sans-Serif" font-size="10.00"># mouseReleaseEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-362" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveOptions()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-349.25" font-family="Helvetica,sans-Serif" font-size="10.00"># ReadToolAttributes()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-336.5" font-family="Helvetica,sans-Serif" font-size="10.00"># SetVisualization()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-323.75" font-family="Helvetica,sans-Serif" font-size="10.00"># makeToolTip()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-311" font-family="Helvetica,sans-Serif" font-size="10.00"># showContextMenu()</text>
+<text xml:space="preserve" text-anchor="start" x="466.62" y="-298.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; BasePointTool()</text>
 </a>
 </g>
 </g>
 <!-- Node25&#45;&gt;Node26 -->
 <g id="edge25" class="edge">
 <title>Node25&#45;&gt;Node26</title>
-<path fill="none" stroke="#63b8ff" d="M1193.68,-796.67C1176.74,-772.64 1156.66,-751.11 1132.88,-734 1036.87,-664.93 696.05,-769.55 601.88,-698 590.03,-689 580.02,-678.01 571.57,-665.81"/>
+<path fill="none" stroke="#63b8ff" d="M1193.68,-796.67C1176.74,-772.64 1156.66,-751.11 1132.88,-734 1036.87,-664.93 696.05,-769.55 601.88,-698 592.08,-690.56 583.55,-681.76 576.11,-672.04"/>
 <polygon fill="none" stroke="#63b8ff" points="1190.65,-798.44 1199.17,-804.74 1196.44,-794.5 1190.65,-798.44"/>
 </g>
 <!-- Node27 -->

@@ -1,6 +1,6 @@
 <map id="VToolSinglePoint" name="VToolSinglePoint">
 <area shape="rect" id="node1" title="The VToolSinglePoint class parent for all tools what create points." alt="" coords="1217,2533,1442,3519"/>
-<area shape="rect" id="node10" href="$d2/d5d/classBasePointTool.html" title=" " alt="" coords="5,3609,185,4102"/>
+<area shape="rect" id="node10" href="$d2/d5d/classBasePointTool.html" title=" " alt="" coords="5,3601,185,4110"/>
 <area shape="rect" id="node11" href="$d0/db5/classDoubleLinePointTool.html" title="The DoubleLinePointTool class parent for all tools what creates a point with 2 lines." alt="" coords="208,3618,398,4093"/>
 <area shape="rect" id="node13" href="$d6/d01/classIntersectArcLineTool.html" title="The IntersectArcLineTool class tool for creation point intersection arc ad line." alt="" coords="421,3575,604,4136"/>
 <area shape="rect" id="node14" href="$d9/d63/classIntersectCircleTangentTool.html" title=" " alt="" coords="628,3592,839,4118"/>

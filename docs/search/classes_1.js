@@ -54,5 +54,6 @@ var searchData=
   ['blockrangefactory_51',['BlockRangeFactory',['../d0/dca/classBlockRangeFactory.html',1,'']]],
   ['bmpattern_52',['BMPattern',['../d3/db2/classBMPattern.html',1,'']]],
   ['booleandatatypevalidator_53',['BooleanDatatypeValidator',['../d0/d4c/classBooleanDatatypeValidator.html',1,'']]],
-  ['button_54',['Button',['../d1/d19/classButton.html',1,'']]]
+  ['box_54',['Box',['../df/d2c/classHoverLabel_1_1Box.html',1,'HoverLabel']]],
+  ['button_55',['Button',['../d1/d19/classButton.html',1,'']]]
 ];

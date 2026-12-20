@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['valuehashtableofenumerator_3c_20tval_2c_20thasher_20_3e_0',['ValueHashTableOfEnumerator&lt; TVal, THasher &gt;',['../df/d18/classValueHashTableOf.html#a243a798f2a471e73c5c238ca3531071d',1,'ValueHashTableOf']]],
-  ['valuestackenumerator_3c_20telem_20_3e_1',['ValueStackEnumerator&lt; TElem &gt;',['../d0/d0b/classValueStackOf.html#a33fea39e4f5a16c7f1f0aa982778a83c',1,'ValueStackOf']]],
-  ['vdxfpaintdevice_2',['VDxfPaintDevice',['../db/dd6/classVDxfEngine.html#a94c3ec535c4c4a67645bfbd837f708cd',1,'VDxfEngine']]]
+  ['tokenfactory_0',['TokenFactory',['../d7/d9f/classRangeTokenMap.html#ab18b790a5c68f82fa8c37ae34c9fb71d',1,'RangeTokenMap']]],
+  ['traverseschema_1',['TraverseSchema',['../d6/d1f/classXSAXMLScanner.html#a494c54eada0cfc3155140dbbeb74c66e',1,'XSAXMLScanner']]]
 ];

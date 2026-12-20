@@ -1,5 +1,6 @@
 var NAVTREEINDEX68 =
 {
+"d4/d0f/classVToolPointOfIntersectionArcs.html#aaaa456057f03c63769b347a23b50eb1b":[3,0,819,10],
 "d4/d0f/classVToolPointOfIntersectionArcs.html#aab7258aa2482f743087afa920c9dd383":[3,0,819,4],
 "d4/d0f/classVToolPointOfIntersectionArcs.html#aae057a03a30bc96ee57a06940877c263":[3,0,819,3],
 "d4/d0f/classVToolPointOfIntersectionArcs.html#ab8ac1319a3e00246d08151d84cca582e":[3,0,819,13],
@@ -248,6 +249,5 @@ var NAVTREEINDEX68 =
 "d4/d15/classDialogPatternProperties.html#ab807ba545fbde654b3000052020bdb44":[3,0,137,22],
 "d4/d15/classDialogPatternProperties.html#ab948b161e318b385f9376e75dafcfdd9":[3,0,137,34],
 "d4/d15/classDialogPatternProperties.html#abb82c96f9a9a9980c3a6bf7bf8b42218":[3,0,137,33],
-"d4/d15/classDialogPatternProperties.html#abf33884a25b801100ff948700472146a":[3,0,137,3],
-"d4/d15/classDialogPatternProperties.html#ac2d958dc61e354b7b9ec451d489f94a0":[3,0,137,44]
+"d4/d15/classDialogPatternProperties.html#abf33884a25b801100ff948700472146a":[3,0,137,3]
 };

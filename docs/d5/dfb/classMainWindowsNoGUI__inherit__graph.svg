@@ -135,7 +135,7 @@ var sectionId = 'dynsection-0';
 <text xml:space="preserve" text-anchor="start" x="8" y="-729.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; infoToolButton</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-717" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_statusMessage</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-704.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isInitialized</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-691.5" font-family="Helvetica,sans-Serif" font-size="10.00">and 49 more...</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-691.5" font-family="Helvetica,sans-Serif" font-size="10.00">and 50 more...</text>
 <polyline fill="none" stroke="#666666" points="0,-684.25 187.75,-684.25"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-670.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ MainWindow()</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-658" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~MainWindow()</text>
@@ -178,7 +178,7 @@ var sectionId = 'dynsection-0';
 <text xml:space="preserve" text-anchor="start" x="8" y="-186.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; SetDefaultHeight()</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-173.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; SetDefaultSize()</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-160.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; initializeStatusToolBar()</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-148" font-family="Helvetica,sans-Serif" font-size="10.00">and 120 more...</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-148" font-family="Helvetica,sans-Serif" font-size="10.00">and 124 more...</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-135.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; zoomScaleChanged()</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; MouseMove()</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-109.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; Clear()</text>

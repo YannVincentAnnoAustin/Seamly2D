@@ -588,6 +588,7 @@ var hierarchy =
       ] ]
     ] ],
     [ "QGraphicsRectItem", null, [
+      [ "HoverLabel::Box", "df/d2c/classHoverLabel_1_1Box.html", null ],
       [ "ResizeHandlesItem::HandleItem", "d0/dc5/classResizeHandlesItem_1_1HandleItem.html", null ],
       [ "SceneRect", "d3/db3/classSceneRect.html", [
         [ "VControlPointSpline", "dd/dcb/classVControlPointSpline.html", null ]

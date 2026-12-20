@@ -16,6 +16,7 @@ var classBasePointTool =
     [ "makeToolTip", "d2/d5d/classBasePointTool.html#a96b601f63bcf32bd759ce3bc0da55485", null ],
     [ "mousePressEvent", "d2/d5d/classBasePointTool.html#a80e3c244565c4ad27da46e08e9aceca5", null ],
     [ "mouseReleaseEvent", "d2/d5d/classBasePointTool.html#a83f3daeab5a550fed290218402b92193", null ],
+    [ "onlyPlainLinesUse", "d2/d5d/classBasePointTool.html#a9c1f5e46456af21d81b45a46488461cd", null ],
     [ "ReadToolAttributes", "d2/d5d/classBasePointTool.html#a3d44b4eb04e291824822425f65e32cbb", null ],
     [ "SaveDialog", "d2/d5d/classBasePointTool.html#acd4aa663ab1a2e8136033f14d57f26c4", null ],
     [ "SaveOptions", "d2/d5d/classBasePointTool.html#ad0a5fabda85867a6edfb8dc31386faae", null ],

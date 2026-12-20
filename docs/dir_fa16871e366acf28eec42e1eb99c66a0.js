@@ -21,7 +21,7 @@ var dir_fa16871e366acf28eec42e1eb99c66a0 =
     [ "global.h", "d2/d49/global_8h.html", "d2/d49/global_8h" ],
     [ "group_tablewidgetitem.cpp", "d7/df4/group__tablewidgetitem_8cpp.html", null ],
     [ "group_tablewidgetitem.h", "de/d4a/group__tablewidgetitem_8h.html", "de/d4a/group__tablewidgetitem_8h" ],
-    [ "hover_label.cpp", "df/d1b/hover__label_8cpp.html", null ],
+    [ "hover_label.cpp", "df/d1b/hover__label_8cpp.html", "df/d1b/hover__label_8cpp" ],
     [ "hover_label.h", "d0/ded/hover__label_8h.html", "d0/ded/hover__label_8h" ],
     [ "linetype_combobox.cpp", "df/dde/linetype__combobox_8cpp.html", null ],
     [ "linetype_combobox.h", "da/d4f/linetype__combobox_8h.html", "da/d4f/linetype__combobox_8h" ],

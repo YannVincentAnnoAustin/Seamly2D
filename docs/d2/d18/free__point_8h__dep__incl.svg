@@ -46,7 +46,7 @@ if (edges && edges.length) {
         </defs>
 
 <script type="text/javascript">
-var viewWidth = 6531;
+var viewWidth = 6775;
 var viewHeight = 314;
 var sectionId = 'dynsection-1';
 </script>
@@ -58,10 +58,10 @@ var sectionId = 'dynsection-1';
 <g id="node1" class="node">
 <title>Node1</title>
 <g id="a_node1"><a xlink:title=" ">
-<polygon fill="#999999" stroke="#666666" points="2685.75,-305.75 2571.5,-305.75 2571.5,-259.5 2685.75,-259.5 2685.75,-305.75"/>
-<text xml:space="preserve" text-anchor="start" x="2579.5" y="-292.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="2579.5" y="-279.5" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="middle" x="2628.62" y="-266.75" font-family="Helvetica,sans-Serif" font-size="10.00">/free_point.h</text>
+<polygon fill="#999999" stroke="#666666" points="2813.5,-305.75 2699.25,-305.75 2699.25,-259.5 2813.5,-259.5 2813.5,-305.75"/>
+<text xml:space="preserve" text-anchor="start" x="2707.25" y="-292.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="2707.25" y="-279.5" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="middle" x="2756.38" y="-266.75" font-family="Helvetica,sans-Serif" font-size="10.00">/free_point.h</text>
 </a>
 </g>
 </g>
@@ -69,929 +69,935 @@ var sectionId = 'dynsection-1';
 <g id="node2" class="node">
 <title>Node2</title>
 <g id="a_node2"><a xlink:href="../../dc/df9/free__point_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2546.75,-223.5 2432.5,-223.5 2432.5,-177.25 2546.75,-177.25 2546.75,-223.5"/>
-<text xml:space="preserve" text-anchor="start" x="2440.5" y="-210" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="2440.5" y="-197.25" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="middle" x="2489.62" y="-184.5" font-family="Helvetica,sans-Serif" font-size="10.00">/free_point.cpp</text>
+<polygon fill="white" stroke="#666666" points="2682.5,-223.5 2568.25,-223.5 2568.25,-177.25 2682.5,-177.25 2682.5,-223.5"/>
+<text xml:space="preserve" text-anchor="start" x="2576.25" y="-210" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="2576.25" y="-197.25" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="middle" x="2625.38" y="-184.5" font-family="Helvetica,sans-Serif" font-size="10.00">/free_point.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node2 -->
 <g id="edge1" class="edge">
 <title>Node1&#45;&gt;Node2</title>
-<path fill="none" stroke="#63b8ff" d="M2579.85,-253.47C2563,-243.74 2544.36,-232.98 2528.42,-223.77"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2577.81,-256.33 2588.23,-258.3 2581.31,-250.27 2577.81,-256.33"/>
+<path fill="none" stroke="#63b8ff" d="M2709.97,-253.2C2694.2,-243.54 2676.82,-232.89 2661.94,-223.77"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2707.89,-256.03 2718.24,-258.27 2711.55,-250.06 2707.89,-256.03"/>
 </g>
 <!-- Node3 -->
 <g id="node3" class="node">
 <title>Node3</title>
-<g id="a_node3"><a xlink:href="../../dd/d37/vtoolsinglepoint_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="6522.5,-46.25 6328.75,-46.25 6328.75,0 6522.5,0 6522.5,-46.25"/>
-<text xml:space="preserve" text-anchor="start" x="6336.75" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="6336.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="middle" x="6425.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/vtoolsinglepoint.cpp</text>
+<g id="a_node3"><a xlink:href="../../d7/da1/basepoint__tool_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="388.75,-141.25 246,-141.25 246,-82.25 388.75,-82.25 388.75,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="254" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="254" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="254" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/basepoint</text>
+<text xml:space="preserve" text-anchor="middle" x="317.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">_tool.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node3 -->
 <g id="edge2" class="edge">
 <title>Node1&#45;&gt;Node3</title>
-<path fill="none" stroke="#63b8ff" d="M2697.54,-281.77C3201.11,-282.47 6297.82,-281.12 6432.62,-141.25 6456.66,-116.32 6445.68,-72.85 6435.6,-46.46"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2697.65,-278.27 2687.65,-281.75 2697.64,-285.27 2697.65,-278.27"/>
+<path fill="none" stroke="#63b8ff" d="M2740.53,-249.13C2726.38,-221.61 2705.71,-185.36 2691.38,-177.25 2580.67,-114.63 527.73,-162.72 402.38,-141.25 397.93,-140.49 393.39,-139.53 388.86,-138.44"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2737.3,-250.48 2744.93,-257.82 2743.54,-247.32 2737.3,-250.48"/>
 </g>
 <!-- Node4 -->
 <g id="node4" class="node">
 <title>Node4</title>
-<g id="a_node4"><a xlink:href="../../d2/dba/vdrawtool_8h.html" target="_top" xlink:title=" ">
-<polygon fill="#fff0f0" stroke="red" points="2692.88,-217.12 2564.38,-217.12 2564.38,-183.62 2692.88,-183.62 2692.88,-217.12"/>
-<text xml:space="preserve" text-anchor="start" x="2572.38" y="-203.62" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="middle" x="2628.62" y="-190.88" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/vdrawtool.h</text>
+<g id="a_node4"><a xlink:href="../../dd/d37/vtoolsinglepoint_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="6767.25,-46.25 6573.5,-46.25 6573.5,0 6767.25,0 6767.25,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="6581.5" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="6581.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="middle" x="6670.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/vtoolsinglepoint.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node4 -->
 <g id="edge3" class="edge">
 <title>Node1&#45;&gt;Node4</title>
-<path fill="none" stroke="#63b8ff" d="M2628.62,-247.82C2628.62,-237.32 2628.62,-226.22 2628.62,-217.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2625.13,-247.76 2628.63,-257.76 2632.13,-247.76 2625.13,-247.76"/>
-</g>
-<!-- Node4&#45;&gt;Node3 -->
-<g id="edge55" class="edge">
-<title>Node4&#45;&gt;Node3</title>
-<path fill="none" stroke="#63b8ff" d="M2704.5,-199.55C3232.05,-200.59 6333.97,-204.04 6406.62,-141.25 6433.28,-118.22 6432.8,-73.7 6429.55,-46.67"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.77,-196.05 2694.76,-199.53 2704.76,-203.05 2704.77,-196.05"/>
+<path fill="none" stroke="#63b8ff" d="M2825.24,-281.85C3338.53,-283.23 6551.63,-286.07 6691.38,-141.25 6715.76,-115.98 6698.5,-72.62 6684.15,-46.34"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2825.49,-278.35 2815.48,-281.83 2825.47,-285.35 2825.49,-278.35"/>
 </g>
 <!-- Node5 -->
 <g id="node5" class="node">
 <title>Node5</title>
-<g id="a_node5"><a xlink:href="../../de/d0e/line__style__presets_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="6397.62,-134.88 6279.62,-134.88 6279.62,-88.62 6397.62,-88.62 6397.62,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="6287.62" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="6287.62" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/line_style</text>
-<text xml:space="preserve" text-anchor="middle" x="6338.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">_presets.cpp</text>
+<g id="a_node5"><a xlink:href="../../d2/dba/vdrawtool_8h.html" target="_top" xlink:title=" ">
+<polygon fill="#fff0f0" stroke="red" points="2866.62,-217.12 2738.12,-217.12 2738.12,-183.62 2866.62,-183.62 2866.62,-217.12"/>
+<text xml:space="preserve" text-anchor="start" x="2746.12" y="-203.62" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="middle" x="2802.38" y="-190.88" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/vdrawtool.h</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node5 -->
+<!-- Node1&#45;&gt;Node5 -->
 <g id="edge4" class="edge">
-<title>Node4&#45;&gt;Node5</title>
-<path fill="none" stroke="#63b8ff" d="M2704.5,-198.98C3211.21,-196.24 6090.04,-179.06 6270.62,-141.25 6277.39,-139.83 6284.33,-137.75 6291.06,-135.33"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.81,-195.48 2694.83,-199.03 2704.85,-202.48 2704.81,-195.48"/>
+<title>Node1&#45;&gt;Node5</title>
+<path fill="none" stroke="#63b8ff" d="M2774.78,-249.51C2781.09,-238.52 2787.87,-226.69 2793.13,-217.5"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2771.88,-247.54 2769.94,-257.96 2777.95,-251.02 2771.88,-247.54"/>
+</g>
+<!-- Node5&#45;&gt;Node3 -->
+<g id="edge33" class="edge">
+<title>Node5&#45;&gt;Node3</title>
+<path fill="none" stroke="#63b8ff" d="M2741.48,-180.47C2735.74,-179.18 2729.98,-178.07 2724.38,-177.25 2213.8,-102.2 911.04,-228.31 402.38,-141.25 397.93,-140.49 393.39,-139.53 388.86,-138.44"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2740.43,-183.82 2750.97,-182.78 2742.08,-177.02 2740.43,-183.82"/>
+</g>
+<!-- Node5&#45;&gt;Node4 -->
+<g id="edge56" class="edge">
+<title>Node5&#45;&gt;Node4</title>
+<path fill="none" stroke="#63b8ff" d="M2878.48,-199.05C3399.36,-196.71 6420.4,-181.43 6505.38,-141.25 6536.45,-126.56 6528.39,-103.54 6555.38,-82.25 6573.2,-68.19 6594.97,-56.14 6614.75,-46.72"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.5,-195.55 2868.51,-199.09 2878.53,-202.55 2878.5,-195.55"/>
 </g>
 <!-- Node6 -->
 <g id="node6" class="node">
 <title>Node6</title>
-<g id="a_node6"><a xlink:href="../../db/d15/area__selection_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1603.25,-46.25 1486,-46.25 1486,0 1603.25,0 1603.25,-46.25"/>
-<text xml:space="preserve" text-anchor="start" x="1494" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="1494" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/operation</text>
-<text xml:space="preserve" text-anchor="middle" x="1544.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/area_selection.cpp</text>
+<g id="a_node6"><a xlink:href="../../de/d0e/line__style__presets_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="6682.38,-134.88 6564.38,-134.88 6564.38,-88.62 6682.38,-88.62 6682.38,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="6572.38" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="6572.38" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/line_style</text>
+<text xml:space="preserve" text-anchor="middle" x="6623.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">_presets.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node6 -->
+<!-- Node5&#45;&gt;Node6 -->
 <g id="edge5" class="edge">
-<title>Node4&#45;&gt;Node6</title>
-<path fill="none" stroke="#63b8ff" d="M2570.84,-180.35C2565.73,-179.13 2560.61,-178.07 2555.62,-177.25 2489.31,-166.41 1393.43,-189.47 1346.62,-141.25 1328.36,-122.43 1330.75,-103.12 1346.62,-82.25 1382.92,-34.53 1419.22,-63.53 1476.62,-46.25 1479.6,-45.36 1482.64,-44.42 1485.7,-43.47"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.91,-183.72 2580.47,-182.85 2571.67,-176.95 2569.91,-183.72"/>
+<title>Node5&#45;&gt;Node6</title>
+<path fill="none" stroke="#63b8ff" d="M2878.38,-198.96C3393.96,-196.07 6363.82,-177.88 6550.38,-141.25 6557.58,-139.83 6565,-137.75 6572.21,-135.34"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.51,-195.46 2868.53,-199.02 2878.54,-202.46 2878.51,-195.46"/>
 </g>
 <!-- Node7 -->
 <g id="node7" class="node">
 <title>Node7</title>
-<g id="a_node7"><a xlink:href="../../d5/d3b/vtoolmirrorbyaxis_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="159.25,-134.88 0,-134.88 0,-88.62 159.25,-88.62 159.25,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="8" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/operation</text>
-<text xml:space="preserve" text-anchor="middle" x="79.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/mirror/vtoolmirrorbyaxis.cpp</text>
+<g id="a_node7"><a xlink:href="../../db/d15/area__selection_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="971,-46.25 853.75,-46.25 853.75,0 971,0 971,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="861.75" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="861.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/operation</text>
+<text xml:space="preserve" text-anchor="middle" x="912.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/area_selection.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node7 -->
+<!-- Node5&#45;&gt;Node7 -->
 <g id="edge6" class="edge">
-<title>Node4&#45;&gt;Node7</title>
-<path fill="none" stroke="#63b8ff" d="M2570.85,-180.27C2565.74,-179.07 2560.62,-178.03 2555.62,-177.25 2031.23,-95.49 691.22,-227.97 167.62,-141.25 159.07,-139.83 150.21,-137.75 141.55,-135.33"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.93,-183.65 2580.48,-182.75 2571.67,-176.87 2569.93,-183.65"/>
+<title>Node5&#45;&gt;Node7</title>
+<path fill="none" stroke="#63b8ff" d="M2741.48,-180.49C2735.74,-179.2 2729.97,-178.08 2724.38,-177.25 2672.57,-169.54 876.05,-178.63 839.38,-141.25 821.01,-122.53 827.99,-105.87 839.38,-82.25 846.34,-67.8 858.83,-55.84 871.54,-46.59"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2740.43,-183.84 2750.97,-182.81 2742.08,-177.04 2740.43,-183.84"/>
 </g>
 <!-- Node8 -->
 <g id="node8" class="node">
 <title>Node8</title>
-<g id="a_node8"><a xlink:href="../../d2/d3c/vtoolmirrorbyline_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="334.12,-134.88 177.12,-134.88 177.12,-88.62 334.12,-88.62 334.12,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="185.12" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="185.12" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/operation</text>
-<text xml:space="preserve" text-anchor="middle" x="255.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/mirror/vtoolmirrorbyline.cpp</text>
+<g id="a_node8"><a xlink:href="../../d5/d3b/vtoolmirrorbyaxis_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1042,-134.88 882.75,-134.88 882.75,-88.62 1042,-88.62 1042,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="890.75" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="890.75" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/operation</text>
+<text xml:space="preserve" text-anchor="middle" x="962.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/mirror/vtoolmirrorbyaxis.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node8 -->
+<!-- Node5&#45;&gt;Node8 -->
 <g id="edge7" class="edge">
-<title>Node4&#45;&gt;Node8</title>
-<path fill="none" stroke="#63b8ff" d="M2570.85,-180.28C2565.74,-179.07 2560.62,-178.03 2555.62,-177.25 2069.7,-101.19 827.67,-222.72 342.62,-141.25 334.16,-139.83 325.4,-137.74 316.84,-135.33"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.93,-183.65 2580.48,-182.76 2571.67,-176.87 2569.93,-183.65"/>
+<title>Node5&#45;&gt;Node8</title>
+<path fill="none" stroke="#63b8ff" d="M2741.48,-180.51C2735.74,-179.21 2729.97,-178.09 2724.38,-177.25 2356.63,-122.06 1418.14,-202.59 1051.38,-141.25 1042.73,-139.8 1033.78,-137.7 1025.03,-135.28"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2740.42,-183.85 2750.97,-182.82 2742.08,-177.05 2740.42,-183.85"/>
 </g>
 <!-- Node9 -->
 <g id="node9" class="node">
 <title>Node9</title>
-<g id="a_node9"><a xlink:href="../../df/d96/operation__lines_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="469.25,-134.88 352,-134.88 352,-88.62 469.25,-88.62 469.25,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="360" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="360" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/operation</text>
-<text xml:space="preserve" text-anchor="middle" x="410.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/operation_lines.cpp</text>
+<g id="a_node9"><a xlink:href="../../d2/d3c/vtoolmirrorbyline_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1216.88,-134.88 1059.88,-134.88 1059.88,-88.62 1216.88,-88.62 1216.88,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="1067.88" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="1067.88" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/operation</text>
+<text xml:space="preserve" text-anchor="middle" x="1138.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/mirror/vtoolmirrorbyline.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node9 -->
+<!-- Node5&#45;&gt;Node9 -->
 <g id="edge8" class="edge">
-<title>Node4&#45;&gt;Node9</title>
-<path fill="none" stroke="#63b8ff" d="M2570.85,-180.28C2565.74,-179.08 2560.62,-178.03 2555.62,-177.25 2327.61,-141.43 704.51,-188.71 478.62,-141.25 471.86,-139.83 464.92,-137.74 458.19,-135.33"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.93,-183.66 2580.48,-182.77 2571.67,-176.88 2569.93,-183.66"/>
+<title>Node5&#45;&gt;Node9</title>
+<path fill="none" stroke="#63b8ff" d="M2741.48,-180.52C2735.74,-179.22 2729.97,-178.1 2724.38,-177.25 2394.92,-127.39 1553.76,-197.72 1225.38,-141.25 1216.92,-139.8 1208.16,-137.69 1199.6,-135.26"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2740.42,-183.87 2750.96,-182.84 2742.08,-177.07 2740.42,-183.87"/>
 </g>
 <!-- Node10 -->
 <g id="node10" class="node">
 <title>Node10</title>
-<g id="a_node10"><a xlink:href="../../da/d89/vabstractoperation_8h.html" target="_top" xlink:title=" ">
-<polygon fill="#fff0f0" stroke="red" points="607.75,-134.88 487.5,-134.88 487.5,-88.62 607.75,-88.62 607.75,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="495.5" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="495.5" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/operation</text>
-<text xml:space="preserve" text-anchor="middle" x="547.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/vabstractoperation.h</text>
+<g id="a_node10"><a xlink:href="../../df/d96/operation__lines_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1352,-134.88 1234.75,-134.88 1234.75,-88.62 1352,-88.62 1352,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="1242.75" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="1242.75" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/operation</text>
+<text xml:space="preserve" text-anchor="middle" x="1293.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/operation_lines.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node10 -->
+<!-- Node5&#45;&gt;Node10 -->
 <g id="edge9" class="edge">
-<title>Node4&#45;&gt;Node10</title>
-<path fill="none" stroke="#63b8ff" d="M2570.85,-180.29C2565.74,-179.08 2560.62,-178.04 2555.62,-177.25 2129.92,-110.11 1038.55,-229.04 616.62,-141.25 609.77,-139.82 602.74,-137.73 595.91,-135.32"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.92,-183.66 2580.48,-182.78 2571.67,-176.89 2569.92,-183.66"/>
+<title>Node5&#45;&gt;Node10</title>
+<path fill="none" stroke="#63b8ff" d="M2741.47,-180.54C2735.73,-179.24 2729.97,-178.1 2724.38,-177.25 2424.85,-131.55 1657.61,-204.9 1361.38,-141.25 1354.62,-139.8 1347.68,-137.69 1340.95,-135.27"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2740.42,-183.88 2750.96,-182.86 2742.08,-177.08 2740.42,-183.88"/>
 </g>
-<!-- Node18 -->
+<!-- Node11 -->
 <g id="node11" class="node">
-<title>Node18</title>
-<g id="a_node11"><a xlink:href="../../d3/d2b/vtoolmove_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="743.25,-134.88 626,-134.88 626,-88.62 743.25,-88.62 743.25,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="634" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="634" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/operation</text>
-<text xml:space="preserve" text-anchor="middle" x="684.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolmove.cpp</text>
+<title>Node11</title>
+<g id="a_node11"><a xlink:href="../../da/d89/vabstractoperation_8h.html" target="_top" xlink:title=" ">
+<polygon fill="#fff0f0" stroke="red" points="1490.5,-134.88 1370.25,-134.88 1370.25,-88.62 1490.5,-88.62 1490.5,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="1378.25" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="1378.25" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/operation</text>
+<text xml:space="preserve" text-anchor="middle" x="1430.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/vabstractoperation.h</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node18 -->
+<!-- Node5&#45;&gt;Node11 -->
 <g id="edge10" class="edge">
-<title>Node4&#45;&gt;Node18</title>
-<path fill="none" stroke="#63b8ff" d="M2570.85,-180.3C2565.74,-179.09 2560.62,-178.04 2555.62,-177.25 2159.6,-114.51 1143.7,-225.26 751.62,-141.25 744.95,-139.82 738.11,-137.73 731.47,-135.31"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.92,-183.67 2580.48,-182.78 2571.67,-176.89 2569.92,-183.67"/>
+<title>Node5&#45;&gt;Node11</title>
+<path fill="none" stroke="#63b8ff" d="M2741.21,-180.5C2735.56,-179.22 2729.89,-178.1 2724.38,-177.25 2455.21,-135.77 1765.7,-198.17 1499.38,-141.25 1492.53,-139.79 1485.5,-137.67 1478.68,-135.25"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2739.99,-183.8 2750.54,-182.77 2741.65,-177 2739.99,-183.8"/>
 </g>
-<!-- Node21 -->
+<!-- Node19 -->
 <g id="node12" class="node">
-<title>Node21</title>
-<g id="a_node12"><a xlink:href="../../df/dd2/vtoolrotation_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="878.25,-134.88 761,-134.88 761,-88.62 878.25,-88.62 878.25,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="769" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="769" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/operation</text>
-<text xml:space="preserve" text-anchor="middle" x="819.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolrotation.cpp</text>
+<title>Node19</title>
+<g id="a_node12"><a xlink:href="../../d3/d2b/vtoolmove_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1626,-134.88 1508.75,-134.88 1508.75,-88.62 1626,-88.62 1626,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="1516.75" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="1516.75" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/operation</text>
+<text xml:space="preserve" text-anchor="middle" x="1567.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolmove.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node21 -->
+<!-- Node5&#45;&gt;Node19 -->
 <g id="edge11" class="edge">
-<title>Node4&#45;&gt;Node21</title>
-<path fill="none" stroke="#63b8ff" d="M2570.85,-180.3C2565.74,-179.09 2560.62,-178.04 2555.62,-177.25 2190.59,-119.1 1255.12,-213.57 892.62,-141.25 885.42,-139.81 878.01,-137.71 870.79,-135.3"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.92,-183.68 2580.48,-182.8 2571.67,-176.9 2569.92,-183.68"/>
+<title>Node5&#45;&gt;Node19</title>
+<path fill="none" stroke="#63b8ff" d="M2741.21,-180.52C2735.56,-179.23 2729.88,-178.11 2724.38,-177.25 2484.92,-139.91 1871.01,-193.57 1634.38,-141.25 1627.83,-139.8 1621.13,-137.73 1614.61,-135.36"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2739.99,-183.82 2750.53,-182.8 2741.65,-177.02 2739.99,-183.82"/>
 </g>
-<!-- Node32 -->
+<!-- Node22 -->
 <g id="node13" class="node">
-<title>Node32</title>
-<g id="a_node13"><a xlink:href="../../d1/d05/vabstractspline_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1737.88,-46.25 1621.38,-46.25 1621.38,0 1737.88,0 1737.88,-46.25"/>
-<text xml:space="preserve" text-anchor="start" x="1629.38" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="1629.38" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
-<text xml:space="preserve" text-anchor="middle" x="1679.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vabstractspline.cpp</text>
+<title>Node22</title>
+<g id="a_node13"><a xlink:href="../../df/dd2/vtoolrotation_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1761,-134.88 1643.75,-134.88 1643.75,-88.62 1761,-88.62 1761,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="1651.75" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="1651.75" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/operation</text>
+<text xml:space="preserve" text-anchor="middle" x="1702.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolrotation.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node32 -->
+<!-- Node5&#45;&gt;Node22 -->
 <g id="edge12" class="edge">
-<title>Node4&#45;&gt;Node32</title>
-<path fill="none" stroke="#63b8ff" d="M2570.61,-180.3C2565.58,-179.1 2560.54,-178.05 2555.62,-177.25 2490.24,-166.55 1409.76,-188.8 1363.62,-141.25 1345.37,-122.43 1346.46,-102.07 1363.62,-82.25 1400.22,-39.98 1558.2,-59.06 1612.62,-46.25 1615.37,-45.6 1618.16,-44.9 1620.97,-44.14"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.52,-183.63 2580.07,-182.75 2571.27,-176.85 2569.52,-183.63"/>
+<title>Node5&#45;&gt;Node22</title>
+<path fill="none" stroke="#63b8ff" d="M2741.2,-180.54C2735.55,-179.25 2729.88,-178.12 2724.38,-177.25 2305.3,-110.88 2184.7,-232.73 1770.38,-141.25 1763.75,-139.79 1756.95,-137.71 1750.34,-135.33"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2739.98,-183.85 2750.53,-182.83 2741.65,-177.05 2739.98,-183.85"/>
 </g>
 <!-- Node33 -->
 <g id="node14" class="node">
 <title>Node33</title>
-<g id="a_node14"><a xlink:href="../../d9/dcd/vabstractspline_8h.html" target="_top" xlink:title=" ">
-<polygon fill="#fff0f0" stroke="red" points="1164.88,-134.88 1048.38,-134.88 1048.38,-88.62 1164.88,-88.62 1164.88,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="1056.38" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="1056.38" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
-<text xml:space="preserve" text-anchor="middle" x="1106.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/vabstractspline.h</text>
+<g id="a_node14"><a xlink:href="../../d1/d05/vabstractspline_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1105.62,-46.25 989.12,-46.25 989.12,0 1105.62,0 1105.62,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="997.12" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="997.12" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
+<text xml:space="preserve" text-anchor="middle" x="1047.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vabstractspline.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node33 -->
+<!-- Node5&#45;&gt;Node33 -->
 <g id="edge13" class="edge">
-<title>Node4&#45;&gt;Node33</title>
-<path fill="none" stroke="#63b8ff" d="M2570.84,-180.33C2565.74,-179.11 2560.61,-178.06 2555.62,-177.25 2253.44,-128.42 1478.53,-202.52 1178.62,-141.25 1171.51,-139.8 1164.2,-137.69 1157.08,-135.27"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.91,-183.7 2580.47,-182.83 2571.67,-176.93 2569.91,-183.7"/>
+<title>Node5&#45;&gt;Node33</title>
+<path fill="none" stroke="#63b8ff" d="M2741.48,-180.49C2735.74,-179.2 2729.97,-178.08 2724.38,-177.25 2673.04,-169.61 892.72,-178.3 856.38,-141.25 838.01,-122.53 840.63,-103.22 856.38,-82.25 890.84,-36.36 925.56,-63.25 980.38,-46.25 983.18,-45.38 986.05,-44.48 988.95,-43.56"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2740.42,-183.84 2750.97,-182.81 2742.08,-177.04 2740.42,-183.84"/>
 </g>
 <!-- Node34 -->
 <g id="node15" class="node">
 <title>Node34</title>
-<g id="a_node15"><a xlink:href="../../d2/d9b/vtoolarc_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="613.88,-46.25 497.38,-46.25 497.38,0 613.88,0 613.88,-46.25"/>
-<text xml:space="preserve" text-anchor="start" x="505.38" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="505.38" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
-<text xml:space="preserve" text-anchor="middle" x="555.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolarc.cpp</text>
+<g id="a_node15"><a xlink:href="../../d9/dcd/vabstractspline_8h.html" target="_top" xlink:title=" ">
+<polygon fill="#fff0f0" stroke="red" points="674.62,-134.88 558.12,-134.88 558.12,-88.62 674.62,-88.62 674.62,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="566.12" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="566.12" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
+<text xml:space="preserve" text-anchor="middle" x="616.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/vabstractspline.h</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node34 -->
-<g id="edge23" class="edge">
-<title>Node4&#45;&gt;Node34</title>
-<path fill="none" stroke="#63b8ff" d="M2570.85,-180.31C2565.74,-179.1 2560.61,-178.05 2555.62,-177.25 2465.9,-162.94 998.49,-188.07 920.62,-141.25 894.88,-125.77 912.45,-99.17 887.62,-82.25 789.77,-15.56 739.06,-72.68 623.62,-46.25 620.48,-45.53 617.27,-44.73 614.04,-43.87"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.92,-183.68 2580.48,-182.8 2571.67,-176.91 2569.92,-183.68"/>
+<!-- Node5&#45;&gt;Node34 -->
+<g id="edge14" class="edge">
+<title>Node5&#45;&gt;Node34</title>
+<path fill="none" stroke="#63b8ff" d="M2741.48,-180.48C2735.74,-179.19 2729.98,-178.08 2724.38,-177.25 2276.74,-110.95 1132.11,-229.95 688.38,-141.25 681.26,-139.83 673.94,-137.74 666.82,-135.32"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2740.43,-183.83 2750.97,-182.79 2742.08,-177.03 2740.43,-183.83"/>
 </g>
-<!-- Node36 -->
+<!-- Node35 -->
 <g id="node16" class="node">
-<title>Node36</title>
-<g id="a_node16"><a xlink:href="../../d3/d33/vtoolarcwithlength_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="763,-46.25 632.25,-46.25 632.25,0 763,0 763,-46.25"/>
-<text xml:space="preserve" text-anchor="start" x="640.25" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="640.25" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
-<text xml:space="preserve" text-anchor="middle" x="697.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolarcwithlength.cpp</text>
+<title>Node35</title>
+<g id="a_node16"><a xlink:href="../../d2/d9b/vtoolarc_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1240.62,-46.25 1124.12,-46.25 1124.12,0 1240.62,0 1240.62,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="1132.12" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="1132.12" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
+<text xml:space="preserve" text-anchor="middle" x="1182.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolarc.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node36 -->
+<!-- Node5&#45;&gt;Node35 -->
 <g id="edge24" class="edge">
-<title>Node4&#45;&gt;Node36</title>
-<path fill="none" stroke="#63b8ff" d="M2570.85,-180.31C2565.74,-179.1 2560.61,-178.05 2555.62,-177.25 2467.99,-163.25 1036.05,-184.62 958.62,-141.25 931.41,-126.01 946.04,-100.34 920.62,-82.25 865.47,-42.99 838,-63.83 772.62,-46.25 769.61,-45.44 766.53,-44.6 763.42,-43.73"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.92,-183.68 2580.48,-182.8 2571.67,-176.91 2569.92,-183.68"/>
+<title>Node5&#45;&gt;Node35</title>
+<path fill="none" stroke="#63b8ff" d="M2741.48,-180.5C2735.74,-179.2 2729.97,-178.08 2724.38,-177.25 2673.51,-169.67 909.38,-177.97 873.38,-141.25 855.01,-122.53 856.26,-102.11 873.38,-82.25 908.72,-41.23 1061.67,-58.67 1114.38,-46.25 1117.52,-45.51 1120.72,-44.69 1123.94,-43.82"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2740.42,-183.84 2750.97,-182.81 2742.08,-177.04 2740.42,-183.84"/>
 </g>
-<!-- Node38 -->
+<!-- Node37 -->
 <g id="node17" class="node">
-<title>Node38</title>
-<g id="a_node17"><a xlink:href="../../db/dcd/vtoolcubicbezier_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="900,-46.25 781.25,-46.25 781.25,0 900,0 900,-46.25"/>
-<text xml:space="preserve" text-anchor="start" x="789.25" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="789.25" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
-<text xml:space="preserve" text-anchor="middle" x="840.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolcubicbezier.cpp</text>
+<title>Node37</title>
+<g id="a_node17"><a xlink:href="../../d3/d33/vtoolarcwithlength_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="130.75,-46.25 0,-46.25 0,0 130.75,0 130.75,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="8" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
+<text xml:space="preserve" text-anchor="middle" x="65.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolarcwithlength.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node38 -->
+<!-- Node5&#45;&gt;Node37 -->
 <g id="edge25" class="edge">
-<title>Node4&#45;&gt;Node38</title>
-<path fill="none" stroke="#63b8ff" d="M2570.85,-180.31C2565.74,-179.1 2560.61,-178.05 2555.62,-177.25 2470.08,-163.56 1072.2,-183.61 996.62,-141.25 969.42,-126 981.91,-103.01 958.62,-82.25 941.75,-67.2 920.28,-55.1 900.29,-45.92"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.92,-183.69 2580.48,-182.81 2571.67,-176.91 2569.92,-183.69"/>
+<title>Node5&#45;&gt;Node37</title>
+<path fill="none" stroke="#63b8ff" d="M2740.36,-180.57C2734.32,-179.24 2728.26,-178.1 2722.38,-177.25 2596.32,-159.13 539.72,-206.54 430.38,-141.25 404.58,-125.85 422.17,-99.21 397.38,-82.25 302.18,-17.13 253.11,-70.63 140.38,-46.25 137.32,-45.59 134.21,-44.87 131.08,-44.11"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2739.13,-183.88 2749.67,-182.79 2740.75,-177.07 2739.13,-183.88"/>
 </g>
-<!-- Node40 -->
+<!-- Node39 -->
 <g id="node18" class="node">
-<title>Node40</title>
-<g id="a_node18"><a xlink:href="../../d4/d49/vtoolcubicbezierpath_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1059.25,-46.25 918,-46.25 918,0 1059.25,0 1059.25,-46.25"/>
-<text xml:space="preserve" text-anchor="start" x="926" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="926" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
-<text xml:space="preserve" text-anchor="middle" x="988.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolcubicbezierpath.cpp</text>
+<title>Node39</title>
+<g id="a_node18"><a xlink:href="../../db/dcd/vtoolcubicbezier_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="267.75,-46.25 149,-46.25 149,0 267.75,0 267.75,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="157" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="157" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
+<text xml:space="preserve" text-anchor="middle" x="208.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolcubicbezier.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node40 -->
+<!-- Node5&#45;&gt;Node39 -->
 <g id="edge26" class="edge">
-<title>Node4&#45;&gt;Node40</title>
-<path fill="none" stroke="#63b8ff" d="M2570.85,-180.32C2565.74,-179.1 2560.61,-178.05 2555.62,-177.25 2472.44,-163.91 1109.54,-188.26 1039.62,-141.25 1007.78,-119.84 995.69,-73.88 991.19,-46.33"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.92,-183.69 2580.48,-182.81 2571.67,-176.91 2569.92,-183.69"/>
+<title>Node5&#45;&gt;Node39</title>
+<path fill="none" stroke="#63b8ff" d="M2740.36,-180.58C2734.32,-179.24 2728.26,-178.1 2722.38,-177.25 2598.41,-159.42 577.84,-202.09 468.38,-141.25 441.11,-126.1 455.87,-100.22 430.38,-82.25 372.93,-41.75 344.08,-65.14 276.38,-46.25 273.62,-45.48 270.82,-44.67 267.99,-43.84"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2739.13,-183.88 2749.67,-182.79 2740.75,-177.07 2739.13,-183.88"/>
 </g>
-<!-- Node42 -->
+<!-- Node41 -->
 <g id="node19" class="node">
-<title>Node42</title>
-<g id="a_node19"><a xlink:href="../../d8/dc7/vtoolellipticalarc_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1198.12,-46.25 1077.12,-46.25 1077.12,0 1198.12,0 1198.12,-46.25"/>
-<text xml:space="preserve" text-anchor="start" x="1085.12" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="1085.12" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
-<text xml:space="preserve" text-anchor="middle" x="1137.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolellipticalarc.cpp</text>
+<title>Node41</title>
+<g id="a_node19"><a xlink:href="../../d4/d49/vtoolcubicbezierpath_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="427,-46.25 285.75,-46.25 285.75,0 427,0 427,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="293.75" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="293.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
+<text xml:space="preserve" text-anchor="middle" x="356.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolcubicbezierpath.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node42 -->
+<!-- Node5&#45;&gt;Node41 -->
 <g id="edge27" class="edge">
-<title>Node4&#45;&gt;Node42</title>
-<path fill="none" stroke="#63b8ff" d="M2570.84,-180.34C2565.73,-179.12 2560.61,-178.06 2555.62,-177.25 2415.3,-154.43 1409.47,-191.89 1276.62,-141.25 1225.32,-121.69 1179.54,-74.61 1155.48,-46.46"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.91,-183.71 2580.47,-182.84 2571.67,-176.94 2569.91,-183.71"/>
+<title>Node5&#45;&gt;Node41</title>
+<path fill="none" stroke="#63b8ff" d="M2740.36,-180.58C2734.32,-179.25 2728.26,-178.1 2722.38,-177.25 2600.67,-159.72 617.87,-199.11 509.38,-141.25 481.2,-126.23 492.36,-103.33 468.38,-82.25 452.09,-67.93 431.65,-55.99 412.7,-46.74"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2739.13,-183.88 2749.67,-182.79 2740.75,-177.07 2739.13,-183.88"/>
 </g>
-<!-- Node44 -->
+<!-- Node43 -->
 <g id="node20" class="node">
-<title>Node44</title>
-<g id="a_node20"><a xlink:href="../../d0/d39/vtoolspline_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1332.88,-46.25 1216.38,-46.25 1216.38,0 1332.88,0 1332.88,-46.25"/>
-<text xml:space="preserve" text-anchor="start" x="1224.38" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="1224.38" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
-<text xml:space="preserve" text-anchor="middle" x="1274.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolspline.cpp</text>
+<title>Node43</title>
+<g id="a_node20"><a xlink:href="../../d8/dc7/vtoolellipticalarc_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="565.88,-46.25 444.88,-46.25 444.88,0 565.88,0 565.88,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
+<text xml:space="preserve" text-anchor="middle" x="505.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolellipticalarc.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node44 -->
+<!-- Node5&#45;&gt;Node43 -->
 <g id="edge28" class="edge">
-<title>Node4&#45;&gt;Node44</title>
-<path fill="none" stroke="#63b8ff" d="M2570.84,-180.34C2565.73,-179.13 2560.61,-178.06 2555.62,-177.25 2487.55,-166.15 1370.14,-182.18 1314.62,-141.25 1284.88,-119.32 1277.05,-73.98 1275.11,-46.6"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.91,-183.72 2580.47,-182.85 2571.67,-176.94 2569.91,-183.72"/>
+<title>Node5&#45;&gt;Node43</title>
+<path fill="none" stroke="#63b8ff" d="M2741.48,-180.48C2735.74,-179.19 2729.98,-178.08 2724.38,-177.25 2664.6,-168.43 598.76,-176.06 549.38,-141.25 518.84,-119.72 509.47,-74.25 506.61,-46.73"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2740.43,-183.82 2750.97,-182.79 2742.08,-177.02 2740.43,-183.82"/>
 </g>
-<!-- Node46 -->
+<!-- Node45 -->
 <g id="node21" class="node">
-<title>Node46</title>
-<g id="a_node21"><a xlink:href="../../d8/d1f/vtoolsplinepath_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1467.88,-46.25 1351.38,-46.25 1351.38,0 1467.88,0 1467.88,-46.25"/>
-<text xml:space="preserve" text-anchor="start" x="1359.38" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="1359.38" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
-<text xml:space="preserve" text-anchor="middle" x="1409.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolsplinepath.cpp</text>
+<title>Node45</title>
+<g id="a_node21"><a xlink:href="../../d0/d39/vtoolspline_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="700.62,-46.25 584.12,-46.25 584.12,0 700.62,0 700.62,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="592.12" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="592.12" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
+<text xml:space="preserve" text-anchor="middle" x="642.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolspline.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node46 -->
+<!-- Node5&#45;&gt;Node45 -->
 <g id="edge29" class="edge">
-<title>Node4&#45;&gt;Node46</title>
-<path fill="none" stroke="#63b8ff" d="M2570.84,-180.35C2565.73,-179.13 2560.61,-178.06 2555.62,-177.25 2488.37,-166.27 1377.1,-190.13 1329.62,-141.25 1311.36,-122.44 1317.72,-105.61 1329.62,-82.25 1337.11,-67.57 1350.23,-55.72 1363.71,-46.65"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.91,-183.72 2580.47,-182.85 2571.67,-176.95 2569.91,-183.72"/>
+<title>Node5&#45;&gt;Node45</title>
+<path fill="none" stroke="#63b8ff" d="M2741.48,-180.49C2735.74,-179.2 2729.97,-178.08 2724.38,-177.25 2617.69,-161.4 884.47,-178.82 783.38,-141.25 731.47,-121.96 684.99,-74.78 660.53,-46.54"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2740.43,-183.83 2750.97,-182.8 2742.08,-177.03 2740.43,-183.83"/>
 </g>
-<!-- Node59 -->
+<!-- Node47 -->
 <g id="node22" class="node">
-<title>Node59</title>
-<g id="a_node22"><a xlink:href="../../de/d21/vtooldoublepoint_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="6153.25,-46.25 5952,-46.25 5952,0 6153.25,0 6153.25,-46.25"/>
-<text xml:space="preserve" text-anchor="start" x="5960" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="5960" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="middle" x="6052.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/tooldoublepoint/vtooldoublepoint.cpp</text>
+<title>Node47</title>
+<g id="a_node22"><a xlink:href="../../d8/d1f/vtoolsplinepath_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="835.62,-46.25 719.12,-46.25 719.12,0 835.62,0 835.62,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="727.12" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="727.12" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolcurve</text>
+<text xml:space="preserve" text-anchor="middle" x="777.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolsplinepath.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node59 -->
+<!-- Node5&#45;&gt;Node47 -->
 <g id="edge30" class="edge">
-<title>Node4&#45;&gt;Node59</title>
-<path fill="none" stroke="#63b8ff" d="M2704.67,-199.55C3204.57,-200.52 6001.72,-203.19 6062.62,-141.25 6086.95,-116.51 6074.56,-72.98 6063.49,-46.52"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.81,-196.05 2694.8,-199.53 2704.8,-203.05 2704.81,-196.05"/>
+<title>Node5&#45;&gt;Node47</title>
+<path fill="none" stroke="#63b8ff" d="M2741.48,-180.49C2735.74,-179.2 2729.97,-178.08 2724.38,-177.25 2619.95,-161.72 911.27,-201.22 824.38,-141.25 793.18,-119.72 782.68,-73.8 779.15,-46.29"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2740.43,-183.84 2750.97,-182.8 2742.08,-177.04 2740.43,-183.84"/>
 </g>
 <!-- Node60 -->
 <g id="node23" class="node">
 <title>Node60</title>
-<g id="a_node23"><a xlink:href="../../d5/d59/vtooltruedarts_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1560.5,-134.88 1372.75,-134.88 1372.75,-88.62 1560.5,-88.62 1560.5,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="1380.75" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="1380.75" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="middle" x="1466.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/tooldoublepoint/vtooltruedarts.cpp</text>
+<g id="a_node23"><a xlink:href="../../de/d21/vtooldoublepoint_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="6423,-46.25 6221.75,-46.25 6221.75,0 6423,0 6423,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="6229.75" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="6229.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="middle" x="6322.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/tooldoublepoint/vtooldoublepoint.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node60 -->
+<!-- Node5&#45;&gt;Node60 -->
 <g id="edge31" class="edge">
-<title>Node4&#45;&gt;Node60</title>
-<path fill="none" stroke="#63b8ff" d="M2570.6,-180.33C2565.57,-179.12 2560.53,-178.07 2555.62,-177.25 2123.09,-105.05 2003,-208.18 1569.62,-141.25 1560,-139.76 1549.99,-137.69 1540.16,-135.33"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.51,-183.66 2580.07,-182.79 2571.27,-176.89 2569.51,-183.66"/>
+<title>Node5&#45;&gt;Node60</title>
+<path fill="none" stroke="#63b8ff" d="M2878.33,-199.49C3383.87,-200.12 6243.7,-201.03 6309.38,-141.25 6335.25,-117.7 6332.36,-73.35 6327.58,-46.5"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.35,-195.99 2868.35,-199.48 2878.34,-202.99 2878.35,-195.99"/>
 </g>
 <!-- Node61 -->
 <g id="node24" class="node">
 <title>Node61</title>
-<g id="a_node24"><a xlink:href="../../d7/da1/basepoint__tool_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1721,-141.25 1578.25,-141.25 1578.25,-82.25 1721,-82.25 1721,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="1586.25" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="1586.25" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="1586.25" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/basepoint</text>
-<text xml:space="preserve" text-anchor="middle" x="1649.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">_tool.cpp</text>
+<g id="a_node24"><a xlink:href="../../d5/d59/vtooltruedarts_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1967.25,-134.88 1779.5,-134.88 1779.5,-88.62 1967.25,-88.62 1967.25,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="1787.5" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="1787.5" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="middle" x="1873.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/tooldoublepoint/vtooltruedarts.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node61 -->
+<!-- Node5&#45;&gt;Node61 -->
 <g id="edge32" class="edge">
-<title>Node4&#45;&gt;Node61</title>
-<path fill="none" stroke="#63b8ff" d="M2570.6,-180.37C2565.57,-179.15 2560.53,-178.09 2555.62,-177.25 2193.4,-115.47 2090.27,-211.69 1729.62,-141.25 1726.88,-140.71 1724.09,-140.1 1721.3,-139.42"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.5,-183.7 2580.06,-182.84 2571.27,-176.93 2569.5,-183.7"/>
+<title>Node5&#45;&gt;Node61</title>
+<path fill="none" stroke="#63b8ff" d="M2740.5,-180.45C2735.08,-179.21 2729.65,-178.11 2724.38,-177.25 2395.92,-123.49 2305.01,-193.95 1976.38,-141.25 1966.94,-139.74 1957.13,-137.68 1947.49,-135.36"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2739.55,-183.82 2750.09,-182.8 2741.22,-177.02 2739.55,-183.82"/>
 </g>
 <!-- Node62 -->
 <g id="node25" class="node">
 <title>Node62</title>
 <g id="a_node25"><a xlink:href="../../d9/d3d/intersect__arc__line__tool_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1876.38,-141.25 1738.88,-141.25 1738.88,-82.25 1876.38,-82.25 1876.38,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="1746.88" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="1746.88" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="1746.88" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/intersect</text>
-<text xml:space="preserve" text-anchor="middle" x="1807.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">_arc_line_tool.cpp</text>
+<polygon fill="white" stroke="#666666" points="2123.12,-141.25 1985.62,-141.25 1985.62,-82.25 2123.12,-82.25 2123.12,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="1993.62" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="1993.62" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="1993.62" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/intersect</text>
+<text xml:space="preserve" text-anchor="middle" x="2054.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">_arc_line_tool.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node62 -->
-<g id="edge33" class="edge">
-<title>Node4&#45;&gt;Node62</title>
-<path fill="none" stroke="#63b8ff" d="M2570.35,-180.37C2565.41,-179.16 2560.45,-178.1 2555.62,-177.25 2261.92,-125.63 2177.77,-201.08 1885.62,-141.25 1882.66,-140.64 1879.65,-139.94 1876.64,-139.17"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2569.09,-183.65 2579.65,-182.8 2570.87,-176.88 2569.09,-183.65"/>
+<!-- Node5&#45;&gt;Node62 -->
+<g id="edge34" class="edge">
+<title>Node5&#45;&gt;Node62</title>
+<path fill="none" stroke="#63b8ff" d="M2740.24,-180.46C2734.9,-179.23 2729.57,-178.13 2724.38,-177.25 2464.51,-133.03 2390.42,-195.05 2132.38,-141.25 2129.41,-140.63 2126.41,-139.92 2123.39,-139.14"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2739.11,-183.79 2749.66,-182.78 2740.79,-176.99 2739.11,-183.79"/>
 </g>
 <!-- Node63 -->
 <g id="node26" class="node">
 <title>Node63</title>
 <g id="a_node26"><a xlink:href="../../db/d41/intersect__circles__tool_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2032.38,-141.25 1894.88,-141.25 1894.88,-82.25 2032.38,-82.25 2032.38,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="1902.88" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="1902.88" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="1902.88" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/intersect</text>
-<text xml:space="preserve" text-anchor="middle" x="1963.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">_circles_tool.cpp</text>
+<polygon fill="white" stroke="#666666" points="2279.12,-141.25 2141.62,-141.25 2141.62,-82.25 2279.12,-82.25 2279.12,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="2149.62" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="2149.62" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="2149.62" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/intersect</text>
+<text xml:space="preserve" text-anchor="middle" x="2210.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">_circles_tool.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node63 -->
-<g id="edge34" class="edge">
-<title>Node4&#45;&gt;Node63</title>
-<path fill="none" stroke="#63b8ff" d="M2569.71,-180.3C2564.98,-179.14 2560.24,-178.1 2555.62,-177.25 2330.41,-135.78 2265.59,-189.01 2041.62,-141.25 2038.66,-140.62 2035.66,-139.9 2032.65,-139.11"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2568.68,-183.64 2579.24,-182.8 2570.46,-176.87 2568.68,-183.64"/>
+<!-- Node5&#45;&gt;Node63 -->
+<g id="edge35" class="edge">
+<title>Node5&#45;&gt;Node63</title>
+<path fill="none" stroke="#63b8ff" d="M2739.55,-180.43C2734.44,-179.23 2729.34,-178.15 2724.38,-177.25 2533.06,-142.56 2478.28,-182.99 2288.38,-141.25 2285.42,-140.6 2282.42,-139.86 2279.41,-139.06"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2738.66,-183.81 2749.21,-182.83 2740.35,-177.02 2738.66,-183.81"/>
 </g>
 <!-- Node64 -->
 <g id="node27" class="node">
 <title>Node64</title>
 <g id="a_node27"><a xlink:href="../../d0/dbe/intersect__circletangent__tool_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2188.38,-141.25 2050.88,-141.25 2050.88,-82.25 2188.38,-82.25 2188.38,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="2058.88" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="2058.88" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="2058.88" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/intersect</text>
-<text xml:space="preserve" text-anchor="middle" x="2119.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">_circletangent_tool.cpp</text>
+<polygon fill="white" stroke="#666666" points="2435.12,-141.25 2297.62,-141.25 2297.62,-82.25 2435.12,-82.25 2435.12,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="2305.62" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="2305.62" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="2305.62" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/intersect</text>
+<text xml:space="preserve" text-anchor="middle" x="2366.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">_circletangent_tool.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node64 -->
-<g id="edge35" class="edge">
-<title>Node4&#45;&gt;Node64</title>
-<path fill="none" stroke="#63b8ff" d="M2568.85,-180.24C2564.4,-179.13 2559.96,-178.12 2555.62,-177.25 2398.81,-145.91 2353.5,-176.97 2197.62,-141.25 2194.67,-140.57 2191.68,-139.82 2188.68,-139"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2567.85,-183.6 2578.41,-182.79 2569.65,-176.83 2567.85,-183.6"/>
+<!-- Node5&#45;&gt;Node64 -->
+<g id="edge36" class="edge">
+<title>Node5&#45;&gt;Node64</title>
+<path fill="none" stroke="#63b8ff" d="M2738.37,-180.4C2733.65,-179.25 2728.95,-178.19 2724.38,-177.25 2601.46,-152.06 2566.27,-170.96 2444.38,-141.25 2441.43,-140.53 2438.45,-139.74 2435.45,-138.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2737.33,-183.75 2747.88,-182.82 2739.05,-176.96 2737.33,-183.75"/>
 </g>
 <!-- Node65 -->
 <g id="node28" class="node">
 <title>Node65</title>
 <g id="a_node28"><a xlink:href="../../d3/d33/point__intersectxy__tool_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2326.75,-141.25 2206.5,-141.25 2206.5,-82.25 2326.75,-82.25 2326.75,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="2214.5" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="2214.5" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="2214.5" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/point</text>
-<text xml:space="preserve" text-anchor="middle" x="2266.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">_intersectxy_tool.cpp</text>
+<polygon fill="white" stroke="#666666" points="2573.5,-141.25 2453.25,-141.25 2453.25,-82.25 2573.5,-82.25 2573.5,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="2461.25" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="2461.25" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="2461.25" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/point</text>
+<text xml:space="preserve" text-anchor="middle" x="2513.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">_intersectxy_tool.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node65 -->
-<g id="edge36" class="edge">
-<title>Node4&#45;&gt;Node65</title>
-<path fill="none" stroke="#63b8ff" d="M2567.2,-180.13C2563.3,-179.1 2559.42,-178.13 2555.62,-177.25 2459.12,-154.83 2430.93,-168.34 2335.62,-141.25 2332.76,-140.43 2329.85,-139.54 2326.93,-138.58"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2566.17,-183.47 2576.74,-182.75 2568.02,-176.72 2566.17,-183.47"/>
-</g>
-<!-- Node50 -->
-<g id="node29" class="node">
-<title>Node50</title>
-<g id="a_node29"><a xlink:href="../../d2/dc5/vtoolcut_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2472.88,-141.25 2344.38,-141.25 2344.38,-82.25 2472.88,-82.25 2472.88,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="2352.38" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="2352.38" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="2352.38" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toolcut</text>
-<text xml:space="preserve" text-anchor="middle" x="2408.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolcut.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node4&#45;&gt;Node50 -->
+<!-- Node5&#45;&gt;Node65 -->
 <g id="edge37" class="edge">
-<title>Node4&#45;&gt;Node50</title>
-<path fill="none" stroke="#63b8ff" d="M2576.94,-179.02C2545.98,-166.83 2506.35,-151.23 2473.33,-138.23"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2575.51,-182.22 2586.09,-182.63 2578.07,-175.71 2575.51,-182.22"/>
+<title>Node5&#45;&gt;Node65</title>
+<path fill="none" stroke="#63b8ff" d="M2735.18,-180.19C2731.53,-179.18 2727.91,-178.2 2724.38,-177.25 2661.49,-160.36 2644.18,-161.73 2582.38,-141.25 2579.55,-140.31 2576.67,-139.31 2573.77,-138.27"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2734.16,-183.53 2744.73,-182.83 2736.03,-176.79 2734.16,-183.53"/>
 </g>
 <!-- Node51 -->
-<g id="node30" class="node">
+<g id="node29" class="node">
 <title>Node51</title>
-<g id="a_node30"><a xlink:href="../../dc/db5/vtoolcutarc_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2619.88,-141.25 2491.38,-141.25 2491.38,-82.25 2619.88,-82.25 2619.88,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="2499.38" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="2499.38" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="2499.38" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toolcut</text>
-<text xml:space="preserve" text-anchor="middle" x="2555.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolcutarc.cpp</text>
+<g id="a_node29"><a xlink:href="../../d2/dc5/vtoolcut_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="2719.62,-141.25 2591.12,-141.25 2591.12,-82.25 2719.62,-82.25 2719.62,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="2599.12" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="2599.12" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="2599.12" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toolcut</text>
+<text xml:space="preserve" text-anchor="middle" x="2655.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolcut.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node51 -->
+<!-- Node5&#45;&gt;Node51 -->
 <g id="edge38" class="edge">
-<title>Node4&#45;&gt;Node51</title>
-<path fill="none" stroke="#63b8ff" d="M2608,-174.9C2599.24,-164.51 2588.97,-152.32 2579.86,-141.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2605.14,-176.94 2614.26,-182.33 2610.49,-172.43 2605.14,-176.94"/>
+<title>Node5&#45;&gt;Node51</title>
+<path fill="none" stroke="#63b8ff" d="M2765.3,-177.53C2746.88,-166.67 2724.38,-153.42 2704.55,-141.73"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2763.37,-180.45 2773.77,-182.52 2766.93,-174.42 2763.37,-180.45"/>
 </g>
-<!-- Node53 -->
-<g id="node31" class="node">
-<title>Node53</title>
-<g id="a_node31"><a xlink:href="../../da/dae/vtoolcutspline_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2766.88,-141.25 2638.38,-141.25 2638.38,-82.25 2766.88,-82.25 2766.88,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="2646.38" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="2646.38" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="2646.38" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toolcut</text>
-<text xml:space="preserve" text-anchor="middle" x="2702.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolcutspline.cpp</text>
+<!-- Node52 -->
+<g id="node30" class="node">
+<title>Node52</title>
+<g id="a_node30"><a xlink:href="../../dc/db5/vtoolcutarc_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="2866.62,-141.25 2738.12,-141.25 2738.12,-82.25 2866.62,-82.25 2866.62,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="2746.12" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="2746.12" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="2746.12" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toolcut</text>
+<text xml:space="preserve" text-anchor="middle" x="2802.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolcutarc.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node53 -->
+<!-- Node5&#45;&gt;Node52 -->
 <g id="edge39" class="edge">
-<title>Node4&#45;&gt;Node53</title>
-<path fill="none" stroke="#63b8ff" d="M2649.54,-174.9C2658.41,-164.51 2668.82,-152.32 2678.06,-141.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2647.01,-172.46 2643.18,-182.34 2652.34,-177.01 2647.01,-172.46"/>
+<title>Node5&#45;&gt;Node52</title>
+<path fill="none" stroke="#63b8ff" d="M2802.38,-172.02C2802.38,-162.3 2802.38,-151.34 2802.38,-141.5"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2798.88,-171.97 2802.38,-181.97 2805.88,-171.97 2798.88,-171.97"/>
 </g>
-<!-- Node55 -->
-<g id="node32" class="node">
-<title>Node55</title>
-<g id="a_node32"><a xlink:href="../../d1/ddf/vtoolcutsplinepath_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2914.62,-141.25 2784.62,-141.25 2784.62,-82.25 2914.62,-82.25 2914.62,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="2792.62" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="2792.62" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="2792.62" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toolcut</text>
-<text xml:space="preserve" text-anchor="middle" x="2849.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolcutsplinepath.cpp</text>
+<!-- Node54 -->
+<g id="node31" class="node">
+<title>Node54</title>
+<g id="a_node31"><a xlink:href="../../da/dae/vtoolcutspline_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="3013.62,-141.25 2885.12,-141.25 2885.12,-82.25 3013.62,-82.25 3013.62,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="2893.12" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="2893.12" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="2893.12" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toolcut</text>
+<text xml:space="preserve" text-anchor="middle" x="2949.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolcutspline.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node55 -->
+<!-- Node5&#45;&gt;Node54 -->
 <g id="edge40" class="edge">
-<title>Node4&#45;&gt;Node55</title>
-<path fill="none" stroke="#63b8ff" d="M2680.5,-179.04C2711.47,-166.9 2751.09,-151.37 2784.2,-138.39"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2679.38,-175.72 2671.34,-182.63 2681.93,-182.24 2679.38,-175.72"/>
+<title>Node5&#45;&gt;Node54</title>
+<path fill="none" stroke="#63b8ff" d="M2839.45,-177.53C2857.87,-166.67 2880.37,-153.42 2900.2,-141.73"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2837.82,-174.42 2830.98,-182.52 2841.38,-180.45 2837.82,-174.42"/>
+</g>
+<!-- Node56 -->
+<g id="node32" class="node">
+<title>Node56</title>
+<g id="a_node32"><a xlink:href="../../d1/ddf/vtoolcutsplinepath_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="3161.38,-141.25 3031.38,-141.25 3031.38,-82.25 3161.38,-82.25 3161.38,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="3039.38" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="3039.38" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="3039.38" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toolcut</text>
+<text xml:space="preserve" text-anchor="middle" x="3096.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolcutsplinepath.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node5&#45;&gt;Node56 -->
+<g id="edge41" class="edge">
+<title>Node5&#45;&gt;Node56</title>
+<path fill="none" stroke="#63b8ff" d="M2878.09,-181.54C2920.79,-170.95 2974.93,-156.6 3022.38,-141.25 3025.26,-140.32 3028.19,-139.33 3031.14,-138.32"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2877.27,-178.14 2868.4,-183.93 2878.95,-184.94 2877.27,-178.14"/>
 </g>
 <!-- Node66 -->
 <g id="node33" class="node">
 <title>Node66</title>
 <g id="a_node33"><a xlink:href="../../d8/d6c/doubleline__point__tool_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="3088.75,-141.25 2932.5,-141.25 2932.5,-82.25 3088.75,-82.25 3088.75,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="2940.5" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="2940.5" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="2940.5" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
-<text xml:space="preserve" text-anchor="middle" x="3010.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/doubleline_point_tool.cpp</text>
+<polygon fill="white" stroke="#666666" points="3335.5,-141.25 3179.25,-141.25 3179.25,-82.25 3335.5,-82.25 3335.5,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="3187.25" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="3187.25" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="3187.25" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
+<text xml:space="preserve" text-anchor="middle" x="3257.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/doubleline_point_tool.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node66 -->
-<g id="edge41" class="edge">
-<title>Node4&#45;&gt;Node66</title>
-<path fill="none" stroke="#63b8ff" d="M2704.56,-187.04C2764.48,-176.68 2849.96,-160.5 2923.62,-141.25 2926.39,-140.53 2929.2,-139.76 2932.03,-138.97"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.06,-183.58 2694.79,-188.72 2705.24,-190.48 2704.06,-183.58"/>
+<!-- Node5&#45;&gt;Node66 -->
+<g id="edge42" class="edge">
+<title>Node5&#45;&gt;Node66</title>
+<path fill="none" stroke="#63b8ff" d="M2878,-191.02C2952.88,-181.91 3070.49,-165.33 3170.38,-141.25 3173.16,-140.58 3175.98,-139.86 3178.82,-139.11"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2877.82,-187.52 2868.31,-192.18 2878.66,-194.47 2877.82,-187.52"/>
 </g>
 <!-- Node67 -->
 <g id="node34" class="node">
 <title>Node67</title>
 <g id="a_node34"><a xlink:href="../../d8/d68/vtoolalongline_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="3262.75,-141.25 3106.5,-141.25 3106.5,-82.25 3262.75,-82.25 3262.75,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="3114.5" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="3114.5" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="3114.5" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
-<text xml:space="preserve" text-anchor="middle" x="3184.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolalongline.cpp</text>
+<polygon fill="white" stroke="#666666" points="3509.5,-141.25 3353.25,-141.25 3353.25,-82.25 3509.5,-82.25 3509.5,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="3361.25" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="3361.25" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="3361.25" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
+<text xml:space="preserve" text-anchor="middle" x="3431.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolalongline.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node67 -->
-<g id="edge42" class="edge">
-<title>Node4&#45;&gt;Node67</title>
-<path fill="none" stroke="#63b8ff" d="M2704.33,-194.51C2797.68,-187.49 2960.81,-171.84 3097.62,-141.25 3100.42,-140.63 3103.25,-139.95 3106.09,-139.23"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.24,-191.01 2694.53,-195.24 2704.76,-197.99 2704.24,-191.01"/>
+<!-- Node5&#45;&gt;Node67 -->
+<g id="edge43" class="edge">
+<title>Node5&#45;&gt;Node67</title>
+<path fill="none" stroke="#63b8ff" d="M2878.38,-196.25C2983.96,-190.78 3180.51,-176.47 3344.38,-141.25 3347.17,-140.65 3350.01,-139.99 3352.86,-139.29"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.22,-192.75 2868.41,-196.75 2878.57,-199.75 2878.22,-192.75"/>
 </g>
 <!-- Node68 -->
 <g id="node35" class="node">
 <title>Node68</title>
 <g id="a_node35"><a xlink:href="../../d6/d07/vtoolbisector_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="3436.75,-141.25 3280.5,-141.25 3280.5,-82.25 3436.75,-82.25 3436.75,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="3288.5" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="3288.5" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="3288.5" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
-<text xml:space="preserve" text-anchor="middle" x="3358.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolbisector.cpp</text>
+<polygon fill="white" stroke="#666666" points="3683.5,-141.25 3527.25,-141.25 3527.25,-82.25 3683.5,-82.25 3683.5,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="3535.25" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="3535.25" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="3535.25" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
+<text xml:space="preserve" text-anchor="middle" x="3605.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolbisector.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node68 -->
-<g id="edge43" class="edge">
-<title>Node4&#45;&gt;Node68</title>
-<path fill="none" stroke="#63b8ff" d="M2704.55,-198.06C2825.66,-194.72 3069.57,-182.92 3271.62,-141.25 3274.43,-140.67 3277.27,-140.03 3280.12,-139.35"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.63,-194.55 2694.73,-198.31 2704.81,-201.55 2704.63,-194.55"/>
-</g>
-<!-- Node57 -->
-<g id="node36" class="node">
-<title>Node57</title>
-<g id="a_node36"><a xlink:href="../../da/d99/vtoolcurveintersectaxis_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="3610.75,-141.25 3454.5,-141.25 3454.5,-82.25 3610.75,-82.25 3610.75,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="3462.5" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="3462.5" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="3462.5" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
-<text xml:space="preserve" text-anchor="middle" x="3532.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolcurveintersectaxis.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node4&#45;&gt;Node57 -->
+<!-- Node5&#45;&gt;Node68 -->
 <g id="edge44" class="edge">
-<title>Node4&#45;&gt;Node57</title>
-<path fill="none" stroke="#63b8ff" d="M2704.55,-200.15C2849.88,-200.28 3176.8,-194.01 3445.62,-141.25 3448.43,-140.7 3451.28,-140.08 3454.13,-139.42"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.67,-196.65 2694.66,-200.13 2704.66,-203.65 2704.67,-196.65"/>
+<title>Node5&#45;&gt;Node68</title>
+<path fill="none" stroke="#63b8ff" d="M2878.29,-199.05C3009.91,-197.2 3288.44,-187.57 3518.38,-141.25 3521.18,-140.69 3524.02,-140.06 3526.88,-139.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.24,-195.55 2868.29,-199.18 2878.33,-202.55 2878.24,-195.55"/>
+</g>
+<!-- Node58 -->
+<g id="node36" class="node">
+<title>Node58</title>
+<g id="a_node36"><a xlink:href="../../da/d99/vtoolcurveintersectaxis_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="3857.5,-141.25 3701.25,-141.25 3701.25,-82.25 3857.5,-82.25 3857.5,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="3709.25" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="3709.25" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="3709.25" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
+<text xml:space="preserve" text-anchor="middle" x="3779.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolcurveintersectaxis.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node5&#45;&gt;Node58 -->
+<g id="edge45" class="edge">
+<title>Node5&#45;&gt;Node58</title>
+<path fill="none" stroke="#63b8ff" d="M2878.15,-196.87C3063.75,-190.35 3537.23,-171.23 3692.38,-141.25 3695.18,-140.71 3698.03,-140.1 3700.89,-139.44"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.26,-193.37 2868.39,-197.21 2878.5,-200.36 2878.26,-193.37"/>
 </g>
 <!-- Node69 -->
 <g id="node37" class="node">
 <title>Node69</title>
 <g id="a_node37"><a xlink:href="../../d7/d91/vtoolendline_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="3784.75,-141.25 3628.5,-141.25 3628.5,-82.25 3784.75,-82.25 3784.75,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="3636.5" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="3636.5" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="3636.5" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
-<text xml:space="preserve" text-anchor="middle" x="3706.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolendline.cpp</text>
+<polygon fill="white" stroke="#666666" points="4031.5,-141.25 3875.25,-141.25 3875.25,-82.25 4031.5,-82.25 4031.5,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="3883.25" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="3883.25" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="3883.25" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
+<text xml:space="preserve" text-anchor="middle" x="3953.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolendline.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node69 -->
-<g id="edge45" class="edge">
-<title>Node4&#45;&gt;Node69</title>
-<path fill="none" stroke="#63b8ff" d="M2704.44,-197.46C2904.69,-191.98 3444.39,-174.51 3619.62,-141.25 3622.44,-140.72 3625.28,-140.12 3628.14,-139.46"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.58,-193.95 2694.68,-197.72 2704.77,-200.95 2704.58,-193.95"/>
+<!-- Node5&#45;&gt;Node69 -->
+<g id="edge46" class="edge">
+<title>Node5&#45;&gt;Node69</title>
+<path fill="none" stroke="#63b8ff" d="M2878.24,-197.81C3088.65,-193.06 3676.57,-176.88 3866.38,-141.25 3869.19,-140.72 3872.03,-140.13 3874.9,-139.48"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.44,-194.3 2868.53,-198.03 2878.6,-201.3 2878.44,-194.3"/>
 </g>
 <!-- Node70 -->
 <g id="node38" class="node">
 <title>Node70</title>
 <g id="a_node38"><a xlink:href="../../d1/d35/vtoolheight_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="3958.75,-141.25 3802.5,-141.25 3802.5,-82.25 3958.75,-82.25 3958.75,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="3810.5" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="3810.5" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="3810.5" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
-<text xml:space="preserve" text-anchor="middle" x="3880.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolheight.cpp</text>
+<polygon fill="white" stroke="#666666" points="4205.5,-141.25 4049.25,-141.25 4049.25,-82.25 4205.5,-82.25 4205.5,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="4057.25" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="4057.25" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="4057.25" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
+<text xml:space="preserve" text-anchor="middle" x="4127.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolheight.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node70 -->
-<g id="edge46" class="edge">
-<title>Node4&#45;&gt;Node70</title>
-<path fill="none" stroke="#63b8ff" d="M2704.63,-198.22C2928.61,-194.41 3583.6,-180.17 3793.62,-141.25 3796.44,-140.73 3799.29,-140.14 3802.15,-139.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.79,-194.72 2694.85,-198.39 2704.91,-201.72 2704.79,-194.72"/>
+<!-- Node5&#45;&gt;Node70 -->
+<g id="edge47" class="edge">
+<title>Node5&#45;&gt;Node70</title>
+<path fill="none" stroke="#63b8ff" d="M2878.27,-198.49C3111.51,-195.33 3815.62,-182.55 4040.38,-141.25 4043.19,-140.73 4046.04,-140.15 4048.9,-139.51"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.33,-194.98 2868.38,-198.62 2878.42,-201.98 2878.33,-194.98"/>
 </g>
 <!-- Node71 -->
 <g id="node39" class="node">
 <title>Node71</title>
 <g id="a_node39"><a xlink:href="../../db/d82/vtoollineintersectaxis_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="4132.75,-141.25 3976.5,-141.25 3976.5,-82.25 4132.75,-82.25 4132.75,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="3984.5" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="3984.5" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="3984.5" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
-<text xml:space="preserve" text-anchor="middle" x="4054.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoollineintersectaxis.cpp</text>
+<polygon fill="white" stroke="#666666" points="4379.5,-141.25 4223.25,-141.25 4223.25,-82.25 4379.5,-82.25 4379.5,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="4231.25" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="4231.25" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="4231.25" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
+<text xml:space="preserve" text-anchor="middle" x="4301.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoollineintersectaxis.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node71 -->
-<g id="edge47" class="edge">
-<title>Node4&#45;&gt;Node71</title>
-<path fill="none" stroke="#63b8ff" d="M2704.37,-198.8C2949.95,-196.51 3722.42,-185.86 3967.62,-141.25 3970.44,-140.74 3973.29,-140.16 3976.15,-139.52"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.56,-195.3 2694.59,-198.89 2704.62,-202.3 2704.56,-195.3"/>
+<!-- Node5&#45;&gt;Node71 -->
+<g id="edge48" class="edge">
+<title>Node5&#45;&gt;Node71</title>
+<path fill="none" stroke="#63b8ff" d="M2878.33,-199C3132.9,-197.3 3954.45,-188.24 4214.38,-141.25 4217.19,-140.74 4220.04,-140.16 4222.9,-139.53"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.49,-195.5 2868.51,-199.06 2878.54,-202.5 2878.49,-195.5"/>
 </g>
 <!-- Node72 -->
 <g id="node40" class="node">
 <title>Node72</title>
 <g id="a_node40"><a xlink:href="../../d7/df1/vtoollinepoint_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="4306.75,-141.25 4150.5,-141.25 4150.5,-82.25 4306.75,-82.25 4306.75,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="4158.5" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="4158.5" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="4158.5" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
-<text xml:space="preserve" text-anchor="middle" x="4228.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoollinepoint.cpp</text>
+<polygon fill="white" stroke="#666666" points="4553.5,-141.25 4397.25,-141.25 4397.25,-82.25 4553.5,-82.25 4553.5,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="4405.25" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="4405.25" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="4405.25" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
+<text xml:space="preserve" text-anchor="middle" x="4475.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoollinepoint.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node72 -->
-<g id="edge48" class="edge">
-<title>Node4&#45;&gt;Node72</title>
-<path fill="none" stroke="#63b8ff" d="M2704.54,-199.24C2970.8,-198.34 3861.18,-191.55 4141.62,-141.25 4144.44,-140.74 4147.29,-140.17 4150.16,-139.54"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.59,-195.74 2694.6,-199.27 2704.61,-202.74 2704.59,-195.74"/>
+<!-- Node5&#45;&gt;Node72 -->
+<g id="edge49" class="edge">
+<title>Node5&#45;&gt;Node72</title>
+<path fill="none" stroke="#63b8ff" d="M2878.25,-199.4C3152.68,-199.05 4093.06,-193.95 4388.38,-141.25 4391.19,-140.75 4394.04,-140.17 4396.91,-139.54"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.35,-195.9 2868.35,-199.41 2878.35,-202.9 2878.35,-195.9"/>
 </g>
 <!-- Node73 -->
 <g id="node41" class="node">
 <title>Node73</title>
 <g id="a_node41"><a xlink:href="../../d4/ddb/vtoolnormal_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="4480.75,-141.25 4324.5,-141.25 4324.5,-82.25 4480.75,-82.25 4480.75,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="4332.5" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="4332.5" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="4332.5" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
-<text xml:space="preserve" text-anchor="middle" x="4402.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolnormal.cpp</text>
+<polygon fill="white" stroke="#666666" points="4727.5,-141.25 4571.25,-141.25 4571.25,-82.25 4727.5,-82.25 4727.5,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="4579.25" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="4579.25" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="4579.25" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
+<text xml:space="preserve" text-anchor="middle" x="4649.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolnormal.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node73 -->
-<g id="edge49" class="edge">
-<title>Node4&#45;&gt;Node73</title>
-<path fill="none" stroke="#63b8ff" d="M2704.5,-199.59C2990.02,-199.98 3999.71,-197.27 4315.62,-141.25 4318.44,-140.75 4321.29,-140.18 4324.16,-139.55"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.56,-196.1 2694.56,-199.58 2704.55,-203.1 2704.56,-196.1"/>
+<!-- Node5&#45;&gt;Node73 -->
+<g id="edge50" class="edge">
+<title>Node5&#45;&gt;Node73</title>
+<path fill="none" stroke="#63b8ff" d="M2878.1,-199.72C3171.23,-200.62 4231.49,-199.68 4562.38,-141.25 4565.19,-140.75 4568.04,-140.18 4570.91,-139.56"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.29,-196.22 2868.28,-199.69 2878.27,-203.22 2878.29,-196.22"/>
 </g>
 <!-- Node74 -->
 <g id="node42" class="node">
 <title>Node74</title>
 <g id="a_node42"><a xlink:href="../../dd/dab/vtoolshoulderpoint_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="4654.75,-141.25 4498.5,-141.25 4498.5,-82.25 4654.75,-82.25 4654.75,-141.25"/>
-<text xml:space="preserve" text-anchor="start" x="4506.5" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="4506.5" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="start" x="4506.5" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
-<text xml:space="preserve" text-anchor="middle" x="4576.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolshoulderpoint.cpp</text>
+<polygon fill="white" stroke="#666666" points="4901.5,-141.25 4745.25,-141.25 4745.25,-82.25 4901.5,-82.25 4901.5,-141.25"/>
+<text xml:space="preserve" text-anchor="start" x="4753.25" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="4753.25" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="start" x="4753.25" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/toollinepoint</text>
+<text xml:space="preserve" text-anchor="middle" x="4823.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">/vtoolshoulderpoint.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node74 -->
-<g id="edge50" class="edge">
-<title>Node4&#45;&gt;Node74</title>
-<path fill="none" stroke="#63b8ff" d="M2704.39,-198.28C3031.24,-193.4 4312.1,-172.44 4489.62,-141.25 4492.44,-140.76 4495.29,-140.19 4498.16,-139.56"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.63,-194.78 2694.68,-198.43 2704.73,-201.78 2704.63,-194.78"/>
+<!-- Node5&#45;&gt;Node74 -->
+<g id="edge51" class="edge">
+<title>Node5&#45;&gt;Node74</title>
+<path fill="none" stroke="#63b8ff" d="M2878.59,-198.37C3214.14,-193.79 4551.41,-173.63 4736.38,-141.25 4739.19,-140.76 4742.04,-140.19 4744.91,-139.57"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.54,-194.87 2868.59,-198.51 2878.64,-201.87 2878.54,-194.87"/>
 </g>
 <!-- Node75 -->
 <g id="node43" class="node">
 <title>Node75</title>
 <g id="a_node43"><a xlink:href="../../db/d8d/vtoollineintersect_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="4872.88,-134.88 4672.38,-134.88 4672.38,-88.62 4872.88,-88.62 4872.88,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="4680.38" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="4680.38" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="middle" x="4772.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/vtoollineintersect.cpp</text>
+<polygon fill="white" stroke="#666666" points="5119.62,-134.88 4919.12,-134.88 4919.12,-88.62 5119.62,-88.62 5119.62,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="4927.12" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="4927.12" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="middle" x="5019.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/vtoollineintersect.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node75 -->
-<g id="edge51" class="edge">
-<title>Node4&#45;&gt;Node75</title>
-<path fill="none" stroke="#63b8ff" d="M2704.85,-199.51C3026.58,-199.73 4274.71,-196.91 4663.62,-141.25 4673.89,-139.78 4684.57,-137.7 4695.06,-135.32"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.87,-196.01 2694.87,-199.5 2704.86,-203.01 2704.87,-196.01"/>
+<!-- Node5&#45;&gt;Node75 -->
+<g id="edge52" class="edge">
+<title>Node5&#45;&gt;Node75</title>
+<path fill="none" stroke="#63b8ff" d="M2878.37,-199.6C3206.85,-200.21 4506.28,-198.88 4910.38,-141.25 4920.64,-139.79 4931.32,-137.71 4941.82,-135.33"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.62,-196.1 2868.61,-199.58 2878.6,-203.1 2878.62,-196.1"/>
 </g>
 <!-- Node76 -->
 <g id="node44" class="node">
 <title>Node76</title>
 <g id="a_node44"><a xlink:href="../../d5/d77/vtoolpointfromarcandtangent_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="5148.75,-134.88 4890.5,-134.88 4890.5,-88.62 5148.75,-88.62 5148.75,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="4898.5" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="4898.5" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="middle" x="5019.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/vtoolpointfromarcandtangent.cpp</text>
+<polygon fill="white" stroke="#666666" points="5395.5,-134.88 5137.25,-134.88 5137.25,-88.62 5395.5,-88.62 5395.5,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="5145.25" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="5145.25" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="middle" x="5266.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/vtoolpointfromarcandtangent.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node76 -->
-<g id="edge52" class="edge">
-<title>Node4&#45;&gt;Node76</title>
-<path fill="none" stroke="#63b8ff" d="M2704.63,-199.23C3046.76,-198.3 4446.11,-191.44 4881.62,-141.25 4894.38,-139.78 4907.71,-137.71 4920.84,-135.36"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.65,-195.73 2694.66,-199.26 2704.67,-202.73 2704.65,-195.73"/>
+<!-- Node5&#45;&gt;Node76 -->
+<g id="edge53" class="edge">
+<title>Node5&#45;&gt;Node76</title>
+<path fill="none" stroke="#63b8ff" d="M2878.55,-199.3C3227.76,-198.68 4677.76,-192.99 5128.38,-141.25 5141.13,-139.78 5154.46,-137.72 5167.59,-135.37"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.59,-195.8 2868.59,-199.32 2878.6,-202.8 2878.59,-195.8"/>
 </g>
 <!-- Node77 -->
 <g id="node45" class="node">
 <title>Node77</title>
 <g id="a_node45"><a xlink:href="../../dc/dfe/vtoolpointofintersectionarcs_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="5418.38,-134.88 5166.88,-134.88 5166.88,-88.62 5418.38,-88.62 5418.38,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="5174.88" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="5174.88" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="middle" x="5292.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/vtoolpointofintersectionarcs.cpp</text>
+<polygon fill="white" stroke="#666666" points="5665.12,-134.88 5413.62,-134.88 5413.62,-88.62 5665.12,-88.62 5665.12,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="5421.62" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="5421.62" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="middle" x="5539.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/vtoolpointofintersectionarcs.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node77 -->
-<g id="edge53" class="edge">
-<title>Node4&#45;&gt;Node77</title>
-<path fill="none" stroke="#63b8ff" d="M2704.48,-199.52C3071.41,-199.96 4664.71,-198.45 5157.62,-141.25 5170.24,-139.79 5183.41,-137.71 5196.38,-135.33"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.73,-196.02 2694.73,-199.51 2704.72,-203.02 2704.73,-196.02"/>
+<!-- Node5&#45;&gt;Node77 -->
+<g id="edge54" class="edge">
+<title>Node5&#45;&gt;Node77</title>
+<path fill="none" stroke="#63b8ff" d="M2878.57,-199.58C3252.55,-200.31 4896.39,-200.03 5404.38,-141.25 5416.99,-139.79 5430.16,-137.71 5443.13,-135.34"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.62,-196.08 2868.61,-199.56 2878.6,-203.08 2878.62,-196.08"/>
 </g>
 <!-- Node78 -->
 <g id="node46" class="node">
 <title>Node78</title>
 <g id="a_node46"><a xlink:href="../../da/de1/vtoolpointofintersectioncurves_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="5700.38,-134.88 5436.88,-134.88 5436.88,-88.62 5700.38,-88.62 5700.38,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="5444.88" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="5444.88" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="middle" x="5568.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/vtoolpointofintersectioncurves.cpp</text>
+<polygon fill="white" stroke="#666666" points="5947.12,-134.88 5683.62,-134.88 5683.62,-88.62 5947.12,-88.62 5947.12,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="5691.62" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="5691.62" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="middle" x="5815.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/vtoolpointofintersectioncurves.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node78 -->
-<g id="edge54" class="edge">
-<title>Node4&#45;&gt;Node78</title>
-<path fill="none" stroke="#63b8ff" d="M2704.8,-199.63C3095.57,-200.68 4878.22,-201.99 5427.62,-141.25 5440.78,-139.8 5454.53,-137.72 5468.07,-135.35"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.9,-196.13 2694.89,-199.61 2704.88,-203.13 2704.9,-196.13"/>
+<!-- Node5&#45;&gt;Node78 -->
+<g id="edge55" class="edge">
+<title>Node5&#45;&gt;Node78</title>
+<path fill="none" stroke="#63b8ff" d="M2878.29,-199.68C3274.62,-200.99 5109.57,-203.54 5674.38,-141.25 5687.53,-139.8 5701.28,-137.73 5714.82,-135.35"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.51,-196.18 2868.5,-199.65 2878.49,-203.18 2878.51,-196.18"/>
 </g>
 <!-- Node79 -->
 <g id="node47" class="node">
 <title>Node79</title>
 <g id="a_node47"><a xlink:href="../../de/d85/vtooltriangle_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="5895.25,-134.88 5718,-134.88 5718,-88.62 5895.25,-88.62 5895.25,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="5726" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="5726" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="middle" x="5806.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/vtooltriangle.cpp</text>
+<polygon fill="white" stroke="#666666" points="6142,-134.88 5964.75,-134.88 5964.75,-88.62 6142,-88.62 6142,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="5972.75" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="5972.75" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="middle" x="6053.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/toolsinglepoint/vtooltriangle.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node79 -->
-<g id="edge56" class="edge">
-<title>Node4&#45;&gt;Node79</title>
-<path fill="none" stroke="#63b8ff" d="M2704.71,-199.15C3149.57,-197.7 5404.8,-188.04 5709.62,-141.25 5718.91,-139.83 5728.55,-137.75 5737.99,-135.36"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.81,-195.65 2694.82,-199.19 2704.83,-202.65 2704.81,-195.65"/>
+<!-- Node5&#45;&gt;Node79 -->
+<g id="edge57" class="edge">
+<title>Node5&#45;&gt;Node79</title>
+<path fill="none" stroke="#63b8ff" d="M2878.1,-199.19C3328.31,-197.93 5643.82,-189.16 5956.38,-141.25 5965.66,-139.83 5975.3,-137.75 5984.74,-135.37"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.38,-195.69 2868.39,-199.22 2878.4,-202.69 2878.38,-195.69"/>
 </g>
 <!-- Node80 -->
 <g id="node48" class="node">
 <title>Node80</title>
 <g id="a_node48"><a xlink:href="../../d1/dcd/vabstractpoint_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="6285.75,-46.25 6171.5,-46.25 6171.5,0 6285.75,0 6285.75,-46.25"/>
-<text xml:space="preserve" text-anchor="start" x="6179.5" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="6179.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="middle" x="6228.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vabstractpoint.cpp</text>
+<polygon fill="white" stroke="#666666" points="6555.5,-46.25 6441.25,-46.25 6441.25,0 6555.5,0 6555.5,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="6449.25" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="6449.25" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="middle" x="6498.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vabstractpoint.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node80 -->
-<g id="edge57" class="edge">
-<title>Node4&#45;&gt;Node80</title>
-<path fill="none" stroke="#63b8ff" d="M2704.69,-198.92C3204.76,-195.8 6003.77,-176.78 6083.62,-141.25 6116.38,-126.68 6111.14,-105.26 6138.62,-82.25 6154.17,-69.24 6172.8,-56.77 6189.06,-46.74"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.8,-195.42 2694.82,-198.98 2704.84,-202.41 2704.8,-195.42"/>
+<!-- Node5&#45;&gt;Node80 -->
+<g id="edge58" class="edge">
+<title>Node5&#45;&gt;Node80</title>
+<path fill="none" stroke="#63b8ff" d="M2878.25,-199.51C3397.54,-200.31 6408.77,-202.29 6479.38,-141.25 6506.02,-118.21 6505.55,-73.69 6502.3,-46.67"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.33,-196.02 2868.32,-199.5 2878.31,-203.02 2878.33,-196.02"/>
 </g>
 <!-- Node81 -->
 <g id="node49" class="node">
 <title>Node81</title>
 <g id="a_node49"><a xlink:href="../../d6/de8/vabstractpoint_8h.html" target="_top" xlink:title=" ">
-<polygon fill="#fff0f0" stroke="red" points="6261.75,-134.88 6147.5,-134.88 6147.5,-88.62 6261.75,-88.62 6261.75,-134.88"/>
-<text xml:space="preserve" text-anchor="start" x="6155.5" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="start" x="6155.5" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
-<text xml:space="preserve" text-anchor="middle" x="6204.62" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/vabstractpoint.h</text>
+<polygon fill="#fff0f0" stroke="red" points="6470.5,-134.88 6356.25,-134.88 6356.25,-88.62 6470.5,-88.62 6470.5,-134.88"/>
+<text xml:space="preserve" text-anchor="start" x="6364.25" y="-121.38" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="start" x="6364.25" y="-108.62" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/toolpoint</text>
+<text xml:space="preserve" text-anchor="middle" x="6413.38" y="-95.88" font-family="Helvetica,sans-Serif" font-size="10.00">/vabstractpoint.h</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node81 -->
-<g id="edge58" class="edge">
-<title>Node4&#45;&gt;Node81</title>
-<path fill="none" stroke="#63b8ff" d="M2704.35,-198.9C3199.44,-195.7 5959.89,-176.31 6133.62,-141.25 6140.66,-139.83 6147.88,-137.74 6154.9,-135.33"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.57,-195.4 2694.59,-198.96 2704.61,-202.4 2704.57,-195.4"/>
+<!-- Node5&#45;&gt;Node81 -->
+<g id="edge59" class="edge">
+<title>Node5&#45;&gt;Node81</title>
+<path fill="none" stroke="#63b8ff" d="M2878.46,-198.91C3377.4,-195.77 6166.86,-176.66 6342.38,-141.25 6349.41,-139.83 6356.63,-137.74 6363.65,-135.33"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.59,-195.41 2868.61,-198.97 2878.63,-202.41 2878.59,-195.41"/>
 </g>
 <!-- Node120 -->
 <g id="node50" class="node">
 <title>Node120</title>
 <g id="a_node50"><a xlink:href="../../d7/d66/vdrawtool_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="6053.5,-128.5 5913.75,-128.5 5913.75,-95 6053.5,-95 6053.5,-128.5"/>
-<text xml:space="preserve" text-anchor="start" x="5921.75" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
-<text xml:space="preserve" text-anchor="middle" x="5983.62" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/vdrawtool.cpp</text>
+<polygon fill="white" stroke="#666666" points="6300.25,-128.5 6160.5,-128.5 6160.5,-95 6300.25,-95 6300.25,-128.5"/>
+<text xml:space="preserve" text-anchor="start" x="6168.5" y="-115" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
+<text xml:space="preserve" text-anchor="middle" x="6230.38" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">/drawTools/vdrawtool.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node120 -->
-<g id="edge62" class="edge">
-<title>Node4&#45;&gt;Node120</title>
-<path fill="none" stroke="#63b8ff" d="M2704.71,-199.52C3166.18,-200.19 5581.01,-200.8 5904.62,-141.25 5918.68,-138.66 5933.55,-133.88 5946.55,-128.96"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2704.74,-196.02 2694.73,-199.5 2704.73,-203.02 2704.74,-196.02"/>
+<!-- Node5&#45;&gt;Node120 -->
+<g id="edge63" class="edge">
+<title>Node5&#45;&gt;Node120</title>
+<path fill="none" stroke="#63b8ff" d="M2878.3,-199.55C3345.4,-200.43 5820.11,-202.14 6151.38,-141.25 6165.43,-138.67 6180.3,-133.88 6193.3,-128.97"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2878.52,-196.05 2868.51,-199.53 2878.5,-203.05 2878.52,-196.05"/>
 </g>
-<!-- Node33&#45;&gt;Node6 -->
-<g id="edge14" class="edge">
-<title>Node33&#45;&gt;Node6</title>
-<path fill="none" stroke="#63b8ff" d="M1176.54,-99.78C1267.4,-85.31 1421.02,-60.07 1476.62,-46.25 1479.64,-45.5 1482.71,-44.69 1485.8,-43.83"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1176.06,-96.31 1166.73,-101.34 1177.16,-103.22 1176.06,-96.31"/>
-</g>
-<!-- Node33&#45;&gt;Node32 -->
+<!-- Node34&#45;&gt;Node7 -->
 <g id="edge15" class="edge">
-<title>Node33&#45;&gt;Node32</title>
-<path fill="none" stroke="#63b8ff" d="M1176.38,-101.87C1315,-84.22 1611.96,-46.4 1612.62,-46.25 1615.37,-45.63 1618.17,-44.94 1620.98,-44.2"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1176.05,-98.38 1166.57,-103.12 1176.94,-105.33 1176.05,-98.38"/>
+<title>Node34&#45;&gt;Node7</title>
+<path fill="none" stroke="#63b8ff" d="M685.54,-91.94C730.85,-79.43 791.29,-62.39 844.38,-46.25 847.34,-45.35 850.38,-44.41 853.45,-43.45"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="684.83,-88.5 676.12,-94.53 686.69,-95.25 684.83,-88.5"/>
 </g>
-<!-- Node33&#45;&gt;Node34 -->
+<!-- Node34&#45;&gt;Node33 -->
 <g id="edge16" class="edge">
-<title>Node33&#45;&gt;Node34</title>
-<path fill="none" stroke="#63b8ff" d="M1037.02,-99.55C1002.12,-94.08 959.18,-87.54 920.62,-82.25 788.89,-64.18 753.46,-74.95 623.62,-46.25 620.47,-45.55 617.26,-44.77 614.03,-43.92"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1036.14,-102.96 1046.56,-101.06 1037.23,-96.04 1036.14,-102.96"/>
+<title>Node34&#45;&gt;Node33</title>
+<path fill="none" stroke="#63b8ff" d="M686.26,-99.59C775.8,-85.09 925.92,-59.99 980.38,-46.25 983.11,-45.56 985.89,-44.82 988.69,-44.03"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="685.93,-96.1 676.61,-101.15 687.04,-103.01 685.93,-96.1"/>
 </g>
-<!-- Node33&#45;&gt;Node36 -->
+<!-- Node34&#45;&gt;Node35 -->
 <g id="edge17" class="edge">
-<title>Node33&#45;&gt;Node36</title>
-<path fill="none" stroke="#63b8ff" d="M1036.84,-97.32C939.88,-78.65 775.85,-47.04 772.62,-46.25 769.59,-45.51 766.5,-44.73 763.38,-43.91"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1036.06,-100.73 1046.54,-99.18 1037.38,-93.86 1036.06,-100.73"/>
+<title>Node34&#45;&gt;Node35</title>
+<path fill="none" stroke="#63b8ff" d="M686.33,-101.86C821.01,-84.72 1104.02,-48.58 1114.38,-46.25 1117.52,-45.54 1120.73,-44.75 1123.96,-43.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="685.92,-98.38 676.44,-103.12 686.81,-105.33 685.92,-98.38"/>
 </g>
-<!-- Node33&#45;&gt;Node38 -->
+<!-- Node34&#45;&gt;Node37 -->
 <g id="edge18" class="edge">
-<title>Node33&#45;&gt;Node38</title>
-<path fill="none" stroke="#63b8ff" d="M1037.08,-88.1C994.53,-74.25 940.66,-56.7 900.1,-43.49"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1035.89,-91.4 1046.48,-91.16 1038.06,-84.74 1035.89,-91.4"/>
+<title>Node34&#45;&gt;Node37</title>
+<path fill="none" stroke="#63b8ff" d="M546.76,-99.6C511.86,-94.13 468.92,-87.59 430.38,-82.25 301.73,-64.41 267.53,-72.71 140.38,-46.25 137.32,-45.61 134.21,-44.91 131.07,-44.17"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="545.88,-103.01 556.3,-101.1 546.97,-96.09 545.88,-103.01"/>
 </g>
-<!-- Node33&#45;&gt;Node40 -->
+<!-- Node34&#45;&gt;Node39 -->
 <g id="edge19" class="edge">
-<title>Node33&#45;&gt;Node40</title>
-<path fill="none" stroke="#63b8ff" d="M1067.01,-81.67C1051.4,-70.21 1033.76,-57.26 1019.17,-46.55"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1064.58,-84.22 1074.71,-87.32 1068.72,-78.58 1064.58,-84.22"/>
+<title>Node34&#45;&gt;Node39</title>
+<path fill="none" stroke="#63b8ff" d="M546.59,-97.24C521.89,-92.48 493.9,-87.1 468.38,-82.25 383.08,-66.04 360.5,-67.73 276.38,-46.25 273.61,-45.54 270.79,-44.79 267.95,-43.99"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="545.72,-100.64 556.2,-99.09 547.05,-93.76 545.72,-100.64"/>
 </g>
-<!-- Node33&#45;&gt;Node42 -->
+<!-- Node34&#45;&gt;Node41 -->
 <g id="edge20" class="edge">
-<title>Node33&#45;&gt;Node42</title>
-<path fill="none" stroke="#63b8ff" d="M1118.47,-77.65C1122.18,-67.29 1126.18,-56.11 1129.56,-46.66"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1115.19,-76.42 1115.12,-87.02 1121.78,-78.78 1115.19,-76.42"/>
+<title>Node34&#45;&gt;Node41</title>
+<path fill="none" stroke="#63b8ff" d="M547.2,-87.7C509.06,-75 461.91,-59.29 424.02,-46.66"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="545.67,-90.88 556.27,-90.72 547.88,-84.24 545.67,-90.88"/>
 </g>
-<!-- Node33&#45;&gt;Node44 -->
+<!-- Node34&#45;&gt;Node43 -->
 <g id="edge21" class="edge">
-<title>Node33&#45;&gt;Node44</title>
-<path fill="none" stroke="#63b8ff" d="M1160.5,-82.97C1183.23,-71.25 1209.34,-57.79 1230.85,-46.7"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1158.96,-79.83 1151.67,-87.52 1162.16,-86.05 1158.96,-79.83"/>
+<title>Node34&#45;&gt;Node43</title>
+<path fill="none" stroke="#63b8ff" d="M578.7,-81.35C564.12,-69.97 547.7,-57.16 534.1,-46.55"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="576.27,-83.89 586.31,-87.29 580.58,-78.37 576.27,-83.89"/>
 </g>
-<!-- Node33&#45;&gt;Node46 -->
+<!-- Node34&#45;&gt;Node45 -->
 <g id="edge22" class="edge">
-<title>Node33&#45;&gt;Node46</title>
-<path fill="none" stroke="#63b8ff" d="M1176.22,-92.56C1223.12,-80.08 1286.29,-62.84 1341.62,-46.25 1344.72,-45.32 1347.88,-44.36 1351.07,-43.37"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1175.5,-89.13 1166.73,-95.08 1177.3,-95.9 1175.5,-89.13"/>
+<title>Node34&#45;&gt;Node45</title>
+<path fill="none" stroke="#63b8ff" d="M626.31,-77.65C629.42,-67.29 632.77,-56.11 635.61,-46.66"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="623.03,-76.41 623.51,-86.99 629.73,-78.42 623.03,-76.41"/>
 </g>
-<!-- Node81&#45;&gt;Node3 -->
+<!-- Node34&#45;&gt;Node47 -->
+<g id="edge23" class="edge">
+<title>Node34&#45;&gt;Node47</title>
+<path fill="none" stroke="#63b8ff" d="M668.3,-82.81C690.01,-71.13 714.9,-57.74 735.42,-46.7"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="666.74,-79.68 659.59,-87.5 670.05,-85.84 666.74,-79.68"/>
+</g>
+<!-- Node81&#45;&gt;Node4 -->
+<g id="edge61" class="edge">
+<title>Node81&#45;&gt;Node4</title>
+<path fill="none" stroke="#63b8ff" d="M6481.63,-87.74C6519.4,-75.01 6566.13,-59.26 6603.65,-46.61"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="6480.52,-84.42 6472.17,-90.93 6482.76,-91.06 6480.52,-84.42"/>
+</g>
+<!-- Node81&#45;&gt;Node60 -->
 <g id="edge60" class="edge">
-<title>Node81&#45;&gt;Node3</title>
-<path fill="none" stroke="#63b8ff" d="M6266.58,-83.89C6267.94,-83.34 6269.29,-82.79 6270.62,-82.25 6301.01,-70 6335.07,-57.13 6363.51,-46.63"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="6265.34,-80.62 6257.44,-87.68 6268.02,-87.08 6265.34,-80.62"/>
-</g>
-<!-- Node81&#45;&gt;Node59 -->
-<g id="edge59" class="edge">
-<title>Node81&#45;&gt;Node59</title>
-<path fill="none" stroke="#63b8ff" d="M6155.32,-82.65C6134.89,-71.01 6111.52,-57.69 6092.23,-46.7"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="6153.35,-85.56 6163.77,-87.47 6156.82,-79.47 6153.35,-85.56"/>
+<title>Node81&#45;&gt;Node60</title>
+<path fill="none" stroke="#63b8ff" d="M6381.7,-80.6C6369.99,-69.45 6356.93,-57.02 6346.05,-46.66"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="6379.19,-83.04 6388.84,-87.4 6384.01,-77.97 6379.19,-83.04"/>
 </g>
 <!-- Node81&#45;&gt;Node80 -->
-<g id="edge61" class="edge">
+<g id="edge62" class="edge">
 <title>Node81&#45;&gt;Node80</title>
-<path fill="none" stroke="#63b8ff" d="M6213.8,-77.65C6216.67,-67.29 6219.76,-56.11 6222.38,-46.66"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="6210.51,-76.41 6211.21,-86.98 6217.25,-78.28 6210.51,-76.41"/>
+<path fill="none" stroke="#63b8ff" d="M6443.28,-80.27C6454.14,-69.21 6466.2,-56.92 6476.26,-46.66"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="6440.83,-77.77 6436.32,-87.36 6445.83,-82.68 6440.83,-77.77"/>
 </g>
 </g>
 </svg>

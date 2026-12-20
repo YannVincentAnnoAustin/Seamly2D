@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['nameidpoolenumerator_3c_20telem_20_3e_0',['NameIdPoolEnumerator&lt; TElem &gt;',['../d0/dca/classNameIdPool.html#abc030e7818ba57350d3f7d647a25b556',1,'NameIdPool']]],
-  ['namespacescopemanager_1',['NamespaceScopeManager',['../de/d7a/classTraverseSchema.html#a1f3bde121a8773211b036fe2a4610c88',1,'TraverseSchema']]]
+  ['ic_5ffield_0',['IC_Field',['../dc/dbe/classFieldMatcher.html#a20fd47b6bb388fb42994aa9018a8e6bb',1,'FieldMatcher']]],
+  ['ic_5fselector_1',['IC_Selector',['../d8/d98/classSelectorMatcher.html#a7a0774977ef567145d52fd4878ccd786',1,'SelectorMatcher']]]
 ];
