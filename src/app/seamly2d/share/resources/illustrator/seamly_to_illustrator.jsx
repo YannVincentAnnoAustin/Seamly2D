@@ -48,6 +48,38 @@ var SEAMLY_CONFIG = /*@CONFIG@*/null;
         }
     }
 
+    // The invisible frame Seamly2D puts into every SVG, searched in nested groups.
+    function findFrame(container) {
+        for (var i = 0; i < container.pageItems.length; i++) {
+            var item = container.pageItems[i];
+            if (item.name === "SeamlyFrame") {
+                return item;
+            }
+            if (item.typename === "GroupItem") {
+                var found = findFrame(item);
+                if (found !== null) {
+                    return found;
+                }
+            }
+        }
+        return null;
+    }
+
+    // Single anchor points draw nothing but count for the bounds. Empty groups are left over by the import.
+    function removeStrays(container) {
+        for (var i = container.pageItems.length - 1; i >= 0; i--) {
+            var item = container.pageItems[i];
+            if (item.typename === "PathItem" && item.pathPoints.length < 2) {
+                item.remove();
+            } else if (item.typename === "GroupItem") {
+                removeStrays(item);
+                if (item.pageItems.length === 0) {
+                    item.remove();
+                }
+            }
+        }
+    }
+
     function removeFrame(container) {
         for (var i = container.pageItems.length - 1; i >= 0; i--) {
             var item = container.pageItems[i];
@@ -125,15 +157,17 @@ var SEAMLY_CONFIG = /*@CONFIG@*/null;
             var group = importSvg(layer, new File(block.svg));
             group.name = block.name;
 
-            // Scale to 1:1. The SVG has an invisible frame exactly the size of the artboard, so the
-            // bounds of the imported group are the bounds of the frame.
-            var gb = group.geometricBounds;
-            var factor = block.width / (gb[2] - gb[0]) * 100;
+            // Scale to 1:1 and place by the invisible frame, which is exactly the size of the artboard.
+            // The bounds of the whole group would also count stray points outside the frame.
+            removeStrays(group);
+            var frame = findFrame(group);
+            var fb = frame !== null ? frame.geometricBounds : group.geometricBounds;
+            var factor = block.width / (fb[2] - fb[0]) * 100;
             if (Math.abs(factor - 100) > 0.001) {
                 group.resize(factor, factor, true, true, true, true, factor, Transformation.TOPLEFT);
+                fb = frame !== null ? frame.geometricBounds : group.geometricBounds;
             }
-            gb = group.geometricBounds;
-            group.translate(rect[0] - gb[0], rect[1] - gb[1]);
+            group.translate(rect[0] - fb[0], rect[1] - fb[1]);
             removeFrame(group);
             done++;
         }

@@ -56,7 +56,8 @@ SOURCES += \
     tst_hitshape.cpp \
     tst_pointdrag.cpp \
     tst_curvefit.cpp \
-    tst_splinetocurve.cpp
+    tst_splinetocurve.cpp \
+    tst_svgframe.cpp
 
 *msvc*:SOURCES += stable.cpp
 
@@ -89,7 +90,8 @@ HEADERS += \
     tst_hitshape.h \
     tst_pointdrag.h \
     tst_curvefit.h \
-    tst_splinetocurve.h
+    tst_splinetocurve.h \
+    tst_svgframe.h
 
 include(warnings.pri)
 

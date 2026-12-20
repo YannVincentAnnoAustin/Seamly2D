@@ -22,6 +22,7 @@ SOURCES += \
     $$PWD/scene_rect.cpp \
     $$PWD/vmaingraphicsscene.cpp \
     $$PWD/vmaingraphicsview.cpp \
+    $$PWD/svg_frame_filter.cpp \
     $$PWD/vwidgetpopup.cpp \
     $$PWD/vcontrolpointspline.cpp \
     $$PWD/vgraphicssimpletextitem.cpp \
@@ -62,6 +63,7 @@ HEADERS += \
     $$PWD/stable.h \
     $$PWD/vmaingraphicsscene.h \
     $$PWD/vmaingraphicsview.h \
+    $$PWD/svg_frame_filter.h \
     $$PWD/vwidgetpopup.h \
     $$PWD/vcontrolpointspline.h \
     $$PWD/vgraphicssimpletextitem.h \

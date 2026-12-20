@@ -109,6 +109,7 @@
 #include "dialogs/duplicate_draftblock_dialog.h"
 #include "../vtools/undocommands/label/showpointname.h"
 #include "../vwidgets/global.h"
+#include "../vwidgets/svg_frame_filter.h"
 #include "../vwidgets/mouse_coordinates.h"
 #include "../vwidgets/vmaingraphicsscene.h"
 #include "../vwidgets/vwidgetpopup.h"
@@ -8504,6 +8505,9 @@ QByteArray MainWindow::draftBlockSvg(const QRectF &rect, bool pointNames) const
         }
     };
     adjust(root);
+
+    // Stray elements outside the frame would make Illustrator scale the block wrong.
+    removeOutsideFrame(root, rect);
 
     QDomElement frame = svg.createElement(QStringLiteral("rect"));
     frame.setAttribute(QStringLiteral("id"), QStringLiteral("SeamlyFrame"));
