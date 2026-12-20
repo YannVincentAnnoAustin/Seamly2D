@@ -60,6 +60,7 @@ HEADERS += \
     $$PWD/drawTools/operation/vabstractoperation.h \
     $$PWD/drawTools/operation/operation_lines.h \
     $$PWD/drawTools/operation/area_selection.h \
+    $$PWD/drawTools/toolpoint/point_drag.h \
     $$PWD/drawTools/line_style_presets.h \
     $$PWD/drawTools/operation/vtoolmove.h \
     $$PWD/drawTools/toolcurve/vtoolellipticalarc.h \
@@ -122,6 +123,7 @@ SOURCES += \
     $$PWD/drawTools/operation/vabstractoperation.cpp \
     $$PWD/drawTools/operation/operation_lines.cpp \
     $$PWD/drawTools/operation/area_selection.cpp \
+    $$PWD/drawTools/toolpoint/point_drag.cpp \
     $$PWD/drawTools/line_style_presets.cpp \
     $$PWD/drawTools/operation/vtoolmove.cpp \
     $$PWD/drawTools/toolcurve/vtoolellipticalarc.cpp \

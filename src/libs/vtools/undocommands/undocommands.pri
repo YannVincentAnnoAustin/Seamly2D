@@ -9,6 +9,7 @@ HEADERS += \
     $$PWD/duplicate_draftblock.h \
     $$PWD/arrange_draftblocks.h \
     $$PWD/bake_formulas.h \
+    $$PWD/move_points.h \
     $$PWD/label/moveoperationlabel.h \
     $$PWD/label/showoperationpointname.h \
     $$PWD/move_groupitem.h \
@@ -46,6 +47,7 @@ SOURCES += \
     $$PWD/duplicate_draftblock.cpp \
     $$PWD/arrange_draftblocks.cpp \
     $$PWD/bake_formulas.cpp \
+    $$PWD/move_points.cpp \
     $$PWD/label/moveoperationlabel.cpp \
     $$PWD/label/showoperationpointname.cpp \
     $$PWD/move_groupitem.cpp \

@@ -84,7 +84,8 @@ enum class UndoCommand: char { AddDraftBlock,
                                RotationMoveLabel,
                                TogglePieceInLayout,
                                TogglePieceLock,
-                               SetPieceColor
+                               SetPieceColor,
+                               MovePoints
                              };
 
 class VPattern;

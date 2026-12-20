@@ -53,7 +53,8 @@ SOURCES += \
     tst_vtranslatevars.cpp \
     tst_vabstractpiece.cpp \
     tst_vtoolmove.cpp \
-    tst_hitshape.cpp
+    tst_hitshape.cpp \
+    tst_pointdrag.cpp
 
 *msvc*:SOURCES += stable.cpp
 
@@ -83,7 +84,8 @@ HEADERS += \
     tst_vtranslatevars.h \
     tst_vabstractpiece.h \
     tst_vtoolmove.h \
-    tst_hitshape.h
+    tst_hitshape.h \
+    tst_pointdrag.h
 
 include(warnings.pri)
 
