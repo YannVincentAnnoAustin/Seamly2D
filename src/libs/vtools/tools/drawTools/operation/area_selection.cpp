@@ -22,6 +22,7 @@
 #include "area_selection.h"
 
 #include <algorithm>
+#include <limits>
 
 #include <QGraphicsLineItem>
 #include <QGraphicsPathItem>
@@ -29,6 +30,7 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QSettings>
+#include <QSet>
 #include <QSharedPointer>
 
 #include "../ifc/ifcdef.h"
@@ -150,11 +152,83 @@ QVector<DrawnLine> drawnLines(QGraphicsScene *scene, const VContainer *data, con
     return lines;
 }
 
+const int outlineTolerance = 5;   // pixels a border object may sit away from the outline
+const int spanEndTolerance = 4;   // outline steps a point may sit away from a curve end and still count as its end
+
 bool sameWeight(const QString &a, const QString &b)
 {
     return qAbs(a.toDouble() - b.toDouble()) < 1e-6;
 }
 } // namespace
+
+//---------------------------------------------------------------------------------------------------------------------
+QVector<AreaNode> orderOutline(const QVector<AreaBorderItem> &items, int contourLength)
+{
+    const int n = qMax(1, contourLength);
+    auto wrap = [n](int index) { return ((index % n) + n) % n; };
+
+    struct Span
+    {
+        int begin;
+        int length;
+    };
+    struct Keyed
+    {
+        AreaNode node;
+        qreal    key;
+    };
+
+    QVector<Span>  spans;
+    QVector<Keyed> keyed;
+    for (const AreaBorderItem &item : items)
+    {
+        if (!item.isCurve)
+        {
+            keyed.append({{item.id, false, false}, static_cast<qreal>(wrap(item.startIndex))});
+            continue;
+        }
+        const int  forward = wrap(item.endIndex - item.startIndex);
+        const bool reverse = forward * 2 > n;
+        const int  begin = wrap(reverse ? item.endIndex : item.startIndex);
+        const int  length = reverse ? n - forward : forward;
+        spans.append({begin, length});
+        qreal key = begin + length / 2.0;
+        if (key >= n)
+        {
+            key -= n;
+        }
+        keyed.append({{item.id, true, reverse}, key});
+    }
+
+    // a point between the ends of a curve is covered by the curve
+    keyed.erase(std::remove_if(keyed.begin(), keyed.end(),
+                               [&spans, &wrap](const Keyed &k)
+                               {
+                                   if (k.node.isCurve)
+                                   {
+                                       return false;
+                                   }
+                                   const int index = static_cast<int>(k.key);
+                                   return std::any_of(spans.cbegin(), spans.cend(),
+                                                      [&](const Span &span)
+                                                      {
+                                                          const int d = wrap(index - span.begin);
+                                                          return d > spanEndTolerance
+                                                                 && d < span.length - spanEndTolerance;
+                                                      });
+                               }),
+                keyed.end());
+
+    std::stable_sort(keyed.begin(), keyed.end(), [](const Keyed &a, const Keyed &b) { return a.key < b.key; });
+
+    QVector<AreaNode> nodes;
+    nodes.reserve(keyed.size());
+    for (const Keyed &k : qAsConst(keyed))
+    {
+        nodes.append(k.node);
+    }
+    return nodes;
+}
 
 //---------------------------------------------------------------------------------------------------------------------
 AreaSelection::AreaSelection(QGraphicsScene *scene, const VContainer *data, const QString &draftBlock,
@@ -400,6 +474,208 @@ QList<QGraphicsItem *> AreaSelection::items() const
         }
     }
     return result;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief traceContour the outer border of the found area, clockwise on screen (Moore neighbour tracing).
+ *
+ * The flood fill never touches the image edge, so every neighbour of a filled pixel is inside the image.
+ */
+QVector<QPoint> AreaSelection::traceContour() const
+{
+    QVector<QPoint> contour;
+    if (!m_found)
+    {
+        return contour;
+    }
+    const int w = m_walls.width();
+    const int h = m_walls.height();
+    auto filled = [this, w](const QPoint &p) { return m_fill.at(p.y() * w + p.x()) != 0; };
+
+    int first = -1;
+    for (int i = 0; i < m_fill.size(); ++i)
+    {
+        if (m_fill.at(i) != 0)
+        {
+            first = i;
+            break;
+        }
+    }
+    if (first < 0)
+    {
+        return contour;
+    }
+
+    // clockwise on screen (y down), starting west
+    static const QPoint ring[8] = {QPoint(-1, 0), QPoint(-1, -1), QPoint(0, -1), QPoint(1, -1),
+                                   QPoint(1, 0),  QPoint(1, 1),   QPoint(0, 1),  QPoint(-1, 1)};
+    auto ringIndex = [](const QPoint &d)
+    {
+        for (int i = 0; i < 8; ++i)
+        {
+            if (ring[i] == d)
+            {
+                return i;
+            }
+        }
+        return 0;
+    };
+
+    const QPoint start(first % w, first / w);
+    QPoint p = start;
+    QPoint back = start + ring[0]; // the topmost, leftmost pixel always has free space to its west
+    const QPoint startBack = back;
+    contour.append(start);
+    const int limit = 4 * w * h;
+    for (int step = 0; step < limit; ++step)
+    {
+        const int k = ringIndex(back - p);
+        bool moved = false;
+        for (int i = 1; i <= 8; ++i)
+        {
+            const int index = (k + i) % 8;
+            const QPoint c = p + ring[index];
+            if (filled(c))
+            {
+                back = p + ring[(index + 7) % 8];
+                p = c;
+                moved = true;
+                break;
+            }
+        }
+        if (!moved || (p == start && back == startBack))
+        {
+            break;
+        }
+        if (p == start)
+        {   // back at the start from another side: keep going until we enter it the first way (Jacob's rule)
+            continue;
+        }
+        contour.append(p);
+    }
+    Q_UNUSED(h)
+    return contour;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QVector<AreaNode> AreaSelection::outline() const
+{
+    const QVector<QPoint> contour = traceContour();
+    if (contour.size() < 3)
+    {
+        return {};
+    }
+
+    const int tolerance2 = outlineTolerance * outlineTolerance;
+    auto nearest = [&contour](const QPoint &pixel, int &distance2)
+    {
+        int best = 0;
+        distance2 = std::numeric_limits<int>::max();
+        for (int i = 0; i < contour.size(); ++i)
+        {
+            const QPoint d = contour.at(i) - pixel;
+            const int dd = d.x() * d.x() + d.y() * d.y();
+            if (dd < distance2)
+            {
+                distance2 = dd;
+                best = i;
+            }
+        }
+        return best;
+    };
+
+    QVector<AreaBorderItem> border;
+    QSet<quint32> seen;
+    const QList<QGraphicsItem *> all = m_scene->items();
+    for (QGraphicsItem *item : all)
+    {
+        if (!item->isVisible())
+        {
+            continue;
+        }
+        VDrawTool *tool = toolOf(item);
+        if (tool == nullptr || tool->getDraftBlockName() != m_block)
+        {
+            continue;
+        }
+
+        quint32 id = NULL_ID;
+        bool isCurve = false;
+        if (dynamic_cast<VToolSinglePoint *>(item) != nullptr)
+        {
+            id = tool->getId();
+        }
+        else if (auto *simple = dynamic_cast<VSimplePoint *>(item))
+        {
+            id = simple->getObjectId();
+        }
+        else if (dynamic_cast<VAbstractSpline *>(item) != nullptr)
+        {
+            id = tool->getId();
+            isCurve = true;
+        }
+        else if (dynamic_cast<QGraphicsPathItem *>(item) != nullptr)
+        {
+            if (auto *simple = dynamic_cast<VAbstractSimple *>(item))
+            {
+                id = simple->getObjectId();
+                isCurve = true;
+            }
+        }
+        if (id == NULL_ID || seen.contains(id))
+        {
+            continue;
+        }
+
+        if (!isCurve)
+        {
+            int distance2 = 0;
+            const int index = nearest(toImage(item->mapToScene(QPointF())), distance2);
+            if (distance2 <= tolerance2)
+            {
+                border.append({id, false, index, index});
+                seen.insert(id);
+            }
+            continue;
+        }
+
+        QVector<QPointF> points;
+        try
+        {
+            points = m_data->GeometricObject<VAbstractCurve>(id)->getPoints();
+        }
+        catch (...)
+        {
+            continue;
+        }
+        if (points.size() < 2)
+        {
+            continue;
+        }
+        // Only the middle of the curve has to follow the outline: where the curve meets a line at a sharp angle
+        // the fill does not reach into the corner, so its ends can sit further away.
+        const int samples = 24;
+        const int skippedAtEnds = 3;
+        bool onBorder = true;
+        for (int i = skippedAtEnds; i <= samples - skippedAtEnds && onBorder; ++i)
+        {
+            int distance2 = 0;
+            nearest(toImage(points.at((points.size() - 1) * i / samples)), distance2);
+            onBorder = distance2 <= tolerance2;
+        }
+        if (!onBorder)
+        {
+            continue;
+        }
+        int distance2 = 0;
+        const int startIndex = nearest(toImage(points.constFirst()), distance2);
+        const int endIndex = nearest(toImage(points.constLast()), distance2);
+        border.append({id, true, startIndex, endIndex});
+        seen.insert(id);
+    }
+
+    return orderOutline(border, static_cast<int>(contour.size()));
 }
 
 //---------------------------------------------------------------------------------------------------------------------

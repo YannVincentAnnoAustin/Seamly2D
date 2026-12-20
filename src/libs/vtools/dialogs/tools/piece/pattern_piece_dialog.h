@@ -59,6 +59,8 @@
 
 #include <QSoundEffect>
 
+struct AreaNode;
+
 enum TabOrder {Properties=0, Paths=1, SeamAllowance= 2, Labels=3, AnchorPoints=4, Grainline=5, Notches=6, Count=7};
 
 namespace Ui
@@ -93,6 +95,12 @@ public:
     QString                     getSeamAllowanceWidthFormula() const;
 
     QVector<QPointer<VUndoCommand>> UndoStack();
+
+    /** @brief isSelectingObjects true while the main path is picked in the scene. */
+    bool                        isSelectingObjects() const { return !prepare; }
+
+    /** @brief appendNodes add the border of an Option+clicked shape to the main path. */
+    void                        appendNodes(const QVector<AreaNode> &nodes);
 
 public slots:
     virtual void                ChosenObject(quint32 id, const SceneObject &type) override;
@@ -178,6 +186,7 @@ private slots:
     void                        editPatternLabel();
 
 private:
+    void                        refreshMainPath();
     Q_DISABLE_COPY(PatternPieceDialog)
 
     Ui::PatternPieceDialog     *ui;

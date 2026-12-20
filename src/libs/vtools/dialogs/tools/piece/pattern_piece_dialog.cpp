@@ -49,6 +49,7 @@
 //---------------------------------------------------------------------------------------------------------------------
 
 #include "pattern_piece_dialog.h"
+#include "../../../tools/drawTools/operation/area_selection.h"
 #include "ui_pattern_piece_dialog.h"
 
 #include "internal_path_dialog.h"
@@ -479,34 +480,88 @@ void PatternPieceDialog::ChosenObject(quint32 id, const SceneObject &type)
             }
         }
 
-        validateObjects(isMainPathValid());
+        refreshMainPath();
+    }
+}
 
-        if (!applyAllowed)
+//---------------------------------------------------------------------------------------------------------------------
+void PatternPieceDialog::appendNodes(const QVector<AreaNode> &nodes)
+{
+    if (prepare)
+    {
+        return;
+    }
+    bool added = false;
+    for (const AreaNode &node : nodes)
+    {
+        if (getItemById(node.id) != nullptr)
         {
-            auto visPath = qobject_cast<PatternPieceVisual *>(vis);
-            SCASSERT(visPath != nullptr);
-            const VPiece p = CreatePiece();
-            visPath->SetPiece(p);
+            continue; // already in the path
+        }
+        if (!node.isCurve)
+        {
+            newMainPathItem(VPieceNode(node.id, Tool::NodePoint));
+            added = true;
+            continue;
+        }
+        switch (static_cast<GOType>(data->GetGObject(node.id)->getType()))
+        {
+            case GOType::Arc:
+                newMainPathItem(VPieceNode(node.id, Tool::NodeArc, node.reverse));
+                break;
+            case GOType::EllipticalArc:
+                newMainPathItem(VPieceNode(node.id, Tool::NodeElArc, node.reverse));
+                break;
+            case GOType::Spline:
+            case GOType::CubicBezier:
+                newMainPathItem(VPieceNode(node.id, Tool::NodeSpline, node.reverse));
+                break;
+            case GOType::SplinePath:
+            case GOType::CubicBezierPath:
+                newMainPathItem(VPieceNode(node.id, Tool::NodeSplinePath, node.reverse));
+                break;
+            default:
+                continue;
+        }
+        added = true;
+    }
+    if (added)
+    {
+        m_beep->play();
+    }
+    refreshMainPath();
+}
 
-            if (p.GetPath().nodeCount() == 1)
-            {
-                emit ToolTip(tr("Select main path objects clockwise, Use <b>SHIFT</b> to reverse curve direction, "
-                                "or <b>CTRL</b> to keep curve direction."));
+//---------------------------------------------------------------------------------------------------------------------
+void PatternPieceDialog::refreshMainPath()
+{
+    validateObjects(isMainPathValid());
 
-                if (!qApp->getCurrentScene()->items().contains(visPath))
-                {
-                    visPath->VisualMode(NULL_ID);
-                }
-                else
-                {
-                    visPath->RefreshGeometry();
-                }
-            }
-            else
-            {
-                emit ToolTip(tr("Press <b>ENTER</b> to finish piece creation."));
-                visPath->RefreshGeometry();
-            }
+    if (!applyAllowed)
+    {
+        auto visPath = qobject_cast<PatternPieceVisual *>(vis);
+        SCASSERT(visPath != nullptr);
+        const VPiece p = CreatePiece();
+        visPath->SetPiece(p);
+
+        // an Option+click can add many objects at once, so the preview may not be in the scene yet
+        if (!qApp->getCurrentScene()->items().contains(visPath))
+        {
+            visPath->VisualMode(NULL_ID);
+        }
+        else
+        {
+            visPath->RefreshGeometry();
+        }
+
+        if (p.GetPath().nodeCount() == 1)
+        {
+            emit ToolTip(tr("Select main path objects clockwise, Use <b>SHIFT</b> to reverse curve direction, "
+                            "or <b>CTRL</b> to keep curve direction."));
+        }
+        else
+        {
+            emit ToolTip(tr("Press <b>ENTER</b> to finish piece creation."));
         }
     }
 }

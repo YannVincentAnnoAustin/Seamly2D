@@ -1999,10 +1999,12 @@ void MainWindow::handlePatternPieceTool(bool checked)
         checked,
         Tool::Piece,
         ":/cursor/new_piece_cursor.png",
-        tr("<b>Tool::Piece - Add New Pattern Piece:</b> Select main path of objects clockwise."),
+        tr("<b>Tool::Piece - Add New Pattern Piece:</b> Select main path of objects clockwise.")
+            + areaSelectionHint(true),
         &MainWindow::ClosedPiecesDialogWithApply<PatternPieceTool>,
         &MainWindow::applyPiecesDialog<PatternPieceTool>
     );
+    enableAreaSelection(checked);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -8890,17 +8892,29 @@ bool MainWindow::isSelectingOperationObjects() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-QString MainWindow::areaSelectionHint() const
+QString MainWindow::areaSelectionHint(bool forPiece) const
 {
 #if defined(Q_OS_MAC)
     const QString key = tr("Option");
 #else
     const QString key = tr("Alt");
 #endif
-    return tr(" - <b>%1+click</b> into a closed shape selects everything on and inside it (%2)")
-        .arg(key, AreaSelection::borderWeights().isEmpty()
-                      ? tr("border: all lines")
-                      : tr("border: %1 mm").arg(AreaSelection::borderWeights().join(QStringLiteral(", "))));
+    const QString border = AreaSelection::borderWeights().isEmpty()
+                               ? tr("border: all lines")
+                               : tr("border: %1 mm").arg(AreaSelection::borderWeights().join(QStringLiteral(", ")));
+    if (forPiece)
+    {
+        return tr(" - <b>%1+click</b> into a closed shape adds its border to the piece (%2)").arg(key, border);
+    }
+    return tr(" - <b>%1+click</b> into a closed shape selects everything on and inside it (%2)").arg(key, border);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief pieceDialogSelecting the new pattern piece dialog while its main path is picked in the scene, else null.
+PatternPieceDialog *MainWindow::pieceDialogSelecting() const
+{
+    auto *piece = qobject_cast<PatternPieceDialog *>(dialogTool.data());
+    return (piece != nullptr && piece->isSelectingObjects()) ? piece : nullptr;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -8986,7 +9000,7 @@ void MainWindow::enableAreaSelection(bool enable)
 /// @brief areaSelectionHover show the area Option+click would select.
 void MainWindow::areaSelectionHover(const QPointF &scenePos, bool active)
 {
-    if (!active || !isSelectingOperationObjects())
+    if (!active || (!isSelectingOperationObjects() && pieceDialogSelecting() == nullptr))
     {
         if (m_areaHighlight != nullptr)
         {
@@ -9036,7 +9050,8 @@ void MainWindow::areaSelectionHover(const QPointF &scenePos, bool active)
 /// @brief areaSelectionClicked select every point and curve on and inside the closed shape around the click.
 void MainWindow::areaSelectionClicked(const QPointF &scenePos, bool *handled)
 {
-    if (!isSelectingOperationObjects())
+    PatternPieceDialog *piece = pieceDialogSelecting();
+    if (!isSelectingOperationObjects() && piece == nullptr)
     {
         return;
     }
@@ -9054,6 +9069,17 @@ void MainWindow::areaSelectionClicked(const QPointF &scenePos, bool *handled)
     {
         ui->statusBar->showMessage(tr("No closed shape found here. The outline must be drawn with the chosen border "
                                       "lines (Tools > Area Selection: Border Lines…)."), 5000);
+        return;
+    }
+
+    if (piece != nullptr)
+    {
+        const QVector<AreaNode> nodes = m_areaSelection->outline();
+        piece->appendNodes(nodes);
+        ui->statusBar->showMessage(nodes.isEmpty()
+                                       ? tr("No points or curves found on the border of this shape.")
+                                       : tr("%n object(s) of the border added to the piece. Press ENTER to finish.",
+                                            "", static_cast<int>(nodes.size())), 5000);
         return;
     }
 

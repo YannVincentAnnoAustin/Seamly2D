@@ -57,7 +57,8 @@ SOURCES += \
     tst_pointdrag.cpp \
     tst_curvefit.cpp \
     tst_splinetocurve.cpp \
-    tst_svgframe.cpp
+    tst_svgframe.cpp \
+    tst_areaoutline.cpp
 
 *msvc*:SOURCES += stable.cpp
 
@@ -91,7 +92,8 @@ HEADERS += \
     tst_pointdrag.h \
     tst_curvefit.h \
     tst_splinetocurve.h \
-    tst_svgframe.h
+    tst_svgframe.h \
+    tst_areaoutline.h
 
 include(warnings.pri)
 

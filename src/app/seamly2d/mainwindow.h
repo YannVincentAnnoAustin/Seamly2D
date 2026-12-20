@@ -78,6 +78,7 @@ class AreaSelection;
 class QGraphicsPixmapItem;
 class QLabel;
 class VariablesDialog;
+class PatternPieceDialog;
 class FinalMeasurementsDialog;
 class DialogTool;
 class HistoryDialog;
@@ -312,9 +313,10 @@ private:
     QSharedPointer<AreaSelection>     m_areaSelection;
     QGraphicsPixmapItem              *m_areaHighlight{nullptr};
     bool               isSelectingOperationObjects() const;
+    PatternPieceDialog *pieceDialogSelecting() const;
     void               enableAreaSelection(bool enable);
     bool               chooseAreaBorderWeights();
-    QString            areaSelectionHint() const;
+    QString            areaSelectionHint(bool forPiece = false) const;
     QPointer<HistoryDialog>           historyDialog;
     /// @brief ids of tools disabled because the history cursor puts them chronologically after the
     /// insertion point - see disableFutureTools().

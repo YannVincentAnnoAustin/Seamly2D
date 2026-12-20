@@ -36,6 +36,37 @@ class QGraphicsItem;
 class QGraphicsScene;
 class VContainer;
 
+/** @brief AreaNode one object of a shape's border, in the order of a pattern piece main path. */
+struct AreaNode
+{
+    quint32 id{0};
+    bool    isCurve{false};
+    bool    reverse{false};
+};
+
+/**
+ * @brief AreaBorderItem a point or curve on a shape's border with its position along the outline.
+ *
+ * The outline is a closed loop of @c contourLength steps. A point has startIndex == endIndex. A curve has the index
+ * of its first and of its last point.
+ */
+struct AreaBorderItem
+{
+    quint32 id{0};
+    bool    isCurve{false};
+    int     startIndex{0};
+    int     endIndex{0};
+};
+
+/**
+ * @brief orderOutline sort border objects clockwise along the outline.
+ *
+ * A curve is reversed when its last point comes before its first point going around (the shorter way decides, so a
+ * curve across the outline's start is not reversed by mistake). A point between a curve's ends is dropped, the
+ * curve already covers it.
+ */
+QVector<AreaNode> orderOutline(const QVector<AreaBorderItem> &items, int contourLength);
+
 /**
  * @brief The AreaSelection class finds the closed shape around a click.
  *
@@ -63,6 +94,9 @@ public:
     bool                   contains(const QPointF &scenePos) const;
     QList<QGraphicsItem *> items() const;
     QImage                 highlight(const QColor &color) const;
+
+    /** @brief outline points and curves on the border of the found area, clockwise, for a pattern piece. */
+    QVector<AreaNode>      outline() const;
     QRectF                 highlightRect() const;
 
 private:
@@ -80,6 +114,7 @@ private:
     void   drawWalls();
     QPoint toImage(const QPointF &scenePos) const;
     bool   isNearFill(const QPoint &pixel, int radius) const;
+    QVector<QPoint> traceContour() const;
 };
 
 #endif // AREA_SELECTION_H

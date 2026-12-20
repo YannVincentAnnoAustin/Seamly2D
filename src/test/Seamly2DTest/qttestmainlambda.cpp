@@ -81,6 +81,7 @@
 #include "tst_curvefit.h"
 #include "tst_splinetocurve.h"
 #include "tst_svgframe.h"
+#include "tst_areaoutline.h"
 
 #include "../vmisc/def.h"
 #include "../qmuparser/qmudef.h"
@@ -195,6 +196,7 @@ int main(int argc, char** argv)
     ASSERT_TEST(new TST_CurveFit());
     ASSERT_TEST(new TST_SplineToCurve());
     ASSERT_TEST(new TST_SvgFrame());
+    ASSERT_TEST(new TST_AreaOutline());
 
     return status;
 }
