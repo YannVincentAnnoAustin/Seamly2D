@@ -11,11 +11,12 @@ var searchData=
   ['endofentityexception_8',['EndOfEntityException',['../d4/d48/classEndOfEntityException.html',1,'']]],
   ['entitydatatypevalidator_9',['ENTITYDatatypeValidator',['../df/d53/classENTITYDatatypeValidator.html',1,'']]],
   ['entityresolver_10',['EntityResolver',['../dc/db4/classEntityResolver.html',1,'']]],
-  ['errorhandler_11',['ErrorHandler',['../d8/d53/classErrorHandler.html',1,'']]],
-  ['errormessagedialog_12',['ErrorMessageDialog',['../d2/d95/classErrorMessageDialog.html',1,'']]],
-  ['expandingtextedit_13',['ExpandingTextEdit',['../db/dac/classExpandingTextEdit.html',1,'']]],
-  ['exportformat_14',['ExportFormat',['../d4/d95/structExportFormat.html',1,'']]],
-  ['exportformatcombobox_15',['ExportFormatCombobox',['../d4/d06/classExportFormatCombobox.html',1,'']]],
-  ['exportlayoutdialog_16',['ExportLayoutDialog',['../de/dbd/classExportLayoutDialog.html',1,'']]],
-  ['exportprogressdialog_17',['ExportProgressDialog',['../d7/deb/classExportProgressDialog.html',1,'']]]
+  ['entry_11',['Entry',['../da/d6b/structSelectionHistory_1_1Entry.html',1,'SelectionHistory']]],
+  ['errorhandler_12',['ErrorHandler',['../d8/d53/classErrorHandler.html',1,'']]],
+  ['errormessagedialog_13',['ErrorMessageDialog',['../d2/d95/classErrorMessageDialog.html',1,'']]],
+  ['expandingtextedit_14',['ExpandingTextEdit',['../db/dac/classExpandingTextEdit.html',1,'']]],
+  ['exportformat_15',['ExportFormat',['../d4/d95/structExportFormat.html',1,'']]],
+  ['exportformatcombobox_16',['ExportFormatCombobox',['../d4/d06/classExportFormatCombobox.html',1,'']]],
+  ['exportlayoutdialog_17',['ExportLayoutDialog',['../de/dbd/classExportLayoutDialog.html',1,'']]],
+  ['exportprogressdialog_18',['ExportProgressDialog',['../d7/deb/classExportProgressDialog.html',1,'']]]
 ];

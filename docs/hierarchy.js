@@ -29,6 +29,8 @@ var hierarchy =
     [ "del_point2d_t", "d1/d9e/structdel__point2d__t.html", null ],
     [ "delaunay2d_t", "d6/da5/structdelaunay2d__t.html", null ],
     [ "delaunay_s", "de/d32/structdelaunay__s.html", null ],
+    [ "DependencyGraph", "dd/d88/classDependencyGraph.html", null ],
+    [ "DependencyOverlay", "db/d07/classDependencyOverlay.html", null ],
     [ "DestinationItem", "de/d14/structDestinationItem.html", null ],
     [ "DocTypeHandler", "d7/d77/classDocTypeHandler.html", [
       [ "AbstractDOMParser", "d6/da7/classAbstractDOMParser.html", [
@@ -198,6 +200,7 @@ var hierarchy =
     [ "DraftBlockDuplicator", "df/d1e/classDraftBlockDuplicator.html", null ],
     [ "DraftBlockSwap", "d1/dbf/structDraftBlockSwap.html", null ],
     [ "DraftImage", "d3/df8/structDraftImage.html", null ],
+    [ "DragMode", "d9/d0f/structDragMode.html", null ],
     [ "anonymous_namespace{area_selection.cpp}::DrawnLine", "d2/d9e/structanonymous__namespace_02area__selection_8cpp_03_1_1DrawnLine.html", null ],
     [ "DRW_Block", null, [
       [ "dx_ifaceBlock", "df/d01/classdx__ifaceBlock.html", null ]
@@ -221,6 +224,7 @@ var hierarchy =
       [ "HandlerBase", "dc/d20/classHandlerBase.html", null ],
       [ "SAX2XMLFilterImpl", "de/d91/classSAX2XMLFilterImpl.html", null ]
     ] ],
+    [ "SelectionHistory::Entry", "da/d6b/structSelectionHistory_1_1Entry.html", null ],
     [ "ErrorHandler", "d8/d53/classErrorHandler.html", [
       [ "DefaultHandler", "d2/d4a/classDefaultHandler.html", null ],
       [ "HandlerBase", "dc/d20/classHandlerBase.html", null ],
@@ -235,7 +239,10 @@ var hierarchy =
     [ "anonymous_namespace{tst_pointdrag.cpp}::Fixture", "db/d40/structanonymous__namespace_02tst__pointdrag_8cpp_03_1_1Fixture.html", null ],
     [ "FlagJanitor< T >", "de/dac/classFlagJanitor.html", null ],
     [ "DraftBlockDuplicator::FormulaContext", "d4/d00/structDraftBlockDuplicator_1_1FormulaContext.html", null ],
+    [ "FreePoint", "dc/d53/classFreePoint.html", null ],
+    [ "FreePointRequest", "dc/d55/structFreePointRequest.html", null ],
     [ "GroupAttributes", "d8/d6b/structGroupAttributes.html", null ],
+    [ "GuideHit", "d1/d5d/structGuideHit.html", null ],
     [ "halfedge_s", "d3/d38/structhalfedge__s.html", null ],
     [ "HasDOMChildImpl", "d1/d9d/classHasDOMChildImpl.html", [
       [ "DOMCDATASectionImpl", "d5/de8/classDOMCDATASectionImpl.html", null ],
@@ -271,6 +278,7 @@ var hierarchy =
     ] ],
     [ "Hash2KeysSetBucketElem", "d7/df4/structHash2KeysSetBucketElem.html", null ],
     [ "HexBin", "dc/d8b/classHexBin.html", null ],
+    [ "HoverLabel", "dd/de7/classHoverLabel.html", null ],
     [ "ICValueHasher", "da/d10/structICValueHasher.html", null ],
     [ "JanitorMemFunCall< T >", "d9/db9/classJanitorMemFunCall.html", null ],
     [ "LexicalHandler", "d6/dad/classLexicalHandler.html", [
@@ -604,7 +612,9 @@ var hierarchy =
     [ "QHash< QString, QSharedPointer< VInternalVariable > >", "da/da1/classQHash.html", null ],
     [ "QHash< QString, QString >", "da/da1/classQHash.html", null ],
     [ "QHash< quint32, QDomElement >", "da/da1/classQHash.html", null ],
+    [ "QHash< quint32, QSet< quint32 > >", "da/da1/classQHash.html", null ],
     [ "QHash< quint32, QSharedPointer< VGObject > >", "da/da1/classQHash.html", null ],
+    [ "QHash< quint32, quint32 >", "da/da1/classQHash.html", null ],
     [ "QHash< quint32, VDataTool * >", "da/da1/classQHash.html", null ],
     [ "QHash< quint32, VPiece >", "da/da1/classQHash.html", null ],
     [ "QLineEdit", null, [
@@ -620,7 +630,9 @@ var hierarchy =
     [ "QList< QSharedPointer< QTableWidget > >", "d1/d4a/classQList.html", null ],
     [ "QList< QStringList >", "d1/d4a/classQList.html", null ],
     [ "QList< QTableWidgetItem * >", "d1/d4a/classQList.html", null ],
+    [ "QList< quint32 >", "d1/d4a/classQList.html", null ],
     [ "QList< ResizeHandlesItem::HandleItem * >", "d1/d4a/classQList.html", null ],
+    [ "QList< SelectionHistory::Entry >", "d1/d4a/classQList.html", null ],
     [ "QList< TextLine >", "d1/d4a/classQList.html", null ],
     [ "QList< VPE::VProperty * >", "d1/d4a/classQList.html", null ],
     [ "QList< VPE::VPropertyFormWidgetPrivate::SEditorWidget >", "d1/d4a/classQList.html", null ],
@@ -687,9 +699,12 @@ var hierarchy =
       [ "ImageTool", "df/d5b/classImageTool.html", null ],
       [ "ResizeHandlesItem", "d0/de9/classResizeHandlesItem.html", null ],
       [ "TST_AreaOutline", "d4/d09/classTST__AreaOutline.html", null ],
+      [ "TST_BakeDetect", "d1/d94/classTST__BakeDetect.html", null ],
       [ "TST_CurveFit", "d4/d10/classTST__CurveFit.html", null ],
       [ "TST_FindPoint", "d6/d30/classTST__FindPoint.html", null ],
+      [ "TST_FreePoint", "df/d93/classTST__FreePoint.html", null ],
       [ "TST_HitShape", "da/d68/classTST__HitShape.html", null ],
+      [ "TST_IllustratorControls", "d9/dbe/classTST__IllustratorControls.html", null ],
       [ "TST_Measurements", "da/d3b/classTST__Measurements.html", null ],
       [ "TST_Misc", "d5/d79/classTST__Misc.html", null ],
       [ "TST_NameRegExp", "d3/d4d/classTST__NameRegExp.html", null ],
@@ -994,7 +1009,10 @@ var hierarchy =
     [ "SchemaSymbols", "d3/d5c/classSchemaSymbols.html", null ],
     [ "SecurityManager", "d0/d59/classSecurityManager.html", null ],
     [ "VPE::VPropertyFormWidgetPrivate::SEditorWidget", "d9/d9b/structVPE_1_1VPropertyFormWidgetPrivate_1_1SEditorWidget.html", null ],
+    [ "SelectionHistory", "db/dc6/classSelectionHistory.html", null ],
+    [ "SelectionRules", "d1/d17/classSelectionRules.html", null ],
     [ "anonymous_namespace{point_drag.cpp}::Slide", "d3/db9/structanonymous__namespace_02point__drag_8cpp_03_1_1Slide.html", null ],
+    [ "SmartGuides", "d6/dcd/classSmartGuides.html", null ],
     [ "SourceItem", "d9/d96/structSourceItem.html", null ],
     [ "SplineToCurve", "dc/d9f/classSplineToCurve.html", null ],
     [ "SplineToCurveChange", "d8/d99/structSplineToCurveChange.html", null ],

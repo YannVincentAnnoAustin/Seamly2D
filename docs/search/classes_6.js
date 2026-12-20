@@ -6,5 +6,6 @@ var searchData=
   ['graphicsviewzoom_3',['GraphicsViewZoom',['../da/d19/classGraphicsViewZoom.html',1,'']]],
   ['groupattributes_4',['GroupAttributes',['../d8/d6b/structGroupAttributes.html',1,'']]],
   ['groupswidget_5',['GroupsWidget',['../dc/d83/classGroupsWidget.html',1,'']]],
-  ['grouptablewidgetitem_6',['GroupTableWidgetItem',['../d9/d04/classGroupTableWidgetItem.html',1,'']]]
+  ['grouptablewidgetitem_6',['GroupTableWidgetItem',['../d9/d04/classGroupTableWidgetItem.html',1,'']]],
+  ['guidehit_7',['GuideHit',['../d1/d5d/structGuideHit.html',1,'']]]
 ];

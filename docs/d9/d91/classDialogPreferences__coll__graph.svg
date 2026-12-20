@@ -215,27 +215,28 @@ var sectionId = 'dynsection-1';
 <g id="node7" class="node">
 <title>Node7</title>
 <g id="a_node7"><a xlink:href="../../d9/d0d/classPreferencesGraphicsViewPage.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="618.25,-284.62 618.25,-448.88 800.75,-448.88 800.75,-284.62 618.25,-284.62"/>
-<text xml:space="preserve" text-anchor="middle" x="709.5" y="-435.38" font-family="Helvetica,sans-Serif" font-size="10.00">PreferencesGraphicsViewPage</text>
-<polyline fill="none" stroke="#666666" points="618.25,-428.12 800.75,-428.12"/>
-<text xml:space="preserve" text-anchor="start" x="626.25" y="-414.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ui</text>
-<polyline fill="none" stroke="#666666" points="618.25,-407.38 800.75,-407.38"/>
-<text xml:space="preserve" text-anchor="start" x="626.25" y="-393.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ PreferencesGraphicsViewPage()</text>
-<text xml:space="preserve" text-anchor="start" x="626.25" y="-381.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~PreferencesGraphicsView</text>
-<text xml:space="preserve" text-anchor="start" x="626.25" y="-368.38" font-family="Helvetica,sans-Serif" font-size="10.00">Page()</text>
-<text xml:space="preserve" text-anchor="start" x="626.25" y="-355.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ Apply()</text>
-<text xml:space="preserve" text-anchor="start" x="626.25" y="-342.88" font-family="Helvetica,sans-Serif" font-size="10.00"># enableOffsets()</text>
-<text xml:space="preserve" text-anchor="start" x="626.25" y="-330.12" font-family="Helvetica,sans-Serif" font-size="10.00"># changeEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="626.25" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setIndex()</text>
-<text xml:space="preserve" text-anchor="start" x="626.25" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setupFontComboBox()</text>
-<text xml:space="preserve" text-anchor="start" x="626.25" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; getTargetSize()</text>
+<polygon fill="white" stroke="#666666" points="618.25,-278.25 618.25,-455.25 800.75,-455.25 800.75,-278.25 618.25,-278.25"/>
+<text xml:space="preserve" text-anchor="middle" x="709.5" y="-441.75" font-family="Helvetica,sans-Serif" font-size="10.00">PreferencesGraphicsViewPage</text>
+<polyline fill="none" stroke="#666666" points="618.25,-434.5 800.75,-434.5"/>
+<text xml:space="preserve" text-anchor="start" x="626.25" y="-421" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ui</text>
+<text xml:space="preserve" text-anchor="start" x="626.25" y="-408.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_keySchemeCombo</text>
+<polyline fill="none" stroke="#666666" points="618.25,-401 800.75,-401"/>
+<text xml:space="preserve" text-anchor="start" x="626.25" y="-387.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ PreferencesGraphicsViewPage()</text>
+<text xml:space="preserve" text-anchor="start" x="626.25" y="-374.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~PreferencesGraphicsView</text>
+<text xml:space="preserve" text-anchor="start" x="626.25" y="-362" font-family="Helvetica,sans-Serif" font-size="10.00">Page()</text>
+<text xml:space="preserve" text-anchor="start" x="626.25" y="-349.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ Apply()</text>
+<text xml:space="preserve" text-anchor="start" x="626.25" y="-336.5" font-family="Helvetica,sans-Serif" font-size="10.00"># enableOffsets()</text>
+<text xml:space="preserve" text-anchor="start" x="626.25" y="-323.75" font-family="Helvetica,sans-Serif" font-size="10.00"># changeEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="626.25" y="-311" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setIndex()</text>
+<text xml:space="preserve" text-anchor="start" x="626.25" y="-298.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setupFontComboBox()</text>
+<text xml:space="preserve" text-anchor="start" x="626.25" y="-285.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; getTargetSize()</text>
 </a>
 </g>
 </g>
 <!-- Node4&#45;&gt;Node7 -->
 <g id="edge9" class="edge">
 <title>Node4&#45;&gt;Node7</title>
-<path fill="none" stroke="#63b8ff" d="M480.64,-578.39C517.31,-568.82 571.44,-550.55 609.5,-519.5 632.97,-500.35 652.9,-474.22 668.64,-449.05"/>
+<path fill="none" stroke="#63b8ff" d="M480.64,-578.39C517.31,-568.82 571.44,-550.55 609.5,-519.5 631.01,-501.95 649.55,-478.53 664.62,-455.36"/>
 <polygon fill="none" stroke="#63b8ff" points="480.18,-574.9 471.33,-580.72 481.88,-581.69 480.18,-574.9"/>
 </g>
 <!-- Node5&#45;&gt;Node1 -->
@@ -255,7 +256,7 @@ var sectionId = 'dynsection-1';
 <!-- Node7&#45;&gt;Node1 -->
 <g id="edge8" class="edge">
 <title>Node7&#45;&gt;Node1</title>
-<path fill="none" stroke="#404040" d="M666.59,-284.13C650.94,-259.5 631.59,-233.79 609.5,-214 557.85,-167.74 486.8,-133.19 432.82,-111.32"/>
+<path fill="none" stroke="#404040" d="M662.51,-277.82C647.63,-255.17 629.71,-232.1 609.5,-214 557.85,-167.74 486.8,-133.19 432.82,-111.32"/>
 <polygon fill="none" stroke="#404040" points="432.87,-111.34 425.81,-112.84 421.71,-106.91 428.77,-105.41 432.87,-111.34"/>
 <text xml:space="preserve" text-anchor="middle" x="628.73" y="-186.5" font-family="Helvetica,sans-Serif" font-size="10.00"> &#45;m_graphicsPage</text>
 </g>

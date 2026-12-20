@@ -1,52 +1,52 @@
 <map id="src/libs/vtools/tools/drawTools/toolpoint/toolsinglepoint/toollinepoint/vtoolheight.h" name="src/libs/vtools/tools/drawTools/toolpoint/toolsinglepoint/toollinepoint/vtoolheight.h">
-<area shape="rect" id="node1" title=" " alt="" coords="6320,5,6528,84"/>
-<area shape="rect" id="node2" title=" " alt="" coords="639,696,798,723"/>
-<area shape="rect" id="node3" title=" " alt="" coords="5335,536,5452,564"/>
-<area shape="rect" id="node4" title=" " alt="" coords="306,620,424,648"/>
-<area shape="rect" id="node5" title=" " alt="" coords="6816,132,6882,160"/>
-<area shape="rect" id="node6" title=" " alt="" coords="408,696,514,723"/>
-<area shape="rect" id="node7" title=" " alt="" coords="5294,696,5367,723"/>
-<area shape="rect" id="node8" title=" " alt="" coords="6162,359,6235,387"/>
-<area shape="rect" id="node9" title=" " alt="" coords="5568,696,5637,723"/>
-<area shape="rect" id="node10" title=" " alt="" coords="1266,696,1344,723"/>
-<area shape="rect" id="node11" title=" " alt="" coords="4915,620,5117,648"/>
+<area shape="rect" id="node1" title=" " alt="" coords="6353,5,6562,84"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5854,696,6013,723"/>
+<area shape="rect" id="node3" title=" " alt="" coords="3668,536,3785,564"/>
+<area shape="rect" id="node4" title=" " alt="" coords="6309,620,6427,648"/>
+<area shape="rect" id="node5" title=" " alt="" coords="6907,132,6973,160"/>
+<area shape="rect" id="node6" title=" " alt="" coords="4304,696,4410,723"/>
+<area shape="rect" id="node7" title=" " alt="" coords="5414,696,5487,723"/>
+<area shape="rect" id="node8" title=" " alt="" coords="537,536,610,564"/>
+<area shape="rect" id="node9" title=" " alt="" coords="1147,696,1216,723"/>
+<area shape="rect" id="node10" title=" " alt="" coords="6133,696,6211,723"/>
+<area shape="rect" id="node11" title=" " alt="" coords="4395,620,4597,648"/>
 <area shape="rect" id="node12" title=" " alt="" coords="5974,620,6082,648"/>
-<area shape="rect" id="node13" href="$df/dd0/vtoollinepoint_8h.html" title=" " alt="" coords="3598,132,3722,160"/>
-<area shape="rect" id="node14" title=" " alt="" coords="794,208,974,235"/>
-<area shape="rect" id="node15" href="$d3/dc2/vtoolsinglepoint_8h.html" title=" " alt="" coords="998,208,1148,235"/>
-<area shape="rect" id="node16" title=" " alt="" coords="955,443,1032,471"/>
-<area shape="rect" id="node17" href="$d6/de8/vabstractpoint_8h.html" title=" " alt="" coords="1004,283,1143,311"/>
-<area shape="rect" id="node50" title=" " alt="" coords="498,283,686,311"/>
-<area shape="rect" id="node18" title=" " alt="" coords="1057,443,1122,471"/>
-<area shape="rect" id="node19" title=" " alt="" coords="803,359,858,387"/>
-<area shape="rect" id="node20" title=" " alt="" coords="1517,620,1555,648"/>
-<area shape="rect" id="node21" href="$d2/dba/vdrawtool_8h.html" title=" " alt="" coords="3258,359,3368,387"/>
-<area shape="rect" id="node25" href="$d1/de6/vabstracttool_8h.html" title="Seamly2D is free software: you can redistribute it and/or modify it under the terms of the GNU Genera..." alt="" coords="1583,536,1702,564"/>
-<area shape="rect" id="node26" title=" " alt="" coords="1005,620,1227,648"/>
-<area shape="rect" id="node27" title=" " alt="" coords="1251,620,1493,648"/>
-<area shape="rect" id="node29" title=" " alt="" coords="3679,696,3868,723"/>
-<area shape="rect" id="node31" title=" " alt="" coords="5691,443,5792,471"/>
-<area shape="rect" id="node38" title=" " alt="" coords="5816,443,5981,471"/>
-<area shape="rect" id="node49" href="$d2/d02/visualization_8h.html" title=" " alt="" coords="854,527,994,572"/>
-<area shape="rect" id="node22" href="$d2/da0/line__style__presets_8h.html" title=" " alt="" coords="5192,443,5344,471"/>
-<area shape="rect" id="node23" href="$d9/d33/spline__to__curve_8h.html" title=" " alt="" coords="5419,435,5565,479"/>
-<area shape="rect" id="node24" href="$d9/dde/vinteractivetool_8h.html" title=" " alt="" coords="1400,443,1549,471"/>
-<area shape="rect" id="node28" href="$d8/ddf/vdatatool_8h.html" title=" " alt="" coords="2146,620,2241,648"/>
-<area shape="rect" id="node30" title=" " alt="" coords="1862,443,2103,471"/>
-<area shape="rect" id="node32" title=" " alt="" coords="2127,443,2329,471"/>
-<area shape="rect" id="node33" title=" " alt="" coords="2352,443,2501,471"/>
-<area shape="rect" id="node34" title=" " alt="" coords="2524,443,2729,471"/>
-<area shape="rect" id="node35" title=" " alt="" coords="2753,443,2954,471"/>
-<area shape="rect" id="node36" title=" " alt="" coords="2978,443,3174,471"/>
-<area shape="rect" id="node37" title=" " alt="" coords="3198,443,3429,471"/>
-<area shape="rect" id="node39" title=" " alt="" coords="3453,443,3704,471"/>
-<area shape="rect" id="node40" title=" " alt="" coords="3728,443,3962,471"/>
-<area shape="rect" id="node41" title=" " alt="" coords="3987,435,4168,479"/>
-<area shape="rect" id="node42" title=" " alt="" coords="4192,435,4373,479"/>
-<area shape="rect" id="node43" title=" " alt="" coords="4397,435,4579,479"/>
-<area shape="rect" id="node44" title=" " alt="" coords="4603,435,4784,479"/>
-<area shape="rect" id="node45" title=" " alt="" coords="4808,443,4880,471"/>
-<area shape="rect" id="node46" title=" " alt="" coords="4904,443,5016,471"/>
-<area shape="rect" id="node47" title=" " alt="" coords="1624,443,1720,471"/>
-<area shape="rect" id="node48" title=" " alt="" coords="1744,443,1837,471"/>
+<area shape="rect" id="node13" href="$df/dd0/vtoollinepoint_8h.html" title=" " alt="" coords="6282,132,6406,160"/>
+<area shape="rect" id="node14" title=" " alt="" coords="6197,208,6376,235"/>
+<area shape="rect" id="node15" href="$d3/dc2/vtoolsinglepoint_8h.html" title=" " alt="" coords="5654,208,5804,235"/>
+<area shape="rect" id="node16" title=" " alt="" coords="5741,443,5819,471"/>
+<area shape="rect" id="node17" title=" " alt="" coords="1705,536,1778,564"/>
+<area shape="rect" id="node18" title=" " alt="" coords="5100,283,5297,311"/>
+<area shape="rect" id="node19" href="$d6/de8/vabstractpoint_8h.html" title=" " alt="" coords="5533,283,5672,311"/>
+<area shape="rect" id="node50" title=" " alt="" coords="5321,283,5508,311"/>
+<area shape="rect" id="node20" title=" " alt="" coords="651,443,717,471"/>
+<area shape="rect" id="node21" title=" " alt="" coords="3970,359,4025,387"/>
+<area shape="rect" id="node22" title=" " alt="" coords="5197,620,5235,648"/>
+<area shape="rect" id="node23" href="$d2/dba/vdrawtool_8h.html" title=" " alt="" coords="4049,359,4159,387"/>
+<area shape="rect" id="node29" href="$d1/de6/vabstracttool_8h.html" title="Seamly2D is free software: you can redistribute it and/or modify it under the terms of the GNU Genera..." alt="" coords="5148,536,5268,564"/>
+<area shape="rect" id="node30" title=" " alt="" coords="5525,620,5747,648"/>
+<area shape="rect" id="node31" title=" " alt="" coords="5259,620,5501,648"/>
+<area shape="rect" id="node33" title=" " alt="" coords="4966,696,5154,723"/>
+<area shape="rect" id="node35" title=" " alt="" coords="741,443,843,471"/>
+<area shape="rect" id="node42" title=" " alt="" coords="867,443,1032,471"/>
+<area shape="rect" id="node49" href="$d2/d02/visualization_8h.html" title=" " alt="" coords="5678,527,5818,572"/>
+<area shape="rect" id="node24" href="$d2/da0/line__style__presets_8h.html" title=" " alt="" coords="3919,443,4070,471"/>
+<area shape="rect" id="node25" href="$d9/d33/spline__to__curve_8h.html" title=" " alt="" coords="3750,435,3895,479"/>
+<area shape="rect" id="node26" href="$d6/dee/free__point_8h.html" title=" " alt="" coords="1734,443,1895,471"/>
+<area shape="rect" id="node27" href="$d7/d9c/bake__formulas_8h.html" title=" " alt="" coords="1107,435,1256,479"/>
+<area shape="rect" id="node28" href="$d9/dde/vinteractivetool_8h.html" title=" " alt="" coords="5112,443,5261,471"/>
+<area shape="rect" id="node32" href="$d8/ddf/vdatatool_8h.html" title=" " alt="" coords="4824,620,4920,648"/>
+<area shape="rect" id="node34" title=" " alt="" coords="4094,443,4335,471"/>
+<area shape="rect" id="node36" title=" " alt="" coords="4359,443,4561,471"/>
+<area shape="rect" id="node37" title=" " alt="" coords="4584,443,4733,471"/>
+<area shape="rect" id="node38" title=" " alt="" coords="1280,443,1485,471"/>
+<area shape="rect" id="node39" title=" " alt="" coords="1509,443,1710,471"/>
+<area shape="rect" id="node40" title=" " alt="" coords="1919,443,2116,471"/>
+<area shape="rect" id="node41" title=" " alt="" coords="2139,443,2370,471"/>
+<area shape="rect" id="node43" title=" " alt="" coords="2394,443,2646,471"/>
+<area shape="rect" id="node44" title=" " alt="" coords="2670,443,2904,471"/>
+<area shape="rect" id="node45" title=" " alt="" coords="2928,435,3109,479"/>
+<area shape="rect" id="node46" title=" " alt="" coords="3133,435,3315,479"/>
+<area shape="rect" id="node47" title=" " alt="" coords="3339,435,3520,479"/>
+<area shape="rect" id="node48" title=" " alt="" coords="3544,435,3725,479"/>
 </map>

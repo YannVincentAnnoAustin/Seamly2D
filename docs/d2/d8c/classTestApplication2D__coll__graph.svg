@@ -152,7 +152,7 @@ var sectionId = 'dynsection-1';
 <text xml:space="preserve" text-anchor="start" x="107.62" y="-1080.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ setBodyScansPath()</text>
 <text xml:space="preserve" text-anchor="start" x="107.62" y="-1067.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getTemplatePath()</text>
 <text xml:space="preserve" text-anchor="start" x="107.62" y="-1055.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ setTemplatePath()</text>
-<text xml:space="preserve" text-anchor="start" x="107.62" y="-1042.38" font-family="Helvetica,sans-Serif" font-size="10.00">and 305 more...</text>
+<text xml:space="preserve" text-anchor="start" x="107.62" y="-1042.38" font-family="Helvetica,sans-Serif" font-size="10.00">and 309 more...</text>
 <text xml:space="preserve" text-anchor="start" x="107.62" y="-1029.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ SharePath()</text>
 <text xml:space="preserve" text-anchor="start" x="107.62" y="-1016.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ MultisizeTablesPath()</text>
 <text xml:space="preserve" text-anchor="start" x="107.62" y="-1004.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ StandardTemplatesPath()</text>
@@ -210,8 +210,8 @@ var sectionId = 'dynsection-1';
 <text xml:space="preserve" text-anchor="start" x="291.62" y="-1216.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isRubberBandColorSet</text>
 <text xml:space="preserve" text-anchor="start" x="291.62" y="-1203.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isZoomPanActive</text>
 <text xml:space="preserve" text-anchor="start" x="291.62" y="-1190.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isPanDragActive</text>
-<text xml:space="preserve" text-anchor="start" x="291.62" y="-1177.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_spacePan</text>
-<text xml:space="preserve" text-anchor="start" x="291.62" y="-1165.12" font-family="Helvetica,sans-Serif" font-size="10.00">and 6 more...</text>
+<text xml:space="preserve" text-anchor="start" x="291.62" y="-1177.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_pressPos</text>
+<text xml:space="preserve" text-anchor="start" x="291.62" y="-1165.12" font-family="Helvetica,sans-Serif" font-size="10.00">and 7 more...</text>
 <polyline fill="none" stroke="#666666" points="283.62,-1157.88 437.62,-1157.88"/>
 <text xml:space="preserve" text-anchor="start" x="291.62" y="-1144.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ VMainGraphicsView()</text>
 <text xml:space="preserve" text-anchor="start" x="291.62" y="-1131.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ setShowToolOptions()</text>

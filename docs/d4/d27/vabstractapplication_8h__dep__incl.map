@@ -1,5 +1,5 @@
 <map id="src/libs/vmisc/vabstractapplication.h" name="src/libs/vmisc/vabstractapplication.h">
-<area shape="rect" id="node1" title=" " alt="" coords="3919,5,4178,33"/>
+<area shape="rect" id="node1" title=" " alt="" coords="4027,5,4286,33"/>
 <area shape="rect" id="node2" href="$d4/d90/fvupdater_8cpp.html" title=" " alt="" coords="5,98,209,126"/>
 <area shape="rect" id="node3" href="$de/d31/ifcdef_8cpp.html" title=" " alt="" coords="232,98,387,126"/>
 <area shape="rect" id="node4" href="$d9/dc8/dxiface_8cpp.html" title=" " alt="" coords="411,98,590,126"/>
@@ -21,31 +21,32 @@
 <area shape="rect" id="node25" href="$db/d11/vformula_8cpp.html" title=" " alt="" coords="3590,90,3733,134"/>
 <area shape="rect" id="node26" href="$df/d7a/vpiece_8cpp.html" title=" " alt="" coords="3757,90,3900,134"/>
 <area shape="rect" id="node27" href="$df/dba/vpiecenode__p_8h.html" title=" " alt="" coords="3924,90,4066,134"/>
-<area shape="rect" id="node29" href="$da/de1/vpiecepath_8cpp.html" title=" " alt="" coords="4114,191,4257,235"/>
-<area shape="rect" id="node30" href="$de/db4/vpiecepath__p_8h.html" title=" " alt="" coords="4140,90,4282,134"/>
-<area shape="rect" id="node31" href="$de/d3e/vtranslatevars_8cpp.html" title=" " alt="" coords="4306,90,4452,134"/>
-<area shape="rect" id="node32" href="$d1/ddf/spline__to__curve_8cpp.html" title=" " alt="" coords="4476,81,4631,143"/>
-<area shape="rect" id="node33" href="$df/dbd/error__message__dialog_8cpp.html" title=" " alt="" coords="4655,90,4820,134"/>
-<area shape="rect" id="node34" href="$df/d40/export__format__combobox_8cpp.html" title=" " alt="" coords="4844,90,5020,134"/>
-<area shape="rect" id="node35" href="$da/d40/lineweight__combobox_8cpp.html" title=" " alt="" coords="5044,90,5247,134"/>
-<area shape="rect" id="node36" href="$d3/d4f/mouse__coordinates_8cpp.html" title=" " alt="" coords="5271,90,5450,134"/>
-<area shape="rect" id="node37" href="$d2/d28/page__format__combobox_8cpp.html" title=" " alt="" coords="5473,90,5648,134"/>
-<area shape="rect" id="node38" href="$d7/d1b/pen__toolbar_8cpp.html" title=" " alt="" coords="5672,90,5830,134"/>
-<area shape="rect" id="node39" href="$d8/d76/scene__rect_8cpp.html" title=" " alt="" coords="5854,90,6026,134"/>
-<area shape="rect" id="node40" href="$dd/df6/vabstractmainwindow_8cpp.html" title=" " alt="" coords="6051,98,6355,126"/>
-<area shape="rect" id="node41" href="$de/d45/vcontrolpointspline_8cpp.html" title=" " alt="" coords="6380,98,6666,126"/>
-<area shape="rect" id="node42" href="$d1/d90/vgrainlineitem_8cpp.html" title=" " alt="" coords="6691,98,6947,126"/>
-<area shape="rect" id="node43" href="$de/dec/vgraphicssimpletextitem_8cpp.html" title=" " alt="" coords="6972,98,7296,126"/>
-<area shape="rect" id="node44" href="$d1/d88/vmaingraphicsscene_8cpp.html" title=" " alt="" coords="7319,98,7615,126"/>
-<area shape="rect" id="node45" href="$d2/d31/vmaingraphicsview_8cpp.html" title="Seamly2D is free software: you can redistribute it and/or modify it under the terms of the GNU Genera..." alt="" coords="7639,98,7927,126"/>
-<area shape="rect" id="node46" href="$d0/d5d/vscenepoint_8cpp.html" title=" " alt="" coords="7951,98,8191,126"/>
-<area shape="rect" id="node47" href="$de/d22/vsimplecurve_8cpp.html" title=" " alt="" coords="8216,98,8465,126"/>
-<area shape="rect" id="node48" href="$df/d38/vsimplepoint_8cpp.html" title=" " alt="" coords="8489,98,8736,126"/>
-<area shape="rect" id="node49" href="$df/df5/vtextgraphicsitem_8cpp.html" title=" " alt="" coords="8760,98,9040,126"/>
+<area shape="rect" id="node28" href="$da/de1/vpiecepath_8cpp.html" title=" " alt="" coords="4085,191,4228,235"/>
+<area shape="rect" id="node29" href="$de/db4/vpiecepath__p_8h.html" title=" " alt="" coords="4140,90,4282,134"/>
+<area shape="rect" id="node30" href="$de/d3e/vtranslatevars_8cpp.html" title=" " alt="" coords="4306,90,4452,134"/>
+<area shape="rect" id="node31" href="$d1/ddf/spline__to__curve_8cpp.html" title=" " alt="" coords="4476,81,4631,143"/>
+<area shape="rect" id="node32" href="$dc/df9/free__point_8cpp.html" title=" " alt="" coords="4655,81,4807,143"/>
+<area shape="rect" id="node33" href="$db/d4a/point__drag_8cpp.html" title=" " alt="" coords="4831,81,4983,143"/>
+<area shape="rect" id="node34" href="$df/dbd/error__message__dialog_8cpp.html" title=" " alt="" coords="5007,90,5172,134"/>
+<area shape="rect" id="node35" href="$df/d40/export__format__combobox_8cpp.html" title=" " alt="" coords="5196,90,5372,134"/>
+<area shape="rect" id="node36" href="$da/d40/lineweight__combobox_8cpp.html" title=" " alt="" coords="5396,90,5599,134"/>
+<area shape="rect" id="node37" href="$d3/d4f/mouse__coordinates_8cpp.html" title=" " alt="" coords="5623,90,5802,134"/>
+<area shape="rect" id="node38" href="$d2/d28/page__format__combobox_8cpp.html" title=" " alt="" coords="5825,90,6000,134"/>
+<area shape="rect" id="node39" href="$d7/d1b/pen__toolbar_8cpp.html" title=" " alt="" coords="6024,90,6182,134"/>
+<area shape="rect" id="node40" href="$d8/d76/scene__rect_8cpp.html" title=" " alt="" coords="6206,90,6378,134"/>
+<area shape="rect" id="node41" href="$dd/df6/vabstractmainwindow_8cpp.html" title=" " alt="" coords="6403,98,6707,126"/>
+<area shape="rect" id="node42" href="$de/d45/vcontrolpointspline_8cpp.html" title=" " alt="" coords="6732,98,7018,126"/>
+<area shape="rect" id="node43" href="$d1/d90/vgrainlineitem_8cpp.html" title=" " alt="" coords="7043,98,7299,126"/>
+<area shape="rect" id="node44" href="$de/dec/vgraphicssimpletextitem_8cpp.html" title=" " alt="" coords="7324,98,7648,126"/>
+<area shape="rect" id="node45" href="$d1/d88/vmaingraphicsscene_8cpp.html" title=" " alt="" coords="7671,98,7967,126"/>
+<area shape="rect" id="node46" href="$d2/d31/vmaingraphicsview_8cpp.html" title="Seamly2D is free software: you can redistribute it and/or modify it under the terms of the GNU Genera..." alt="" coords="7991,98,8279,126"/>
+<area shape="rect" id="node47" href="$d0/d5d/vscenepoint_8cpp.html" title=" " alt="" coords="8303,98,8543,126"/>
+<area shape="rect" id="node48" href="$de/d22/vsimplecurve_8cpp.html" title=" " alt="" coords="8568,98,8817,126"/>
+<area shape="rect" id="node49" href="$df/d38/vsimplepoint_8cpp.html" title=" " alt="" coords="8841,98,9088,126"/>
+<area shape="rect" id="node50" href="$df/df5/vtextgraphicsitem_8cpp.html" title=" " alt="" coords="9112,98,9392,126"/>
 <area shape="rect" id="node6" href="$d4/da1/vabstractarc_8cpp.html" title=" " alt="" coords="614,191,757,235"/>
 <area shape="rect" id="node8" href="$d5/ded/varc_8cpp.html" title=" " alt="" coords="781,191,924,235"/>
 <area shape="rect" id="node10" href="$d2/d26/vcubicbezier_8cpp.html" title=" " alt="" coords="948,191,1090,235"/>
 <area shape="rect" id="node14" href="$d5/dd2/vspline_8cpp.html" title=" " alt="" coords="1330,191,1473,235"/>
 <area shape="rect" id="node18" href="$d9/d61/vlayoutpiecepath_8cpp.html" title=" " alt="" coords="2027,199,2291,227"/>
-<area shape="rect" id="node28" href="$d8/dba/vpiecenode_8cpp.html" title=" " alt="" coords="3924,191,4066,235"/>
 </map>

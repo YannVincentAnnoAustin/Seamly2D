@@ -72,7 +72,7 @@ var sectionId = 'dynsection-0';
 <text xml:space="preserve" text-anchor="start" x="8" y="-423.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isRubberBandColorSet</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-411" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isZoomPanActive</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-398.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isPanDragActive</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-385.5" font-family="Helvetica,sans-Serif" font-size="10.00">and 7 more...</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-385.5" font-family="Helvetica,sans-Serif" font-size="10.00">and 8 more...</text>
 <polyline fill="none" stroke="#666666" points="0,-378.25 154,-378.25"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-364.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ VMainGraphicsView()</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-352" font-family="Helvetica,sans-Serif" font-size="10.00">+ setShowToolOptions()</text>

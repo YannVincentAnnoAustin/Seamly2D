@@ -205,9 +205,9 @@ Public Slots</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a8cdcae1b411fe4873fec3a32c2c67d04"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#a8cdcae1b411fe4873fec3a32c2c67d04">VToolSinglePoint</a> (<a class="el" href="../../d8/dba/classVAbstractPattern.html">VAbstractPattern</a> *<a class="el" href="../../d4/d36/classVAbstractTool.html#a1450602260f8910092f2b3eeba8caaf1">doc</a>, <a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *<a class="el" href="../../d5/d68/classVDataTool.html#ae5821c7d864b5495e5e6d9868f516137">data</a>, quint32 id, const QColor &amp;lineColor, QGraphicsItem *parent=nullptr)</td></tr>
-<tr class="memdesc:a8cdcae1b411fe4873fec3a32c2c67d04"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="../../da/dbc/classVToolSinglePoint.html" title="The VToolSinglePoint class parent for all tools what create points.">VToolSinglePoint</a> constructor.  <br /></td></tr>
-<tr class="separator:a8cdcae1b411fe4873fec3a32c2c67d04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a89ad6185acb28afe5f9762011e0a002f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#a89ad6185acb28afe5f9762011e0a002f">VToolSinglePoint</a> (<a class="el" href="../../d8/dba/classVAbstractPattern.html">VAbstractPattern</a> *<a class="el" href="../../d4/d36/classVAbstractTool.html#a1450602260f8910092f2b3eeba8caaf1">doc</a>, <a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *<a class="el" href="../../d5/d68/classVDataTool.html#ae5821c7d864b5495e5e6d9868f516137">data</a>, quint32 id, const QColor &amp;lineColor, QGraphicsItem *parent=nullptr)</td></tr>
+<tr class="memdesc:a89ad6185acb28afe5f9762011e0a002f"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="../../da/dbc/classVToolSinglePoint.html" title="The VToolSinglePoint class parent for all tools what create points.">VToolSinglePoint</a> constructor.  <br /></td></tr>
+<tr class="separator:a89ad6185acb28afe5f9762011e0a002f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab48b0f467871a68c5f70f8353827deab"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#ab48b0f467871a68c5f70f8353827deab">~VToolSinglePoint</a> () override</td></tr>
 <tr class="separator:ab48b0f467871a68c5f70f8353827deab"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a85f0d9640e77084aad04087864054c89"><td class="memItemLeft" align="right" valign="top">virtual int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#a85f0d9640e77084aad04087864054c89">type</a> () const override</td></tr>
@@ -459,6 +459,13 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:a88e97120bc41e38b4a7ba3175ab60614"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#a88e97120bc41e38b4a7ba3175ab60614">nudge</a> (const QPointF &amp;delta)</td></tr>
 <tr class="memdesc:a88e97120bc41e38b4a7ba3175ab60614"><td class="mdescLeft">&#160;</td><td class="mdescRight">nudge moves all selected draggable points by <code>delta</code> (pixels). Quick presses merge into one undo step.  <br /></td></tr>
 <tr class="separator:a88e97120bc41e38b4a7ba3175ab60614"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4fda400158d69040b5948b9955f3d341"><td class="memItemLeft" align="right" valign="top">QPointF&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#a4fda400158d69040b5948b9955f3d341">alignToGuides</a> (const QPointF &amp;target)</td></tr>
+<tr class="memdesc:a4fda400158d69040b5948b9955f3d341"><td class="mdescLeft">&#160;</td><td class="mdescRight">alignToGuides lines <code>target</code> up with other points horizontally or vertically (smart guides).  <br /></td></tr>
+<tr class="separator:a4fda400158d69040b5948b9955f3d341"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6b7ac70568b0019dc683c4586e5b1c4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#ac6b7ac70568b0019dc683c4586e5b1c4">updateGuideLines</a> (const QPointF &amp;landed)</td></tr>
+<tr class="separator:ac6b7ac70568b0019dc683c4586e5b1c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c38b1f34acd3024a395269f6aca1e3a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#a5c38b1f34acd3024a395269f6aca1e3a">clearGuideLines</a> ()</td></tr>
+<tr class="separator:a5c38b1f34acd3024a395269f6aca1e3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -478,6 +485,18 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a7e461d92d787ba7a371b020efafdc734"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae135ad884a3e4e9e15a1f92bb9a49909"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../dd/dba/classPointDragOverlay.html">PointDragOverlay</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#ae135ad884a3e4e9e15a1f92bb9a49909">m_overlay</a> {nullptr}</td></tr>
 <tr class="separator:ae135ad884a3e4e9e15a1f92bb9a49909"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80c28b1e56e5baff36d948bf9aad37d1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#a80c28b1e56e5baff36d948bf9aad37d1">m_dragFree</a> {false}</td></tr>
+<tr class="separator:a80c28b1e56e5baff36d948bf9aad37d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a970a525207e3ab09c100c711067c0d17"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#a970a525207e3ab09c100c711067c0d17">m_dragFreeOnly</a> {false}</td></tr>
+<tr class="separator:a970a525207e3ab09c100c711067c0d17"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a228a5454945520a2044ca2237d5da37f"><td class="memItemLeft" align="right" valign="top">QVector&lt; QPointF &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#a228a5454945520a2044ca2237d5da37f">m_guidePoints</a></td></tr>
+<tr class="separator:a228a5454945520a2044ca2237d5da37f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a393e52739af54a0ae5650f1b897fe5d2"><td class="memItemLeft" align="right" valign="top">QGraphicsLineItem *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#a393e52739af54a0ae5650f1b897fe5d2">m_guideX</a> {nullptr}</td></tr>
+<tr class="separator:a393e52739af54a0ae5650f1b897fe5d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5fc1841a6d4453582fdbe3c9ddcf334c"><td class="memItemLeft" align="right" valign="top">QGraphicsLineItem *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#a5fc1841a6d4453582fdbe3c9ddcf334c">m_guideY</a> {nullptr}</td></tr>
+<tr class="separator:a5fc1841a6d4453582fdbe3c9ddcf334c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a408efc3d384c99d816815e4fcfd7a796"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d1/d5d/structGuideHit.html">GuideHit</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/dbc/classVToolSinglePoint.html#a408efc3d384c99d816815e4fcfd7a796">m_guideHit</a></td></tr>
+<tr class="separator:a408efc3d384c99d816815e4fcfd7a796"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -609,7 +628,7 @@ Additional Inherited Members</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The <a class="el" href="../../da/dbc/classVToolSinglePoint.html" title="The VToolSinglePoint class parent for all tools what create points.">VToolSinglePoint</a> class parent for all tools what create points. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00074">74</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00078">78</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
 </div><h2 class="groupheader">Member Enumeration Documentation</h2>
 <a id="a8fe8884c89c34c7b6e56730e2ddfcfd7" name="a8fe8884c89c34c7b6e56730e2ddfcfd7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8fe8884c89c34c7b6e56730e2ddfcfd7">&#9670;&#160;</a></span>anonymous enum</h2>
@@ -626,19 +645,19 @@ Additional Inherited Members</h2></td></tr>
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a8fe8884c89c34c7b6e56730e2ddfcfd7a99d35f51844bf8cedff66fa1ede7ead8" name="a8fe8884c89c34c7b6e56730e2ddfcfd7a99d35f51844bf8cedff66fa1ede7ead8"></a>Type&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00083">83</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00087">87</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a8cdcae1b411fe4873fec3a32c2c67d04" name="a8cdcae1b411fe4873fec3a32c2c67d04"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8cdcae1b411fe4873fec3a32c2c67d04">&#9670;&#160;</a></span>VToolSinglePoint()</h2>
+<a id="a89ad6185acb28afe5f9762011e0a002f" name="a89ad6185acb28afe5f9762011e0a002f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89ad6185acb28afe5f9762011e0a002f">&#9670;&#160;</a></span>VToolSinglePoint()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">QT_WARNING_PUSH QT_WARNING_POP VToolSinglePoint::VToolSinglePoint </td>
+          <td class="memname">VToolSinglePoint::VToolSinglePoint </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="../../d8/dba/classVAbstractPattern.html">VAbstractPattern</a> *&#160;</td>
           <td class="paramname"><em>doc</em>, </td>
@@ -686,9 +705,9 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00109">109</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00132">132</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00386">contextMenuEvent()</a>, <a class="el" href="../../d8/ddf/vdatatool_8h_source.html#l00085">VDataTool::data</a>, <a class="el" href="../../d1/dcd/vabstractpoint_8cpp_source.html#l00085">VAbstractPoint::deletePoint()</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#a8d45a44fdb4727cdcc56f698db0071d0">VGraphicsSimpleTextItem::deleteTool()</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#ab12a7c465cf23abbf545581d39151092">VGraphicsSimpleTextItem::nameChangedPosition()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00279">pointChosen()</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#a0fa4fda06d820e8ce3d00ce761baf366">VGraphicsSimpleTextItem::pointChosen()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00213">pointnameChangedPosition()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00285">pointSelected()</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#abe332dfa2a23a078e5ed4ec110bd370e">VGraphicsSimpleTextItem::pointSelected()</a>, and <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#a818d41734ecedd94699eb59ba6065d47">VGraphicsSimpleTextItem::showContextMenu()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00409">contextMenuEvent()</a>, <a class="el" href="../../d8/ddf/vdatatool_8h_source.html#l00085">VDataTool::data</a>, <a class="el" href="../../d1/dcd/vabstractpoint_8cpp_source.html#l00085">VAbstractPoint::deletePoint()</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#a8d45a44fdb4727cdcc56f698db0071d0">VGraphicsSimpleTextItem::deleteTool()</a>, <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#ab12a7c465cf23abbf545581d39151092">VGraphicsSimpleTextItem::nameChangedPosition()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00302">pointChosen()</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#a0fa4fda06d820e8ce3d00ce761baf366">VGraphicsSimpleTextItem::pointChosen()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00236">pointnameChangedPosition()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00308">pointSelected()</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#abe332dfa2a23a078e5ed4ec110bd370e">VGraphicsSimpleTextItem::pointSelected()</a>, <a class="el" href="../../d0/d5d/vscenepoint_8cpp_source.html#l00123">VScenePoint::refreshPointGeometry()</a>, and <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#a818d41734ecedd94699eb59ba6065d47">VGraphicsSimpleTextItem::showContextMenu()</a>.</p>
 
 </div>
 </div>
@@ -715,13 +734,47 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00123">123</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00146">146</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00132">m_overlay</a>.</p>
+<p class="reference">References <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00136">m_overlay</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a4fda400158d69040b5948b9955f3d341" name="a4fda400158d69040b5948b9955f3d341"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fda400158d69040b5948b9955f3d341">&#9670;&#160;</a></span>alignToGuides()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QPointF VToolSinglePoint::alignToGuides </td>
+          <td>(</td>
+          <td class="paramtype">const QPointF &amp;&#160;</td>
+          <td class="paramname"><em>target</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>alignToGuides lines <code>target</code> up with other points horizontally or vertically (smart guides). </p>
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00763">763</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d6/d33/smart__guides_8cpp_source.html#l00020">SmartGuides::align()</a>, <a class="el" href="../../d1/d51/smart__guides_8h_source.html#l00031">GuideHit::apply()</a>, <a class="el" href="../../d2/d49/global_8h_source.html#l00084">hitAreaWidth()</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00142">m_guideHit</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00139">m_guidePoints</a>, and <a class="el" href="../../db/d7d/global_8cpp_source.html#l00067">sceneScale()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00588">updateDrag()</a>.</p>
+
+</div>
+</div>
 <a id="ab510830f22a1ca704ced252651719a13" name="ab510830f22a1ca704ced252651719a13"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab510830f22a1ca704ced252651719a13">&#9670;&#160;</a></span>AllowHover</h2>
 
@@ -746,7 +799,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00407">407</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00430">430</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 </div>
 </div>
@@ -774,7 +827,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00413">413</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00436">436</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 </div>
 </div>
@@ -802,7 +855,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00419">419</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00442">442</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>.</p>
 
@@ -832,7 +885,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00425">425</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00448">448</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>.</p>
 
@@ -861,11 +914,42 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00576">576</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00642">642</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00127">m_dragging</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00132">m_overlay</a>, and <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00126">m_pressed</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00808">clearGuideLines()</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00137">m_dragFree</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00138">m_dragFreeOnly</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00131">m_dragging</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00136">m_overlay</a>, and <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00130">m_pressed</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00585">finishDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00467">keyPressEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00654">finishDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00490">keyPressEvent()</a>.</p>
+
+</div>
+</div>
+<a id="a5c38b1f34acd3024a395269f6aca1e3a" name="a5c38b1f34acd3024a395269f6aca1e3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c38b1f34acd3024a395269f6aca1e3a">&#9670;&#160;</a></span>clearGuideLines()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void VToolSinglePoint::clearGuideLines </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00808">808</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00142">m_guideHit</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00139">m_guidePoints</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00140">m_guideX</a>, and <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00141">m_guideY</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00642">cancelDrag()</a>.</p>
 
 </div>
 </div>
@@ -893,11 +977,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00386">386</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00409">409</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, and <a class="el" href="../../d2/df2/classVDrawTool.html#a2359885bc609e5271e4f26f96b934bd6">VDrawTool::showContextMenu()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00109">VToolSinglePoint()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00132">VToolSinglePoint()</a>.</p>
 
 </div>
 </div>
@@ -935,9 +1019,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00264">264</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00287">287</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d7/d66/vdrawtool_8cpp_source.html#l00222">VDrawTool::CorrectDisable()</a>, <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00141">SetEnabled()</a>, and <a class="el" href="../../de/dec/vgraphicssimpletextitem_8cpp_source.html#l00159">VGraphicsSimpleTextItem::setEnabled()</a>.</p>
+<p class="reference">References <a class="el" href="../../d7/d66/vdrawtool_8cpp_source.html#l00222">VDrawTool::CorrectDisable()</a>, <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00164">SetEnabled()</a>, and <a class="el" href="../../de/dec/vgraphicssimpletextitem_8cpp_source.html#l00159">VGraphicsSimpleTextItem::setEnabled()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../d2/dc5/vtoolcut_8cpp_source.html#l00081">VToolCut::Disable()</a>, <a class="el" href="../../d8/d6c/doubleline__point__tool_8cpp_source.html#l00234">DoubleLinePointTool::Disable()</a>, and <a class="el" href="../../d7/df1/vtoollinepoint_8cpp_source.html#l00232">VToolLinePoint::Disable()</a>.</p>
 
@@ -967,11 +1051,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00272">272</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00295">295</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00125">m_dragEnabled</a>, and <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>.</p>
+<p class="reference">References <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00129">m_dragEnabled</a>, and <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d7/da1/basepoint__tool_8cpp_source.html#l00440">BasePointTool::EnableToolMove()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d7/da1/basepoint__tool_8cpp_source.html#l00457">BasePointTool::EnableToolMove()</a>.</p>
 
 </div>
 </div>
@@ -999,11 +1083,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00585">585</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00654">654</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00331">PointDrag::askReplaceFormula()</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00191">PointDrag::attributesFor()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00576">cancelDrag()</a>, <a class="el" href="../../d8/ddf/vdatatool_8h_source.html#l00085">VDataTool::data</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00129">VAbstractTool::doc</a>, <a class="el" href="../../d7/d49/vdomdocument_8cpp_source.html#l00167">VDomDocument::elementById()</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00315">PointDrag::formulaAttributes()</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00293">PointDrag::keepChildren()</a>, <a class="el" href="../../d8/dba/classVAbstractPattern.html#a0b3f166afef48929872c89fa7a2b76c9">VAbstractPattern::LiteParseTree()</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00131">m_dragSnap45</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00130">m_dragTarget</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, <a class="el" href="../../dd/dbc/classMovePoints.html#a4034d07b1fad85288ff907de3e8efbba">MovePoints::NeedLiteParsing()</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00237">PointDrag::previewPosition()</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, and <a class="el" href="../../d0/d89/vabstractpattern_8h_source.html#l00317">VAbstractPattern::TagPoint</a>.</p>
+<p class="reference">References <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00191">PointDrag::attributesFor()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00642">cancelDrag()</a>, <a class="el" href="../../d8/ddf/vdatatool_8h_source.html#l00085">VDataTool::data</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00129">VAbstractTool::doc</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00331">PointDrag::dragMode()</a>, <a class="el" href="../../d7/d49/vdomdocument_8cpp_source.html#l00167">VDomDocument::elementById()</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00293">PointDrag::keepChildren()</a>, <a class="el" href="../../d8/dba/classVAbstractPattern.html#a0b3f166afef48929872c89fa7a2b76c9">VAbstractPattern::LiteParseTree()</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00137">m_dragFree</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00135">m_dragSnap45</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00134">m_dragTarget</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, <a class="el" href="../../dd/dbc/classMovePoints.html#a4034d07b1fad85288ff907de3e8efbba">MovePoints::NeedLiteParsing()</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00237">PointDrag::previewPosition()</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, <a class="el" href="../../dc/df9/free__point_8cpp_source.html#l00163">FreePoint::run()</a>, and <a class="el" href="../../d0/d89/vabstractpattern_8h_source.html#l00317">VAbstractPattern::TagPoint</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00306">mouseReleaseEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00329">mouseReleaseEvent()</a>.</p>
 
 </div>
 </div>
@@ -1032,7 +1116,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>FullUpdateFromFile update tool data form file. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00294">294</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00317">317</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d8/ddf/vdatatool_8h_source.html#l00085">VDataTool::data</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, <a class="el" href="../../d7/d66/vdrawtool_8cpp_source.html#l00235">VDrawTool::ReadAttributes()</a>, <a class="el" href="../../d0/d5d/vscenepoint_8cpp_source.html#l00123">VScenePoint::refreshPointGeometry()</a>, and <a class="el" href="../../d4/d36/classVAbstractTool.html#ae0f2dd6754377053294a98097b3c89ba">VAbstractTool::SetVisualization()</a>.</p>
 
@@ -1074,7 +1158,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="../../d5/d68/classVDataTool.html#ae3bb90c0dab37cd645d68df449fc0c23">VDataTool</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00148">148</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00171">171</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 </div>
 </div>
@@ -1106,11 +1190,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="../../d2/d5d/classBasePointTool.html#a7532fbca2c27985f1e2da80cee4b249d">BasePointTool</a>, <a class="el" href="../../d0/db5/classDoubleLinePointTool.html#af6aa5e6c83b75eae660e70cbe378172c">DoubleLinePointTool</a>, and <a class="el" href="../../dc/d1d/classVToolLinePoint.html#a1bd056a6955612f2136a9a3700064e6a">VToolLinePoint</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00332">332</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00355">355</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d0/d5d/vscenepoint_8cpp_source.html#l00163">VScenePoint::hoverEnterEvent()</a>, and <a class="el" href="../../d7/d66/vdrawtool_8cpp_source.html#l00216">VDrawTool::makeToolTip()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d7/da1/basepoint__tool_8cpp_source.html#l00318">BasePointTool::hoverEnterEvent()</a>, <a class="el" href="../../d8/d6c/doubleline__point__tool_8cpp_source.html#l00163">DoubleLinePointTool::hoverEnterEvent()</a>, and <a class="el" href="../../d7/df1/vtoollinepoint_8cpp_source.html#l00194">VToolLinePoint::hoverEnterEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d7/da1/basepoint__tool_8cpp_source.html#l00331">BasePointTool::hoverEnterEvent()</a>, <a class="el" href="../../d8/d6c/doubleline__point__tool_8cpp_source.html#l00163">DoubleLinePointTool::hoverEnterEvent()</a>, and <a class="el" href="../../d7/df1/vtoollinepoint_8cpp_source.html#l00194">VToolLinePoint::hoverEnterEvent()</a>.</p>
 
 </div>
 </div>
@@ -1140,7 +1224,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="../../d2/df2/classVDrawTool.html#a1d47f790e9cddac2a8c2c517f7d99596">VDrawTool</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00155">155</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00178">178</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d8/ddf/vdatatool_8h_source.html#l00085">VDataTool::data</a>, <a class="el" href="../../d3/df7/vcontainer_8h_source.html#l00404">VContainer::GeometricObject()</a>, and <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>.</p>
 
@@ -1192,7 +1276,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="../../d2/d5d/classBasePointTool.html#a4471505c3a7fbe0a760e232a784c29aa">BasePointTool</a>, and <a class="el" href="../../dc/d1d/classVToolLinePoint.html#a0be586e18cf963817138899cbcead2c6">VToolLinePoint</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00345">345</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00368">368</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d2/df2/classVDrawTool.html#aed2b9c93350448d2f5be2e3a8763c5d1">VDrawTool::ChangedToolSelection()</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, and <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>.</p>
 
@@ -1224,9 +1308,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00467">467</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00490">490</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00576">cancelDrag()</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00125">m_dragEnabled</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00127">m_dragging</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00633">nudge()</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00642">cancelDrag()</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00129">m_dragEnabled</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00131">m_dragging</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00709">nudge()</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
 
 </div>
 </div>
@@ -1262,7 +1346,7 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00363">363</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00386">386</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d6/dbe/vundocommand_8h.html#aeb42a5e0c886f3719edb15c410d148e6ae68bc399bdb34d1d55d27faed16c52cb">deleteTool</a>.</p>
 
@@ -1292,9 +1376,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00438">438</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00461">461</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00128">m_dragForbidden</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00127">m_dragging</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00126">m_pressed</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00501">startDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00549">updateDrag()</a>.</p>
+<p class="reference">References <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00132">m_dragForbidden</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00131">m_dragging</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00130">m_pressed</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00524">startDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00588">updateDrag()</a>.</p>
 
 </div>
 </div>
@@ -1324,11 +1408,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="../../d2/d5d/classBasePointTool.html#a80e3c244565c4ad27da46e08e9aceca5">BasePointTool</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00231">231</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00254">254</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00125">m_dragEnabled</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00128">m_dragForbidden</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00127">m_dragging</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00126">m_pressed</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00279">pointChosen()</a>, and <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00132">VAbstractTool::selectionType</a>.</p>
+<p class="reference">References <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00129">m_dragEnabled</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00132">m_dragForbidden</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00131">m_dragging</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00130">m_pressed</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00302">pointChosen()</a>, and <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00132">VAbstractTool::selectionType</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d7/da1/basepoint__tool_8cpp_source.html#l00340">BasePointTool::mousePressEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d7/da1/basepoint__tool_8cpp_source.html#l00353">BasePointTool::mousePressEvent()</a>.</p>
 
 </div>
 </div>
@@ -1366,11 +1450,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="../../d2/d5d/classBasePointTool.html#a83f3daeab5a550fed290218402b92193">BasePointTool</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00306">306</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00329">329</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00585">finishDrag()</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00128">m_dragForbidden</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00127">m_dragging</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00126">m_pressed</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00279">pointChosen()</a>, and <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00132">VAbstractTool::selectionType</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00654">finishDrag()</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00132">m_dragForbidden</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00131">m_dragging</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00130">m_pressed</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00302">pointChosen()</a>, and <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00132">VAbstractTool::selectionType</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d7/da1/basepoint__tool_8cpp_source.html#l00353">BasePointTool::mouseReleaseEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d7/da1/basepoint__tool_8cpp_source.html#l00366">BasePointTool::mouseReleaseEvent()</a>.</p>
 
 </div>
 </div>
@@ -1389,11 +1473,11 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00129">129</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00152">152</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d7/da1/basepoint__tool_8cpp_source.html#l00305">BasePointTool::SaveDialog()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00135">setName()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03212">VToolOptionsPropertyBrowser::updateOptionsToolAlongLine()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03331">VToolOptionsPropertyBrowser::updateOptionsToolBisector()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l04120">VToolOptionsPropertyBrowser::updateOptionsToolCurveIntersectAxis()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03411">VToolOptionsPropertyBrowser::updateOptionsToolCutArc()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03439">VToolOptionsPropertyBrowser::updateOptionsToolCutSpline()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03467">VToolOptionsPropertyBrowser::updateOptionsToolCutSplinePath()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03176">VToolOptionsPropertyBrowser::updateOptionsToolEndLine()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03495">VToolOptionsPropertyBrowser::updateOptionsToolHeight()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03651">VToolOptionsPropertyBrowser::updateOptionsToolIntersectArcLine()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03578">VToolOptionsPropertyBrowser::updateOptionsToolLineIntersect()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l04076">VToolOptionsPropertyBrowser::updateOptionsToolLineIntersectAxis()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03610">VToolOptionsPropertyBrowser::updateOptionsToolNormal()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03803">VToolOptionsPropertyBrowser::updateOptionsToolPointFromArcAndTangent()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03778">VToolOptionsPropertyBrowser::updateOptionsToolPointFromCircleAndTangent()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03681">VToolOptionsPropertyBrowser::updateOptionsToolPointOfIntersection()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03716">VToolOptionsPropertyBrowser::updateOptionsToolPointOfIntersectionArcs()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03727">VToolOptionsPropertyBrowser::updateOptionsToolPointOfIntersectionCircles()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03756">VToolOptionsPropertyBrowser::updateOptionsToolPointOfIntersectionCurves()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03824">VToolOptionsPropertyBrowser::updateOptionsToolShoulderPoint()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03168">VToolOptionsPropertyBrowser::updateOptionsToolSinglePoint()</a>, and <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l04044">VToolOptionsPropertyBrowser::updateOptionsToolTriangle()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d7/da1/basepoint__tool_8cpp_source.html#l00318">BasePointTool::SaveDialog()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00158">setName()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03212">VToolOptionsPropertyBrowser::updateOptionsToolAlongLine()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03331">VToolOptionsPropertyBrowser::updateOptionsToolBisector()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l04120">VToolOptionsPropertyBrowser::updateOptionsToolCurveIntersectAxis()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03411">VToolOptionsPropertyBrowser::updateOptionsToolCutArc()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03439">VToolOptionsPropertyBrowser::updateOptionsToolCutSpline()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03467">VToolOptionsPropertyBrowser::updateOptionsToolCutSplinePath()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03176">VToolOptionsPropertyBrowser::updateOptionsToolEndLine()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03495">VToolOptionsPropertyBrowser::updateOptionsToolHeight()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03651">VToolOptionsPropertyBrowser::updateOptionsToolIntersectArcLine()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03578">VToolOptionsPropertyBrowser::updateOptionsToolLineIntersect()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l04076">VToolOptionsPropertyBrowser::updateOptionsToolLineIntersectAxis()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03610">VToolOptionsPropertyBrowser::updateOptionsToolNormal()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03803">VToolOptionsPropertyBrowser::updateOptionsToolPointFromArcAndTangent()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03778">VToolOptionsPropertyBrowser::updateOptionsToolPointFromCircleAndTangent()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03681">VToolOptionsPropertyBrowser::updateOptionsToolPointOfIntersection()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03716">VToolOptionsPropertyBrowser::updateOptionsToolPointOfIntersectionArcs()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03727">VToolOptionsPropertyBrowser::updateOptionsToolPointOfIntersectionCircles()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03756">VToolOptionsPropertyBrowser::updateOptionsToolPointOfIntersectionCurves()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03824">VToolOptionsPropertyBrowser::updateOptionsToolShoulderPoint()</a>, <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l03168">VToolOptionsPropertyBrowser::updateOptionsToolSinglePoint()</a>, and <a class="el" href="../../d2/d00/vtooloptionspropertybrowser_8cpp_source.html#l04044">VToolOptionsPropertyBrowser::updateOptionsToolTriangle()</a>.</p>
 
 </div>
 </div>
@@ -1423,11 +1507,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>nudge moves all selected draggable points by <code>delta</code> (pixels). Quick presses merge into one undo step. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00633">633</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00709">709</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00331">PointDrag::askReplaceFormula()</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00191">PointDrag::attributesFor()</a>, <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00075">AttrType</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00183">PointDrag::canDrag()</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00129">VAbstractTool::doc</a>, <a class="el" href="../../d7/d49/vdomdocument_8cpp_source.html#l00167">VDomDocument::elementById()</a>, <a class="el" href="../../d8/dba/classVAbstractPattern.html#a0b3f166afef48929872c89fa7a2b76c9">VAbstractPattern::LiteParseTree()</a>, <a class="el" href="../../dd/dbc/classMovePoints.html#a4034d07b1fad85288ff907de3e8efbba">MovePoints::NeedLiteParsing()</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, and <a class="el" href="../../d0/d89/vabstractpattern_8h_source.html#l00317">VAbstractPattern::TagPoint</a>.</p>
+<p class="reference">References <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00191">PointDrag::attributesFor()</a>, <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00075">AttrType</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00369">PointDrag::bakeFirstMessage()</a>, <a class="el" href="../../d5/d25/bake__formulas_8cpp_source.html#l00286">BakeFormulas::blockIsBaked()</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00183">PointDrag::canDrag()</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00129">VAbstractTool::doc</a>, <a class="el" href="../../d7/d49/vdomdocument_8cpp_source.html#l00167">VDomDocument::elementById()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00375">VAbstractPattern::getActiveDraftBlockName()</a>, <a class="el" href="../../d8/dba/classVAbstractPattern.html#a0b3f166afef48929872c89fa7a2b76c9">VAbstractPattern::LiteParseTree()</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00359">PointDrag::mayDrag()</a>, <a class="el" href="../../dd/dbc/classMovePoints.html#a4034d07b1fad85288ff907de3e8efbba">MovePoints::NeedLiteParsing()</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, and <a class="el" href="../../d0/d89/vabstractpattern_8h_source.html#l00317">VAbstractPattern::TagPoint</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00467">keyPressEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00490">keyPressEvent()</a>.</p>
 
 </div>
 </div>
@@ -1454,11 +1538,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00279">279</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00302">302</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d4/d36/classVAbstractTool.html#a92725224cd297bc5c878c3eea25f376b">VAbstractTool::chosenTool()</a>, and <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00231">mousePressEvent()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00306">mouseReleaseEvent()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00109">VToolSinglePoint()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00254">mousePressEvent()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00329">mouseReleaseEvent()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00132">VToolSinglePoint()</a>.</p>
 
 </div>
 </div>
@@ -1494,11 +1578,11 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00213">213</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00236">236</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00222">updatePointNamePosition()</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00245">updatePointNamePosition()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00109">VToolSinglePoint()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00132">VToolSinglePoint()</a>.</p>
 
 </div>
 </div>
@@ -1526,9 +1610,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00285">285</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00308">308</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00109">VToolSinglePoint()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00132">VToolSinglePoint()</a>.</p>
 
 </div>
 </div>
@@ -1570,11 +1654,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="../../d2/d5d/classBasePointTool.html#ad0a5fabda85867a6edfb8dc31386faae">BasePointTool</a>, <a class="el" href="../../d6/d01/classIntersectArcLineTool.html#a51ff7983c35a389aece0e438d16f31d7">IntersectArcLineTool</a>, <a class="el" href="../../dc/d9f/classIntersectCirclesTool.html#aa8a1b0ddd28f5628f346d24a9be4dcd3">IntersectCirclesTool</a>, <a class="el" href="../../d9/d63/classIntersectCircleTangentTool.html#a0dbc23cdbd175930345f190c277f6b46">IntersectCircleTangentTool</a>, <a class="el" href="../../df/d11/classPointIntersectXYTool.html#ad7c61b79fb9323140c6e8b7538b9e54b">PointIntersectXYTool</a>, <a class="el" href="../../d1/d98/classVToolCutArc.html#ad9d54caa556cba4a66816ad2af8bf383">VToolCutArc</a>, <a class="el" href="../../d9/d86/classVToolCutSpline.html#a6c8a5c8e779c6caa017ca99e7396e838">VToolCutSpline</a>, <a class="el" href="../../d8/d67/classVToolCutSplinePath.html#a8dbe4f359d63c23a12291499b04125df">VToolCutSplinePath</a>, <a class="el" href="../../d0/db5/classDoubleLinePointTool.html#af3a5ddde602c137169873e68932a5e04">DoubleLinePointTool</a>, <a class="el" href="../../d2/d31/classVToolAlongLine.html#a3682aaf4dddffc532fe51004d27a723f">VToolAlongLine</a>, <a class="el" href="../../d6/d6b/classVToolBisector.html#a1aa546d7ca3bb611e78c456bb8a3fb33">VToolBisector</a>, <a class="el" href="../../d6/d61/classVToolCurveIntersectAxis.html#a33005b45390d51762c470ee69c18f614">VToolCurveIntersectAxis</a>, <a class="el" href="../../dc/d21/classVToolEndLine.html#a2a34a2ae91a3bd540d9809f1be440ad4">VToolEndLine</a>, <a class="el" href="../../d7/d9e/classVToolHeight.html#aa13ddf775fbcb574652e3eb8e03225b2">VToolHeight</a>, <a class="el" href="../../dc/df4/classVToolLineIntersectAxis.html#ad789df4a88dc6b753c283bfed4145ed5">VToolLineIntersectAxis</a>, <a class="el" href="../../dc/d1d/classVToolLinePoint.html#a8c91dd1f57021cd7e3848e73514e8497">VToolLinePoint</a>, <a class="el" href="../../d5/d3b/classVToolNormal.html#ac83b82f2b7ac4b9f3d891e07bb554ce9">VToolNormal</a>, <a class="el" href="../../db/d3d/classVToolShoulderPoint.html#a17020c5246071910e379185b6a57e3f5">VToolShoulderPoint</a>, <a class="el" href="../../d3/dac/classVToolLineIntersect.html#a0b5b9ae24b8d7d38967c43e2392abccf">VToolLineIntersect</a>, <a class="el" href="../../d5/de4/classVToolPointFromArcAndTangent.html#a80b6671127d082852cea703af1fa1be3">VToolPointFromArcAndTangent</a>, <a class="el" href="../../d4/d0f/classVToolPointOfIntersectionArcs.html#ae786052f167da9bf44cacf6c17e6dfb2">VToolPointOfIntersectionArcs</a>, <a class="el" href="../../d5/d68/classVToolPointOfIntersectionCurves.html#a9714b61fd970891a51dea15de17408f5">VToolPointOfIntersectionCurves</a>, and <a class="el" href="../../dd/df1/classVToolTriangle.html#af556d4322af444e2fb6de9f1efd75e58">VToolTriangle</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00392">392</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00415">415</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00076">AttrMx</a>, <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00077">AttrMy</a>, <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00078">AttrName</a>, <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00159">AttrShowPointName</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00129">VAbstractTool::doc</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, <a class="el" href="../../d7/d66/vdrawtool_8cpp_source.html#l00208">VDrawTool::SaveOptions()</a>, <a class="el" href="../../d4/da4/def_8h_source.html#l00447">SCASSERT</a>, and <a class="el" href="../../d8/da5/vdomdocument_8h_source.html#l00182">VDomDocument::SetAttribute()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d7/da1/basepoint__tool_8cpp_source.html#l00366">BasePointTool::SaveOptions()</a>, <a class="el" href="../../d9/d3d/intersect__arc__line__tool_8cpp_source.html#l00348">IntersectArcLineTool::SaveOptions()</a>, <a class="el" href="../../db/d41/intersect__circles__tool_8cpp_source.html#l00399">IntersectCirclesTool::SaveOptions()</a>, <a class="el" href="../../d0/dbe/intersect__circletangent__tool_8cpp_source.html#l00360">IntersectCircleTangentTool::SaveOptions()</a>, <a class="el" href="../../dc/db5/vtoolcutarc_8cpp_source.html#l00259">VToolCutArc::SaveOptions()</a>, <a class="el" href="../../da/dae/vtoolcutspline_8cpp_source.html#l00260">VToolCutSpline::SaveOptions()</a>, <a class="el" href="../../d1/ddf/vtoolcutsplinepath_8cpp_source.html#l00343">VToolCutSplinePath::SaveOptions()</a>, <a class="el" href="../../d8/d6c/doubleline__point__tool_8cpp_source.html#l00153">DoubleLinePointTool::SaveOptions()</a>, <a class="el" href="../../d7/df1/vtoollinepoint_8cpp_source.html#l00184">VToolLinePoint::SaveOptions()</a>, <a class="el" href="../../db/d8d/vtoollineintersect_8cpp_source.html#l00307">VToolLineIntersect::SaveOptions()</a>, <a class="el" href="../../d5/d77/vtoolpointfromarcandtangent_8cpp_source.html#l00385">VToolPointFromArcAndTangent::SaveOptions()</a>, <a class="el" href="../../dc/dfe/vtoolpointofintersectionarcs_8cpp_source.html#l00339">VToolPointOfIntersectionArcs::SaveOptions()</a>, <a class="el" href="../../da/de1/vtoolpointofintersectioncurves_8cpp_source.html#l00438">VToolPointOfIntersectionCurves::SaveOptions()</a>, and <a class="el" href="../../de/d85/vtooltriangle_8cpp_source.html#l00340">VToolTriangle::SaveOptions()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d7/da1/basepoint__tool_8cpp_source.html#l00379">BasePointTool::SaveOptions()</a>, <a class="el" href="../../d9/d3d/intersect__arc__line__tool_8cpp_source.html#l00348">IntersectArcLineTool::SaveOptions()</a>, <a class="el" href="../../db/d41/intersect__circles__tool_8cpp_source.html#l00399">IntersectCirclesTool::SaveOptions()</a>, <a class="el" href="../../d0/dbe/intersect__circletangent__tool_8cpp_source.html#l00360">IntersectCircleTangentTool::SaveOptions()</a>, <a class="el" href="../../dc/db5/vtoolcutarc_8cpp_source.html#l00259">VToolCutArc::SaveOptions()</a>, <a class="el" href="../../da/dae/vtoolcutspline_8cpp_source.html#l00260">VToolCutSpline::SaveOptions()</a>, <a class="el" href="../../d1/ddf/vtoolcutsplinepath_8cpp_source.html#l00343">VToolCutSplinePath::SaveOptions()</a>, <a class="el" href="../../d8/d6c/doubleline__point__tool_8cpp_source.html#l00153">DoubleLinePointTool::SaveOptions()</a>, <a class="el" href="../../d7/df1/vtoollinepoint_8cpp_source.html#l00184">VToolLinePoint::SaveOptions()</a>, <a class="el" href="../../db/d8d/vtoollineintersect_8cpp_source.html#l00307">VToolLineIntersect::SaveOptions()</a>, <a class="el" href="../../d5/d77/vtoolpointfromarcandtangent_8cpp_source.html#l00385">VToolPointFromArcAndTangent::SaveOptions()</a>, <a class="el" href="../../dc/dfe/vtoolpointofintersectionarcs_8cpp_source.html#l00339">VToolPointOfIntersectionArcs::SaveOptions()</a>, <a class="el" href="../../da/de1/vtoolpointofintersectioncurves_8cpp_source.html#l00438">VToolPointOfIntersectionCurves::SaveOptions()</a>, and <a class="el" href="../../de/d85/vtooltriangle_8cpp_source.html#l00340">VToolTriangle::SaveOptions()</a>.</p>
 
 </div>
 </div>
@@ -1594,11 +1678,11 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00141">141</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00164">164</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00083">VScenePoint::m_pointLeader</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00264">Disable()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00287">Disable()</a>.</p>
 
 </div>
 </div>
@@ -1618,9 +1702,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00135">135</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00158">158</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00129">name()</a>, and <a class="el" href="../../d1/dcd/vabstractpoint_8cpp_source.html#l00099">VAbstractPoint::SetPointName()</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00152">name()</a>, and <a class="el" href="../../d1/dcd/vabstractpoint_8cpp_source.html#l00099">VAbstractPoint::SetPointName()</a>.</p>
 
 </div>
 </div>
@@ -1660,9 +1744,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="../../d4/d36/classVAbstractTool.html#a2993df3110cfbac96c8bf5a6799cc585">VAbstractTool</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00189">189</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00212">212</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d8/ddf/vdatatool_8h_source.html#l00085">VDataTool::data</a>, <a class="el" href="../../d3/df7/vcontainer_8h_source.html#l00404">VContainer::GeometricObject()</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>, <a class="el" href="../../d2/d31/vmaingraphicsview_8cpp_source.html#l00907">VMainGraphicsView::NewSceneRect()</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, <a class="el" href="../../d0/d5d/vscenepoint_8cpp_source.html#l00177">VScenePoint::refreshLeader()</a>, and <a class="el" href="../../de/dec/vgraphicssimpletextitem_8cpp_source.html#l00388">VGraphicsSimpleTextItem::setPosition()</a>.</p>
+<p class="reference">References <a class="el" href="../../d8/ddf/vdatatool_8h_source.html#l00085">VDataTool::data</a>, <a class="el" href="../../d3/df7/vcontainer_8h_source.html#l00404">VContainer::GeometricObject()</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>, <a class="el" href="../../d2/d31/vmaingraphicsview_8cpp_source.html#l00914">VMainGraphicsView::NewSceneRect()</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, <a class="el" href="../../d0/d5d/vscenepoint_8cpp_source.html#l00177">VScenePoint::refreshLeader()</a>, and <a class="el" href="../../de/dec/vgraphicssimpletextitem_8cpp_source.html#l00388">VGraphicsSimpleTextItem::setPosition()</a>.</p>
 
 </div>
 </div>
@@ -1702,7 +1786,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="../../d4/d36/classVAbstractTool.html#af5b3153cb7a4e3023328961be332bcca">VAbstractTool</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00169">169</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00192">192</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d8/ddf/vdatatool_8h_source.html#l00085">VDataTool::data</a>, <a class="el" href="../../d3/df7/vcontainer_8h_source.html#l00404">VContainer::GeometricObject()</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, and <a class="el" href="../../d0/d5d/vscenepoint_8cpp_source.html#l00123">VScenePoint::refreshPointGeometry()</a>.</p>
 
@@ -1742,11 +1826,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00523">523</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00562">562</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d2/d49/global_8h_source.html#l00084">hitAreaWidth()</a>, and <a class="el" href="../../db/d7d/global_8cpp_source.html#l00067">sceneScale()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00549">updateDrag()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00588">updateDrag()</a>.</p>
 
 </div>
 </div>
@@ -1775,11 +1859,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>startDrag begins dragging if this kind of point can be dragged. The base point has its own dragging. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00501">501</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00524">524</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00075">AttrType</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00183">PointDrag::canDrag()</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00129">VAbstractTool::doc</a>, <a class="el" href="../../d7/d49/vdomdocument_8cpp_source.html#l00167">VDomDocument::elementById()</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00127">m_dragging</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00129">m_dragStart</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00130">m_dragTarget</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00132">m_overlay</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00126">m_pressed</a>, <a class="el" href="../../d0/d89/vabstractpattern_8h_source.html#l00317">VAbstractPattern::TagPoint</a>, and <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00082">type()</a>.</p>
+<p class="reference">References <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00075">AttrType</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00369">PointDrag::bakeFirstMessage()</a>, <a class="el" href="../../d5/d25/bake__formulas_8cpp_source.html#l00286">BakeFormulas::blockIsBaked()</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00183">PointDrag::canDrag()</a>, <a class="el" href="../../dc/df9/free__point_8cpp_source.html#l00048">FreePoint::canFree()</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00129">VAbstractTool::doc</a>, <a class="el" href="../../d7/d49/vdomdocument_8cpp_source.html#l00167">VDomDocument::elementById()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00375">VAbstractPattern::getActiveDraftBlockName()</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00138">m_dragFreeOnly</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00131">m_dragging</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00133">m_dragStart</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00134">m_dragTarget</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00139">m_guidePoints</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00136">m_overlay</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00130">m_pressed</a>, <a class="el" href="../../d0/d89/vabstractpattern_8h_source.html#l00317">VAbstractPattern::TagPoint</a>, and <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00086">type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00438">mouseMoveEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00461">mouseMoveEvent()</a>.</p>
 
 </div>
 </div>
@@ -1807,9 +1891,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00431">431</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00454">454</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>, <a class="el" href="../../de/dec/vgraphicssimpletextitem_8cpp_source.html#l00166">VGraphicsSimpleTextItem::textSelectionType()</a>, <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00548">VAbstractTool::ToolSelectionType()</a>, and <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00082">type()</a>.</p>
+<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>, <a class="el" href="../../de/dec/vgraphicssimpletextitem_8cpp_source.html#l00166">VGraphicsSimpleTextItem::textSelectionType()</a>, <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00548">VAbstractTool::ToolSelectionType()</a>, and <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00086">type()</a>.</p>
 
 </div>
 </div>
@@ -1840,11 +1924,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="../../d2/d5d/classBasePointTool.html#a64a1f4862ec1157f59b4bc0005ecd8ec">BasePointTool</a>, <a class="el" href="../../d6/d01/classIntersectArcLineTool.html#ae91d4855a7e91ac1cb24991a96d9b0d2">IntersectArcLineTool</a>, <a class="el" href="../../dc/d9f/classIntersectCirclesTool.html#ae8ac08f8c8d79bf74beed29211303d3f">IntersectCirclesTool</a>, <a class="el" href="../../d9/d63/classIntersectCircleTangentTool.html#a48a919a9bc77ddd52c6093bb9a8da4dd">IntersectCircleTangentTool</a>, <a class="el" href="../../df/d11/classPointIntersectXYTool.html#aec13a19f01cf82bab2afc03458b31c73">PointIntersectXYTool</a>, <a class="el" href="../../d0/d8a/classVToolCut.html#a7ea6f13e689431192784f810f3cc7767">VToolCut</a>, <a class="el" href="../../d1/d98/classVToolCutArc.html#a5dc9006099925f40eb83aae188e2272a">VToolCutArc</a>, <a class="el" href="../../d9/d86/classVToolCutSpline.html#aa9b1ee49936d24dd5f9099bab40b8358">VToolCutSpline</a>, <a class="el" href="../../d8/d67/classVToolCutSplinePath.html#aa23a58931a34efe51882cff330b01867">VToolCutSplinePath</a>, <a class="el" href="../../d0/db5/classDoubleLinePointTool.html#a282f5f845ba1ac28553f58d0275dd5a6">DoubleLinePointTool</a>, <a class="el" href="../../d2/d31/classVToolAlongLine.html#a83967c1c53fcf5e0d2dd3276ca484923">VToolAlongLine</a>, <a class="el" href="../../d6/d6b/classVToolBisector.html#aa822d100b3e861dfedc3344293218d2d">VToolBisector</a>, <a class="el" href="../../d6/d61/classVToolCurveIntersectAxis.html#a3e77798a8b4437b7399d4678ebcabce5">VToolCurveIntersectAxis</a>, <a class="el" href="../../dc/d21/classVToolEndLine.html#a835f0b048ab666ca96cc62f4023e7c0b">VToolEndLine</a>, <a class="el" href="../../d7/d9e/classVToolHeight.html#a43b6f197254ab624765f6884085e1be6">VToolHeight</a>, <a class="el" href="../../dc/df4/classVToolLineIntersectAxis.html#ab027d944f898a039cdaedce739e6d9af">VToolLineIntersectAxis</a>, <a class="el" href="../../dc/d1d/classVToolLinePoint.html#a49e08274e5f8e4b7fce48351bee859ad">VToolLinePoint</a>, <a class="el" href="../../d5/d3b/classVToolNormal.html#a6ecb2b2d201573c9b9c3df0cb12e3a31">VToolNormal</a>, <a class="el" href="../../db/d3d/classVToolShoulderPoint.html#a2bc989642412e4b630cc4f77a1fddc6b">VToolShoulderPoint</a>, <a class="el" href="../../d3/dac/classVToolLineIntersect.html#af72fe3161635191482322a06d0f5341e">VToolLineIntersect</a>, <a class="el" href="../../d5/de4/classVToolPointFromArcAndTangent.html#a392ad65ab7620ed5ad74424f4f67d94d">VToolPointFromArcAndTangent</a>, <a class="el" href="../../d4/d0f/classVToolPointOfIntersectionArcs.html#ac7f032bcbc9901341737135a334ed946">VToolPointOfIntersectionArcs</a>, <a class="el" href="../../d5/d68/classVToolPointOfIntersectionCurves.html#ae537fc4777431bfcd574b1262ec7aa28">VToolPointOfIntersectionCurves</a>, and <a class="el" href="../../dd/df1/classVToolTriangle.html#a476f9281bb25ecb17f7c0ba67d1e2a81">VToolTriangle</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00082">82</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00086">86</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00083">Type</a>.</p>
+<p class="reference">References <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00087">Type</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00501">startDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00431">ToolSelectionType()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00524">startDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00454">ToolSelectionType()</a>.</p>
 
 </div>
 </div>
@@ -1882,11 +1966,43 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00549">549</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00588">588</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00263">PointDrag::anchor()</a>, <a class="el" href="../../d8/ddf/vdatatool_8h_source.html#l00085">VDataTool::data</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00129">VAbstractTool::doc</a>, <a class="el" href="../../d7/d49/vdomdocument_8cpp_source.html#l00167">VDomDocument::elementById()</a>, <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00242">FromPixel()</a>, <a class="el" href="../../d6/d46/vcontainer_8cpp_source.html#l01079">VContainer::GetPatternUnit()</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00131">m_dragSnap45</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00129">m_dragStart</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00130">m_dragTarget</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00132">m_overlay</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00237">PointDrag::previewPosition()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00523">snapTarget()</a>, <a class="el" href="../../d0/d89/vabstractpattern_8h_source.html#l00317">VAbstractPattern::TagPoint</a>, <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00907">UnitsToStr()</a>, and <a class="el" href="../../d7/d9b/point__drag__overlay_8cpp_source.html#l00083">PointDragOverlay::update()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00763">alignToGuides()</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00263">PointDrag::anchor()</a>, <a class="el" href="../../d8/ddf/vdatatool_8h_source.html#l00085">VDataTool::data</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00129">VAbstractTool::doc</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00331">PointDrag::dragMode()</a>, <a class="el" href="../../d7/d49/vdomdocument_8cpp_source.html#l00167">VDomDocument::elementById()</a>, <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00242">FromPixel()</a>, <a class="el" href="../../d6/d46/vcontainer_8cpp_source.html#l01079">VContainer::GetPatternUnit()</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00137">m_dragFree</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00138">m_dragFreeOnly</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00135">m_dragSnap45</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00133">m_dragStart</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00134">m_dragTarget</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00136">m_overlay</a>, <a class="el" href="../../d1/d42/point__drag_8h_source.html#l00043">DragMode::makeFree</a>, <a class="el" href="../../db/d4a/point__drag_8cpp_source.html#l00237">PointDrag::previewPosition()</a>, <a class="el" href="../../d1/d42/point__drag_8h_source.html#l00044">DragMode::snap</a>, <a class="el" href="../../d1/d42/point__drag_8h_source.html#l00046">DragMode::snap45</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00562">snapTarget()</a>, <a class="el" href="../../d0/d89/vabstractpattern_8h_source.html#l00317">VAbstractPattern::TagPoint</a>, <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00907">UnitsToStr()</a>, <a class="el" href="../../d7/d9b/point__drag__overlay_8cpp_source.html#l00083">PointDragOverlay::update()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00771">updateGuideLines()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00438">mouseMoveEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00461">mouseMoveEvent()</a>.</p>
+
+</div>
+</div>
+<a id="ac6b7ac70568b0019dc683c4586e5b1c4" name="ac6b7ac70568b0019dc683c4586e5b1c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6b7ac70568b0019dc683c4586e5b1c4">&#9670;&#160;</a></span>updateGuideLines()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void VToolSinglePoint::updateGuideLines </td>
+          <td>(</td>
+          <td class="paramtype">const QPointF &amp;&#160;</td>
+          <td class="paramname"><em>landed</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00771">771</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d1/d51/smart__guides_8h_source.html#l00027">GuideHit::fromX</a>, <a class="el" href="../../d1/d51/smart__guides_8h_source.html#l00028">GuideHit::fromY</a>, <a class="el" href="../../d1/d51/smart__guides_8h_source.html#l00023">GuideHit::hasX</a>, <a class="el" href="../../d1/d51/smart__guides_8h_source.html#l00024">GuideHit::hasY</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00142">m_guideHit</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00140">m_guideX</a>, <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00141">m_guideY</a>, <a class="el" href="../../d1/d51/smart__guides_8h_source.html#l00025">GuideHit::x</a>, and <a class="el" href="../../d1/d51/smart__guides_8h_source.html#l00026">GuideHit::y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00588">updateDrag()</a>.</p>
 
 </div>
 </div>
@@ -1928,11 +2044,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="../../da/da4/classVAbstractPoint.html#a0e0f8e1154c77deaaaea4443390bfa68">VAbstractPoint</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00222">222</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00245">245</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00129">VAbstractTool::doc</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, and <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00213">pointnameChangedPosition()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00236">pointnameChangedPosition()</a>.</p>
 
 </div>
 </div>
@@ -1972,7 +2088,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="../../d2/df2/classVDrawTool.html#aa4e017c45f376a3d7b570138fb546109">VDrawTool</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00180">180</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00203">203</a> of file <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html">vtoolsinglepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00129">VAbstractTool::doc</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00130">VAbstractTool::m_id</a>, and <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>.</p>
 
@@ -1999,9 +2115,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00125">125</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00129">129</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00272">EnableToolMove()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00467">keyPressEvent()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00231">mousePressEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00295">EnableToolMove()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00490">keyPressEvent()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00254">mousePressEvent()</a>.</p>
 
 </div>
 </div>
@@ -2025,9 +2141,61 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00128">128</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00132">132</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00438">mouseMoveEvent()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00231">mousePressEvent()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00306">mouseReleaseEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00461">mouseMoveEvent()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00254">mousePressEvent()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00329">mouseReleaseEvent()</a>.</p>
+
+</div>
+</div>
+<a id="a80c28b1e56e5baff36d948bf9aad37d1" name="a80c28b1e56e5baff36d948bf9aad37d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80c28b1e56e5baff36d948bf9aad37d1">&#9670;&#160;</a></span>m_dragFree</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool VToolSinglePoint::m_dragFree {false}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00137">137</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00642">cancelDrag()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00654">finishDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00588">updateDrag()</a>.</p>
+
+</div>
+</div>
+<a id="a970a525207e3ab09c100c711067c0d17" name="a970a525207e3ab09c100c711067c0d17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a970a525207e3ab09c100c711067c0d17">&#9670;&#160;</a></span>m_dragFreeOnly</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool VToolSinglePoint::m_dragFreeOnly {false}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00138">138</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00642">cancelDrag()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00524">startDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00588">updateDrag()</a>.</p>
 
 </div>
 </div>
@@ -2051,9 +2219,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00127">127</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00131">131</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00576">cancelDrag()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00467">keyPressEvent()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00438">mouseMoveEvent()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00231">mousePressEvent()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00306">mouseReleaseEvent()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00501">startDrag()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00642">cancelDrag()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00490">keyPressEvent()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00461">mouseMoveEvent()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00254">mousePressEvent()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00329">mouseReleaseEvent()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00524">startDrag()</a>.</p>
 
 </div>
 </div>
@@ -2077,9 +2245,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00131">131</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00135">135</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00585">finishDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00549">updateDrag()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00654">finishDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00588">updateDrag()</a>.</p>
 
 </div>
 </div>
@@ -2103,9 +2271,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00129">129</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00133">133</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00501">startDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00549">updateDrag()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00524">startDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00588">updateDrag()</a>.</p>
 
 </div>
 </div>
@@ -2129,9 +2297,113 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00130">130</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00134">134</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00585">finishDrag()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00501">startDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00549">updateDrag()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00654">finishDrag()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00524">startDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00588">updateDrag()</a>.</p>
+
+</div>
+</div>
+<a id="a408efc3d384c99d816815e4fcfd7a796" name="a408efc3d384c99d816815e4fcfd7a796"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a408efc3d384c99d816815e4fcfd7a796">&#9670;&#160;</a></span>m_guideHit</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d1/d5d/structGuideHit.html">GuideHit</a> VToolSinglePoint::m_guideHit</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00142">142</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00763">alignToGuides()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00808">clearGuideLines()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00771">updateGuideLines()</a>.</p>
+
+</div>
+</div>
+<a id="a228a5454945520a2044ca2237d5da37f" name="a228a5454945520a2044ca2237d5da37f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a228a5454945520a2044ca2237d5da37f">&#9670;&#160;</a></span>m_guidePoints</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QVector&lt;QPointF&gt; VToolSinglePoint::m_guidePoints</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00139">139</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00763">alignToGuides()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00808">clearGuideLines()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00524">startDrag()</a>.</p>
+
+</div>
+</div>
+<a id="a393e52739af54a0ae5650f1b897fe5d2" name="a393e52739af54a0ae5650f1b897fe5d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a393e52739af54a0ae5650f1b897fe5d2">&#9670;&#160;</a></span>m_guideX</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QGraphicsLineItem* VToolSinglePoint::m_guideX {nullptr}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00140">140</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00808">clearGuideLines()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00771">updateGuideLines()</a>.</p>
+
+</div>
+</div>
+<a id="a5fc1841a6d4453582fdbe3c9ddcf334c" name="a5fc1841a6d4453582fdbe3c9ddcf334c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fc1841a6d4453582fdbe3c9ddcf334c">&#9670;&#160;</a></span>m_guideY</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QGraphicsLineItem* VToolSinglePoint::m_guideY {nullptr}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00141">141</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00808">clearGuideLines()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00771">updateGuideLines()</a>.</p>
 
 </div>
 </div>
@@ -2155,9 +2427,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00132">132</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00136">136</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00576">cancelDrag()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00501">startDrag()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00549">updateDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00123">~VToolSinglePoint()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00642">cancelDrag()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00524">startDrag()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00588">updateDrag()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00146">~VToolSinglePoint()</a>.</p>
 
 </div>
 </div>
@@ -2181,9 +2453,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00126">126</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html#l00130">130</a> of file <a class="el" href="../../d3/dc2/vtoolsinglepoint_8h_source.html">vtoolsinglepoint.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00576">cancelDrag()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00438">mouseMoveEvent()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00231">mousePressEvent()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00306">mouseReleaseEvent()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00501">startDrag()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00642">cancelDrag()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00461">mouseMoveEvent()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00254">mousePressEvent()</a>, <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00329">mouseReleaseEvent()</a>, and <a class="el" href="../../dd/d37/vtoolsinglepoint_8cpp_source.html#l00524">startDrag()</a>.</p>
 
 </div>
 </div>

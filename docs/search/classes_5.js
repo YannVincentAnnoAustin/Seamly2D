@@ -9,5 +9,7 @@ var searchData=
   ['flagjanitor_6',['FlagJanitor',['../de/dac/classFlagJanitor.html',1,'']]],
   ['floatdatatypevalidator_7',['FloatDatatypeValidator',['../d2/d53/classFloatDatatypeValidator.html',1,'']]],
   ['formulacontext_8',['FormulaContext',['../d4/d00/structDraftBlockDuplicator_1_1FormulaContext.html',1,'DraftBlockDuplicator']]],
-  ['fvupdater_9',['FvUpdater',['../d5/d23/classFvUpdater.html',1,'']]]
+  ['freepoint_9',['FreePoint',['../dc/d53/classFreePoint.html',1,'']]],
+  ['freepointrequest_10',['FreePointRequest',['../dc/d55/structFreePointRequest.html',1,'']]],
+  ['fvupdater_11',['FvUpdater',['../d5/d23/classFvUpdater.html',1,'']]]
 ];

@@ -10,7 +10,6 @@ var namespaceanonymous__namespace_02point__drag_8cpp_03 =
     [ "slideOf", "d2/dbb/namespaceanonymous__namespace_02point__drag_8cpp_03.html#ad88ce9c5a4a5068ca171e51461e40ef3", null ],
     [ "unitValue", "d2/dbb/namespaceanonymous__namespace_02point__drag_8cpp_03.html#af6136622b1fd2c49b607fb966995550a", null ],
     [ "unitVector", "d2/dbb/namespaceanonymous__namespace_02point__drag_8cpp_03.html#aae4b1a7420ae265e4bf66b3c7e51960c", null ],
-    [ "askAgain", "d2/dbb/namespaceanonymous__namespace_02point__drag_8cpp_03.html#a7db4a11af7986993d281c5d2c4b88f4d", null ],
     [ "typeAlongLine", "d2/dbb/namespaceanonymous__namespace_02point__drag_8cpp_03.html#a9f58e5d3b2e267d781bbfd8a6e4c9b17", null ],
     [ "typeBisector", "d2/dbb/namespaceanonymous__namespace_02point__drag_8cpp_03.html#ab5b38baecaa9b2f57518ad14fbf99eb5", null ],
     [ "typeCutArc", "d2/dbb/namespaceanonymous__namespace_02point__drag_8cpp_03.html#ac819dc30910e532dd840391d27ec4bad", null ],

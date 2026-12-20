@@ -120,7 +120,7 @@
 <text xml:space="preserve" text-anchor="start" x="205.62" y="-1270.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ setBodyScansPath()</text>
 <text xml:space="preserve" text-anchor="start" x="205.62" y="-1258.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ getTemplatePath()</text>
 <text xml:space="preserve" text-anchor="start" x="205.62" y="-1245.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ setTemplatePath()</text>
-<text xml:space="preserve" text-anchor="start" x="205.62" y="-1232.62" font-family="Helvetica,sans-Serif" font-size="10.00">and 305 more...</text>
+<text xml:space="preserve" text-anchor="start" x="205.62" y="-1232.62" font-family="Helvetica,sans-Serif" font-size="10.00">and 309 more...</text>
 <text xml:space="preserve" text-anchor="start" x="205.62" y="-1219.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ SharePath()</text>
 <text xml:space="preserve" text-anchor="start" x="205.62" y="-1207.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ MultisizeTablesPath()</text>
 <text xml:space="preserve" text-anchor="start" x="205.62" y="-1194.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ StandardTemplatesPath()</text>
@@ -178,8 +178,8 @@
 <text xml:space="preserve" text-anchor="start" x="389.62" y="-1406.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isRubberBandColorSet</text>
 <text xml:space="preserve" text-anchor="start" x="389.62" y="-1393.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isZoomPanActive</text>
 <text xml:space="preserve" text-anchor="start" x="389.62" y="-1380.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isPanDragActive</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1368.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_spacePan</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1355.38" font-family="Helvetica,sans-Serif" font-size="10.00">and 6 more...</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1368.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_pressPos</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1355.38" font-family="Helvetica,sans-Serif" font-size="10.00">and 7 more...</text>
 <polyline fill="none" stroke="#666666" points="381.62,-1348.12 535.62,-1348.12"/>
 <text xml:space="preserve" text-anchor="start" x="389.62" y="-1334.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ VMainGraphicsView()</text>
 <text xml:space="preserve" text-anchor="start" x="389.62" y="-1321.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ setShowToolOptions()</text>

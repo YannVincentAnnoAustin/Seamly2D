@@ -1,5 +1,5 @@
 <map id="BakeFormulas" name="BakeFormulas">
-<area shape="rect" id="node1" title="The BakeFormulas class replaces formulas in the pattern file by their values in one undo step...." alt="" coords="30,491,179,728"/>
+<area shape="rect" id="node1" title="The BakeFormulas class replaces formulas in the pattern file by their values in one undo step...." alt="" coords="30,491,179,796"/>
 <area shape="rect" id="node2" href="$de/d04/classVUndoCommand.html" title=" " alt="" coords="6,138,204,443"/>
 <area shape="rect" id="node3" title=" " alt="" coords="5,5,79,90"/>
 <area shape="rect" id="node4" title=" " alt="" coords="102,5,235,90"/>

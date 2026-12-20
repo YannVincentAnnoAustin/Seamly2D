@@ -1,7 +1,7 @@
 <map id="VToolLineIntersectAxis" name="VToolLineIntersectAxis">
-<area shape="rect" id="node1" title=" " alt="" coords="124,3988,328,4480"/>
-<area shape="rect" id="node2" href="$dc/d1d/classVToolLinePoint.html" title="The VToolLinePoint class parent for all tools what create point with line." alt="" coords="140,3414,312,3940"/>
-<area shape="rect" id="node3" href="$da/dbc/classVToolSinglePoint.html" title="The VToolSinglePoint class parent for all tools what create points." alt="" coords="114,2533,339,3366"/>
+<area shape="rect" id="node1" title=" " alt="" coords="124,4141,328,4633"/>
+<area shape="rect" id="node2" href="$dc/d1d/classVToolLinePoint.html" title="The VToolLinePoint class parent for all tools what create point with line." alt="" coords="140,3567,312,4093"/>
+<area shape="rect" id="node3" href="$da/dbc/classVToolSinglePoint.html" title="The VToolSinglePoint class parent for all tools what create points." alt="" coords="114,2533,339,3519"/>
 <area shape="rect" id="node4" href="$da/da4/classVAbstractPoint.html" title=" " alt="" coords="5,2180,221,2400"/>
 <area shape="rect" id="node5" href="$d2/df2/classVDrawTool.html" title="The VDrawTool abstract class for all draw tool." alt="" coords="9,1470,217,2047"/>
 <area shape="rect" id="node6" href="$d4/d36/classVInteractiveTool.html" title=" " alt="" coords="9,1235,217,1422"/>

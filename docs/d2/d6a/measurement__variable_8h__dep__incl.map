@@ -1,25 +1,26 @@
 <map id="src/libs/vpatterndb/variables/measurement_variable.h" name="src/libs/vpatterndb/variables/measurement_variable.h">
-<area shape="rect" id="node1" title=" " alt="" coords="7793,5,7974,67"/>
+<area shape="rect" id="node1" title=" " alt="" coords="7627,5,7807,67"/>
 <area shape="rect" id="node2" href="$d9/de3/measurements_8cpp.html" title=" " alt="" coords="5,427,258,455"/>
-<area shape="rect" id="node3" href="$de/dca/variables_8h.html" title=" " alt="" coords="7123,115,7265,160"/>
-<area shape="rect" id="node32" href="$d6/d46/vcontainer_8cpp.html" title=" " alt="" coords="6876,418,7019,463"/>
-<area shape="rect" id="node46" href="$d4/da4/measurement__variable_8cpp.html" title=" " alt="" coords="7688,410,7868,472"/>
-<area shape="rect" id="node4" href="$d3/df7/vcontainer_8h.html" title=" " alt="" coords="6779,208,6921,252"/>
+<area shape="rect" id="node3" href="$de/dca/variables_8h.html" title=" " alt="" coords="7019,115,7161,160"/>
+<area shape="rect" id="node32" href="$d6/d46/vcontainer_8cpp.html" title=" " alt="" coords="7003,418,7145,463"/>
+<area shape="rect" id="node47" href="$d4/da4/measurement__variable_8cpp.html" title=" " alt="" coords="7631,410,7811,472"/>
+<area shape="rect" id="node4" href="$d3/df7/vcontainer_8h.html" title=" " alt="" coords="6706,208,6848,252"/>
 <area shape="rect" id="node5" href="$dc/db7/measurements_8h.html" title=" " alt="" coords="801,317,1038,345"/>
 <area shape="rect" id="node6" href="$d6/de0/vlayoutpiece_8h.html" title=" " alt="" coords="1145,317,1366,345"/>
 <area shape="rect" id="node15" href="$d8/d70/vtextmanager_8cpp.html" title=" " alt="" coords="2034,427,2277,455"/>
-<area shape="rect" id="node16" href="$d5/d74/vabstractapplication_8h.html" title=" " alt="" coords="4492,317,4752,345"/>
-<area shape="rect" id="node33" href="$db/d11/vformula_8cpp.html" title=" " alt="" coords="6363,418,6505,463"/>
-<area shape="rect" id="node34" href="$df/d7a/vpiece_8cpp.html" title=" " alt="" coords="6530,418,6672,463"/>
+<area shape="rect" id="node16" href="$d5/d74/vabstractapplication_8h.html" title=" " alt="" coords="4615,317,4874,345"/>
+<area shape="rect" id="node33" href="$db/d11/vformula_8cpp.html" title=" " alt="" coords="6138,418,6280,463"/>
+<area shape="rect" id="node34" href="$df/d7a/vpiece_8cpp.html" title=" " alt="" coords="6304,418,6447,463"/>
 <area shape="rect" id="node36" href="$d8/dba/vpiecenode_8cpp.html" title=" " alt="" coords="5219,520,5361,564"/>
 <area shape="rect" id="node37" href="$da/de1/vpiecepath_8cpp.html" title=" " alt="" coords="5411,520,5553,564"/>
-<area shape="rect" id="node40" href="$d1/ddf/spline__to__curve_8cpp.html" title=" " alt="" coords="6696,410,6852,472"/>
-<area shape="rect" id="node44" href="$d3/d02/custom__variable__p_8h.html" title=" " alt="" coords="6963,309,7188,354"/>
-<area shape="rect" id="node45" href="$d7/d8a/measurement__variable__p_8h.html" title=" " alt="" coords="7212,300,7392,362"/>
-<area shape="rect" id="node47" href="$d6/d91/vnodedetail_8cpp.html" title=" " alt="" coords="7416,309,7559,354"/>
-<area shape="rect" id="node48" href="$d1/d3a/abstracttest_8cpp.html" title=" " alt="" coords="7582,317,7796,345"/>
-<area shape="rect" id="node49" href="$db/d4a/point__drag_8cpp.html" title=" " alt="" coords="7819,300,7972,362"/>
-<area shape="rect" id="node50" href="$da/db4/piece__tablewidgetitem_8cpp.html" title=" " alt="" coords="7996,309,8166,354"/>
+<area shape="rect" id="node40" href="$d1/ddf/spline__to__curve_8cpp.html" title=" " alt="" coords="6471,410,6626,472"/>
+<area shape="rect" id="node41" href="$dc/df9/free__point_8cpp.html" title=" " alt="" coords="6650,410,6802,472"/>
+<area shape="rect" id="node42" href="$db/d4a/point__drag_8cpp.html" title=" " alt="" coords="6826,410,6978,472"/>
+<area shape="rect" id="node45" href="$d3/d02/custom__variable__p_8h.html" title=" " alt="" coords="6966,309,7190,354"/>
+<area shape="rect" id="node46" href="$d7/d8a/measurement__variable__p_8h.html" title=" " alt="" coords="7215,300,7395,362"/>
+<area shape="rect" id="node48" href="$d6/d91/vnodedetail_8cpp.html" title=" " alt="" coords="7419,309,7561,354"/>
+<area shape="rect" id="node49" href="$d1/d3a/abstracttest_8cpp.html" title=" " alt="" coords="7585,317,7798,345"/>
+<area shape="rect" id="node50" href="$da/db4/piece__tablewidgetitem_8cpp.html" title=" " alt="" coords="7823,309,7992,354"/>
 <area shape="rect" id="node7" href="$dd/d66/vdxfengine_8cpp.html" title=" " alt="" coords="281,427,486,455"/>
 <area shape="rect" id="node8" href="$de/da8/vbank_8cpp.html" title=" " alt="" coords="509,427,700,455"/>
 <area shape="rect" id="node9" href="$df/d5d/vcontour_8cpp.html" title=" " alt="" coords="725,427,932,455"/>
@@ -46,7 +47,6 @@
 <area shape="rect" id="node35" href="$df/dba/vpiecenode__p_8h.html" title=" " alt="" coords="5195,418,5337,463"/>
 <area shape="rect" id="node38" href="$de/db4/vpiecepath__p_8h.html" title=" " alt="" coords="5411,418,5553,463"/>
 <area shape="rect" id="node39" href="$de/d3e/vtranslatevars_8cpp.html" title=" " alt="" coords="5577,418,5723,463"/>
-<area shape="rect" id="node41" href="$df/dbd/error__message__dialog_8cpp.html" title=" " alt="" coords="5748,418,5913,463"/>
-<area shape="rect" id="node42" href="$df/d40/export__format__combobox_8cpp.html" title=" " alt="" coords="5937,418,6113,463"/>
-<area shape="rect" id="node43" href="$da/d40/lineweight__combobox_8cpp.html" title=" " alt="" coords="6137,418,6339,463"/>
+<area shape="rect" id="node43" href="$df/dbd/error__message__dialog_8cpp.html" title=" " alt="" coords="5748,418,5913,463"/>
+<area shape="rect" id="node44" href="$df/d40/export__format__combobox_8cpp.html" title=" " alt="" coords="5937,418,6113,463"/>
 </map>

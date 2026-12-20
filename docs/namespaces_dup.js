@@ -2,6 +2,13 @@ var namespaces_dup =
 [
     [ "anonymous_namespace{area_selection.cpp}", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03" ],
     [ "anonymous_namespace{curve_fit.cpp}", "d1/da6/namespaceanonymous__namespace_02curve__fit_8cpp_03.html", "d1/da6/namespaceanonymous__namespace_02curve__fit_8cpp_03" ],
+    [ "anonymous_namespace{dependency_graph.cpp}", "d1/df1/namespaceanonymous__namespace_02dependency__graph_8cpp_03.html", [
+      [ "collectReferences", "d1/df1/namespaceanonymous__namespace_02dependency__graph_8cpp_03.html#ac4ae481f4fe8acb729652fb64d6d22d6", null ],
+      [ "referenceAttributes", "d1/df1/namespaceanonymous__namespace_02dependency__graph_8cpp_03.html#aa548ccce631c184ddbc885acba087326", null ]
+    ] ],
+    [ "anonymous_namespace{dependency_overlay.cpp}", "d5/d95/namespaceanonymous__namespace_02dependency__overlay_8cpp_03.html", [
+      [ "overlayZ", "d5/d95/namespaceanonymous__namespace_02dependency__overlay_8cpp_03.html#a76d228580a15ac0dcc4a40230f406a9b", null ]
+    ] ],
     [ "anonymous_namespace{dialogexporttocsv.cpp}", "d2/d4e/namespaceanonymous__namespace_02dialogexporttocsv_8cpp_03.html", [
       [ "encodingName", "d2/d4e/namespaceanonymous__namespace_02dialogexporttocsv_8cpp_03.html#a6f7c62063135531346d419500b1f7894", null ]
     ] ],
@@ -29,6 +36,14 @@ var namespaces_dup =
         [ "ColumnValue", "d2/d05/namespaceanonymous__namespace_02final__measurements__dialog_8cpp_03.html#abffc2170fe4c141929d35bc6fb77cacfa9664a34b168799a494b128ce6cfe6ada", null ],
         [ "ColumnFormula", "d2/d05/namespaceanonymous__namespace_02final__measurements__dialog_8cpp_03.html#abffc2170fe4c141929d35bc6fb77cacfa89ea6eb942de94eda1acff3c986ff797", null ]
       ] ]
+    ] ],
+    [ "anonymous_namespace{free_point.cpp}", "d2/d81/namespaceanonymous__namespace_02free__point_8cpp_03.html", [
+      [ "findPoint", "d2/d81/namespaceanonymous__namespace_02free__point_8cpp_03.html#acfc845a97a0d4f498cbbad3c2b3dfe1c", null ],
+      [ "attrId", "d2/d81/namespaceanonymous__namespace_02free__point_8cpp_03.html#a20e7a557c1bbd8b2e9ec6e1a53318a8f", null ],
+      [ "attrType", "d2/d81/namespaceanonymous__namespace_02free__point_8cpp_03.html#a6238837ce161f3394421aac3edd3a55f", null ],
+      [ "lineTypeNone", "d2/d81/namespaceanonymous__namespace_02free__point_8cpp_03.html#ae5ee485a7bb5d9dc8c6fac354262d8d4", null ],
+      [ "tagLine", "d2/d81/namespaceanonymous__namespace_02free__point_8cpp_03.html#a87f3bd05cb880c7965acce472f86038d", null ],
+      [ "tagPoint", "d2/d81/namespaceanonymous__namespace_02free__point_8cpp_03.html#a7e2cfb6b3dbce1116639f28563cae8c2", null ]
     ] ],
     [ "anonymous_namespace{internal_path_dialog.cpp}", "df/de6/namespaceanonymous__namespace_02internal__path__dialog_8cpp_03.html", [
       [ "cutLinePath", "df/de6/namespaceanonymous__namespace_02internal__path__dialog_8cpp_03.html#a394f1f735699f1b1d0e822cf8d3af1d3", null ]
@@ -75,6 +90,9 @@ var namespaces_dup =
     [ "anonymous_namespace{savetooloptions.cpp}", "dd/da8/namespaceanonymous__namespace_02savetooloptions_8cpp_03.html", [
       [ "childElements", "dd/da8/namespaceanonymous__namespace_02savetooloptions_8cpp_03.html#a90bc00f8429f2767711cee83fd7c5b09", null ],
       [ "referencesChanged", "dd/da8/namespaceanonymous__namespace_02savetooloptions_8cpp_03.html#a37fef8eec386cdf9b1548406ee1b6175", null ]
+    ] ],
+    [ "anonymous_namespace{selection_rules.cpp}", "da/d44/namespaceanonymous__namespace_02selection__rules_8cpp_03.html", [
+      [ "maxEntries", "da/d44/namespaceanonymous__namespace_02selection__rules_8cpp_03.html#ae926365de859ab45b8411e3bd05bce4b", null ]
     ] ],
     [ "anonymous_namespace{send_to_illustrator_dialog.cpp}", "d0/d5f/namespaceanonymous__namespace_02send__to__illustrator__dialog_8cpp_03.html", [
       [ "settingFile", "d0/d5f/namespaceanonymous__namespace_02send__to__illustrator__dialog_8cpp_03.html#a5ca8d976757cab9e565541888e285ec2", null ],
@@ -124,8 +142,18 @@ var namespaces_dup =
       [ "cubicPoint", "dd/db1/namespaceanonymous__namespace_02tst__curvefit_8cpp_03.html#a15cc0af78117ffd4715ad46d6e5b5ee3", null ],
       [ "sampleCubic", "dd/db1/namespaceanonymous__namespace_02tst__curvefit_8cpp_03.html#ad8ab8b780094c62096f617d06d02103f", null ]
     ] ],
+    [ "anonymous_namespace{tst_freepoint.cpp}", "da/dd7/namespaceanonymous__namespace_02tst__freepoint_8cpp_03.html", [
+      [ "byId", "da/dd7/namespaceanonymous__namespace_02tst__freepoint_8cpp_03.html#ad73589df3bddd56003fd6936ec8d2f4d", null ],
+      [ "calculationOf", "da/dd7/namespaceanonymous__namespace_02tst__freepoint_8cpp_03.html#a8bd342bb3d39d6748d26e9b90b53f000", null ],
+      [ "text", "da/dd7/namespaceanonymous__namespace_02tst__freepoint_8cpp_03.html#a2898d37dbeb1d33594add63dfbc91c8e", null ],
+      [ "pattern", "da/dd7/namespaceanonymous__namespace_02tst__freepoint_8cpp_03.html#a797a9994cf118f3734638e0a69b95888", null ]
+    ] ],
     [ "anonymous_namespace{tst_hitshape.cpp}", "db/dc2/namespaceanonymous__namespace_02tst__hitshape_8cpp_03.html", [
       [ "horizontalLine", "db/dc2/namespaceanonymous__namespace_02tst__hitshape_8cpp_03.html#af15cb8dff4c022ea3f52c6041b1dfd2a", null ]
+    ] ],
+    [ "anonymous_namespace{tst_illustratorcontrols.cpp}", "d5/d67/namespaceanonymous__namespace_02tst__illustratorcontrols_8cpp_03.html", [
+      [ "parse", "d5/d67/namespaceanonymous__namespace_02tst__illustratorcontrols_8cpp_03.html#a7997f5c85699a437b8e6149638df4aa4", null ],
+      [ "calculation", "d5/d67/namespaceanonymous__namespace_02tst__illustratorcontrols_8cpp_03.html#ae202315e83b93d2064a608ac978a5c00", null ]
     ] ],
     [ "anonymous_namespace{tst_pointdrag.cpp}", "d1/d00/namespaceanonymous__namespace_02tst__pointdrag_8cpp_03.html", "d1/d00/namespaceanonymous__namespace_02tst__pointdrag_8cpp_03" ],
     [ "anonymous_namespace{tst_splinetocurve.cpp}", "d5/d01/namespaceanonymous__namespace_02tst__splinetocurve_8cpp_03.html", [
@@ -221,6 +249,7 @@ var namespaces_dup =
       [ "settingDefaultSeamColor", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a64dfd8ccbb6d651df875eb2451f935ec", null ],
       [ "settingDefaultSeamLinetype", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a95410c62996f20af900ded259f6bcf85", null ],
       [ "settingDefaultSeamLineweight", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#af14a8ecc441c26719187f051ae5e125e", null ],
+      [ "settingDraftSelectionMode", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a734e56ef1c62f3b8905f32a7e691d41b", null ],
       [ "settingFinalMeasurementsDialogSize", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#ac6926e77720cf71a937776a137e5fc56", null ],
       [ "settingFormulaWizardDialogSize", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a3626c906e3056df28acffca3092cee5c", null ],
       [ "settingGeneralGeometry", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#aa21a3fe114f6683c21568ce8b564fa5e", null ],
@@ -285,6 +314,7 @@ var namespaces_dup =
       [ "settingGraphicsViewZoomSpeedFactor", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a26cf87afb2f980c1ec7cd2fd63e9f02d", null ],
       [ "settingHistoryDialogSize", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#ae90fc7411eaf8f8b2e52334dbd5db8d6", null ],
       [ "settingImagesPath", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a13498b0f2dc5512d31e522096d1484ad", null ],
+      [ "settingKeyScheme", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a555792d88a8d93719bdb0dc384fd5610", null ],
       [ "settingLabelDateFormat", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a9960810b30624736af9c63c4ea1bdb78", null ],
       [ "settingLabelTimeFormat", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a400d4d80c42541aab7c2d1572ae4339e", null ],
       [ "settingLabelUserDateFormats", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a55a4ea7793a79bc584e55669b40e6d7c", null ],
@@ -440,6 +470,8 @@ var namespaces_dup =
       [ "SaveCSAChildren", "dd/db0/namespaceQT__WARNING__POP.html#a22de3c87e336141fcdd3787d0546b1e2", null ],
       [ "SaveInternalPathsChildren", "dd/db0/namespaceQT__WARNING__POP.html#a0c7fe14316f102698e23b5a3b806763d", null ],
       [ "SaveNodesChildren", "dd/db0/namespaceQT__WARNING__POP.html#a5e53269ce0fbdc7aecdb3469f0ecd7c6", null ],
+      [ "showStatus", "dd/db0/namespaceQT__WARNING__POP.html#a92f536a9b9fb1ff26e3aab363705d09b", null ],
+      [ "snapTo45", "dd/db0/namespaceQT__WARNING__POP.html#adf99e31a9702dc68c21cee7fdaa80b2e", null ],
       [ "TakeNextId", "dd/db0/namespaceQT__WARNING__POP.html#ab347dc8b077e2a85dff1313db2994746", null ],
       [ "UnionInitParameters", "dd/db0/namespaceQT__WARNING__POP.html#a532e873910f7322e9a2fde0a3be192f2", null ],
       [ "unitePieces", "dd/db0/namespaceQT__WARNING__POP.html#a1ae8c757654f20f97229084b94eb415e", null ],

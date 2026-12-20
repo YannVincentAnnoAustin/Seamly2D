@@ -1,52 +1,52 @@
 <map id="src/libs/vtools/tools/drawTools/toolpoint/toolsinglepoint/vtoolpointofintersectionarcs.cpp" name="src/libs/vtools/tools/drawTools/toolpoint/toolsinglepoint/vtoolpointofintersectionarcs.cpp">
-<area shape="rect" id="node1" title=" " alt="" coords="6038,5,6373,67"/>
-<area shape="rect" id="node2" href="$dd/d11/vtoolpointofintersectionarcs_8h.html" title=" " alt="" coords="715,115,930,143"/>
-<area shape="rect" id="node13" href="$d3/dc2/vtoolsinglepoint_8h.html" title=" " alt="" coords="646,191,784,218"/>
-<area shape="rect" id="node16" href="$d2/dba/vdrawtool_8h.html" title=" " alt="" coords="3602,342,3712,370"/>
-<area shape="rect" id="node20" href="$d1/de6/vabstracttool_8h.html" title="Seamly2D is free software: you can redistribute it and/or modify it under the terms of the GNU Genera..." alt="" coords="2268,519,2388,546"/>
-<area shape="rect" id="node21" title=" " alt="" coords="4760,603,4981,631"/>
-<area shape="rect" id="node22" title=" " alt="" coords="5208,603,5450,631"/>
-<area shape="rect" id="node24" title=" " alt="" coords="6567,679,6756,706"/>
-<area shape="rect" id="node25" href="$d1/d30/dialogtool_8h.html" title=" " alt="" coords="2044,519,2241,546"/>
-<area shape="rect" id="node26" title=" " alt="" coords="6005,603,6107,631"/>
-<area shape="rect" id="node29" title=" " alt="" coords="5830,426,5978,454"/>
-<area shape="rect" id="node34" title=" " alt="" coords="6003,426,6168,454"/>
-<area shape="rect" id="node43" href="$d2/d02/visualization_8h.html" title=" " alt="" coords="5259,510,5400,555"/>
-<area shape="rect" id="node45" title=" " alt="" coords="6800,115,7005,143"/>
-<area shape="rect" id="node46" title=" " alt="" coords="7029,115,7206,143"/>
-<area shape="rect" id="node47" href="$da/d3f/dialogpointofintersectionarcs_8h.html" title=" " alt="" coords="1604,418,1866,462"/>
-<area shape="rect" id="node48" href="$da/dc6/vistoolpointofintersectionarcs_8h.html" title=" " alt="" coords="904,510,1162,555"/>
-<area shape="rect" id="node49" title=" " alt="" coords="7230,115,7344,143"/>
-<area shape="rect" id="node50" title=" " alt="" coords="7368,115,7416,143"/>
-<area shape="rect" id="node3" title=" " alt="" coords="5322,679,5481,706"/>
-<area shape="rect" id="node4" title=" " alt="" coords="1440,519,1557,546"/>
-<area shape="rect" id="node5" title=" " alt="" coords="509,603,627,631"/>
-<area shape="rect" id="node6" title=" " alt="" coords="864,679,970,706"/>
-<area shape="rect" id="node7" title=" " alt="" coords="1618,679,1691,706"/>
-<area shape="rect" id="node8" title=" " alt="" coords="808,342,880,370"/>
-<area shape="rect" id="node9" title=" " alt="" coords="731,679,800,706"/>
-<area shape="rect" id="node10" title=" " alt="" coords="5030,679,5108,706"/>
-<area shape="rect" id="node11" title=" " alt="" coords="1886,603,2088,631"/>
-<area shape="rect" id="node12" title=" " alt="" coords="1600,603,1709,631"/>
-<area shape="rect" id="node14" title=" " alt="" coords="1784,603,1861,631"/>
-<area shape="rect" id="node15" href="$d6/de8/vabstractpoint_8h.html" title=" " alt="" coords="4988,266,5127,294"/>
-<area shape="rect" id="node44" title=" " alt="" coords="752,266,939,294"/>
-<area shape="rect" id="node17" href="$d2/da0/line__style__presets_8h.html" title=" " alt="" coords="1107,426,1258,454"/>
-<area shape="rect" id="node18" href="$d9/d33/spline__to__curve_8h.html" title=" " alt="" coords="1282,418,1427,462"/>
-<area shape="rect" id="node19" href="$d9/dde/vinteractivetool_8h.html" title=" " alt="" coords="2042,426,2190,454"/>
-<area shape="rect" id="node23" href="$d8/ddf/vdatatool_8h.html" title=" " alt="" coords="2640,603,2736,631"/>
-<area shape="rect" id="node27" title=" " alt="" coords="4209,426,4450,454"/>
-<area shape="rect" id="node28" title=" " alt="" coords="4474,426,4675,454"/>
-<area shape="rect" id="node30" title=" " alt="" coords="4699,426,4904,454"/>
-<area shape="rect" id="node31" title=" " alt="" coords="4927,426,5129,454"/>
-<area shape="rect" id="node32" title=" " alt="" coords="5152,426,5349,454"/>
-<area shape="rect" id="node33" title=" " alt="" coords="2316,426,2548,454"/>
-<area shape="rect" id="node35" title=" " alt="" coords="2572,426,2823,454"/>
-<area shape="rect" id="node36" title=" " alt="" coords="2898,426,3132,454"/>
-<area shape="rect" id="node37" title=" " alt="" coords="3156,418,3337,462"/>
-<area shape="rect" id="node38" title=" " alt="" coords="3361,418,3543,462"/>
-<area shape="rect" id="node39" title=" " alt="" coords="3567,418,3748,462"/>
-<area shape="rect" id="node40" title=" " alt="" coords="3772,418,3953,462"/>
-<area shape="rect" id="node41" title=" " alt="" coords="3977,426,4050,454"/>
-<area shape="rect" id="node42" title=" " alt="" coords="4074,426,4185,454"/>
+<area shape="rect" id="node1" title=" " alt="" coords="5167,5,5502,67"/>
+<area shape="rect" id="node2" href="$dd/d11/vtoolpointofintersectionarcs_8h.html" title=" " alt="" coords="1356,115,1571,143"/>
+<area shape="rect" id="node13" href="$d3/dc2/vtoolsinglepoint_8h.html" title=" " alt="" coords="1133,191,1271,218"/>
+<area shape="rect" id="node18" href="$d2/dba/vdrawtool_8h.html" title=" " alt="" coords="3667,342,3777,370"/>
+<area shape="rect" id="node24" href="$d1/de6/vabstracttool_8h.html" title="Seamly2D is free software: you can redistribute it and/or modify it under the terms of the GNU Genera..." alt="" coords="1763,519,1882,546"/>
+<area shape="rect" id="node25" title=" " alt="" coords="2338,603,2560,631"/>
+<area shape="rect" id="node26" title=" " alt="" coords="2584,603,2826,631"/>
+<area shape="rect" id="node28" title=" " alt="" coords="6747,679,6935,706"/>
+<area shape="rect" id="node29" href="$d1/d30/dialogtool_8h.html" title=" " alt="" coords="1906,519,2104,546"/>
+<area shape="rect" id="node30" title=" " alt="" coords="6273,603,6374,631"/>
+<area shape="rect" id="node33" title=" " alt="" coords="6300,426,6448,454"/>
+<area shape="rect" id="node38" title=" " alt="" coords="6110,426,6276,454"/>
+<area shape="rect" id="node43" href="$d2/d02/visualization_8h.html" title=" " alt="" coords="980,510,1120,555"/>
+<area shape="rect" id="node45" title=" " alt="" coords="6676,115,6881,143"/>
+<area shape="rect" id="node46" title=" " alt="" coords="6905,115,7081,143"/>
+<area shape="rect" id="node47" href="$da/d3f/dialogpointofintersectionarcs_8h.html" title=" " alt="" coords="1162,418,1424,462"/>
+<area shape="rect" id="node48" href="$da/dc6/vistoolpointofintersectionarcs_8h.html" title=" " alt="" coords="697,510,955,555"/>
+<area shape="rect" id="node49" title=" " alt="" coords="7105,115,7219,143"/>
+<area shape="rect" id="node50" title=" " alt="" coords="7243,115,7292,143"/>
+<area shape="rect" id="node3" title=" " alt="" coords="1329,679,1489,706"/>
+<area shape="rect" id="node4" title=" " alt="" coords="5416,519,5532,546"/>
+<area shape="rect" id="node5" title=" " alt="" coords="392,603,511,631"/>
+<area shape="rect" id="node6" title=" " alt="" coords="2197,679,2303,706"/>
+<area shape="rect" id="node7" title=" " alt="" coords="467,679,540,706"/>
+<area shape="rect" id="node8" title=" " alt="" coords="3389,519,3461,546"/>
+<area shape="rect" id="node9" title=" " alt="" coords="5536,679,5605,706"/>
+<area shape="rect" id="node10" title=" " alt="" coords="736,679,815,706"/>
+<area shape="rect" id="node11" title=" " alt="" coords="1333,603,1535,631"/>
+<area shape="rect" id="node12" title=" " alt="" coords="1099,603,1207,631"/>
+<area shape="rect" id="node14" title=" " alt="" coords="2901,603,2978,631"/>
+<area shape="rect" id="node15" title=" " alt="" coords="5658,519,5730,546"/>
+<area shape="rect" id="node16" title=" " alt="" coords="596,266,792,294"/>
+<area shape="rect" id="node17" href="$d6/de8/vabstractpoint_8h.html" title=" " alt="" coords="2122,266,2261,294"/>
+<area shape="rect" id="node44" title=" " alt="" coords="817,266,1004,294"/>
+<area shape="rect" id="node19" href="$d2/da0/line__style__presets_8h.html" title=" " alt="" coords="5609,426,5761,454"/>
+<area shape="rect" id="node20" href="$d9/d33/spline__to__curve_8h.html" title=" " alt="" coords="5440,418,5586,462"/>
+<area shape="rect" id="node21" href="$d6/dee/free__point_8h.html" title=" " alt="" coords="5152,426,5314,454"/>
+<area shape="rect" id="node22" href="$d7/d9c/bake__formulas_8h.html" title=" " alt="" coords="5836,418,5985,462"/>
+<area shape="rect" id="node23" href="$d9/dde/vinteractivetool_8h.html" title=" " alt="" coords="1904,426,2052,454"/>
+<area shape="rect" id="node27" href="$d8/ddf/vdatatool_8h.html" title=" " alt="" coords="1965,603,2061,631"/>
+<area shape="rect" id="node31" title=" " alt="" coords="3304,426,3546,454"/>
+<area shape="rect" id="node32" title=" " alt="" coords="3622,426,3823,454"/>
+<area shape="rect" id="node34" title=" " alt="" coords="3847,426,4051,454"/>
+<area shape="rect" id="node35" title=" " alt="" coords="4075,426,4276,454"/>
+<area shape="rect" id="node36" title=" " alt="" coords="4300,426,4496,454"/>
+<area shape="rect" id="node37" title=" " alt="" coords="4520,426,4751,454"/>
+<area shape="rect" id="node39" title=" " alt="" coords="4775,426,5027,454"/>
+<area shape="rect" id="node40" title=" " alt="" coords="2584,426,2818,454"/>
+<area shape="rect" id="node41" title=" " alt="" coords="2842,418,3024,462"/>
+<area shape="rect" id="node42" title=" " alt="" coords="3048,418,3229,462"/>
 </map>

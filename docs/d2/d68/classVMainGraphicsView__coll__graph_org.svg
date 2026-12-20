@@ -24,8 +24,8 @@
 <text xml:space="preserve" text-anchor="start" x="116.12" y="-436.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isRubberBandColorSet</text>
 <text xml:space="preserve" text-anchor="start" x="116.12" y="-423.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isZoomPanActive</text>
 <text xml:space="preserve" text-anchor="start" x="116.12" y="-411" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isPanDragActive</text>
-<text xml:space="preserve" text-anchor="start" x="116.12" y="-398.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_spacePan</text>
-<text xml:space="preserve" text-anchor="start" x="116.12" y="-385.5" font-family="Helvetica,sans-Serif" font-size="10.00">and 6 more...</text>
+<text xml:space="preserve" text-anchor="start" x="116.12" y="-398.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_pressPos</text>
+<text xml:space="preserve" text-anchor="start" x="116.12" y="-385.5" font-family="Helvetica,sans-Serif" font-size="10.00">and 7 more...</text>
 <polyline fill="none" stroke="#666666" points="108.12,-378.25 262.12,-378.25"/>
 <text xml:space="preserve" text-anchor="start" x="116.12" y="-364.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ VMainGraphicsView()</text>
 <text xml:space="preserve" text-anchor="start" x="116.12" y="-352" font-family="Helvetica,sans-Serif" font-size="10.00">+ setShowToolOptions()</text>

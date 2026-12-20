@@ -294,7 +294,7 @@ var searchData=
   ['vtoolrecord_291',['VToolRecord',['../de/da8/classVToolRecord.html#a7d9e9dd0e91fdcf1200ae377b43aea8d',1,'VToolRecord::VToolRecord(const quint32 &amp;id, const Tool &amp;typeTool, const QString &amp;nameDraw)'],['../de/da8/classVToolRecord.html#a37ec714186b2e8a9228f2fefe9783d53',1,'VToolRecord::VToolRecord()'],['../de/da8/classVToolRecord.html#ad1fcd4430265513b2bbb0addd996444f',1,'VToolRecord::VToolRecord(const VToolRecord &amp;record)']]],
   ['vtoolrotation_292',['VToolRotation',['../d2/d0f/classVToolRotation.html#ab6711696ea9dc9f3d2b480b5d0390b75',1,'VToolRotation']]],
   ['vtoolshoulderpoint_293',['VToolShoulderPoint',['../db/d3d/classVToolShoulderPoint.html#ada3a33758d714e9269be46d77de01c4b',1,'VToolShoulderPoint']]],
-  ['vtoolsinglepoint_294',['VToolSinglePoint',['../da/dbc/classVToolSinglePoint.html#a8cdcae1b411fe4873fec3a32c2c67d04',1,'VToolSinglePoint']]],
+  ['vtoolsinglepoint_294',['VToolSinglePoint',['../da/dbc/classVToolSinglePoint.html#a89ad6185acb28afe5f9762011e0a002f',1,'VToolSinglePoint']]],
   ['vtoolspline_295',['VToolSpline',['../df/d5e/classVToolSpline.html#af14eb1510db63f14a29b6746ecd64dc4',1,'VToolSpline']]],
   ['vtoolsplinepath_296',['VToolSplinePath',['../dc/d08/classVToolSplinePath.html#aa2689f3260113d2f83d90ad667c70e87',1,'VToolSplinePath']]],
   ['vtooltriangle_297',['VToolTriangle',['../dd/df1/classVToolTriangle.html#adae2d97e315c51ee082febd5f86cb069',1,'VToolTriangle']]],

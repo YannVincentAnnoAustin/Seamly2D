@@ -1,7 +1,7 @@
 <map id="VToolCutSpline" name="VToolCutSpline">
-<area shape="rect" id="node1" title="The VToolCutSpline class for tool CutSpline. This tool find point on spline and cut spline on two." alt="" coords="142,3886,311,4174"/>
-<area shape="rect" id="node2" href="$d0/d8a/classVToolCut.html" title=" " alt="" coords="131,3414,322,3838"/>
-<area shape="rect" id="node3" href="$da/dbc/classVToolSinglePoint.html" title="The VToolSinglePoint class parent for all tools what create points." alt="" coords="114,2533,339,3366"/>
+<area shape="rect" id="node1" title="The VToolCutSpline class for tool CutSpline. This tool find point on spline and cut spline on two." alt="" coords="142,4039,311,4327"/>
+<area shape="rect" id="node2" href="$d0/d8a/classVToolCut.html" title=" " alt="" coords="131,3567,322,3991"/>
+<area shape="rect" id="node3" href="$da/dbc/classVToolSinglePoint.html" title="The VToolSinglePoint class parent for all tools what create points." alt="" coords="114,2533,339,3519"/>
 <area shape="rect" id="node4" href="$da/da4/classVAbstractPoint.html" title=" " alt="" coords="5,2180,221,2400"/>
 <area shape="rect" id="node5" href="$d2/df2/classVDrawTool.html" title="The VDrawTool abstract class for all draw tool." alt="" coords="9,1470,217,2047"/>
 <area shape="rect" id="node6" href="$d4/d36/classVInteractiveTool.html" title=" " alt="" coords="9,1235,217,1422"/>

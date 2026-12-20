@@ -10,7 +10,6 @@ var point__drag_8cpp =
     [ "slideOf", "db/d4a/point__drag_8cpp.html#ad88ce9c5a4a5068ca171e51461e40ef3", null ],
     [ "unitValue", "db/d4a/point__drag_8cpp.html#af6136622b1fd2c49b607fb966995550a", null ],
     [ "unitVector", "db/d4a/point__drag_8cpp.html#aae4b1a7420ae265e4bf66b3c7e51960c", null ],
-    [ "askAgain", "db/d4a/point__drag_8cpp.html#a7db4a11af7986993d281c5d2c4b88f4d", null ],
     [ "typeAlongLine", "db/d4a/point__drag_8cpp.html#a9f58e5d3b2e267d781bbfd8a6e4c9b17", null ],
     [ "typeBisector", "db/d4a/point__drag_8cpp.html#ab5b38baecaa9b2f57518ad14fbf99eb5", null ],
     [ "typeCutArc", "db/d4a/point__drag_8cpp.html#ac819dc30910e532dd840391d27ec4bad", null ],

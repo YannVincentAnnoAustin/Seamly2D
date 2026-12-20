@@ -220,28 +220,32 @@
 <g id="node12" class="node">
 <title>Node12</title>
 <g id="a_node12"><a xlink:href="../../d4/db6/classBakeFormulas.html" target="_top" xlink:title="The BakeFormulas class replaces formulas in the pattern file by their values in one undo step....">
-<polygon fill="white" stroke="#666666" points="1138.25,-227.25 1138.25,-404.25 1250.25,-404.25 1250.25,-227.25 1138.25,-227.25"/>
-<text xml:space="preserve" text-anchor="middle" x="1194.25" y="-390.75" font-family="Helvetica,sans-Serif" font-size="10.00">BakeFormulas</text>
-<polyline fill="none" stroke="#666666" points="1138.25,-383.5 1250.25,-383.5"/>
-<text xml:space="preserve" text-anchor="start" x="1146.25" y="-370" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_changes</text>
-<polyline fill="none" stroke="#666666" points="1138.25,-362.75 1250.25,-362.75"/>
-<text xml:space="preserve" text-anchor="start" x="1146.25" y="-349.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ BakeFormulas()</text>
-<text xml:space="preserve" text-anchor="start" x="1146.25" y="-336.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~BakeFormulas()</text>
-<text xml:space="preserve" text-anchor="start" x="1146.25" y="-323.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="1146.25" y="-311" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
-<text xml:space="preserve" text-anchor="start" x="1146.25" y="-298.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ pathOf()</text>
-<text xml:space="preserve" text-anchor="start" x="1146.25" y="-285.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ evaluate()</text>
-<text xml:space="preserve" text-anchor="start" x="1146.25" y="-272.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ number()</text>
-<text xml:space="preserve" text-anchor="start" x="1146.25" y="-260" font-family="Helvetica,sans-Serif" font-size="10.00">+ bake()</text>
-<text xml:space="preserve" text-anchor="start" x="1146.25" y="-247.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; elementAt()</text>
-<text xml:space="preserve" text-anchor="start" x="1146.25" y="-234.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; apply()</text>
+<polygon fill="white" stroke="#666666" points="1138.25,-201.75 1138.25,-429.75 1250.25,-429.75 1250.25,-201.75 1138.25,-201.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1194.25" y="-416.25" font-family="Helvetica,sans-Serif" font-size="10.00">BakeFormulas</text>
+<polyline fill="none" stroke="#666666" points="1138.25,-409 1250.25,-409"/>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-395.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_changes</text>
+<polyline fill="none" stroke="#666666" points="1138.25,-388.25 1250.25,-388.25"/>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-374.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ BakeFormulas()</text>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-362" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~BakeFormulas()</text>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-349.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-336.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-323.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ pathOf()</text>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-311" font-family="Helvetica,sans-Serif" font-size="10.00">+ evaluate()</text>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-298.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ number()</text>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-285.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ bake()</text>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-272.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ isBaked()</text>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-260" font-family="Helvetica,sans-Serif" font-size="10.00">+ collectFields()</text>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-247.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ blockOf()</text>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-234.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ blockIsBaked()</text>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-221.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; elementAt()</text>
+<text xml:space="preserve" text-anchor="start" x="1146.25" y="-209" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; apply()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node12 -->
 <g id="edge11" class="edge">
 <title>Node1&#45;&gt;Node12</title>
-<path fill="none" stroke="#63b8ff" d="M2254.14,-577.47C2027.67,-569.99 1421.67,-539.96 1259.25,-430.25 1249.18,-423.45 1240.48,-414.54 1233.02,-404.69"/>
+<path fill="none" stroke="#63b8ff" d="M2254.14,-577.47C2027.67,-569.99 1421.67,-539.96 1259.25,-430.25 1256.24,-428.22 1253.35,-425.99 1250.58,-423.61"/>
 <polygon fill="none" stroke="#63b8ff" points="2253.98,-580.96 2264.09,-577.79 2254.21,-573.97 2253.98,-580.96"/>
 </g>
 <!-- Node13 -->

@@ -10,6 +10,7 @@ var classBasePointTool =
     [ "GetBasePointPos", "d2/d5d/classBasePointTool.html#a0eccec7d501732e7c10aed05415d1d75", null ],
     [ "hoverEnterEvent", "d2/d5d/classBasePointTool.html#a7532fbca2c27985f1e2da80cee4b249d", null ],
     [ "hoverLeaveEvent", "d2/d5d/classBasePointTool.html#a2eb9ff8c6813f7e67857cc6093634195", null ],
+    [ "isBlockOrigin", "d2/d5d/classBasePointTool.html#add2c0b5e9c0bce23ee5688a3aced51fb", null ],
     [ "itemChange", "d2/d5d/classBasePointTool.html#a4471505c3a7fbe0a760e232a784c29aa", null ],
     [ "LiteUpdateTree", "d2/d5d/classBasePointTool.html#af044e6379bb62b3b5f4a149c9b67ade7", null ],
     [ "makeToolTip", "d2/d5d/classBasePointTool.html#a96b601f63bcf32bd759ce3bc0da55485", null ],
