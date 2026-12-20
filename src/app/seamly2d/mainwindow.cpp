@@ -457,6 +457,82 @@ void MainWindow::addDraftBlock(const QString &blockName)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+namespace
+{
+/** Names of the objects in other draft blocks that refer to objects of draft block @p blockName (at most 10). */
+QStringList crossBlockUsers(VAbstractPattern *doc, const QString &blockName)
+{
+    static const QStringList references{
+        QStringLiteral("basePoint"), QStringLiteral("firstPoint"), QStringLiteral("secondPoint"),
+        QStringLiteral("thirdPoint"), QStringLiteral("idObject"), QStringLiteral("p1Line"), QStringLiteral("p2Line"),
+        QStringLiteral("pShoulder"), QStringLiteral("p1Line1"), QStringLiteral("p2Line1"), QStringLiteral("p1Line2"),
+        QStringLiteral("p2Line2"), QStringLiteral("point1"), QStringLiteral("point2"), QStringLiteral("point3"),
+        QStringLiteral("point4"), QStringLiteral("pSpline"), QStringLiteral("curve"), QStringLiteral("curve1"),
+        QStringLiteral("curve2"), QStringLiteral("c1Center"), QStringLiteral("c2Center"), QStringLiteral("center"),
+        QStringLiteral("spline"), QStringLiteral("splinePath"), QStringLiteral("arc"), QStringLiteral("axisP1"),
+        QStringLiteral("axisP2"), QStringLiteral("tangent"), QStringLiteral("crossPoint")};
+
+    std::function<void(const QDomElement &, const std::function<void(const QDomElement &)> &)> walk =
+        [&walk](const QDomElement &parent, const std::function<void(const QDomElement &)> &visit)
+    {
+        for (QDomElement child = parent.firstChildElement(); !child.isNull(); child = child.nextSiblingElement())
+        {
+            visit(child);
+            walk(child, visit);
+        }
+    };
+
+    QSet<QString> ids;
+    walk(doc->getDraftBlockElement(blockName), [&ids](const QDomElement &element)
+    {
+        if (element.hasAttribute(QStringLiteral("id")))
+        {
+            ids.insert(element.attribute(QStringLiteral("id")));
+        }
+    });
+
+    QStringList users;
+    const QDomNodeList blocks = doc->documentElement().elementsByTagName(VAbstractPattern::TagDraftBlock);
+    for (int i = 0; i < blocks.size(); ++i)
+    {
+        const QDomElement block = blocks.at(i).toElement();
+        if (block.attribute(QStringLiteral("name")) == blockName)
+        {
+            continue;
+        }
+        walk(block, [&ids, &users, &block](const QDomElement &element)
+        {
+            for (const QString &attribute : references)
+            {
+                if (element.hasAttribute(attribute) && ids.contains(element.attribute(attribute)))
+                {
+                    QDomElement named = element;
+                    while (!named.isNull() && !named.hasAttribute(QStringLiteral("name")))
+                    {
+                        named = named.parentNode().toElement();
+                    }
+                    const QString name = (!named.isNull() && named != block)
+                        ? named.attribute(QStringLiteral("name"))
+                        : element.tagName() + QLatin1Char(' ') + element.attribute(QStringLiteral("id"));
+                    if (!users.contains(name))
+                    {
+                        users.append(name);
+                    }
+                    break;
+                }
+            }
+        });
+    }
+    if (users.size() > 10)
+    {
+        users = users.mid(0, 10);
+        users.append(QStringLiteral("…"));
+    }
+    return users;
+}
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 void MainWindow::deleteDraftBlock()
 {
     if (doc->draftBlockCount() == 1)
@@ -465,15 +541,27 @@ void MainWindow::deleteDraftBlock()
     }
 
     qApp->getSceneView()->itemClicked(nullptr);
-    const auto answer = QMessageBox::question(this, tr("Confirm Delete"),
-                                              tr("Are you sure you want to delete basepoint and current draft block?"),
+    const QString blockName = doc->getActiveDraftBlockName();
+    // Objects in other blocks that build on this block would break the whole pattern.
+    const QStringList users = crossBlockUsers(doc, blockName);
+    if (!users.isEmpty())
+    {
+        QMessageBox::warning(this, tr("Delete Draft Block"),
+                             tr("The draft block \"%1\" cannot be deleted. These objects in other draft blocks use "
+                                "its points: %2\n\nDelete or change them first.")
+                                 .arg(blockName, users.join(QStringLiteral(", "))));
+        return;
+    }
+    const auto answer = QMessageBox::question(this, tr("Delete Draft Block"),
+                                              tr("Delete the draft block \"%1\" with all its points, lines, curves "
+                                                 "and pieces?").arg(blockName),
                                               QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
     if (answer == QMessageBox::No)
     {
         return;
     }
 
-    DeleteDraftBlock *command = new DeleteDraftBlock(doc, doc->getActiveDraftBlockName());
+    DeleteDraftBlock *command = new DeleteDraftBlock(doc, blockName);
     connect(command, &DeleteDraftBlock::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
     connect(command, &DeleteDraftBlock::NeedFullParsing, this, [this](){setWidgetsEnabled(true);});
     qApp->getUndoStack()->push(command);

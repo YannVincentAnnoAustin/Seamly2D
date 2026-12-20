@@ -440,6 +440,7 @@
    </attribute>
    <addaction name="newDraft_Action"/>
    <addaction name="duplicateDraft_Action"/>
+   <addaction name="delete_draft_action"/>
   </widget>
   <widget class="QToolBar" name="edit_Toolbar">
    <property name="enabled">
@@ -4937,7 +4938,7 @@
   <action name="delete_draft_action">
    <property name="icon">
     <iconset resource="../../libs/vmisc/share/resources/theme.qrc">
-     <normaloff>:/icons/win.icon.theme/16x16/actions/edit-delete.png</normaloff>:/icons/win.icon.theme/16x16/actions/edit-delete.png</iconset>
+     <normaloff>:/icons/win.icon.theme/32x32/actions/edit-delete.png</normaloff>:/icons/win.icon.theme/32x32/actions/edit-delete.png</iconset>
    </property>
    <property name="text">
     <string>Delete Draft Block</string>
