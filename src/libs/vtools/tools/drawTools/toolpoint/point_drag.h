@@ -27,6 +27,7 @@
 #include <QPointF>
 #include <QString>
 #include <QVector>
+#include <Qt>
 
 #include <functional>
 
@@ -35,6 +36,15 @@
 class VAbstractPattern;
 class VContainer;
 class QWidget;
+
+/** What the modifier keys mean while a point is dragged. */
+struct DragMode
+{
+    bool makeFree{false};     ///< the point becomes a free point
+    bool snap{false};         ///< snap to the nearest point
+    bool keepChildren{false}; ///< endLine children stay where they are
+    bool snap45{false};       ///< 45 degree steps
+};
 
 /**
  * @brief The PointDrag class knows how each kind of point reacts when it is dragged to a scene position.
@@ -69,11 +79,24 @@ public:
     /** Attributes of @p changes whose current value in @p tool is a formula rather than a plain number. */
     static QStringList formulaAttributes(const QDomElement &tool, const QMap<QString, QString> &changes);
 
+    /** Key scheme values, see VCommonSettings::keyScheme(). */
+    enum KeyScheme { ClassicKeys = 0, IllustratorKeys = 1 };
+
     /**
-     * Asks once whether formulas may be replaced by numbers. "Don't ask again" is remembered until the program
-     * is closed. @return true to go ahead.
+     * Illustrator-like: Option = make free, Cmd = snap, Cmd+Option = keep children, Shift = 45 degrees.
+     * Classic: Alt = snap, Ctrl = keep children, Shift+Alt = make free, Shift = 45 degrees.
+     * (Qt names: on macOS Option = Alt, Cmd = Control.)
      */
-    static bool askReplaceFormula(QWidget *parent);
+    static DragMode dragMode(Qt::KeyboardModifiers modifiers, int keyScheme);
+
+    /** dragMode() with the key scheme from the settings. */
+    static DragMode dragMode(Qt::KeyboardModifiers modifiers);
+
+    /** Free points (single) always move, other points only if their kind can be dragged and the block is baked. */
+    static bool mayDrag(const QString &toolType, bool blockBaked);
+
+    /** Status bar text when a dependent point can't be dragged yet. */
+    static QString bakeFirstMessage();
 };
 
 #endif // POINT_DRAG_H

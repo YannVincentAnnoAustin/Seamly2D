@@ -27,6 +27,7 @@
 #include "vundocommand.h"
 
 class VContainer;
+struct VFormulaField;
 
 /**
  * @brief The BakeFormulas class replaces formulas in the pattern file by their values in one undo step.
@@ -50,6 +51,22 @@ public:
     static QString      number(qreal value);
     static bool         bake(const VContainer *data, const QDomElement &element, const QString &formula,
                              QString &result);
+
+    /**
+     * True if @p formula needs no measurement or variable: a number, an expression of numbers and built-in
+     * functions, or one that uses only CurrentLength / CurrentSeamAllowance (baking keeps those). An empty formula
+     * counts as baked, one that does not parse does not.
+     */
+    static bool         isBaked(const QString &formula);
+
+    /** Every formula of the pattern, curve control lengths and angles included. */
+    static QVector<VFormulaField> collectFields(const VAbstractPattern *doc);
+
+    /** Name of the draft block @p element is in, empty if none. */
+    static QString      blockOf(const QDomElement &element);
+
+    /** True if every formula of the draft block @p blockName is baked. */
+    static bool         blockIsBaked(const VAbstractPattern *doc, const QString &blockName);
 
                   BakeFormulas(VAbstractPattern *doc, const QVector<Change> &changes, const QString &text,
                                QUndoCommand *parent = nullptr);

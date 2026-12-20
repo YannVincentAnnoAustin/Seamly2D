@@ -71,6 +71,8 @@ class BasePointTool : public VToolSinglePoint
 {
     Q_OBJECT
 public:
+    /** True if @p point is the first point of its draft block (deleting it deletes the block). */
+    static bool isBlockOrigin(const QDomElement &point);
     virtual               ~BasePointTool() = default;
     virtual void           setDialog() override;
 

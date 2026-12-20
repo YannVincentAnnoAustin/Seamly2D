@@ -77,6 +77,8 @@
 namespace
 {
 QString automationDataDirectory;
+const QString settingKeyScheme                           = QStringLiteral("interface/keyScheme");
+const QString settingDraftSelectionMode                   = QStringLiteral("interface/draftSelectionMode");
 const QString settingImagesPath                          = QStringLiteral("paths/images");
 const QString settingPathsIndividualMeasurements         = QStringLiteral("paths/individual_size_measurements");
 const QString settingPathsMultisizeMeasurements          = QStringLiteral("paths/multi_size_measurements");
@@ -2642,4 +2644,28 @@ bool VCommonSettings::autoClearFx() const
 void VCommonSettings::setAutoClearFx(bool value)
 {
     setValue(settingGraphicsAutoClearFx, value);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+int VCommonSettings::keyScheme() const
+{
+    return value(settingKeyScheme, 1).toInt();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VCommonSettings::setKeyScheme(int scheme)
+{
+    setValue(settingKeyScheme, scheme);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+int VCommonSettings::draftSelectionMode() const
+{
+    return value(settingDraftSelectionMode, 0).toInt();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VCommonSettings::setDraftSelectionMode(int mode)
+{
+    setValue(settingDraftSelectionMode, mode);
 }

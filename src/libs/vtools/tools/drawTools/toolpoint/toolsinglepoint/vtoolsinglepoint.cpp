@@ -87,6 +87,11 @@
 #include "../vabstractpoint.h"
 #include "../point_drag.h"
 #include "../point_drag_overlay.h"
+#include "../free_point.h"
+#include "../../../../undocommands/bake_formulas.h"
+#include <QMainWindow>
+#include <QStatusBar>
+#include <QTimer>
 #include "../vwidgets/global.h"
 #include "../vmisc/def.h"
 
@@ -97,6 +102,24 @@ QT_WARNING_DISABLE_INTEL(1418)
 Q_LOGGING_CATEGORY(vToolSinglePoint, "v.toolSinglePoint")
 
 QT_WARNING_POP
+
+namespace
+{
+QPointF snapTo45(const QPointF &from, const QPointF &to)
+{
+    QLineF line(from, to);
+    line.setAngle(qRound(line.angle() / 45.0) * 45.0);
+    return line.p2();
+}
+
+void showStatus(const QString &message)
+{
+    if (auto *window = qobject_cast<QMainWindow *>(qApp->getMainWindow()))
+    {
+        window->statusBar()->showMessage(message, 6000);
+    }
+}
+} // namespace
 
 //---------------------------------------------------------------------------------------------------------------------
 /**
@@ -507,14 +530,30 @@ bool VToolSinglePoint::startDrag()
         m_pressed = false;
         return true; // handled by BasePointTool
     }
-    if (!PointDrag::canDrag(type) || scene() == nullptr)
+    if (scene() == nullptr || (!PointDrag::canDrag(type) && !FreePoint::canFree(type)))
     {
         return false;
     }
+    if (!BakeFormulas::blockIsBaked(doc, doc->getActiveDraftBlockName()))
+    {
+        showStatus(PointDrag::bakeFirstMessage());
+        return false;
+    }
+    m_dragFreeOnly = !PointDrag::canDrag(type);
     m_dragging = true;
     m_dragStart = pos();
     m_dragTarget = pos();
     m_overlay = new PointDragOverlay(scene());
+    m_guidePoints.clear();
+    const QList<QGraphicsItem *> all = scene()->items();
+    for (QGraphicsItem *item : all)
+    {
+        auto *point = dynamic_cast<VScenePoint *>(item);
+        if (point != nullptr && point != this && point->isVisible())
+        {
+            m_guidePoints.append(point->scenePos());
+        }
+    }
     setFocus(); // Escape cancels the drag
     return true;
 }
@@ -548,20 +587,46 @@ bool VToolSinglePoint::snapTarget(const QPointF &scenePos, QPointF &target) cons
 //---------------------------------------------------------------------------------------------------------------------
 void VToolSinglePoint::updateDrag(const QPointF &scenePos, Qt::KeyboardModifiers modifiers)
 {
+    const DragMode mode = PointDrag::dragMode(modifiers);
     QPointF target = scenePos;
     bool snapped = false;
-    if (modifiers & Qt::AltModifier)
+    if (mode.snap)
     {
         snapped = snapTarget(scenePos, target);
     }
-    m_dragSnap45 = (modifiers & Qt::ShiftModifier) && !snapped;
+    m_dragSnap45 = mode.snap45 && !snapped;
+    m_dragFree = mode.makeFree || m_dragFreeOnly;
+
+    const Unit unit = *VAbstractTool::data.GetPatternUnit();
+    const QLocale locale;
+    if (m_dragFree)
+    {
+        if (m_dragSnap45)
+        {
+            target = snapTo45(m_dragStart, target);
+        }
+        else if (!snapped)
+        {
+            target = alignToGuides(target);
+        }
+        m_dragTarget = target;
+        const QString text = tr("Free point\nΔx %1 · Δy %2")
+                                 .arg(locale.toString(FromPixel(target.x() - m_dragStart.x(), unit), 'f', 2))
+                                 .arg(locale.toString(FromPixel(target.y() - m_dragStart.y(), unit), 'f', 2));
+        m_overlay->update(m_dragStart, target, text, snapped);
+        updateGuideLines(target);
+        return;
+    }
+
+    if (!snapped && !m_dragSnap45)
+    {
+        target = alignToGuides(target);
+    }
     m_dragTarget = target;
 
     const QDomElement tool = doc->elementById(m_id, VAbstractPattern::TagPoint);
     const QPointF anchor = PointDrag::anchor(tool, &(VAbstractTool::data));
     const QPointF landed = PointDrag::previewPosition(tool, &(VAbstractTool::data), target, m_dragSnap45);
-    const Unit unit = *VAbstractTool::data.GetPatternUnit();
-    const QLocale locale;
     const QLineF line(anchor, landed);
     const QString text = tr("Length %1 %5 · Angle %2°\nΔx %3 · Δy %4")
                              .arg(locale.toString(FromPixel(line.length(), unit), 'f', 2))
@@ -570,6 +635,7 @@ void VToolSinglePoint::updateDrag(const QPointF &scenePos, Qt::KeyboardModifiers
                              .arg(locale.toString(FromPixel(landed.y() - m_dragStart.y(), unit), 'f', 2))
                              .arg(UnitsToStr(unit, true));
     m_overlay->update(anchor, landed, text, snapped);
+    updateGuideLines(landed);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -577,6 +643,9 @@ void VToolSinglePoint::cancelDrag()
 {
     delete m_overlay;
     m_overlay = nullptr;
+    clearGuideLines();
+    m_dragFree = false;
+    m_dragFreeOnly = false;
     m_dragging = false;
     m_pressed = false;
 }
@@ -586,15 +655,22 @@ void VToolSinglePoint::finishDrag(Qt::KeyboardModifiers modifiers)
 {
     const QPointF target = m_dragTarget;
     const bool snap45 = m_dragSnap45;
+    const bool makeFree = m_dragFree;
     cancelDrag();
+
+    if (makeFree)
+    {
+        // Freeing reparses the pattern, which deletes this tool: run it once this event is over.
+        VAbstractPattern *pattern = doc;
+        const QVector<FreePointRequest> requests{{m_id, QPointF(qApp->fromPixel(target.x()),
+                                                                qApp->fromPixel(target.y()))}};
+        QTimer::singleShot(0, qApp, [pattern, requests]() { FreePoint::run(pattern, requests); });
+        return;
+    }
 
     QDomElement tool = doc->elementById(m_id, VAbstractPattern::TagPoint);
     const QMap<QString, QString> values = PointDrag::attributesFor(tool, &(VAbstractTool::data), target, snap45);
     if (values.isEmpty())
-    {
-        return;
-    }
-    if (!PointDrag::formulaAttributes(tool, values).isEmpty() && !PointDrag::askReplaceFormula(qApp->getMainWindow()))
     {
         return;
     }
@@ -607,7 +683,7 @@ void VToolSinglePoint::finishDrag(Qt::KeyboardModifiers modifiers)
             changes.append({m_id, i.key(), tool.attribute(i.key()), i.value()});
         }
     }
-    if (modifiers & Qt::ControlModifier)
+    if (PointDrag::dragMode(modifiers).keepChildren)
     {
         const QPointF landed = PointDrag::previewPosition(tool, &(VAbstractTool::data), target, snap45);
         changes += PointDrag::keepChildren(doc->documentElement(), m_id, landed, &(VAbstractTool::data),
@@ -648,12 +724,15 @@ void VToolSinglePoint::nudge(const QPointF &delta)
         }
     }
 
+    const bool baked = BakeFormulas::blockIsBaked(doc, doc->getActiveDraftBlockName());
+    bool skipped = false;
     QVector<PointAttributeChange> changes;
     for (VToolSinglePoint *point : qAsConst(points))
     {
         const QDomElement tool = doc->elementById(point->getId(), VAbstractPattern::TagPoint);
-        if (!PointDrag::canDrag(tool.attribute(AttrType)))
+        if (!PointDrag::mayDrag(tool.attribute(AttrType), baked))
         {
+            skipped = skipped || PointDrag::canDrag(tool.attribute(AttrType));
             continue;
         }
         // Each tool's own container: this tool's container does not hold points created after it.
@@ -666,22 +745,72 @@ void VToolSinglePoint::nudge(const QPointF &delta)
     }
     if (changes.isEmpty())
     {
-        return;
-    }
-    for (const PointAttributeChange &change : qAsConst(changes))
-    {
-        bool ok = false;
-        change.oldValue.toDouble(&ok);
-        if (!ok)
+        if (skipped)
         {
-            if (!PointDrag::askReplaceFormula(qApp->getMainWindow()))
-            {
-                return;
-            }
-            break;
+            showStatus(PointDrag::bakeFirstMessage());
         }
+        return;
     }
     auto *command = new MovePoints(doc, changes, true);
     connect(command, &MovePoints::NeedLiteParsing, doc, &VAbstractPattern::LiteParseTree);
     qApp->getUndoStack()->push(command);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief alignToGuides lines @p target up with other points horizontally or vertically (smart guides).
+ */
+QPointF VToolSinglePoint::alignToGuides(const QPointF &target)
+{
+    const qreal tolerance = hitAreaWidth() / qMax(0.01, sceneScale(scene()));
+    m_guideHit = SmartGuides::align(target, m_guidePoints, tolerance);
+    return m_guideHit.apply(target);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VToolSinglePoint::updateGuideLines(const QPointF &landed)
+{
+    if (scene() == nullptr)
+    {
+        return;
+    }
+    auto showLine = [this](QGraphicsLineItem *&item, bool visible, const QLineF &line)
+    {
+        if (!visible)
+        {
+            if (item != nullptr)
+            {
+                item->hide();
+            }
+            return;
+        }
+        if (item == nullptr)
+        {
+            item = new QGraphicsLineItem();
+            QPen pen(QColor(255, 0, 170));
+            pen.setCosmetic(true);
+            pen.setWidthF(1.0);
+            pen.setStyle(Qt::DashLine);
+            item->setPen(pen);
+            item->setZValue(10000);
+            scene()->addItem(item);
+        }
+        item->setLine(line);
+        item->show();
+    };
+    const bool onX = m_guideHit.hasX && qFuzzyCompare(landed.x() + 1, m_guideHit.x + 1);
+    const bool onY = m_guideHit.hasY && qFuzzyCompare(landed.y() + 1, m_guideHit.y + 1);
+    showLine(m_guideX, onX, QLineF(m_guideHit.fromX, landed));
+    showLine(m_guideY, onY, QLineF(m_guideHit.fromY, landed));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VToolSinglePoint::clearGuideLines()
+{
+    delete m_guideX;
+    m_guideX = nullptr;
+    delete m_guideY;
+    m_guideY = nullptr;
+    m_guideHit = GuideHit();
+    m_guidePoints.clear();
 }

@@ -31,6 +31,8 @@
 #include "../../../../vgeometry/vabstractcurve.h"
 #include "../../../../vgeometry/vpointf.h"
 #include "../../../../vmisc/def.h"
+#include "../../../../vmisc/vabstractapplication.h"
+#include "../../../../vmisc/vcommonsettings.h"
 #include "../../../../vpatterndb/vcontainer.h"
 #include "../../../undocommands/bake_formulas.h"
 #include "toolsinglepoint/toollinepoint/vtoolbisector.h"
@@ -47,8 +49,6 @@ const QString typeShoulder      = QStringLiteral("shoulder");
 const QString typeCutSpline     = QStringLiteral("cutSpline");
 const QString typeCutSplinePath = QStringLiteral("cutSplinePath");
 const QString typeCutArc        = QStringLiteral("cutArc");
-
-bool askAgain = true;
 
 //---------------------------------------------------------------------------------------------------------------------
 QPointF pointOf(const VContainer *data, const QDomElement &tool, const QString &attribute)
@@ -328,25 +328,45 @@ QStringList PointDrag::formulaAttributes(const QDomElement &tool, const QMap<QSt
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-bool PointDrag::askReplaceFormula(QWidget *parent)
+DragMode PointDrag::dragMode(Qt::KeyboardModifiers modifiers, int keyScheme)
 {
-    if (!askAgain)
+    const bool alt = modifiers & Qt::AltModifier;
+    const bool control = modifiers & Qt::ControlModifier;
+    const bool shift = modifiers & Qt::ShiftModifier;
+    DragMode mode;
+    if (keyScheme == ClassicKeys)
+    {
+        mode.makeFree = shift && alt;
+        mode.snap = alt && !shift;
+        mode.keepChildren = control;
+        mode.snap45 = shift && !alt;
+        return mode;
+    }
+    mode.makeFree = alt && !control;
+    mode.snap = control && !alt;
+    mode.keepChildren = control && alt;
+    mode.snap45 = shift;
+    return mode;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+DragMode PointDrag::dragMode(Qt::KeyboardModifiers modifiers)
+{
+    return dragMode(modifiers, qApp->Settings()->keyScheme());
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+bool PointDrag::mayDrag(const QString &toolType, bool blockBaked)
+{
+    if (toolType == typeSingle)
     {
         return true;
     }
-    QMessageBox box(QMessageBox::Question, tr("Replace formula"),
-                    tr("This point is calculated with a formula. Moving it replaces the formula by a number, so it "
-                       "no longer follows measurement changes."),
-                    QMessageBox::NoButton, parent);
-    QPushButton *replace = box.addButton(tr("Replace formula by number"), QMessageBox::AcceptRole);
-    box.addButton(QMessageBox::Cancel);
-    auto *dontAsk = new QCheckBox(tr("Don't ask again until Seamly2D is closed"), &box);
-    box.setCheckBox(dontAsk);
-    box.exec();
-    if (box.clickedButton() != replace)
-    {
-        return false;
-    }
-    askAgain = !dontAsk->isChecked();
-    return true;
+    return canDrag(toolType) && blockBaked;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QString PointDrag::bakeFirstMessage()
+{
+    return tr("Bake the measurements first (Tools > Bake Measurements…). Then dependent points can be dragged.");
 }

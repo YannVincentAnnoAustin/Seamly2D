@@ -275,8 +275,21 @@ void BasePointTool::SetBasePointPos(const QPointF &pos)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+bool BasePointTool::isBlockOrigin(const QDomElement &point)
+{
+    const QDomNode parent = point.parentNode();
+    return !parent.isNull() && parent.firstChildElement() == point;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 void BasePointTool::deleteTool(bool ask)
 {
+    if (!isBlockOrigin(doc->elementById(m_id, VAbstractPattern::TagPoint)))
+    {
+        // A free point: delete it like any other point, never the draft block.
+        VAbstractTool::deleteTool(ask);
+        return;
+    }
     qCDebug(vTool, "Deleting base point.");
     qApp->getSceneView()->itemClicked(nullptr);
     if (ask)
@@ -408,7 +421,11 @@ void BasePointTool::showContextMenu(QGraphicsSceneContextMenuEvent *event, quint
 
     try
     {
-        if (doc->draftBlockCount() > 1)
+        if (!isBlockOrigin(doc->elementById(m_id, VAbstractPattern::TagPoint)))
+        {
+            ContextMenu<BasePointDialog>(event, id);
+        }
+        else if (doc->draftBlockCount() > 1)
         {
             qCDebug(vTool, "Draft Block count > 1");
             ContextMenu<BasePointDialog>(event, id, RemoveOption::Enable, Referens::Ignore);
