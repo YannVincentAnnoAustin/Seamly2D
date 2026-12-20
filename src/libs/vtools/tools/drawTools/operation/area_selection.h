@@ -73,7 +73,7 @@ private:
 
     void   drawWalls();
     QPoint toImage(const QPointF &scenePos) const;
-    bool   near(const QPoint &pixel, int radius) const;
+    bool   isNearFill(const QPoint &pixel, int radius) const;
 };
 
 #endif // AREA_SELECTION_H

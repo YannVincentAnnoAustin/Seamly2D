@@ -281,7 +281,7 @@ bool AreaSelection::find(const QPointF &scenePos)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-bool AreaSelection::near(const QPoint &pixel, int radius) const
+bool AreaSelection::isNearFill(const QPoint &pixel, int radius) const
 {
     const int w = m_walls.width();
     const int h = m_walls.height();
@@ -338,7 +338,7 @@ QList<QGraphicsItem *> AreaSelection::items() const
 
         if (dynamic_cast<VToolSinglePoint *>(item) != nullptr || dynamic_cast<VSimplePoint *>(item) != nullptr)
         {
-            if (near(toImage(item->mapToScene(QPointF())), borderRadius))
+            if (isNearFill(toImage(item->mapToScene(QPointF())), borderRadius))
             {
                 result.append(item);
             }
@@ -354,7 +354,7 @@ QList<QGraphicsItem *> AreaSelection::items() const
             int inside = 0;
             for (int i = 0; i <= samples; ++i)
             {
-                if (near(toImage(path.pointAtPercent(static_cast<qreal>(i) / samples)), borderRadius))
+                if (isNearFill(toImage(path.pointAtPercent(static_cast<qreal>(i) / samples)), borderRadius))
                 {
                     ++inside;
                 }
