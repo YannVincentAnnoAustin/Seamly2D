@@ -5545,7 +5545,201 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
     </message>
 </context>
 <context>
+    <name>LineStylePresets</name>
+    <message>
+        <source>Main contour</source>
+        <translation>Hauptkontur</translation>
+    </message>
+    <message>
+        <source>Style line</source>
+        <translation>Stil-Linie</translation>
+    </message>
+    <message>
+        <source>Helper line</source>
+        <translation>Hilfslinie</translation>
+    </message>
+    <message>
+        <source>Grainline</source>
+        <translation>Fadenlauf</translation>
+    </message>
+    <message>
+        <source>Invisible</source>
+        <translation>Unsichtbar</translation>
+    </message>
+    <message>
+        <source>Line style</source>
+        <translation>Linienart</translation>
+    </message>
+    <message>
+        <source>Edit line styles...</source>
+        <translation>Linienarten bearbeiten …</translation>
+    </message>
+    <message>
+        <source>Line styles</source>
+        <translation>Linienarten</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Line type</source>
+        <translation>Linientyp</translation>
+    </message>
+    <message>
+        <source>Line weight</source>
+        <translation>Linienstärke</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation>Farbe</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Hinzufügen</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>Defaults</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>New line style</source>
+        <translation>Neue Linienart</translation>
+    </message>
+    <message>
+        <source>change line style</source>
+        <translation>Linienart ändern</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
+    <message>
+        <source>Bake Measurements...</source>
+        <translation>Maße backen …</translation>
+    </message>
+    <message>
+        <source>Replace every formula by its value for the current measurements</source>
+        <translation>Ersetzt jede Formel durch ihren Wert für die aktuellen Maße</translation>
+    </message>
+    <message>
+        <source>Area Selection: Thick Lines Only</source>
+        <translation>Flächenauswahl: nur dicke Linien</translation>
+    </message>
+    <message>
+        <source>Option+click selects a shape bordered by thick lines only, thin lines inside are skipped</source>
+        <translation>Option+Klick wählt eine Fläche, die nur von dicken Linien begrenzt wird, dünne Linien innen werden übersprungen</translation>
+    </message>
+    <message>
+        <source>Line Styles...</source>
+        <translation>Linienarten …</translation>
+    </message>
+    <message>
+        <source>Edit the ready-made line styles of the right-click menu</source>
+        <translation>Bearbeitet die fertigen Linienarten des Rechtsklick-Menüs</translation>
+    </message>
+    <message>
+        <source> - &lt;b&gt;%1+click&lt;/b&gt; into a closed shape selects everything on and inside it (%2)</source>
+        <translation> - &lt;b&gt;%1+Klick&lt;/b&gt; in eine geschlossene Fläche wählt alles darauf und darin aus (%2)</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Option</translation>
+    </message>
+    <message>
+        <source>Alt</source>
+        <translation>Alt</translation>
+    </message>
+    <message>
+        <source>border: all lines</source>
+        <translation>Rand: alle Linien</translation>
+    </message>
+    <message>
+        <source>border: thick lines only</source>
+        <translation>Rand: nur dicke Linien</translation>
+    </message>
+    <message>
+        <source>No closed shape found here. With "thick lines only" the outline must be drawn with thick lines.</source>
+        <translation>Hier wurde keine geschlossene Fläche gefunden. Bei „nur dicke Linien“ muss der Umriss mit dicken Linien gezeichnet sein.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n object(s) selected. Press ENTER to continue.</source>
+        <translation>
+            <numerusform>%n Objekt ausgewählt. Mit ENTER weiter.</numerusform>
+            <numerusform>%n Objekte ausgewählt. Mit ENTER weiter.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Bake Measurements</source>
+        <translation>Maße backen</translation>
+    </message>
+    <message>
+        <source>Every formula (lengths, angles, radii, curves, seam allowances) is replaced by its value for the measurements that are loaded now. Afterwards the pattern no longer follows measurement changes. You can take it back with Undo.</source>
+        <translation>Jede Formel (Längen, Winkel, Radien, Kurven, Nahtzugaben) wird durch ihren Wert für die gerade geladenen Maße ersetzt. Danach folgt das Schnittmuster Maßänderungen nicht mehr. Mit Rückgängig lässt sich das zurücknehmen.</translation>
+    </message>
+    <message>
+        <source>All draft blocks, variables and final measurements</source>
+        <translation>Alle Entwurfsblöcke, Variablen und Endmaße</translation>
+    </message>
+    <message>
+        <source>Only the active draft block "%1"</source>
+        <translation>Nur der aktive Entwurfsblock „%1“</translation>
+    </message>
+    <message>
+        <source>Save a copy first: %1</source>
+        <translation>Vorher eine Kopie speichern: %1</translation>
+    </message>
+    <message>
+        <source>Save a copy first (save the pattern once to use this)</source>
+        <translation>Vorher eine Kopie speichern (dafür das Schnittmuster einmal speichern)</translation>
+    </message>
+    <message>
+        <source>Bake</source>
+        <translation>Backen</translation>
+    </message>
+    <message>
+        <source>_before_baking</source>
+        <translation>_vor_dem_Backen</translation>
+    </message>
+    <message>
+        <source>There are no formulas to bake.</source>
+        <translation>Es gibt keine Formeln zum Backen.</translation>
+    </message>
+    <message>
+        <source>Could not save the copy:
+%1
+
+Nothing was changed.</source>
+        <translation>Die Kopie konnte nicht gespeichert werden:
+%1
+
+Es wurde nichts geändert.</translation>
+    </message>
+    <message>
+        <source>bake measurements</source>
+        <translation>Maße backen</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n formula(s) replaced by their values.</source>
+        <translation>
+            <numerusform>%n Formel durch ihren Wert ersetzt.</numerusform>
+            <numerusform>%n Formeln durch ihre Werte ersetzt.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n formula(s) kept because they could not be calculated.</source>
+        <translation>
+            <numerusform>%n Formel behalten, weil sie nicht berechnet werden konnte.</numerusform>
+            <numerusform>%n Formeln behalten, weil sie nicht berechnet werden konnten.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The original is saved as %1.</source>
+        <translation>Das Original ist als %1 gespeichert.</translation>
+    </message>
     <message>
         <source>add operation</source>
         <translation>Operation hinzufügen</translation>

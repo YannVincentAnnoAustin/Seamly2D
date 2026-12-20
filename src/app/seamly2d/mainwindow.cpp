@@ -100,6 +100,10 @@
 #include "../vtools/undocommands/delete_draftblock.h"
 #include "../vtools/undocommands/duplicate_draftblock.h"
 #include "../vtools/undocommands/arrange_draftblocks.h"
+#include "../vtools/undocommands/bake_formulas.h"
+#include "../vtools/tools/drawTools/line_style_presets.h"
+#include "../vtools/tools/drawTools/operation/area_selection.h"
+#include <QGraphicsPixmapItem>
 #include "dialogs/send_to_illustrator_dialog.h"
 #include "../vtools/tools/drawTools/operation/operation_lines.h"
 #include "dialogs/duplicate_draftblock_dialog.h"
@@ -111,6 +115,9 @@
 
 #include <QAbstractItemModel>
 #include <QInputDialog>
+#include <QRadioButton>
+#include <QSet>
+#include <QDialogButtonBox>
 #include <QtDebug>
 #include <QMessageBox>
 #include <QShowEvent>
@@ -620,6 +627,11 @@ void MainWindow::initializeScenes()
     draftScene = new VMainGraphicsScene(this);
     currentScene = draftScene;
     qApp->setCurrentScene(&currentScene);
+
+    // Option+click area selection in the rotation, move and mirror tools
+    connect(draftScene, &VMainGraphicsScene::areaSelectionClicked, this, &MainWindow::areaSelectionClicked,
+            Qt::DirectConnection);
+    connect(draftScene, &VMainGraphicsScene::areaSelectionHover, this, &MainWindow::areaSelectionHover);
 
     // Draft scene Move events
     connect(this, &MainWindow::EnableItemMove, draftScene, &VMainGraphicsScene::EnableItemMove);
@@ -1732,6 +1744,8 @@ void MainWindow::handleRotationTool(bool checked)
                      "Press <b>ENTER</b> to confirm selection");
     }
 
+    tooltip += areaSelectionHint();
+
     SetToolButtonWithApply<DialogRotation>
     (
         checked,
@@ -1741,6 +1755,7 @@ void MainWindow::handleRotationTool(bool checked)
         &MainWindow::ClosedDrawDialogWithApply<VToolRotation>,
         &MainWindow::ApplyDrawDialog<VToolRotation>
     );
+    enableAreaSelection(checked);
 
     if (!qApp->Settings()->useControlSelect())
     {
@@ -1767,6 +1782,8 @@ void MainWindow::handleMirrorByLineTool(bool checked)
                                " click selected object to deselect it, "
                                "Press <b>ENTER</b> to confirm selection");
     }
+    tooltip += areaSelectionHint();
+
     SetToolButtonWithApply<DialogMirrorByLine>
     (
         checked,
@@ -1775,6 +1792,7 @@ void MainWindow::handleMirrorByLineTool(bool checked)
         tooltip, &MainWindow::ClosedDrawDialogWithApply<VToolMirrorByLine>,
         &MainWindow::ApplyDrawDialog<VToolMirrorByLine>
     );
+    enableAreaSelection(checked);
     if (!qApp->Settings()->useControlSelect())
     {
         if (checked)
@@ -1801,6 +1819,8 @@ void MainWindow::handleMirrorByAxisTool(bool checked)
                                    "Press <b>ENTER</b> to confirm selection");
     }
 
+    tooltip += areaSelectionHint();
+
     SetToolButtonWithApply<DialogMirrorByAxis>
     (
         checked,
@@ -1810,6 +1830,7 @@ void MainWindow::handleMirrorByAxisTool(bool checked)
         &MainWindow::ClosedDrawDialogWithApply<VToolMirrorByAxis>,
         &MainWindow::ApplyDrawDialog<VToolMirrorByAxis>
     );
+    enableAreaSelection(checked);
 
     if (!qApp->Settings()->useControlSelect())
     {
@@ -1837,6 +1858,8 @@ void MainWindow::handleMoveTool(bool checked)
                      "Press <b>ENTER</b> to confirm selection");
     }
 
+    tooltip += areaSelectionHint();
+
     SetToolButtonWithApply<DialogMove>
     (
         checked,
@@ -1846,6 +1869,7 @@ void MainWindow::handleMoveTool(bool checked)
         &MainWindow::ClosedDrawDialogWithApply<VToolMove>,
         &MainWindow::ApplyDrawDialog<VToolMove>
     );
+    enableAreaSelection(checked);
 
     if (!qApp->Settings()->useControlSelect())
     {
@@ -3827,6 +3851,7 @@ void MainWindow::CancelTool()
     Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Not all tools were handled.");
 
     qCDebug(vMainWindow, "Canceling tool.");
+    enableAreaSelection(false);
     dialogTool.clear();
     qCDebug(vMainWindow, "Dialog closed.");
 
@@ -4757,6 +4782,7 @@ void MainWindow::Clear()
     ui->delete_draft_action->setEnabled(false);
     ui->duplicateDraft_Action->setEnabled(false);
     ui->arrangeDraftBlocks_Action->setEnabled(false);
+    ui->bakeMeasurements_Action->setEnabled(false);
     ui->sendToIllustrator_Action->setEnabled(false);
     ui->showOnlyActiveDraftBlock_Action->setEnabled(false);
 
@@ -5128,6 +5154,7 @@ void MainWindow::setWidgetsEnabled(bool enable)
     ui->delete_draft_action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 1));
     ui->duplicateDraft_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->arrangeDraftBlocks_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 1));
+    ui->bakeMeasurements_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->sendToIllustrator_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->showOnlyActiveDraftBlock_Action->setEnabled(enable && draftStage);
 
@@ -6440,6 +6467,18 @@ void MainWindow::createActions()
     connect(ui->duplicateDraft_Action, &QAction::triggered, this, &MainWindow::duplicateDraftBlock);
     connect(ui->arrangeDraftBlocks_Action, &QAction::triggered, this, &MainWindow::arrangeDraftBlocks);
     connect(ui->sendToIllustrator_Action, &QAction::triggered, this, &MainWindow::sendToIllustrator);
+    connect(ui->bakeMeasurements_Action, &QAction::triggered, this, &MainWindow::bakeMeasurements);
+    connect(ui->lineStylePresets_Action, &QAction::triggered, this, [this]() { LineStylePresets::edit(this); });
+    ui->areaSelectionThickOnly_Action->setChecked(AreaSelection::thickOnly());
+    connect(ui->areaSelectionThickOnly_Action, &QAction::toggled, this, [this](bool thick)
+    {
+        AreaSelection::setThickOnly(thick);
+        m_areaSelection.clear();
+        if (m_areaHighlight != nullptr)
+        {
+            m_areaHighlight->hide();
+        }
+    });
 
     //Tools->Point submenu actions
     connect(ui->midpoint_Action, &QAction::triggered, this, [this]
@@ -8728,6 +8767,299 @@ QVector<ArrangeDraftBlocks::PointMove> MainWindow::basePointMoves(const QDomElem
         moves.append(move);
     }
     return moves;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief isSelectingOperationObjects true while a rotation, move or mirror tool waits for objects to be selected.
+bool MainWindow::isSelectingOperationObjects() const
+{
+    QObject *dialog = dialogTool.data();
+    if (auto *rotation = qobject_cast<DialogRotation *>(dialog))
+    {
+        return rotation->isSelectingObjects();
+    }
+    if (auto *move = qobject_cast<DialogMove *>(dialog))
+    {
+        return move->isSelectingObjects();
+    }
+    if (auto *mirror = qobject_cast<DialogMirrorByLine *>(dialog))
+    {
+        return mirror->isSelectingObjects();
+    }
+    if (auto *mirror = qobject_cast<DialogMirrorByAxis *>(dialog))
+    {
+        return mirror->isSelectingObjects();
+    }
+    return false;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QString MainWindow::areaSelectionHint() const
+{
+#if defined(Q_OS_MAC)
+    const QString key = tr("Option");
+#else
+    const QString key = tr("Alt");
+#endif
+    return tr(" - <b>%1+click</b> into a closed shape selects everything on and inside it (%2)")
+        .arg(key, AreaSelection::thickOnly() ? tr("border: thick lines only") : tr("border: all lines"));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void MainWindow::enableAreaSelection(bool enable)
+{
+    if (draftScene != nullptr)
+    {
+        draftScene->setAreaSelection(enable);
+    }
+    m_areaSelection.clear();
+    if (m_areaHighlight != nullptr)
+    {
+        delete m_areaHighlight;
+        m_areaHighlight = nullptr;
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief areaSelectionHover show the area Option+click would select.
+void MainWindow::areaSelectionHover(const QPointF &scenePos, bool active)
+{
+    if (!active || !isSelectingOperationObjects())
+    {
+        if (m_areaHighlight != nullptr)
+        {
+            m_areaHighlight->hide();
+        }
+        return;
+    }
+
+    if (m_areaSelection.isNull())
+    {
+        m_areaSelection.reset(new AreaSelection(draftScene, pattern, doc->getActiveDraftBlockName(),
+                                                AreaSelection::thickOnly()));
+    }
+    if (m_areaHighlight != nullptr && m_areaHighlight->isVisible() && m_areaSelection->contains(scenePos))
+    {
+        return;
+    }
+    if (!m_areaSelection->find(scenePos))
+    {
+        if (m_areaHighlight != nullptr)
+        {
+            m_areaHighlight->hide();
+        }
+        return;
+    }
+
+    QColor color(QStringLiteral("#ff2e7e"));
+    color.setAlpha(60);
+    const QImage image = m_areaSelection->highlight(color);
+    const QRectF rect = m_areaSelection->highlightRect();
+    if (m_areaHighlight == nullptr)
+    {
+        m_areaHighlight = new QGraphicsPixmapItem();
+        m_areaHighlight->setAcceptedMouseButtons(Qt::NoButton);
+        m_areaHighlight->setAcceptHoverEvents(false);
+        m_areaHighlight->setZValue(-1000);
+        m_areaHighlight->setTransformationMode(Qt::SmoothTransformation);
+        draftScene->addItem(m_areaHighlight);
+    }
+    m_areaHighlight->setPixmap(QPixmap::fromImage(image));
+    m_areaHighlight->setPos(rect.topLeft());
+    m_areaHighlight->setScale(image.width() > 0 ? rect.width() / image.width() : 1.0);
+    m_areaHighlight->show();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief areaSelectionClicked select every point and curve on and inside the closed shape around the click.
+void MainWindow::areaSelectionClicked(const QPointF &scenePos, bool *handled)
+{
+    if (!isSelectingOperationObjects())
+    {
+        return;
+    }
+    if (handled != nullptr)
+    {
+        *handled = true;
+    }
+
+    if (m_areaSelection.isNull())
+    {
+        m_areaSelection.reset(new AreaSelection(draftScene, pattern, doc->getActiveDraftBlockName(),
+                                                AreaSelection::thickOnly()));
+    }
+    if (!m_areaSelection->contains(scenePos) && !m_areaSelection->find(scenePos))
+    {
+        ui->statusBar->showMessage(tr("No closed shape found here. With \"thick lines only\" the outline must be "
+                                      "drawn with thick lines."), 5000);
+        return;
+    }
+
+    const QList<QGraphicsItem *> items = m_areaSelection->items();
+    for (QGraphicsItem *item : items)
+    {
+        item->setSelected(true);
+    }
+    ui->statusBar->showMessage(tr("%n object(s) selected. Press ENTER to continue.", "",
+                                  static_cast<int>(items.size())), 5000);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief bakeMeasurements replace every formula by its value for the current measurements, like baking light in a
+ * 3D program. Afterwards nothing changes when measurements change. One undo step.
+ */
+void MainWindow::bakeMeasurements()
+{
+    const QString activeBlock = doc->getActiveDraftBlockName();
+
+    QDialog dialog(this);
+    dialog.setWindowTitle(tr("Bake Measurements"));
+    auto *info = new QLabel(tr("Every formula (lengths, angles, radii, curves, seam allowances) is replaced by its "
+                               "value for the measurements that are loaded now. Afterwards the pattern no longer "
+                               "follows measurement changes. You can take it back with Undo."), &dialog);
+    info->setWordWrap(true);
+    auto *allBlocks = new QRadioButton(tr("All draft blocks, variables and final measurements"), &dialog);
+    auto *activeOnly = new QRadioButton(tr("Only the active draft block \"%1\"").arg(activeBlock), &dialog);
+    allBlocks->setChecked(true);
+    const QString filePath = qApp->getFilePath();
+    const QFileInfo fileInfo(filePath);
+    const QString copyPath = filePath.isEmpty()
+        ? QString()
+        : fileInfo.absolutePath() + QLatin1Char('/') + fileInfo.completeBaseName() + tr("_before_baking")
+              + QLatin1Char('.') + fileInfo.suffix();
+    auto *saveCopy = new QCheckBox(filePath.isEmpty()
+                                       ? tr("Save a copy first (save the pattern once to use this)")
+                                       : tr("Save a copy first: %1").arg(QFileInfo(copyPath).fileName()), &dialog);
+    saveCopy->setChecked(!filePath.isEmpty());
+    saveCopy->setEnabled(!filePath.isEmpty());
+    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
+    buttons->button(QDialogButtonBox::Ok)->setText(tr("Bake"));
+    connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    auto *layout = new QVBoxLayout(&dialog);
+    layout->addWidget(info);
+    layout->addSpacing(6);
+    layout->addWidget(allBlocks);
+    layout->addWidget(activeOnly);
+    layout->addSpacing(6);
+    layout->addWidget(saveCopy);
+    layout->addWidget(buttons);
+    dialog.resize(520, dialog.sizeHint().height());
+
+    if (dialog.exec() != QDialog::Accepted)
+    {
+        return;
+    }
+
+    if (saveCopy->isChecked() && !copyPath.isEmpty())
+    {
+        const bool wasModified = doc->IsModified();
+        QString error;
+        if (!doc->SaveDocument(copyPath, error))
+        {
+            QMessageBox::warning(this, tr("Bake Measurements"),
+                                 tr("Could not save the copy:\n%1\n\nNothing was changed.").arg(error));
+            return;
+        }
+        doc->SetModified(wasModified);
+    }
+
+    auto blockOf = [](const QDomElement &element)
+    {
+        for (QDomNode node = element; !node.isNull(); node = node.parentNode())
+        {
+            if (node.isElement() && node.toElement().tagName() == VAbstractPattern::TagDraftBlock)
+            {
+                return node.toElement().attribute(AttrName);
+            }
+        }
+        return QString();
+    };
+
+    const bool onlyActive = activeOnly->isChecked();
+    QVector<BakeFormulas::Change> changes;
+    int skipped = 0;
+    QVector<VFormulaField> fields = doc->ListExpressions();
+    // Control points of curves are formulas too, but not part of the list.
+    auto addCurveFields = [this, &fields](const QString &tag)
+    {
+        const QDomNodeList nodes = doc->elementsByTagName(tag);
+        for (int i = 0; i < nodes.size(); ++i)
+        {
+            const QDomElement element = nodes.at(i).toElement();
+            for (const QString &attribute : {AttrAngle1, AttrAngle2, AttrLength1, AttrLength2})
+            {
+                if (element.hasAttribute(attribute))
+                {
+                    fields.append({element.attribute(attribute), element, attribute});
+                }
+            }
+        }
+    };
+    addCurveFields(VAbstractPattern::TagSpline);
+    addCurveFields(AttrPathPoint);
+
+    QSet<QString> seen;
+    for (const VFormulaField &field : qAsConst(fields))
+    {
+        const QString expression = field.expression.trimmed();
+        if (expression.isEmpty())
+        {
+            continue;
+        }
+        bool isNumber = false;
+        expression.toDouble(&isNumber);
+        if (isNumber)
+        {
+            continue;
+        }
+        if (onlyActive && blockOf(field.element) != activeBlock)
+        {
+            continue;
+        }
+        const QVector<int> path = BakeFormulas::pathOf(field.element);
+        QString key = field.attribute + QLatin1Char('@');
+        for (int index : path)
+        {
+            key += QString::number(index) + QLatin1Char('/');
+        }
+        if (seen.contains(key))
+        {
+            continue;
+        }
+        seen.insert(key);
+
+        QString baked;
+        if (!BakeFormulas::bake(pattern, field.element, field.expression, baked))
+        {
+            ++skipped;
+            continue;
+        }
+        changes.append({path, field.attribute, field.expression, baked});
+    }
+
+    if (changes.isEmpty())
+    {
+        QMessageBox::information(this, tr("Bake Measurements"), tr("There are no formulas to bake."));
+        return;
+    }
+
+    auto *command = new BakeFormulas(doc, changes, tr("bake measurements"));
+    connect(command, &BakeFormulas::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
+    qApp->getUndoStack()->push(command);
+
+    QString message = tr("%n formula(s) replaced by their values.", "", static_cast<int>(changes.size()));
+    if (skipped > 0)
+    {
+        message += QLatin1Char('\n') + tr("%n formula(s) kept because they could not be calculated.", "",
+                                          skipped);
+    }
+    if (saveCopy->isChecked() && !copyPath.isEmpty())
+    {
+        message += QLatin1Char('\n') + tr("The original is saved as %1.").arg(QFileInfo(copyPath).fileName());
+    }
+    QMessageBox::information(this, tr("Bake Measurements"), message);
 }
 
 //---------------------------------------------------------------------------------------------------------------------

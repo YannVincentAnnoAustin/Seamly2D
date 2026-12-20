@@ -52,6 +52,7 @@
 #define VDRAWTOOL_H
 
 
+#include "line_style_presets.h"
 #include "../vinteractivetool.h"
 #include "../ifc/exception/vexceptionbadid.h"
 #include "../ifc/xml/vabstractpattern.h"
@@ -83,6 +84,7 @@
 #include <QColor>
 #include <QDomElement>
 #include <QGraphicsSceneContextMenuEvent>
+#include <QGraphicsItem>
 #include <QIcon>
 #include <QMenu>
 #include <QMetaObject>
@@ -810,9 +812,16 @@ void VDrawTool::ContextMenu(QGraphicsSceneContextMenuEvent *event, quint32 objec
         }
     }
 
+    // Ready-made line styles on top of the menu for tools that draw a line or curve.
+    LineStylePresets::addMenu(&menu, tool_element);
+
     // Show menu and handle selcction
     QAction *selected_action = menu.exec(event->screenPos());
     if(selected_action == nullptr)
+    {
+        return;
+    }
+    if (LineStylePresets::handle(selected_action, doc, tool_id, dynamic_cast<QGraphicsItem *>(this)))
     {
         return;
     }

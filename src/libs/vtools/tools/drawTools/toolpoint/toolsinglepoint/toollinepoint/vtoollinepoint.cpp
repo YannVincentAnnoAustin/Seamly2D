@@ -113,6 +113,29 @@ VToolLinePoint::VToolLinePoint(VAbstractPattern *doc, VContainer *data, const qu
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/// @brief itemChange watch the line for right-clicks once the tool is in a scene.
+QVariant VToolLinePoint::itemChange(GraphicsItemChange change, const QVariant &value)
+{
+    if (change == QGraphicsItem::ItemSceneHasChanged && scene() != nullptr && mainLine != nullptr)
+    {
+        mainLine->installSceneEventFilter(this);
+    }
+    return VToolSinglePoint::itemChange(change, value);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief sceneEventFilter open the tool's context menu when its line is right-clicked.
+bool VToolLinePoint::sceneEventFilter(QGraphicsItem *watched, QEvent *event)
+{
+    if (watched == mainLine && event->type() == QEvent::GraphicsSceneContextMenu)
+    {
+        showContextMenu(static_cast<QGraphicsSceneContextMenuEvent *>(event), m_id);
+        return true;
+    }
+    return VToolSinglePoint::sceneEventFilter(watched, event);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 VToolLinePoint::~VToolLinePoint()
 {
     delete mainLine;

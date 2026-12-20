@@ -78,6 +78,7 @@ public:
     OperationSnap    snap() const;
     explicit         DialogMove(const VContainer *data, quint32 toolId, QWidget *parent = nullptr);
     virtual         ~DialogMove();
+    bool isSelectingObjects() const { return stage1; }
 
     QString          GetAngle() const;
     void             SetAngle(const QString &value);

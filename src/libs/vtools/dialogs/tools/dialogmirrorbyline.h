@@ -77,6 +77,7 @@ class DialogMirrorByLine : public DialogTool
 public:
     explicit               DialogMirrorByLine(const VContainer *data, const quint32 &toolId, QWidget *parent = nullptr);
     virtual               ~DialogMirrorByLine();
+    bool isSelectingObjects() const { return stage1; }
 
     quint32                getFirstLinePointId() const;
     void                   setFirstLinePointId(quint32 value);

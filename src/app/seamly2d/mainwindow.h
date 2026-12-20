@@ -74,6 +74,8 @@ class VToolOptionsPropertyBrowser;
 class MeasurementDoc;
 class QFileSystemWatcher;
 class VAbstractOperation;
+class AreaSelection;
+class QGraphicsPixmapItem;
 class QLabel;
 class VariablesDialog;
 class FinalMeasurementsDialog;
@@ -307,6 +309,11 @@ private:
     QPointer<FinalMeasurementsDialog> finalMeasurementsDialog;
     bool                              m_exportFinalMeasurements;
     QSharedPointer<DialogTool>        dialogTool;
+    QSharedPointer<AreaSelection>     m_areaSelection;
+    QGraphicsPixmapItem              *m_areaHighlight{nullptr};
+    bool               isSelectingOperationObjects() const;
+    void               enableAreaSelection(bool enable);
+    QString            areaSelectionHint() const;
     QPointer<HistoryDialog>           historyDialog;
     /// @brief ids of tools disabled because the history cursor puts them chronologically after the
     /// insertion point - see disableFutureTools().
@@ -454,6 +461,9 @@ private:
     void               arrangeDraftBlocks();
     QByteArray         draftBlockSvg(const QRectF &rect, bool pointNames) const;
     void               sendToIllustrator();
+    void               bakeMeasurements();
+    void               areaSelectionClicked(const QPointF &scenePos, bool *handled);
+    void               areaSelectionHover(const QPointF &scenePos, bool active);
     bool               isOperationDialog() const;
     void               advanceHistoryCursor(quint32 toolId);
     QString            lineVariable(quint32 first, quint32 second, bool angle, VMainGraphicsScene *scene);

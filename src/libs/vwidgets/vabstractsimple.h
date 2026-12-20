@@ -76,6 +76,7 @@ public:
     virtual void  ToolSelectionType(const SelectionType &type);
 
     GOType        GetType() const;
+    quint32       getObjectId() const { return id; }
     void          SetType(const GOType &value);
 
 signals:

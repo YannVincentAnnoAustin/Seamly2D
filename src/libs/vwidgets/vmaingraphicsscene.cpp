@@ -105,6 +105,10 @@ void VMainGraphicsScene::mouseMoveEvent(QGraphicsSceneMouseEvent* event)
 {
     scenePos = event->scenePos();
     emit mouseMove(event->scenePos());
+    if (m_areaSelection)
+    {
+        emit areaSelectionHover(event->scenePos(), event->modifiers().testFlag(Qt::AltModifier));
+    }
     QGraphicsScene::mouseMoveEvent(event);
 }
 
@@ -115,6 +119,18 @@ void VMainGraphicsScene::mouseMoveEvent(QGraphicsSceneMouseEvent* event)
  */
 void VMainGraphicsScene::mousePressEvent(QGraphicsSceneMouseEvent *event)
 {
+    // Option/Alt + click picks everything on and inside the closed shape around the click.
+    if (m_areaSelection && event->button() == Qt::LeftButton && event->modifiers().testFlag(Qt::AltModifier))
+    {
+        bool handled = false;
+        emit areaSelectionClicked(event->scenePos(), &handled);
+        if (handled)
+        {
+            event->accept();
+            return;
+        }
+    }
+
     if (event->button() == Qt::LeftButton && event->type() != QEvent::GraphicsSceneMouseDoubleClick)
     {
         emit MouseLeftPressed();

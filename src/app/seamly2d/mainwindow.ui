@@ -337,6 +337,10 @@
     <addaction name="arrangeDraftBlocks_Action"/>
     <addaction name="delete_draft_action"/>
     <addaction name="separator"/>
+    <addaction name="bakeMeasurements_Action"/>
+    <addaction name="lineStylePresets_Action"/>
+    <addaction name="areaSelectionThickOnly_Action"/>
+    <addaction name="separator"/>
     <addaction name="points_Menu"/>
     <addaction name="lines_Menu"/>
     <addaction name="curves_Menu"/>
@@ -4982,6 +4986,36 @@
    </property>
    <property name="menuRole">
     <enum>QAction::NoRole</enum>
+   </property>
+  </action>
+  <action name="bakeMeasurements_Action">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="text">
+    <string>Bake Measurements...</string>
+   </property>
+   <property name="toolTip">
+    <string>Replace every formula by its value for the current measurements</string>
+   </property>
+  </action>
+  <action name="areaSelectionThickOnly_Action">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Area Selection: Thick Lines Only</string>
+   </property>
+   <property name="toolTip">
+    <string>Option+click selects a shape bordered by thick lines only, thin lines inside are skipped</string>
+   </property>
+  </action>
+  <action name="lineStylePresets_Action">
+   <property name="text">
+    <string>Line Styles...</string>
+   </property>
+   <property name="toolTip">
+    <string>Edit the ready-made line styles of the right-click menu</string>
    </property>
   </action>
   <action name="arrangeDraftBlocks_Action">

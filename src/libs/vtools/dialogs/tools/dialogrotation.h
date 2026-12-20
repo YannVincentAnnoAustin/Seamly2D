@@ -77,6 +77,7 @@ public:
     OperationSnap    snap() const;
     explicit            DialogRotation(const VContainer *data, const quint32 &toolId, QWidget *parent = nullptr);
     virtual            ~DialogRotation();
+    bool isSelectingObjects() const { return stage1; }
 
     quint32             getOriginPointId() const;
     void                setOriginPointId(const quint32 &value);

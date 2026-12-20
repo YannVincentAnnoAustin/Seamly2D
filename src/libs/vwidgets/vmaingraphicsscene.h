@@ -72,6 +72,8 @@ class VMainGraphicsScene : public QGraphicsScene
 {
     Q_OBJECT
 public:
+    void          setAreaSelection(bool enabled) { m_areaSelection = enabled; }
+    bool          isAreaSelection() const { return m_areaSelection; }
     explicit      VMainGraphicsScene(QObject *parent = nullptr);
     explicit      VMainGraphicsScene(const QRectF & sceneRect, QObject * parent = nullptr);
     qint32        getHorScrollBar() const;
@@ -142,6 +144,8 @@ signals:
      */
     void          ChosenObject(quint32 id, SceneObject type);
     void          SelectedObject(bool selected, quint32 object, quint32 tool);
+    void          areaSelectionClicked(const QPointF &scenePos, bool *handled);
+    void          areaSelectionHover(const QPointF &scenePos, bool active);
     void          DisableItem(bool disable, const QString &draftBlockName);
     void          EnableToolMove(bool move);
     void          pieceLockedChanged(quint32 id, bool lock);
@@ -174,6 +178,7 @@ signals:
     void          LanguageChanged();
 
 private:
+    bool          m_areaSelection{false};
     /** @brief horScrollBar value horizontal scroll bar. */
     qint32        horScrollBar;
 
