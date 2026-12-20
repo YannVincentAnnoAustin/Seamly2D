@@ -2,6 +2,7 @@ var global_8cpp =
 [
     [ "adaptColor", "db/d7d/global_8cpp.html#af27ecef3347996e1378f66d539431a2b", null ],
     [ "adjustColorForState", "db/d7d/global_8cpp.html#aa45e60e472ba9ee70c56fde895731add", null ],
+    [ "hitShapeFromPath", "db/d7d/global_8cpp.html#a544a74a3e7a9fdaba5a659c03b06c4f6", null ],
     [ "isDarkBackground", "db/d7d/global_8cpp.html#a57cc0833188d8ea0acde8e81e21cbf86", null ],
     [ "itemShapeFromPath", "db/d7d/global_8cpp.html#aba310f803d156f4ddf980fd6f7f24f5c", null ],
     [ "pointRect", "db/d7d/global_8cpp.html#a727e022a994af96878f27777ab331af5", null ],

@@ -1,5 +1,5 @@
 <map id="VUndoCommand" name="VUndoCommand">
-<area shape="rect" id="node1" title=" " alt="" coords="2829,138,3028,443"/>
+<area shape="rect" id="node1" title=" " alt="" coords="3026,138,3225,443"/>
 <area shape="rect" id="node4" href="$db/d26/classAddDetNode.html" title=" " alt="" coords="5,568,177,720"/>
 <area shape="rect" id="node5" href="$d2/d4d/classAddDraftBlock.html" title=" " alt="" coords="201,576,352,711"/>
 <area shape="rect" id="node6" href="$d2/d67/classAddGroup.html" title=" " alt="" coords="376,576,552,711"/>
@@ -17,22 +17,24 @@
 <area shape="rect" id="node18" href="$d6/d7c/classMoveAbstractLabel.html" title=" " alt="" coords="2624,542,2806,745"/>
 <area shape="rect" id="node22" href="$df/dca/classMoveGroupItem.html" title=" " alt="" coords="2830,542,3026,745"/>
 <area shape="rect" id="node23" href="$d9/da7/classMovePiece.html" title=" " alt="" coords="3050,491,3201,796"/>
-<area shape="rect" id="node24" href="$da/df9/classMoveSPoint.html" title=" " alt="" coords="3225,491,3360,796"/>
-<area shape="rect" id="node25" href="$de/db1/classMoveSpline.html" title=" " alt="" coords="3384,516,3520,771"/>
-<area shape="rect" id="node26" href="$d9/de8/classMoveSplinePath.html" title=" " alt="" coords="3545,516,3709,771"/>
-<area shape="rect" id="node27" href="$d7/d18/classRemoveGroupItem.html" title=" " alt="" coords="3733,576,3913,711"/>
-<area shape="rect" id="node28" href="$dd/d20/classRenameDraftBlock.html" title=" " alt="" coords="3937,516,4117,771"/>
-<area shape="rect" id="node29" href="$d9/d20/classSavePieceOptions.html" title=" " alt="" coords="4141,534,4316,754"/>
-<area shape="rect" id="node30" href="$df/d94/classSavePiecePathOptions.html" title=" " alt="" coords="4339,516,4542,771"/>
-<area shape="rect" id="node31" href="$d6/d4d/classSaveToolOptions.html" title=" " alt="" coords="4566,534,4731,754"/>
-<area shape="rect" id="node32" href="$dd/d52/classSetPieceColor.html" title=" " alt="" coords="4755,516,4902,771"/>
-<area shape="rect" id="node33" href="$d2/dbe/classShowDoublePointName.html" title=" " alt="" coords="4926,534,5136,754"/>
-<area shape="rect" id="node34" href="$dc/d9b/classShowOperationPointName.html" title=" " alt="" coords="5161,542,5389,745"/>
-<area shape="rect" id="node35" href="$d8/d2c/classShowPointName.html" title=" " alt="" coords="5413,550,5577,737"/>
-<area shape="rect" id="node36" href="$dd/d47/classTogglePieceInLayout.html" title=" " alt="" coords="5601,516,5792,771"/>
-<area shape="rect" id="node37" href="$d9/d39/classTogglePieceLock.html" title=" " alt="" coords="5816,516,5980,771"/>
-<area shape="rect" id="node2" title=" " alt="" coords="2829,5,2902,90"/>
-<area shape="rect" id="node3" title=" " alt="" coords="2926,5,3058,90"/>
+<area shape="rect" id="node24" href="$dd/dbc/classMovePoints.html" title="The MovePoints class changes attributes of point tools (length, angle, x, y) in one undo step...." alt="" coords="3224,525,3358,762"/>
+<area shape="rect" id="node25" href="$da/df9/classMoveSPoint.html" title=" " alt="" coords="3381,491,3516,796"/>
+<area shape="rect" id="node26" href="$de/db1/classMoveSpline.html" title=" " alt="" coords="3540,516,3676,771"/>
+<area shape="rect" id="node27" href="$d9/de8/classMoveSplinePath.html" title=" " alt="" coords="3701,516,3865,771"/>
+<area shape="rect" id="node28" href="$d7/d18/classRemoveGroupItem.html" title=" " alt="" coords="3889,576,4069,711"/>
+<area shape="rect" id="node29" href="$dd/d20/classRenameDraftBlock.html" title=" " alt="" coords="4093,516,4273,771"/>
+<area shape="rect" id="node30" href="$d0/dbb/classReplaceBlockContent.html" title=" " alt="" coords="4297,568,4493,720"/>
+<area shape="rect" id="node31" href="$d9/d20/classSavePieceOptions.html" title=" " alt="" coords="4517,534,4692,754"/>
+<area shape="rect" id="node32" href="$df/d94/classSavePiecePathOptions.html" title=" " alt="" coords="4715,516,4918,771"/>
+<area shape="rect" id="node33" href="$d6/d4d/classSaveToolOptions.html" title=" " alt="" coords="4942,534,5107,754"/>
+<area shape="rect" id="node34" href="$dd/d52/classSetPieceColor.html" title=" " alt="" coords="5131,516,5278,771"/>
+<area shape="rect" id="node35" href="$d2/dbe/classShowDoublePointName.html" title=" " alt="" coords="5302,534,5512,754"/>
+<area shape="rect" id="node36" href="$dc/d9b/classShowOperationPointName.html" title=" " alt="" coords="5537,542,5765,745"/>
+<area shape="rect" id="node37" href="$d8/d2c/classShowPointName.html" title=" " alt="" coords="5789,550,5953,737"/>
+<area shape="rect" id="node38" href="$dd/d47/classTogglePieceInLayout.html" title=" " alt="" coords="5977,516,6168,771"/>
+<area shape="rect" id="node39" href="$d9/d39/classTogglePieceLock.html" title=" " alt="" coords="6192,516,6356,771"/>
+<area shape="rect" id="node2" title=" " alt="" coords="3026,5,3100,90"/>
+<area shape="rect" id="node3" title=" " alt="" coords="3124,5,3256,90"/>
 <area shape="rect" id="node19" href="$d1/d74/classMoveDoubleLabel.html" title=" " alt="" coords="2452,844,2626,1065"/>
 <area shape="rect" id="node20" href="$d7/ddb/classMoveLabel.html" title=" " alt="" coords="2651,878,2779,1031"/>
 <area shape="rect" id="node21" href="$d7/d7b/classMoveOperationLabel.html" title=" " alt="" coords="2803,861,2995,1048"/>

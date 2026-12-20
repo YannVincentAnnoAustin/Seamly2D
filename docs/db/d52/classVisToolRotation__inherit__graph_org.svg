@@ -177,26 +177,30 @@
 <g id="node6" class="node">
 <title>Node6</title>
 <g id="a_node6"><a xlink:href="../../dd/da2/classVScaledLine.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="139,-993.12 139,-1131.88 254,-1131.88 254,-993.12 139,-993.12"/>
-<text xml:space="preserve" text-anchor="middle" x="196.5" y="-1118.38" font-family="Helvetica,sans-Serif" font-size="10.00">VScaledLine</text>
-<polyline fill="none" stroke="#666666" points="139,-1111.12 254,-1111.12"/>
-<text xml:space="preserve" text-anchor="start" x="147" y="-1097.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_defaultWidth</text>
-<polyline fill="none" stroke="#666666" points="139,-1090.38 254,-1090.38"/>
+<polygon fill="white" stroke="#666666" points="139,-967.62 139,-1157.38 254,-1157.38 254,-967.62 139,-967.62"/>
+<text xml:space="preserve" text-anchor="middle" x="196.5" y="-1143.88" font-family="Helvetica,sans-Serif" font-size="10.00">VScaledLine</text>
+<polyline fill="none" stroke="#666666" points="139,-1136.62 254,-1136.62"/>
+<text xml:space="preserve" text-anchor="start" x="147" y="-1123.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_defaultWidth</text>
+<text xml:space="preserve" text-anchor="start" x="147" y="-1110.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_hitArea</text>
+<polyline fill="none" stroke="#666666" points="139,-1103.12 254,-1103.12"/>
+<text xml:space="preserve" text-anchor="start" x="147" y="-1089.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ VScaledLine()</text>
 <text xml:space="preserve" text-anchor="start" x="147" y="-1076.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ VScaledLine()</text>
-<text xml:space="preserve" text-anchor="start" x="147" y="-1064.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ VScaledLine()</text>
-<text xml:space="preserve" text-anchor="start" x="147" y="-1051.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VScaledLine()</text>
-<text xml:space="preserve" text-anchor="start" x="147" y="-1038.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ type()</text>
-<text xml:space="preserve" text-anchor="start" x="147" y="-1025.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ paint()</text>
-<text xml:space="preserve" text-anchor="start" x="147" y="-1013.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ getDefaultWidth()</text>
-<text xml:space="preserve" text-anchor="start" x="147" y="-1000.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ setDefaultWidth()</text>
+<text xml:space="preserve" text-anchor="start" x="147" y="-1064.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VScaledLine()</text>
+<text xml:space="preserve" text-anchor="start" x="147" y="-1051.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ type()</text>
+<text xml:space="preserve" text-anchor="start" x="147" y="-1038.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ paint()</text>
+<text xml:space="preserve" text-anchor="start" x="147" y="-1025.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ shape()</text>
+<text xml:space="preserve" text-anchor="start" x="147" y="-1013.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ boundingRect()</text>
+<text xml:space="preserve" text-anchor="start" x="147" y="-1000.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ getDefaultWidth()</text>
+<text xml:space="preserve" text-anchor="start" x="147" y="-987.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ setDefaultWidth()</text>
+<text xml:space="preserve" text-anchor="start" x="147" y="-974.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ setHitArea()</text>
 </a>
 </g>
 </g>
 <!-- Node6&#45;&gt;Node3 -->
 <g id="edge5" class="edge">
 <title>Node6&#45;&gt;Node3</title>
-<path fill="none" stroke="#63b8ff" d="M182.8,-981.53C171.78,-917.2 156.26,-826.66 144.64,-758.82"/>
-<polygon fill="none" stroke="#63b8ff" points="179.34,-982.07 184.48,-991.33 186.24,-980.88 179.34,-982.07"/>
+<path fill="none" stroke="#63b8ff" d="M178.41,-955.94C167.92,-894.67 154.81,-818.16 144.66,-758.92"/>
+<polygon fill="none" stroke="#63b8ff" points="174.95,-956.44 180.09,-965.7 181.85,-955.26 174.95,-956.44"/>
 </g>
 <!-- Node7 -->
 <g id="node7" class="node">
@@ -214,7 +218,7 @@
 <!-- Node7&#45;&gt;Node6 -->
 <g id="edge6" class="edge">
 <title>Node7&#45;&gt;Node6</title>
-<path fill="none" stroke="#63b8ff" d="M196.5,-1354.96C196.5,-1299.13 196.5,-1199.32 196.5,-1132.26"/>
+<path fill="none" stroke="#63b8ff" d="M196.5,-1354.75C196.5,-1305.64 196.5,-1222.71 196.5,-1157.87"/>
 <polygon fill="none" stroke="#63b8ff" points="193,-1354.67 196.5,-1364.67 200,-1354.67 193,-1354.67"/>
 </g>
 </g>

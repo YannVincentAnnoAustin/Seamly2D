@@ -212,6 +212,10 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a1b3e528d2710864f7f4c2e2c2be327f9 inherit pub_methods_classVScenePoint"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afcbdc1a96a13be19de332220904060b1 inherit pub_methods_classVScenePoint"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d3b/classVScenePoint.html#afcbdc1a96a13be19de332220904060b1">refreshPointGeometry</a> (const <a class="el" href="../../db/d57/classVPointF.html">VPointF</a> &amp;point)</td></tr>
 <tr class="separator:afcbdc1a96a13be19de332220904060b1 inherit pub_methods_classVScenePoint"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa784a393a84ed74db45ce8c896ccdc4 inherit pub_methods_classVScenePoint"><td class="memItemLeft" align="right" valign="top">virtual QPainterPath&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d3b/classVScenePoint.html#afa784a393a84ed74db45ce8c896ccdc4">shape</a> () const override</td></tr>
+<tr class="separator:afa784a393a84ed74db45ce8c896ccdc4 inherit pub_methods_classVScenePoint"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c66a9b3732de737f0547eb9bc4d838e inherit pub_methods_classVScenePoint"><td class="memItemLeft" align="right" valign="top">virtual QRectF&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d3b/classVScenePoint.html#a0c66a9b3732de737f0547eb9bc4d838e">boundingRect</a> () const override</td></tr>
+<tr class="separator:a0c66a9b3732de737f0547eb9bc4d838e inherit pub_methods_classVScenePoint"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aab8d2c73a0f96773517c421a1353965a inherit pub_methods_classVScenePoint"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d3b/classVScenePoint.html#aab8d2c73a0f96773517c421a1353965a">refreshLeader</a> ()</td></tr>
 <tr class="separator:aab8d2c73a0f96773517c421a1353965a inherit pub_methods_classVScenePoint"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -335,7 +339,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00074">74</a> of file <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html">vsimplepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00258">contextMenuEvent()</a>, <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00141">deletePoint()</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#a8d45a44fdb4727cdcc56f698db0071d0">VGraphicsSimpleTextItem::deleteTool()</a>, <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointColor</a>, <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00080">VScenePoint::m_pointName</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#ab12a7c465cf23abbf545581d39151092">VGraphicsSimpleTextItem::nameChangedPosition()</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#a0fa4fda06d820e8ce3d00ce761baf366">VGraphicsSimpleTextItem::pointChosen()</a>, <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00147">pointChosen()</a>, <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00159">pointnameChangedPosition()</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#abe332dfa2a23a078e5ed4ec110bd370e">VGraphicsSimpleTextItem::pointSelected()</a>, <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00153">pointSelected()</a>, and <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#a818d41734ecedd94699eb59ba6065d47">VGraphicsSimpleTextItem::showContextMenu()</a>.</p>
+<p class="reference">References <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00259">contextMenuEvent()</a>, <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00141">deletePoint()</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#a8d45a44fdb4727cdcc56f698db0071d0">VGraphicsSimpleTextItem::deleteTool()</a>, <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00084">VScenePoint::m_pointColor</a>, <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#ab12a7c465cf23abbf545581d39151092">VGraphicsSimpleTextItem::nameChangedPosition()</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#a0fa4fda06d820e8ce3d00ce761baf366">VGraphicsSimpleTextItem::pointChosen()</a>, <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00147">pointChosen()</a>, <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00159">pointnameChangedPosition()</a>, <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#abe332dfa2a23a078e5ed4ec110bd370e">VGraphicsSimpleTextItem::pointSelected()</a>, <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00153">pointSelected()</a>, and <a class="el" href="../../de/dbc/classVGraphicsSimpleTextItem.html#a818d41734ecedd94699eb59ba6065d47">VGraphicsSimpleTextItem::showContextMenu()</a>.</p>
 
 </div>
 </div>
@@ -383,7 +387,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00122">122</a> of file <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html">vsimplepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00080">VScenePoint::m_pointName</a>.</p>
+<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../d8/de3/vabstractoperation_8cpp_source.html#l00403">VAbstractOperation::AllowPointLabelHover()</a>, and <a class="el" href="../../de/d21/vtooldoublepoint_8cpp_source.html#l00290">VToolDoublePoint::allowTextHover()</a>.</p>
 
@@ -407,7 +411,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00128">128</a> of file <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html">vsimplepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00080">VScenePoint::m_pointName</a>.</p>
+<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../d8/de3/vabstractoperation_8cpp_source.html#l00419">VAbstractOperation::AllowPointLabelSelecting()</a>, and <a class="el" href="../../de/d21/vtooldoublepoint_8cpp_source.html#l00297">VToolDoublePoint::allowTextSelectable()</a>.</p>
 
@@ -473,7 +477,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00258">258</a> of file <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html">vsimplepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00259">259</a> of file <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html">vsimplepoint.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../dc/de5/classVAbstractSimple.html#a30c74479311fc07820f8c53f63dac65b">VAbstractSimple::showContextMenu()</a>.</p>
 
@@ -530,7 +534,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00116">116</a> of file <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html">vsimplepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00080">VScenePoint::m_pointName</a>.</p>
+<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../d8/de3/vabstractoperation_8cpp_source.html#l00355">VAbstractOperation::EnableToolMove()</a>, and <a class="el" href="../../de/d21/vtooldoublepoint_8cpp_source.html#l00204">VToolDoublePoint::EnableToolMove()</a>.</p>
 
@@ -564,7 +568,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00213">213</a> of file <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html">vsimplepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00084">VScenePoint::m_isHovered</a>.</p>
+<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00086">VScenePoint::m_isHovered</a>.</p>
 
 </div>
 </div>
@@ -596,7 +600,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00220">220</a> of file <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html">vsimplepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/d9e/vsimplepoint_8h_source.html#l00124">m_alwaysHovered</a>, and <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00084">VScenePoint::m_isHovered</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/d9e/vsimplepoint_8h_source.html#l00124">m_alwaysHovered</a>, and <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00086">VScenePoint::m_isHovered</a>.</p>
 
 </div>
 </div>
@@ -615,9 +619,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d0/d5d/vscenepoint_8cpp_source.html#l00091">91</a> of file <a class="el" href="../../d0/d5d/vscenepoint_8cpp_source.html">vscenepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/d5d/vscenepoint_8cpp_source.html#l00093">93</a> of file <a class="el" href="../../d0/d5d/vscenepoint_8cpp_source.html">vscenepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00081">VScenePoint::m_pointLeader</a>, and <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00080">VScenePoint::m_pointName</a>.</p>
+<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00083">VScenePoint::m_pointLeader</a>, and <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>.</p>
 
 </div>
 </div>
@@ -676,9 +680,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00244">244</a> of file <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html">vsimplepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00245">245</a> of file <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html">vsimplepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00080">VScenePoint::m_pointName</a>, and <a class="el" href="../../d1/d6b/classVSimplePoint.html#a923d3ff899e0b9fe4ed62c82ec658b49">Selected()</a>.</p>
+<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>, and <a class="el" href="../../d1/d6b/classVSimplePoint.html#a923d3ff899e0b9fe4ed62c82ec658b49">Selected()</a>.</p>
 
 </div>
 </div>
@@ -937,7 +941,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="../../d8/de3/vabstractoperation_8cpp_source.html#l00684">VAbstractOperation::InitOperatedObjects()</a>, <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00244">itemChange()</a>, and <a class="el" href="../../de/d21/vtooldoublepoint_8cpp_source.html#l00081">VToolDoublePoint::VToolDoublePoint()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d8/de3/vabstractoperation_8cpp_source.html#l00684">VAbstractOperation::InitOperatedObjects()</a>, <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00245">itemChange()</a>, and <a class="el" href="../../de/d21/vtooldoublepoint_8cpp_source.html#l00081">VToolDoublePoint::VToolDoublePoint()</a>.</p>
 
 </div>
 </div>
@@ -959,7 +963,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00109">109</a> of file <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html">vsimplepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00080">VScenePoint::m_pointName</a>, and <a class="el" href="../../de/dec/vgraphicssimpletextitem_8cpp_source.html#l00159">VGraphicsSimpleTextItem::setEnabled()</a>.</p>
+<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>, and <a class="el" href="../../de/dec/vgraphicssimpletextitem_8cpp_source.html#l00159">VGraphicsSimpleTextItem::setEnabled()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../d8/de3/vabstractoperation_8cpp_source.html#l00504">VAbstractOperation::Disable()</a>, and <a class="el" href="../../de/d21/vtooldoublepoint_8cpp_source.html#l00195">VToolDoublePoint::Disable()</a>.</p>
 
@@ -981,7 +985,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d0/d5d/vscenepoint_8cpp_source.html#l00090">90</a> of file <a class="el" href="../../d0/d5d/vscenepoint_8cpp_source.html">vscenepoint.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/d5d/vscenepoint_8cpp_source.html#l00092">92</a> of file <a class="el" href="../../d0/d5d/vscenepoint_8cpp_source.html">vscenepoint.cpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../d0/d0f/internal__path__visual_8cpp_source.html#l00070">InternalPathVisual::RefreshGeometry()</a>, and <a class="el" href="../../da/d5b/pieceanchorpoint__visual_8cpp_source.html#l00042">PieceAnchorPointVisual::RefreshGeometry()</a>.</p>
 
@@ -1005,7 +1009,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00102">102</a> of file <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html">vsimplepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/d9e/vsimplepoint_8h_source.html#l00124">m_alwaysHovered</a>, and <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00084">VScenePoint::m_isHovered</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/d9e/vsimplepoint_8h_source.html#l00124">m_alwaysHovered</a>, and <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00086">VScenePoint::m_isHovered</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../db/ddb/vispath_8cpp_source.html#l00069">VisPath::GetPoint()</a>.</p>
 
@@ -1063,7 +1067,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html#l00134">134</a> of file <a class="el" href="../../df/d38/vsimplepoint_8cpp_source.html">vsimplepoint.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00080">VScenePoint::m_pointName</a>, <a class="el" href="../../de/dec/vgraphicssimpletextitem_8cpp_source.html#l00166">VGraphicsSimpleTextItem::textSelectionType()</a>, <a class="el" href="../../de/d04/vabstractsimple_8cpp_source.html#l00064">VAbstractSimple::ToolSelectionType()</a>, and <a class="el" href="../../d6/d9e/vsimplepoint_8h_source.html#l00079">type()</a>.</p>
+<p class="reference">References <a class="el" href="../../da/df3/vscenepoint_8h_source.html#l00082">VScenePoint::m_pointName</a>, <a class="el" href="../../de/dec/vgraphicssimpletextitem_8cpp_source.html#l00166">VGraphicsSimpleTextItem::textSelectionType()</a>, <a class="el" href="../../de/d04/vabstractsimple_8cpp_source.html#l00064">VAbstractSimple::ToolSelectionType()</a>, and <a class="el" href="../../d6/d9e/vsimplepoint_8h_source.html#l00079">type()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../d8/de3/vabstractoperation_8cpp_source.html#l00487">VAbstractOperation::ToolSelectionType()</a>, and <a class="el" href="../../de/d21/vtooldoublepoint_8cpp_source.html#l00304">VToolDoublePoint::ToolSelectionType()</a>.</p>
 

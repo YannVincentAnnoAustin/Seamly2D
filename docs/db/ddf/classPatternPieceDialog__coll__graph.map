@@ -1,5 +1,5 @@
 <map id="PatternPieceDialog" name="PatternPieceDialog">
-<area shape="rect" id="node1" title=" " alt="" coords="350,4525,612,5426"/>
+<area shape="rect" id="node1" title=" " alt="" coords="350,4525,612,5460"/>
 <area shape="rect" id="node2" href="$d2/d7b/classDialogTool.html" title="The DialogTool class parent for all dialog of tools." alt="" coords="38,3339,265,4460"/>
 <area shape="rect" id="node3" title=" " alt="" coords="6,2621,79,2705"/>
 <area shape="rect" id="node4" href="$d2/d83/classVContainer.html" title="Manages a collection of geometric objects, pieces, paths, and variables." alt="" coords="5,180,229,842"/>

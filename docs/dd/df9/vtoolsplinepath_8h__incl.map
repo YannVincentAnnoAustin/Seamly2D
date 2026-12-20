@@ -1,52 +1,52 @@
 <map id="src/libs/vtools/tools/drawTools/toolcurve/vtoolsplinepath.h" name="src/libs/vtools/tools/drawTools/toolcurve/vtoolsplinepath.h">
-<area shape="rect" id="node1" title=" " alt="" coords="1437,5,1592,67"/>
-<area shape="rect" id="node2" title=" " alt="" coords="37,376,197,404"/>
-<area shape="rect" id="node3" title=" " alt="" coords="1101,292,1219,320"/>
-<area shape="rect" id="node4" title=" " alt="" coords="1203,376,1309,404"/>
-<area shape="rect" id="node5" title=" " alt="" coords="220,376,294,404"/>
-<area shape="rect" id="node6" title=" " alt="" coords="53,292,125,320"/>
-<area shape="rect" id="node7" title=" " alt="" coords="2093,376,2162,404"/>
-<area shape="rect" id="node8" title=" " alt="" coords="7141,376,7213,404"/>
-<area shape="rect" id="node9" title=" " alt="" coords="6114,376,6192,404"/>
-<area shape="rect" id="node10" title=" " alt="" coords="1875,199,2087,227"/>
-<area shape="rect" id="node11" title=" " alt="" coords="1294,292,1402,320"/>
-<area shape="rect" id="node12" title=" " alt="" coords="1515,292,1717,320"/>
-<area shape="rect" id="node13" href="$d9/dcd/vabstractspline_8h.html" title=" " alt="" coords="3750,115,3884,143"/>
-<area shape="rect" id="node14" title=" " alt="" coords="5308,376,5425,404"/>
-<area shape="rect" id="node15" title=" " alt="" coords="6537,199,6684,227"/>
-<area shape="rect" id="node16" title=" " alt="" coords="3433,199,3537,227"/>
-<area shape="rect" id="node17" title=" " alt="" coords="7062,292,7140,320"/>
-<area shape="rect" id="node18" href="$d8/d51/visline_8h.html" title=" " alt="" coords="796,191,937,235"/>
-<area shape="rect" id="node25" href="$d2/dba/vdrawtool_8h.html" title=" " alt="" coords="3854,199,3964,227"/>
-<area shape="rect" id="node38" title=" " alt="" coords="6190,292,6412,320"/>
-<area shape="rect" id="node40" title=" " alt="" coords="6537,292,6780,320"/>
-<area shape="rect" id="node41" title=" " alt="" coords="6804,292,7038,320"/>
-<area shape="rect" id="node50" title=" " alt="" coords="3562,199,3779,227"/>
-<area shape="rect" id="node19" title=" " alt="" coords="1426,292,1491,320"/>
-<area shape="rect" id="node20" title=" " alt="" coords="251,292,396,320"/>
-<area shape="rect" id="node21" title=" " alt="" coords="420,292,486,320"/>
-<area shape="rect" id="node22" title=" " alt="" coords="510,292,548,320"/>
-<area shape="rect" id="node23" title=" " alt="" coords="573,283,733,328"/>
-<area shape="rect" id="node24" title=" " alt="" coords="758,292,975,320"/>
-<area shape="rect" id="node26" href="$d2/da0/line__style__presets_8h.html" title=" " alt="" coords="5291,292,5442,320"/>
-<area shape="rect" id="node27" href="$d9/dde/vinteractivetool_8h.html" title=" " alt="" coords="4227,292,4375,320"/>
-<area shape="rect" id="node28" title=" " alt="" coords="4399,292,4640,320"/>
-<area shape="rect" id="node29" title=" " alt="" coords="4665,292,4766,320"/>
-<area shape="rect" id="node30" href="$d8/ddf/vdatatool_8h.html" title=" " alt="" coords="1893,292,1989,320"/>
-<area shape="rect" id="node31" title=" " alt="" coords="4791,292,4992,320"/>
-<area shape="rect" id="node32" title=" " alt="" coords="5016,292,5165,320"/>
-<area shape="rect" id="node33" title=" " alt="" coords="5466,292,5670,320"/>
-<area shape="rect" id="node34" title=" " alt="" coords="5694,292,5895,320"/>
-<area shape="rect" id="node35" title=" " alt="" coords="5919,292,6115,320"/>
-<area shape="rect" id="node36" title=" " alt="" coords="2216,292,2447,320"/>
-<area shape="rect" id="node37" title=" " alt="" coords="2472,292,2637,320"/>
-<area shape="rect" id="node39" title=" " alt="" coords="2661,292,2912,320"/>
-<area shape="rect" id="node42" title=" " alt="" coords="2936,283,3117,328"/>
-<area shape="rect" id="node43" title=" " alt="" coords="3141,283,3322,328"/>
-<area shape="rect" id="node44" title=" " alt="" coords="3346,283,3528,328"/>
-<area shape="rect" id="node45" title=" " alt="" coords="3552,283,3733,328"/>
-<area shape="rect" id="node46" title=" " alt="" coords="3757,292,3829,320"/>
-<area shape="rect" id="node47" title=" " alt="" coords="3853,292,3965,320"/>
-<area shape="rect" id="node48" title=" " alt="" coords="3989,292,4085,320"/>
-<area shape="rect" id="node49" title=" " alt="" coords="4109,292,4202,320"/>
+<area shape="rect" id="node1" title=" " alt="" coords="1323,5,1479,67"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5,376,165,404"/>
+<area shape="rect" id="node3" title=" " alt="" coords="1394,292,1512,320"/>
+<area shape="rect" id="node4" title=" " alt="" coords="229,376,336,404"/>
+<area shape="rect" id="node5" title=" " alt="" coords="1739,376,1812,404"/>
+<area shape="rect" id="node6" title=" " alt="" coords="173,292,245,320"/>
+<area shape="rect" id="node7" title=" " alt="" coords="5997,376,6066,404"/>
+<area shape="rect" id="node8" title=" " alt="" coords="6937,376,7009,404"/>
+<area shape="rect" id="node9" title=" " alt="" coords="2160,376,2239,404"/>
+<area shape="rect" id="node10" title=" " alt="" coords="71,199,283,227"/>
+<area shape="rect" id="node11" title=" " alt="" coords="1262,292,1370,320"/>
+<area shape="rect" id="node12" title=" " alt="" coords="1536,292,1738,320"/>
+<area shape="rect" id="node13" href="$d9/dcd/vabstractspline_8h.html" title=" " alt="" coords="1938,115,2072,143"/>
+<area shape="rect" id="node14" title=" " alt="" coords="6364,376,6480,404"/>
+<area shape="rect" id="node15" title=" " alt="" coords="6221,199,6368,227"/>
+<area shape="rect" id="node16" title=" " alt="" coords="1813,199,1917,227"/>
+<area shape="rect" id="node17" title=" " alt="" coords="1813,292,1890,320"/>
+<area shape="rect" id="node18" href="$d8/d51/visline_8h.html" title=" " alt="" coords="866,191,1006,235"/>
+<area shape="rect" id="node25" href="$d2/dba/vdrawtool_8h.html" title=" " alt="" coords="3604,199,3715,227"/>
+<area shape="rect" id="node39" title=" " alt="" coords="6516,292,6737,320"/>
+<area shape="rect" id="node41" title=" " alt="" coords="6761,292,7004,320"/>
+<area shape="rect" id="node42" title=" " alt="" coords="7028,292,7262,320"/>
+<area shape="rect" id="node50" title=" " alt="" coords="2094,199,2311,227"/>
+<area shape="rect" id="node19" title=" " alt="" coords="1120,292,1186,320"/>
+<area shape="rect" id="node20" title=" " alt="" coords="320,292,466,320"/>
+<area shape="rect" id="node21" title=" " alt="" coords="489,292,556,320"/>
+<area shape="rect" id="node22" title=" " alt="" coords="579,292,618,320"/>
+<area shape="rect" id="node23" title=" " alt="" coords="642,283,802,328"/>
+<area shape="rect" id="node24" title=" " alt="" coords="827,292,1044,320"/>
+<area shape="rect" id="node26" href="$d2/da0/line__style__presets_8h.html" title=" " alt="" coords="6120,292,6271,320"/>
+<area shape="rect" id="node27" href="$d9/d33/spline__to__curve_8h.html" title=" " alt="" coords="6295,283,6440,328"/>
+<area shape="rect" id="node28" href="$d9/dde/vinteractivetool_8h.html" title=" " alt="" coords="2696,292,2844,320"/>
+<area shape="rect" id="node29" title=" " alt="" coords="2868,292,3110,320"/>
+<area shape="rect" id="node30" title=" " alt="" coords="3134,292,3236,320"/>
+<area shape="rect" id="node31" href="$d8/ddf/vdatatool_8h.html" title=" " alt="" coords="2016,292,2111,320"/>
+<area shape="rect" id="node32" title=" " alt="" coords="3260,292,3462,320"/>
+<area shape="rect" id="node33" title=" " alt="" coords="3486,292,3634,320"/>
+<area shape="rect" id="node34" title=" " alt="" coords="3658,292,3862,320"/>
+<area shape="rect" id="node35" title=" " alt="" coords="3886,292,4087,320"/>
+<area shape="rect" id="node36" title=" " alt="" coords="4111,292,4307,320"/>
+<area shape="rect" id="node37" title=" " alt="" coords="4331,292,4562,320"/>
+<area shape="rect" id="node38" title=" " alt="" coords="4586,292,4752,320"/>
+<area shape="rect" id="node40" title=" " alt="" coords="4775,292,5027,320"/>
+<area shape="rect" id="node43" title=" " alt="" coords="5050,283,5232,328"/>
+<area shape="rect" id="node44" title=" " alt="" coords="5256,283,5437,328"/>
+<area shape="rect" id="node45" title=" " alt="" coords="5461,283,5642,328"/>
+<area shape="rect" id="node46" title=" " alt="" coords="5666,283,5848,328"/>
+<area shape="rect" id="node47" title=" " alt="" coords="5872,292,5944,320"/>
+<area shape="rect" id="node48" title=" " alt="" coords="2440,292,2551,320"/>
+<area shape="rect" id="node49" title=" " alt="" coords="2576,292,2672,320"/>
 </map>

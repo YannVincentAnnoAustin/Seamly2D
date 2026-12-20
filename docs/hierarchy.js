@@ -1,5 +1,7 @@
 var hierarchy =
 [
+    [ "AreaBorderItem", "d4/d2e/structAreaBorderItem.html", null ],
+    [ "AreaNode", "d4/de3/structAreaNode.html", null ],
     [ "AreaSelection", "dc/d5f/classAreaSelection.html", null ],
     [ "AttributeList", "d3/d8d/classAttributeList.html", [
       [ "VecAttrListImpl", "d8/ddc/classVecAttrListImpl.html", null ]
@@ -8,6 +10,7 @@ var hierarchy =
       [ "VecAttributesImpl", "d4/d90/classVecAttributesImpl.html", null ]
     ] ],
     [ "Base64", "d8/d3a/classBase64.html", null ],
+    [ "anonymous_namespace{curve_fit.cpp}::Bezier", "da/d86/structanonymous__namespace_02curve__fit_8cpp_03_1_1Bezier.html", null ],
     [ "BitOps", "da/d87/classBitOps.html", null ],
     [ "DraftBlockDuplicator::BlockNames", "d8/d57/structDraftBlockDuplicator_1_1BlockNames.html", null ],
     [ "BakeFormulas::Change", "d7/db4/structBakeFormulas_1_1Change.html", null ],
@@ -17,6 +20,8 @@ var hierarchy =
       [ "DefaultHandler", "d2/d4a/classDefaultHandler.html", null ],
       [ "SAX2XMLFilterImpl", "de/d91/classSAX2XMLFilterImpl.html", null ]
     ] ],
+    [ "CubicFit", "db/dfc/structCubicFit.html", null ],
+    [ "anonymous_namespace{point_drag.cpp}::CurveHit", "d7/de0/structanonymous__namespace_02point__drag_8cpp_03_1_1CurveHit.html", null ],
     [ "CustomSARecord", "dc/d74/structCustomSARecord.html", null ],
     [ "DeclHandler", "db/d62/classDeclHandler.html", [
       [ "DefaultHandler", "d2/d4a/classDefaultHandler.html", null ]
@@ -191,7 +196,9 @@ var hierarchy =
       [ "DOMXPathResultImpl", "d9/dbf/classDOMXPathResultImpl.html", null ]
     ] ],
     [ "DraftBlockDuplicator", "df/d1e/classDraftBlockDuplicator.html", null ],
+    [ "DraftBlockSwap", "d1/dbf/structDraftBlockSwap.html", null ],
     [ "DraftImage", "d3/df8/structDraftImage.html", null ],
+    [ "anonymous_namespace{area_selection.cpp}::DrawnLine", "d2/d9e/structanonymous__namespace_02area__selection_8cpp_03_1_1DrawnLine.html", null ],
     [ "DRW_Block", null, [
       [ "dx_ifaceBlock", "df/d01/classdx__ifaceBlock.html", null ]
     ] ],
@@ -225,6 +232,7 @@ var hierarchy =
     ] ],
     [ "ExportFormat", "d4/d95/structExportFormat.html", null ],
     [ "face_s", "d3/d07/structface__s.html", null ],
+    [ "anonymous_namespace{tst_pointdrag.cpp}::Fixture", "db/d40/structanonymous__namespace_02tst__pointdrag_8cpp_03_1_1Fixture.html", null ],
     [ "FlagJanitor< T >", "de/dac/classFlagJanitor.html", null ],
     [ "DraftBlockDuplicator::FormulaContext", "d4/d00/structDraftBlockDuplicator_1_1FormulaContext.html", null ],
     [ "GroupAttributes", "d8/d6b/structGroupAttributes.html", null ],
@@ -294,6 +302,9 @@ var hierarchy =
     ] ],
     [ "Pen", "d9/de7/classPen.html", null ],
     [ "point2d_s", "dc/d79/structpoint2d__s.html", null ],
+    [ "PointAttributeChange", "d6/d50/structPointAttributeChange.html", null ],
+    [ "PointDrag", "d5/de1/classPointDrag.html", null ],
+    [ "PointDragOverlay", "dd/dba/classPointDragOverlay.html", null ],
     [ "ArrangeDraftBlocks::PointMove", "d6/d9c/structArrangeDraftBlocks_1_1PointMove.html", null ],
     [ "XMLStringPool::PoolElem", "d9/d93/structXMLStringPool_1_1PoolElem.html", null ],
     [ "PosterData", "d1/dd2/structPosterData.html", null ],
@@ -675,12 +686,18 @@ var hierarchy =
       [ "ImageItem", "d6/da8/classImageItem.html", null ],
       [ "ImageTool", "df/d5b/classImageTool.html", null ],
       [ "ResizeHandlesItem", "d0/de9/classResizeHandlesItem.html", null ],
+      [ "TST_AreaOutline", "d4/d09/classTST__AreaOutline.html", null ],
+      [ "TST_CurveFit", "d4/d10/classTST__CurveFit.html", null ],
       [ "TST_FindPoint", "d6/d30/classTST__FindPoint.html", null ],
+      [ "TST_HitShape", "da/d68/classTST__HitShape.html", null ],
       [ "TST_Measurements", "da/d3b/classTST__Measurements.html", null ],
       [ "TST_Misc", "d5/d79/classTST__Misc.html", null ],
       [ "TST_NameRegExp", "d3/d4d/classTST__NameRegExp.html", null ],
+      [ "TST_PointDrag", "de/d19/classTST__PointDrag.html", null ],
       [ "TST_QmuTokenParser", "d3/df0/classTST__QmuTokenParser.html", null ],
       [ "TST_ReadVal", "dc/d3d/classTST__ReadVal.html", null ],
+      [ "TST_SplineToCurve", "d2/dc9/classTST__SplineToCurve.html", null ],
+      [ "TST_SvgFrame", "db/de4/classTST__SvgFrame.html", null ],
       [ "TST_TSTranslation", "d9/dd4/classTST__TSTranslation.html", null ],
       [ "TST_VArc", "df/daf/classTST__VArc.html", null ],
       [ "TST_VCommandLine", "d0/dcb/classTST__VCommandLine.html", null ],
@@ -777,11 +794,13 @@ var hierarchy =
         ] ],
         [ "MoveGroupItem", "df/dca/classMoveGroupItem.html", null ],
         [ "MovePiece", "d9/da7/classMovePiece.html", null ],
+        [ "MovePoints", "dd/dbc/classMovePoints.html", null ],
         [ "MoveSPoint", "da/df9/classMoveSPoint.html", null ],
         [ "MoveSpline", "de/db1/classMoveSpline.html", null ],
         [ "MoveSplinePath", "d9/de8/classMoveSplinePath.html", null ],
         [ "RemoveGroupItem", "d7/d18/classRemoveGroupItem.html", null ],
         [ "RenameDraftBlock", "dd/d20/classRenameDraftBlock.html", null ],
+        [ "ReplaceBlockContent", "d0/dbb/classReplaceBlockContent.html", null ],
         [ "SavePieceOptions", "d9/d20/classSavePieceOptions.html", null ],
         [ "SavePiecePathOptions", "df/d94/classSavePiecePathOptions.html", null ],
         [ "SaveToolOptions", "d6/d4d/classSaveToolOptions.html", null ],
@@ -975,7 +994,10 @@ var hierarchy =
     [ "SchemaSymbols", "d3/d5c/classSchemaSymbols.html", null ],
     [ "SecurityManager", "d0/d59/classSecurityManager.html", null ],
     [ "VPE::VPropertyFormWidgetPrivate::SEditorWidget", "d9/d9b/structVPE_1_1VPropertyFormWidgetPrivate_1_1SEditorWidget.html", null ],
+    [ "anonymous_namespace{point_drag.cpp}::Slide", "d3/db9/structanonymous__namespace_02point__drag_8cpp_03_1_1Slide.html", null ],
     [ "SourceItem", "d9/d96/structSourceItem.html", null ],
+    [ "SplineToCurve", "dc/d9f/classSplineToCurve.html", null ],
+    [ "SplineToCurveChange", "d8/d99/structSplineToCurveChange.html", null ],
     [ "StDOMNode< T >", "d8/d3c/classStDOMNode.html", null ],
     [ "qmu::SToken", "dc/d14/structqmu_1_1SToken.html", null ],
     [ "StringHasher", "d8/d6a/structStringHasher.html", null ],

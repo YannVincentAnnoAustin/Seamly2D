@@ -46,7 +46,7 @@ if (edges && edges.length) {
         </defs>
 
 <script type="text/javascript">
-var viewWidth = 4489;
+var viewWidth = 4771;
 var viewHeight = 803;
 var sectionId = 'dynsection-0';
 </script>
@@ -58,25 +58,25 @@ var sectionId = 'dynsection-0';
 <g id="node1" class="node">
 <title>Node1</title>
 <g id="a_node1"><a xlink:title=" ">
-<polygon fill="#999999" stroke="#666666" points="2117.88,-466.75 2117.88,-694.75 2266.62,-694.75 2266.62,-466.75 2117.88,-466.75"/>
-<text xml:space="preserve" text-anchor="middle" x="2192.25" y="-681.25" font-family="Helvetica,sans-Serif" font-size="10.00">VUndoCommand</text>
-<polyline fill="none" stroke="#666666" points="2117.88,-674 2266.62,-674"/>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-660.5" font-family="Helvetica,sans-Serif" font-size="10.00"># xml</text>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-647.75" font-family="Helvetica,sans-Serif" font-size="10.00"># doc</text>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-635" font-family="Helvetica,sans-Serif" font-size="10.00"># nodeId</text>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-622.25" font-family="Helvetica,sans-Serif" font-size="10.00"># redoFlag</text>
-<polyline fill="none" stroke="#666666" points="2117.88,-615 2266.62,-615"/>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-601.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ VUndoCommand()</text>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-588.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VUndoCommand()</text>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-576" font-family="Helvetica,sans-Serif" font-size="10.00"># RedoFullParsing()</text>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-563.25" font-family="Helvetica,sans-Serif" font-size="10.00"># UndoDeleteAfterSibling()</text>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-550.5" font-family="Helvetica,sans-Serif" font-size="10.00"># IncrementReferences()</text>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-537.75" font-family="Helvetica,sans-Serif" font-size="10.00"># DecrementReferences()</text>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-525" font-family="Helvetica,sans-Serif" font-size="10.00"># IncrementReferences()</text>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-512.25" font-family="Helvetica,sans-Serif" font-size="10.00"># DecrementReferences()</text>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-499.5" font-family="Helvetica,sans-Serif" font-size="10.00"># IncrementReferences()</text>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-486.75" font-family="Helvetica,sans-Serif" font-size="10.00"># DecrementReferences()</text>
-<text xml:space="preserve" text-anchor="start" x="2125.88" y="-474" font-family="Helvetica,sans-Serif" font-size="10.00"># getDestinationObject()</text>
+<polygon fill="#999999" stroke="#666666" points="2265.88,-466.75 2265.88,-694.75 2414.62,-694.75 2414.62,-466.75 2265.88,-466.75"/>
+<text xml:space="preserve" text-anchor="middle" x="2340.25" y="-681.25" font-family="Helvetica,sans-Serif" font-size="10.00">VUndoCommand</text>
+<polyline fill="none" stroke="#666666" points="2265.88,-674 2414.62,-674"/>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-660.5" font-family="Helvetica,sans-Serif" font-size="10.00"># xml</text>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-647.75" font-family="Helvetica,sans-Serif" font-size="10.00"># doc</text>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-635" font-family="Helvetica,sans-Serif" font-size="10.00"># nodeId</text>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-622.25" font-family="Helvetica,sans-Serif" font-size="10.00"># redoFlag</text>
+<polyline fill="none" stroke="#666666" points="2265.88,-615 2414.62,-615"/>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-601.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ VUndoCommand()</text>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-588.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VUndoCommand()</text>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-576" font-family="Helvetica,sans-Serif" font-size="10.00"># RedoFullParsing()</text>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-563.25" font-family="Helvetica,sans-Serif" font-size="10.00"># UndoDeleteAfterSibling()</text>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-550.5" font-family="Helvetica,sans-Serif" font-size="10.00"># IncrementReferences()</text>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-537.75" font-family="Helvetica,sans-Serif" font-size="10.00"># DecrementReferences()</text>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-525" font-family="Helvetica,sans-Serif" font-size="10.00"># IncrementReferences()</text>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-512.25" font-family="Helvetica,sans-Serif" font-size="10.00"># DecrementReferences()</text>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-499.5" font-family="Helvetica,sans-Serif" font-size="10.00"># IncrementReferences()</text>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-486.75" font-family="Helvetica,sans-Serif" font-size="10.00"># DecrementReferences()</text>
+<text xml:space="preserve" text-anchor="start" x="2273.88" y="-474" font-family="Helvetica,sans-Serif" font-size="10.00"># getDestinationObject()</text>
 </a>
 </g>
 </g>
@@ -100,8 +100,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node4 -->
 <g id="edge3" class="edge">
 <title>Node1&#45;&gt;Node4</title>
-<path fill="none" stroke="#63b8ff" d="M2106.04,-577.96C1738.04,-569.71 309.76,-531.4 138.25,-430.25 116.06,-417.17 99.32,-394.51 87.42,-372.86"/>
-<polygon fill="none" stroke="#63b8ff" points="2105.8,-581.45 2115.88,-578.18 2105.96,-574.46 2105.8,-581.45"/>
+<path fill="none" stroke="#63b8ff" d="M2254.23,-578.41C1870.23,-571.84 323.33,-538.79 138.25,-430.25 115.93,-417.16 99.13,-394.36 87.22,-372.62"/>
+<polygon fill="none" stroke="#63b8ff" points="2253.95,-581.91 2264.01,-578.58 2254.07,-574.91 2253.95,-581.91"/>
 </g>
 <!-- Node5 -->
 <g id="node5" class="node">
@@ -122,8 +122,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node5 -->
 <g id="edge4" class="edge">
 <title>Node1&#45;&gt;Node5</title>
-<path fill="none" stroke="#63b8ff" d="M2106.22,-577.73C1753.14,-568.81 426.39,-528.95 269.25,-430.25 246.09,-415.7 230.14,-389.85 219.73,-366.5"/>
-<polygon fill="none" stroke="#63b8ff" points="2106.03,-581.23 2116.11,-577.98 2106.2,-574.23 2106.03,-581.23"/>
+<path fill="none" stroke="#63b8ff" d="M2254.12,-578.24C1884,-571.11 439.69,-536.65 269.25,-430.25 245.95,-415.7 229.96,-389.71 219.56,-366.26"/>
+<polygon fill="none" stroke="#63b8ff" points="2253.95,-581.74 2264.02,-578.43 2254.09,-574.74 2253.95,-581.74"/>
 </g>
 <!-- Node6 -->
 <g id="node6" class="node">
@@ -144,8 +144,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node6 -->
 <g id="edge5" class="edge">
 <title>Node1&#45;&gt;Node6</title>
-<path fill="none" stroke="#63b8ff" d="M2106.45,-576.89C1771.79,-565.12 565.49,-517.02 419.25,-430.25 394.77,-415.73 376.72,-389.73 364.47,-366.28"/>
-<polygon fill="none" stroke="#63b8ff" points="2105.88,-580.37 2116,-577.22 2106.13,-573.37 2105.88,-580.37"/>
+<path fill="none" stroke="#63b8ff" d="M2254.17,-577.47C1901.59,-567.55 578.93,-524.3 419.25,-430.25 394.73,-415.81 376.67,-389.81 364.43,-366.34"/>
+<polygon fill="none" stroke="#63b8ff" points="2253.95,-580.97 2264.04,-577.75 2254.14,-573.97 2253.95,-580.97"/>
 </g>
 <!-- Node7 -->
 <g id="node7" class="node">
@@ -166,8 +166,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node7 -->
 <g id="edge6" class="edge">
 <title>Node1&#45;&gt;Node7</title>
-<path fill="none" stroke="#63b8ff" d="M2106.09,-575.86C1791.77,-561.12 718.18,-505.67 585.25,-430.25 559.67,-415.73 539.78,-389.74 525.89,-366.28"/>
-<polygon fill="none" stroke="#63b8ff" points="2105.73,-579.35 2115.88,-576.32 2106.06,-572.36 2105.73,-579.35"/>
+<path fill="none" stroke="#63b8ff" d="M2254.1,-576.58C1921.43,-563.79 731.78,-512.63 585.25,-430.25 559.61,-415.83 539.72,-389.84 525.84,-366.37"/>
+<polygon fill="none" stroke="#63b8ff" points="2253.93,-580.08 2264.06,-576.96 2254.2,-573.08 2253.93,-580.08"/>
 </g>
 <!-- Node8 -->
 <g id="node8" class="node">
@@ -188,8 +188,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node8 -->
 <g id="edge7" class="edge">
 <title>Node1&#45;&gt;Node8</title>
-<path fill="none" stroke="#63b8ff" d="M2106.53,-576.04C1805.91,-562.37 811.41,-511.35 695.25,-430.25 673.8,-415.27 660.39,-389.54 652.19,-366.37"/>
-<polygon fill="none" stroke="#63b8ff" points="2106.12,-579.52 2116.27,-576.48 2106.44,-572.53 2106.12,-579.52"/>
+<path fill="none" stroke="#63b8ff" d="M2254.5,-576.86C1934.83,-565.41 824.29,-519.5 695.25,-430.25 673.73,-415.37 660.32,-389.65 652.13,-366.45"/>
+<polygon fill="none" stroke="#63b8ff" points="2253.9,-580.34 2264.02,-577.2 2254.15,-573.34 2253.9,-580.34"/>
 </g>
 <!-- Node9 -->
 <g id="node9" class="node">
@@ -212,8 +212,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node9 -->
 <g id="edge8" class="edge">
 <title>Node1&#45;&gt;Node9</title>
-<path fill="none" stroke="#63b8ff" d="M2106,-580.08C1841.02,-579.59 1043.82,-566.57 831.25,-430.25 812.3,-418.1 797.89,-398.62 787.33,-379.2"/>
-<polygon fill="none" stroke="#63b8ff" points="2105.95,-583.58 2115.95,-580.09 2105.96,-576.58 2105.95,-583.58"/>
+<path fill="none" stroke="#63b8ff" d="M2254.09,-575.71C1951.89,-560.94 951.86,-506.69 831.25,-430.25 812.14,-418.14 797.67,-398.54 787.09,-379.02"/>
+<polygon fill="none" stroke="#63b8ff" points="2253.73,-579.2 2263.88,-576.19 2254.07,-572.21 2253.73,-579.2"/>
 </g>
 <!-- Node10 -->
 <g id="node10" class="node">
@@ -236,8 +236,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node10 -->
 <g id="edge9" class="edge">
 <title>Node1&#45;&gt;Node10</title>
-<path fill="none" stroke="#63b8ff" d="M2106.32,-578.64C1860.85,-574.04 1162.03,-550.43 973.25,-430.25 954.04,-418.02 939.13,-398.52 928.04,-379.11"/>
-<polygon fill="none" stroke="#63b8ff" points="2106.09,-582.14 2116.15,-578.82 2106.22,-575.14 2106.09,-582.14"/>
+<path fill="none" stroke="#63b8ff" d="M2254.2,-579.95C1988.85,-579.09 1188.21,-565.13 973.25,-430.25 953.86,-418.08 938.88,-398.47 927.78,-378.95"/>
+<polygon fill="none" stroke="#63b8ff" points="2254.15,-583.45 2264.16,-579.97 2254.17,-576.45 2254.15,-583.45"/>
 </g>
 <!-- Node11 -->
 <g id="node11" class="node">
@@ -259,8 +259,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node11 -->
 <g id="edge10" class="edge">
 <title>Node1&#45;&gt;Node11</title>
-<path fill="none" stroke="#63b8ff" d="M2106.45,-576.49C1883.68,-566.66 1292.8,-531.47 1129.25,-430.25 1107.19,-416.6 1089.82,-394.13 1077.12,-372.77"/>
-<polygon fill="none" stroke="#63b8ff" points="2106.08,-579.98 2116.22,-576.91 2106.39,-572.98 2106.08,-579.98"/>
+<path fill="none" stroke="#63b8ff" d="M2254.27,-578.16C2010.31,-572.26 1319.07,-545.53 1129.25,-430.25 1106.97,-416.72 1089.53,-394.14 1076.84,-372.66"/>
+<polygon fill="none" stroke="#63b8ff" points="2253.96,-581.65 2264.04,-578.39 2254.12,-574.66 2253.96,-581.65"/>
 </g>
 <!-- Node12 -->
 <g id="node12" class="node">
@@ -287,8 +287,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node12 -->
 <g id="edge11" class="edge">
 <title>Node1&#45;&gt;Node12</title>
-<path fill="none" stroke="#63b8ff" d="M2106.19,-575.34C1902.2,-563.42 1396.16,-524.88 1259.25,-430.25 1249.26,-423.34 1240.6,-414.37 1233.16,-404.48"/>
-<polygon fill="none" stroke="#63b8ff" points="2105.74,-578.82 2115.92,-575.9 2106.14,-571.83 2105.74,-578.82"/>
+<path fill="none" stroke="#63b8ff" d="M2254.14,-577.47C2027.67,-569.99 1421.67,-539.96 1259.25,-430.25 1249.18,-423.45 1240.48,-414.54 1233.02,-404.69"/>
+<polygon fill="none" stroke="#63b8ff" points="2253.98,-580.96 2264.09,-577.79 2254.21,-573.97 2253.98,-580.96"/>
 </g>
 <!-- Node13 -->
 <g id="node13" class="node">
@@ -309,8 +309,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node13 -->
 <g id="edge12" class="edge">
 <title>Node1&#45;&gt;Node13</title>
-<path fill="none" stroke="#63b8ff" d="M2106.2,-573.03C1922.84,-557.25 1500.97,-512.8 1386.25,-430.25 1364.57,-414.65 1349.46,-389.17 1339.49,-366.31"/>
-<polygon fill="none" stroke="#63b8ff" points="2105.9,-576.51 2116.16,-573.87 2106.49,-569.54 2105.9,-576.51"/>
+<path fill="none" stroke="#63b8ff" d="M2254.07,-575.8C2046.58,-564.8 1526.11,-527.95 1386.25,-430.25 1364.26,-414.89 1349.11,-389.29 1339.18,-366.28"/>
+<polygon fill="none" stroke="#63b8ff" points="2253.81,-579.29 2263.98,-576.31 2254.18,-572.3 2253.81,-579.29"/>
 </g>
 <!-- Node14 -->
 <g id="node14" class="node">
@@ -333,8 +333,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node14 -->
 <g id="edge13" class="edge">
 <title>Node1&#45;&gt;Node14</title>
-<path fill="none" stroke="#63b8ff" d="M2106.38,-569.73C1945.55,-549.54 1606.71,-499.89 1513.25,-430.25 1495.9,-417.32 1482.7,-398.13 1472.99,-379.19"/>
-<polygon fill="none" stroke="#63b8ff" points="2105.79,-573.18 2116.15,-570.94 2106.66,-566.23 2105.79,-573.18"/>
+<path fill="none" stroke="#63b8ff" d="M2253.99,-573.46C2066.96,-558.37 1631.47,-514.91 1513.25,-430.25 1495.48,-417.52 1482.13,-398.14 1472.4,-378.98"/>
+<polygon fill="none" stroke="#63b8ff" points="2253.65,-576.94 2263.89,-574.25 2254.2,-569.97 2253.65,-576.94"/>
 </g>
 <!-- Node15 -->
 <g id="node15" class="node">
@@ -357,8 +357,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node15 -->
 <g id="edge14" class="edge">
 <title>Node1&#45;&gt;Node15</title>
-<path fill="none" stroke="#63b8ff" d="M2106.45,-572.24C1997.53,-559.07 1807.99,-523.61 1676.25,-430.25 1657.49,-416.95 1641.49,-397.9 1628.8,-379.18"/>
-<polygon fill="none" stroke="#63b8ff" points="2105.86,-575.7 2116.2,-573.38 2106.67,-568.74 2105.86,-575.7"/>
+<path fill="none" stroke="#63b8ff" d="M2254.17,-579.43C2119.8,-575.01 1856.9,-550.22 1676.25,-430.25 1656.79,-417.33 1640.49,-398.02 1627.74,-378.98"/>
+<polygon fill="none" stroke="#63b8ff" points="2253.97,-582.93 2264.07,-579.73 2254.18,-575.93 2253.97,-582.93"/>
 </g>
 <!-- Node16 -->
 <g id="node16" class="node">
@@ -381,8 +381,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node16 -->
 <g id="edge15" class="edge">
 <title>Node1&#45;&gt;Node16</title>
-<path fill="none" stroke="#63b8ff" d="M2106.47,-565.74C2019.44,-547.67 1885.22,-508.71 1796.25,-430.25 1780.62,-416.47 1768.4,-397.61 1759.19,-379.23"/>
-<polygon fill="none" stroke="#63b8ff" points="2105.66,-569.15 2116.15,-567.7 2107.04,-562.29 2105.66,-569.15"/>
+<path fill="none" stroke="#63b8ff" d="M2254.21,-576.74C2138.28,-568.48 1930.97,-538.39 1796.25,-430.25 1779.74,-417 1767.22,-397.95 1758,-379.23"/>
+<polygon fill="none" stroke="#63b8ff" points="2253.76,-580.22 2263.97,-577.4 2254.22,-573.23 2253.76,-580.22"/>
 </g>
 <!-- Node17 -->
 <g id="node17" class="node">
@@ -408,8 +408,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node17 -->
 <g id="edge16" class="edge">
 <title>Node1&#45;&gt;Node17</title>
-<path fill="none" stroke="#63b8ff" d="M2107.5,-537.11C2059.55,-510.46 2000.36,-473.11 1955.25,-430.25 1945.11,-420.62 1935.46,-409.53 1926.6,-398.13"/>
-<polygon fill="none" stroke="#63b8ff" points="2105.77,-540.15 2116.22,-541.9 2109.14,-534.02 2105.77,-540.15"/>
+<path fill="none" stroke="#63b8ff" d="M2254.79,-561.82C2171.62,-541.07 2044.99,-500.42 1955.25,-430.25 1943.67,-421.19 1933.06,-410.01 1923.62,-398.22"/>
+<polygon fill="none" stroke="#63b8ff" points="2253.71,-565.16 2264.25,-564.13 2255.37,-558.36 2253.71,-565.16"/>
 </g>
 <!-- Node18 -->
 <g id="node18" class="node">
@@ -434,8 +434,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node18 -->
 <g id="edge17" class="edge">
 <title>Node1&#45;&gt;Node18</title>
-<path fill="none" stroke="#63b8ff" d="M2117.29,-456.54C2103.87,-434.47 2090.25,-412.09 2077.97,-391.9"/>
-<polygon fill="none" stroke="#63b8ff" points="2114.26,-458.29 2122.45,-465.01 2120.24,-454.65 2114.26,-458.29"/>
+<path fill="none" stroke="#63b8ff" d="M2255.88,-536.13C2209.35,-509.51 2152.44,-472.51 2109.25,-430.25 2097.59,-418.84 2086.66,-405.41 2076.9,-391.86"/>
+<polygon fill="none" stroke="#63b8ff" points="2253.9,-539.03 2264.32,-540.91 2257.34,-532.94 2253.9,-539.03"/>
 </g>
 <!-- Node22 -->
 <g id="node22" class="node">
@@ -460,8 +460,8 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node22 -->
 <g id="edge21" class="edge">
 <title>Node1&#45;&gt;Node22</title>
-<path fill="none" stroke="#63b8ff" d="M2192.25,-455.05C2192.25,-433.47 2192.25,-411.64 2192.25,-391.9"/>
-<polygon fill="none" stroke="#63b8ff" points="2188.75,-454.79 2192.25,-464.79 2195.75,-454.79 2188.75,-454.79"/>
+<path fill="none" stroke="#63b8ff" d="M2270.91,-456.54C2258.5,-434.47 2245.9,-412.09 2234.54,-391.9"/>
+<polygon fill="none" stroke="#63b8ff" points="2267.71,-457.99 2275.67,-464.99 2273.81,-454.56 2267.71,-457.99"/>
 </g>
 <!-- Node23 -->
 <g id="node23" class="node">
@@ -492,435 +492,486 @@ var sectionId = 'dynsection-0';
 <!-- Node1&#45;&gt;Node23 -->
 <g id="edge22" class="edge">
 <title>Node1&#45;&gt;Node23</title>
-<path fill="none" stroke="#63b8ff" d="M2261.64,-456.44C2268.92,-443.5 2276.26,-430.46 2283.38,-417.81"/>
-<polygon fill="none" stroke="#63b8ff" points="2258.69,-454.56 2256.83,-464.99 2264.79,-457.99 2258.69,-454.56"/>
+<path fill="none" stroke="#63b8ff" d="M2340.25,-455.05C2340.25,-446.77 2340.25,-438.45 2340.25,-430.23"/>
+<polygon fill="none" stroke="#63b8ff" points="2336.75,-454.79 2340.25,-464.79 2343.75,-454.79 2336.75,-454.79"/>
 </g>
 <!-- Node24 -->
 <g id="node24" class="node">
 <title>Node24</title>
-<g id="a_node24"><a xlink:href="../../da/df9/classMoveSPoint.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2414.88,-201.75 2414.88,-429.75 2515.62,-429.75 2515.62,-201.75 2414.88,-201.75"/>
-<text xml:space="preserve" text-anchor="middle" x="2465.25" y="-416.25" font-family="Helvetica,sans-Serif" font-size="10.00">MoveSPoint</text>
-<polyline fill="none" stroke="#666666" points="2414.88,-409 2515.62,-409"/>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-395.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; oldX</text>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-382.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; oldY</text>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-370" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newX</text>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-357.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newY</text>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-344.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; scene</text>
-<polyline fill="none" stroke="#666666" points="2414.88,-337.25 2515.62,-337.25"/>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-323.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ MoveSPoint()</text>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-311" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~MoveSPoint()</text>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-298.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-285.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-272.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-260" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-247.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSPointId()</text>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-234.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewX()</text>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-221.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewY()</text>
-<text xml:space="preserve" text-anchor="start" x="2422.88" y="-209" font-family="Helvetica,sans-Serif" font-size="10.00">+ Do()</text>
+<g id="a_node24"><a xlink:href="../../dd/dbc/classMovePoints.html" target="_top" xlink:title="The MovePoints class changes attributes of point tools (length, angle, x, y) in one undo step....">
+<polygon fill="white" stroke="#666666" points="2414.25,-227.25 2414.25,-404.25 2514.25,-404.25 2514.25,-227.25 2414.25,-227.25"/>
+<text xml:space="preserve" text-anchor="middle" x="2464.25" y="-390.75" font-family="Helvetica,sans-Serif" font-size="10.00">MovePoints</text>
+<polyline fill="none" stroke="#666666" points="2414.25,-383.5 2514.25,-383.5"/>
+<text xml:space="preserve" text-anchor="start" x="2422.25" y="-370" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_changes</text>
+<text xml:space="preserve" text-anchor="start" x="2422.25" y="-357.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_mergeable</text>
+<text xml:space="preserve" text-anchor="start" x="2422.25" y="-344.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_timer</text>
+<polyline fill="none" stroke="#666666" points="2414.25,-337.25 2514.25,-337.25"/>
+<text xml:space="preserve" text-anchor="start" x="2422.25" y="-323.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ MovePoints()</text>
+<text xml:space="preserve" text-anchor="start" x="2422.25" y="-311" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~MovePoints()</text>
+<text xml:space="preserve" text-anchor="start" x="2422.25" y="-298.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="2422.25" y="-285.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="2422.25" y="-272.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
+<text xml:space="preserve" text-anchor="start" x="2422.25" y="-260" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
+<text xml:space="preserve" text-anchor="start" x="2422.25" y="-247.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; apply()</text>
+<text xml:space="preserve" text-anchor="start" x="2422.25" y="-234.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; keys()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node24 -->
 <g id="edge23" class="edge">
 <title>Node1&#45;&gt;Node24</title>
-<path fill="none" stroke="#63b8ff" d="M2276.76,-533.43C2319.1,-507.21 2368.94,-471.44 2405.25,-430.25 2408.42,-426.66 2411.48,-422.86 2414.43,-418.93"/>
-<polygon fill="none" stroke="#63b8ff" points="2275.02,-530.39 2268.3,-538.59 2278.66,-536.37 2275.02,-530.39"/>
+<path fill="none" stroke="#63b8ff" d="M2398.56,-456.07C2406.78,-438.63 2415.09,-421.01 2422.9,-404.44"/>
+<polygon fill="none" stroke="#63b8ff" points="2395.48,-454.4 2394.38,-464.94 2401.81,-457.38 2395.48,-454.4"/>
 </g>
 <!-- Node25 -->
 <g id="node25" class="node">
 <title>Node25</title>
-<g id="a_node25"><a xlink:href="../../de/db1/classMoveSpline.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2534.12,-220.88 2534.12,-410.62 2636.38,-410.62 2636.38,-220.88 2534.12,-220.88"/>
-<text xml:space="preserve" text-anchor="middle" x="2585.25" y="-397.12" font-family="Helvetica,sans-Serif" font-size="10.00">MoveSpline</text>
-<polyline fill="none" stroke="#666666" points="2534.12,-389.88 2636.38,-389.88"/>
-<text xml:space="preserve" text-anchor="start" x="2542.12" y="-376.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; oldSpline</text>
-<text xml:space="preserve" text-anchor="start" x="2542.12" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newSpline</text>
-<text xml:space="preserve" text-anchor="start" x="2542.12" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; scene</text>
-<polyline fill="none" stroke="#666666" points="2534.12,-343.62 2636.38,-343.62"/>
-<text xml:space="preserve" text-anchor="start" x="2542.12" y="-330.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ MoveSpline()</text>
-<text xml:space="preserve" text-anchor="start" x="2542.12" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~MoveSpline()</text>
-<text xml:space="preserve" text-anchor="start" x="2542.12" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="2542.12" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
-<text xml:space="preserve" text-anchor="start" x="2542.12" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
-<text xml:space="preserve" text-anchor="start" x="2542.12" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
-<text xml:space="preserve" text-anchor="start" x="2542.12" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSplineId()</text>
-<text xml:space="preserve" text-anchor="start" x="2542.12" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewSpline()</text>
-<text xml:space="preserve" text-anchor="start" x="2542.12" y="-228.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; Do()</text>
+<g id="a_node25"><a xlink:href="../../da/df9/classMoveSPoint.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="2531.88,-201.75 2531.88,-429.75 2632.62,-429.75 2632.62,-201.75 2531.88,-201.75"/>
+<text xml:space="preserve" text-anchor="middle" x="2582.25" y="-416.25" font-family="Helvetica,sans-Serif" font-size="10.00">MoveSPoint</text>
+<polyline fill="none" stroke="#666666" points="2531.88,-409 2632.62,-409"/>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-395.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; oldX</text>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-382.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; oldY</text>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-370" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newX</text>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-357.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newY</text>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-344.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; scene</text>
+<polyline fill="none" stroke="#666666" points="2531.88,-337.25 2632.62,-337.25"/>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-323.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ MoveSPoint()</text>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-311" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~MoveSPoint()</text>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-298.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-285.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-272.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-260" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-247.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSPointId()</text>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-234.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewX()</text>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-221.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewY()</text>
+<text xml:space="preserve" text-anchor="start" x="2539.88" y="-209" font-family="Helvetica,sans-Serif" font-size="10.00">+ Do()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node25 -->
 <g id="edge24" class="edge">
 <title>Node1&#45;&gt;Node25</title>
-<path fill="none" stroke="#63b8ff" d="M2278.07,-557.99C2350.82,-535.91 2454.21,-495.54 2524.25,-430.25 2530.47,-424.45 2536.18,-417.88 2541.41,-410.88"/>
-<polygon fill="none" stroke="#63b8ff" points="2277.16,-554.61 2268.57,-560.81 2279.15,-561.32 2277.16,-554.61"/>
+<path fill="none" stroke="#63b8ff" d="M2423.85,-522.97C2457.52,-497.34 2494.98,-465.02 2523.25,-430.25 2526.05,-426.8 2528.78,-423.2 2531.42,-419.49"/>
+<polygon fill="none" stroke="#63b8ff" points="2422.03,-519.96 2416.14,-528.77 2426.23,-525.56 2422.03,-519.96"/>
 </g>
 <!-- Node26 -->
 <g id="node26" class="node">
 <title>Node26</title>
-<g id="a_node26"><a xlink:href="../../d9/de8/classMoveSplinePath.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2654.62,-220.88 2654.62,-410.62 2777.88,-410.62 2777.88,-220.88 2654.62,-220.88"/>
-<text xml:space="preserve" text-anchor="middle" x="2716.25" y="-397.12" font-family="Helvetica,sans-Serif" font-size="10.00">MoveSplinePath</text>
-<polyline fill="none" stroke="#666666" points="2654.62,-389.88 2777.88,-389.88"/>
-<text xml:space="preserve" text-anchor="start" x="2662.62" y="-376.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; oldSplinePath</text>
-<text xml:space="preserve" text-anchor="start" x="2662.62" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newSplinePath</text>
-<text xml:space="preserve" text-anchor="start" x="2662.62" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; scene</text>
-<polyline fill="none" stroke="#666666" points="2654.62,-343.62 2777.88,-343.62"/>
-<text xml:space="preserve" text-anchor="start" x="2662.62" y="-330.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ MoveSplinePath()</text>
-<text xml:space="preserve" text-anchor="start" x="2662.62" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~MoveSplinePath()</text>
-<text xml:space="preserve" text-anchor="start" x="2662.62" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="2662.62" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
-<text xml:space="preserve" text-anchor="start" x="2662.62" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
-<text xml:space="preserve" text-anchor="start" x="2662.62" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
-<text xml:space="preserve" text-anchor="start" x="2662.62" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSplinePathId()</text>
-<text xml:space="preserve" text-anchor="start" x="2662.62" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewSplinePath()</text>
-<text xml:space="preserve" text-anchor="start" x="2662.62" y="-228.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; Do()</text>
+<g id="a_node26"><a xlink:href="../../de/db1/classMoveSpline.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="2651.12,-220.88 2651.12,-410.62 2753.38,-410.62 2753.38,-220.88 2651.12,-220.88"/>
+<text xml:space="preserve" text-anchor="middle" x="2702.25" y="-397.12" font-family="Helvetica,sans-Serif" font-size="10.00">MoveSpline</text>
+<polyline fill="none" stroke="#666666" points="2651.12,-389.88 2753.38,-389.88"/>
+<text xml:space="preserve" text-anchor="start" x="2659.12" y="-376.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; oldSpline</text>
+<text xml:space="preserve" text-anchor="start" x="2659.12" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newSpline</text>
+<text xml:space="preserve" text-anchor="start" x="2659.12" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; scene</text>
+<polyline fill="none" stroke="#666666" points="2651.12,-343.62 2753.38,-343.62"/>
+<text xml:space="preserve" text-anchor="start" x="2659.12" y="-330.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ MoveSpline()</text>
+<text xml:space="preserve" text-anchor="start" x="2659.12" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~MoveSpline()</text>
+<text xml:space="preserve" text-anchor="start" x="2659.12" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="2659.12" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="2659.12" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
+<text xml:space="preserve" text-anchor="start" x="2659.12" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
+<text xml:space="preserve" text-anchor="start" x="2659.12" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSplineId()</text>
+<text xml:space="preserve" text-anchor="start" x="2659.12" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewSpline()</text>
+<text xml:space="preserve" text-anchor="start" x="2659.12" y="-228.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; Do()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node26 -->
 <g id="edge25" class="edge">
 <title>Node1&#45;&gt;Node26</title>
-<path fill="none" stroke="#63b8ff" d="M2278.33,-569.17C2376.1,-553.4 2536.2,-515.81 2645.25,-430.25 2652.38,-424.65 2658.99,-418.13 2665.06,-411.09"/>
-<polygon fill="none" stroke="#63b8ff" points="2277.85,-565.7 2268.51,-570.71 2278.93,-572.62 2277.85,-565.7"/>
+<path fill="none" stroke="#63b8ff" d="M2425.8,-553.31C2491.19,-529.6 2580.2,-489.36 2641.25,-430.25 2647.28,-424.41 2652.85,-417.85 2657.96,-410.9"/>
+<polygon fill="none" stroke="#63b8ff" points="2424.78,-549.96 2416.53,-556.61 2427.13,-556.56 2424.78,-549.96"/>
 </g>
 <!-- Node27 -->
 <g id="node27" class="node">
 <title>Node27</title>
-<g id="a_node27"><a xlink:href="../../d7/d18/classRemoveGroupItem.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2795.62,-265.5 2795.62,-366 2930.88,-366 2930.88,-265.5 2795.62,-265.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2863.25" y="-352.5" font-family="Helvetica,sans-Serif" font-size="10.00">RemoveGroupItem</text>
-<polyline fill="none" stroke="#666666" points="2795.62,-345.25 2930.88,-345.25"/>
-<text xml:space="preserve" text-anchor="start" x="2803.62" y="-331.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_activeDrawName</text>
-<polyline fill="none" stroke="#666666" points="2795.62,-324.5 2930.88,-324.5"/>
-<text xml:space="preserve" text-anchor="start" x="2803.62" y="-311" font-family="Helvetica,sans-Serif" font-size="10.00">+ RemoveGroupItem()</text>
-<text xml:space="preserve" text-anchor="start" x="2803.62" y="-298.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~RemoveGroupItem()</text>
-<text xml:space="preserve" text-anchor="start" x="2803.62" y="-285.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="2803.62" y="-272.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<g id="a_node27"><a xlink:href="../../d9/de8/classMoveSplinePath.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="2771.62,-220.88 2771.62,-410.62 2894.88,-410.62 2894.88,-220.88 2771.62,-220.88"/>
+<text xml:space="preserve" text-anchor="middle" x="2833.25" y="-397.12" font-family="Helvetica,sans-Serif" font-size="10.00">MoveSplinePath</text>
+<polyline fill="none" stroke="#666666" points="2771.62,-389.88 2894.88,-389.88"/>
+<text xml:space="preserve" text-anchor="start" x="2779.62" y="-376.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; oldSplinePath</text>
+<text xml:space="preserve" text-anchor="start" x="2779.62" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newSplinePath</text>
+<text xml:space="preserve" text-anchor="start" x="2779.62" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; scene</text>
+<polyline fill="none" stroke="#666666" points="2771.62,-343.62 2894.88,-343.62"/>
+<text xml:space="preserve" text-anchor="start" x="2779.62" y="-330.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ MoveSplinePath()</text>
+<text xml:space="preserve" text-anchor="start" x="2779.62" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~MoveSplinePath()</text>
+<text xml:space="preserve" text-anchor="start" x="2779.62" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="2779.62" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="2779.62" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
+<text xml:space="preserve" text-anchor="start" x="2779.62" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
+<text xml:space="preserve" text-anchor="start" x="2779.62" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSplinePathId()</text>
+<text xml:space="preserve" text-anchor="start" x="2779.62" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewSplinePath()</text>
+<text xml:space="preserve" text-anchor="start" x="2779.62" y="-228.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; Do()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node27 -->
 <g id="edge26" class="edge">
 <title>Node1&#45;&gt;Node27</title>
-<path fill="none" stroke="#63b8ff" d="M2278.22,-577.15C2401.55,-569.5 2631.01,-540.25 2787.25,-430.25 2810.03,-414.21 2827.91,-388.98 2840.59,-366.38"/>
-<polygon fill="none" stroke="#63b8ff" points="2278.28,-573.64 2268.5,-577.72 2278.68,-580.63 2278.28,-573.64"/>
+<path fill="none" stroke="#63b8ff" d="M2426.2,-566.58C2517.75,-548.9 2662.88,-509.98 2762.25,-430.25 2769.32,-424.58 2775.88,-418 2781.93,-410.92"/>
+<polygon fill="none" stroke="#63b8ff" points="2425.7,-563.11 2416.52,-568.41 2427,-569.99 2425.7,-563.11"/>
 </g>
 <!-- Node28 -->
 <g id="node28" class="node">
 <title>Node28</title>
-<g id="a_node28"><a xlink:href="../../dd/d20/classRenameDraftBlock.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2949,-220.88 2949,-410.62 3083.5,-410.62 3083.5,-220.88 2949,-220.88"/>
-<text xml:space="preserve" text-anchor="middle" x="3016.25" y="-397.12" font-family="Helvetica,sans-Serif" font-size="10.00">RenameDraftBlock</text>
-<polyline fill="none" stroke="#666666" points="2949,-389.88 3083.5,-389.88"/>
-<text xml:space="preserve" text-anchor="start" x="2957" y="-376.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_combo</text>
-<text xml:space="preserve" text-anchor="start" x="2957" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_newBlockName</text>
-<text xml:space="preserve" text-anchor="start" x="2957" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldBlockName</text>
-<polyline fill="none" stroke="#666666" points="2949,-343.62 3083.5,-343.62"/>
-<text xml:space="preserve" text-anchor="start" x="2957" y="-330.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ RenameDraftBlock()</text>
-<text xml:space="preserve" text-anchor="start" x="2957" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~RenameDraftBlock()</text>
-<text xml:space="preserve" text-anchor="start" x="2957" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="2957" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
-<text xml:space="preserve" text-anchor="start" x="2957" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
-<text xml:space="preserve" text-anchor="start" x="2957" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
-<text xml:space="preserve" text-anchor="start" x="2957" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewName()</text>
-<text xml:space="preserve" text-anchor="start" x="2957" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getOldName()</text>
-<text xml:space="preserve" text-anchor="start" x="2957" y="-228.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; changeName()</text>
+<g id="a_node28"><a xlink:href="../../d7/d18/classRemoveGroupItem.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="2912.62,-265.5 2912.62,-366 3047.88,-366 3047.88,-265.5 2912.62,-265.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2980.25" y="-352.5" font-family="Helvetica,sans-Serif" font-size="10.00">RemoveGroupItem</text>
+<polyline fill="none" stroke="#666666" points="2912.62,-345.25 3047.88,-345.25"/>
+<text xml:space="preserve" text-anchor="start" x="2920.62" y="-331.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_activeDrawName</text>
+<polyline fill="none" stroke="#666666" points="2912.62,-324.5 3047.88,-324.5"/>
+<text xml:space="preserve" text-anchor="start" x="2920.62" y="-311" font-family="Helvetica,sans-Serif" font-size="10.00">+ RemoveGroupItem()</text>
+<text xml:space="preserve" text-anchor="start" x="2920.62" y="-298.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~RemoveGroupItem()</text>
+<text xml:space="preserve" text-anchor="start" x="2920.62" y="-285.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="2920.62" y="-272.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node28 -->
 <g id="edge27" class="edge">
 <title>Node1&#45;&gt;Node28</title>
-<path fill="none" stroke="#63b8ff" d="M2278.22,-570.87C2450.84,-551.73 2832.29,-502.38 2940.25,-430.25 2948.33,-424.85 2955.78,-418.27 2962.58,-411.02"/>
-<polygon fill="none" stroke="#63b8ff" points="2277.97,-567.38 2268.42,-571.95 2278.74,-574.34 2277.97,-567.38"/>
+<path fill="none" stroke="#63b8ff" d="M2426.33,-575.6C2544.32,-566.05 2758.23,-534.48 2904.25,-430.25 2926.93,-414.06 2944.8,-388.82 2957.5,-366.25"/>
+<polygon fill="none" stroke="#63b8ff" points="2426.08,-572.11 2416.38,-576.37 2426.62,-579.09 2426.08,-572.11"/>
 </g>
 <!-- Node29 -->
 <g id="node29" class="node">
 <title>Node29</title>
-<g id="a_node29"><a xlink:href="../../d9/d20/classSavePieceOptions.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="3101.88,-233.62 3101.88,-397.88 3232.62,-397.88 3232.62,-233.62 3101.88,-233.62"/>
-<text xml:space="preserve" text-anchor="middle" x="3167.25" y="-384.38" font-family="Helvetica,sans-Serif" font-size="10.00">SavePieceOptions</text>
-<polyline fill="none" stroke="#666666" points="3101.88,-377.12 3232.62,-377.12"/>
-<text xml:space="preserve" text-anchor="start" x="3109.88" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldPiece</text>
-<text xml:space="preserve" text-anchor="start" x="3109.88" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_newPiece</text>
-<polyline fill="none" stroke="#666666" points="3101.88,-343.62 3232.62,-343.62"/>
-<text xml:space="preserve" text-anchor="start" x="3109.88" y="-330.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ SavePieceOptions()</text>
-<text xml:space="preserve" text-anchor="start" x="3109.88" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~SavePieceOptions()</text>
-<text xml:space="preserve" text-anchor="start" x="3109.88" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="3109.88" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
-<text xml:space="preserve" text-anchor="start" x="3109.88" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
-<text xml:space="preserve" text-anchor="start" x="3109.88" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
-<text xml:space="preserve" text-anchor="start" x="3109.88" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ pieceId()</text>
-<text xml:space="preserve" text-anchor="start" x="3109.88" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewPiece()</text>
+<g id="a_node29"><a xlink:href="../../dd/d20/classRenameDraftBlock.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="3066,-220.88 3066,-410.62 3200.5,-410.62 3200.5,-220.88 3066,-220.88"/>
+<text xml:space="preserve" text-anchor="middle" x="3133.25" y="-397.12" font-family="Helvetica,sans-Serif" font-size="10.00">RenameDraftBlock</text>
+<polyline fill="none" stroke="#666666" points="3066,-389.88 3200.5,-389.88"/>
+<text xml:space="preserve" text-anchor="start" x="3074" y="-376.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_combo</text>
+<text xml:space="preserve" text-anchor="start" x="3074" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_newBlockName</text>
+<text xml:space="preserve" text-anchor="start" x="3074" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldBlockName</text>
+<polyline fill="none" stroke="#666666" points="3066,-343.62 3200.5,-343.62"/>
+<text xml:space="preserve" text-anchor="start" x="3074" y="-330.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ RenameDraftBlock()</text>
+<text xml:space="preserve" text-anchor="start" x="3074" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~RenameDraftBlock()</text>
+<text xml:space="preserve" text-anchor="start" x="3074" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="3074" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="3074" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
+<text xml:space="preserve" text-anchor="start" x="3074" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
+<text xml:space="preserve" text-anchor="start" x="3074" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewName()</text>
+<text xml:space="preserve" text-anchor="start" x="3074" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getOldName()</text>
+<text xml:space="preserve" text-anchor="start" x="3074" y="-228.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; changeName()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node29 -->
 <g id="edge28" class="edge">
 <title>Node1&#45;&gt;Node29</title>
-<path fill="none" stroke="#63b8ff" d="M2278.07,-574.19C2476.09,-560.01 2958.18,-517.28 3092.25,-430.25 3105.03,-421.96 3116.13,-410.64 3125.58,-398.34"/>
-<polygon fill="none" stroke="#63b8ff" points="2278.11,-570.68 2268.38,-574.88 2278.6,-577.66 2278.11,-570.68"/>
+<path fill="none" stroke="#63b8ff" d="M2426.05,-570.06C2593.08,-549.9 2954.57,-499.47 3057.25,-430.25 3065.31,-424.82 3072.74,-418.21 3079.53,-410.95"/>
+<polygon fill="none" stroke="#63b8ff" points="2425.86,-566.56 2416.35,-571.23 2426.7,-573.51 2425.86,-566.56"/>
 </g>
 <!-- Node30 -->
 <g id="node30" class="node">
 <title>Node30</title>
-<g id="a_node30"><a xlink:href="../../df/d94/classSavePiecePathOptions.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="3250.38,-220.88 3250.38,-410.62 3402.12,-410.62 3402.12,-220.88 3250.38,-220.88"/>
-<text xml:space="preserve" text-anchor="middle" x="3326.25" y="-397.12" font-family="Helvetica,sans-Serif" font-size="10.00">SavePiecePathOptions</text>
-<polyline fill="none" stroke="#666666" points="3250.38,-389.88 3402.12,-389.88"/>
-<text xml:space="preserve" text-anchor="start" x="3258.38" y="-376.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldPath</text>
-<text xml:space="preserve" text-anchor="start" x="3258.38" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_newPath</text>
-<text xml:space="preserve" text-anchor="start" x="3258.38" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_data</text>
-<text xml:space="preserve" text-anchor="start" x="3258.38" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_pieceId</text>
-<polyline fill="none" stroke="#666666" points="3250.38,-330.88 3402.12,-330.88"/>
-<text xml:space="preserve" text-anchor="start" x="3258.38" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ SavePiecePathOptions()</text>
-<text xml:space="preserve" text-anchor="start" x="3258.38" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~SavePiecePathOptions()</text>
-<text xml:space="preserve" text-anchor="start" x="3258.38" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="3258.38" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
-<text xml:space="preserve" text-anchor="start" x="3258.38" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
-<text xml:space="preserve" text-anchor="start" x="3258.38" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
-<text xml:space="preserve" text-anchor="start" x="3258.38" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ pathId()</text>
-<text xml:space="preserve" text-anchor="start" x="3258.38" y="-228.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ newPath()</text>
+<g id="a_node30"><a xlink:href="../../d0/dbb/classReplaceBlockContent.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="3218.62,-259.12 3218.62,-372.38 3365.88,-372.38 3365.88,-259.12 3218.62,-259.12"/>
+<text xml:space="preserve" text-anchor="middle" x="3292.25" y="-358.88" font-family="Helvetica,sans-Serif" font-size="10.00">ReplaceBlockContent</text>
+<polyline fill="none" stroke="#666666" points="3218.62,-351.62 3365.88,-351.62"/>
+<text xml:space="preserve" text-anchor="start" x="3226.62" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_swaps</text>
+<polyline fill="none" stroke="#666666" points="3218.62,-330.88 3365.88,-330.88"/>
+<text xml:space="preserve" text-anchor="start" x="3226.62" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ReplaceBlockContent()</text>
+<text xml:space="preserve" text-anchor="start" x="3226.62" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~ReplaceBlockContent()</text>
+<text xml:space="preserve" text-anchor="start" x="3226.62" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="3226.62" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="3226.62" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; apply()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node30 -->
 <g id="edge29" class="edge">
 <title>Node1&#45;&gt;Node30</title>
-<path fill="none" stroke="#63b8ff" d="M2278.27,-575.91C2498.77,-564.75 3078.29,-526.78 3241.25,-430.25 3250.15,-424.98 3258.41,-418.38 3266.01,-411.04"/>
-<polygon fill="none" stroke="#63b8ff" points="2278.42,-572.39 2268.61,-576.39 2278.77,-579.39 2278.42,-572.39"/>
+<path fill="none" stroke="#63b8ff" d="M2426.31,-573.15C2619.05,-557.07 3078.72,-511.15 3209.25,-430.25 3231.66,-416.36 3249.93,-393.99 3263.57,-372.77"/>
+<polygon fill="none" stroke="#63b8ff" points="2426.3,-569.64 2416.62,-573.95 2426.88,-576.61 2426.3,-569.64"/>
 </g>
 <!-- Node31 -->
 <g id="node31" class="node">
 <title>Node31</title>
-<g id="a_node31"><a xlink:href="../../d6/d4d/classSaveToolOptions.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="3420.25,-233.62 3420.25,-397.88 3544.25,-397.88 3544.25,-233.62 3420.25,-233.62"/>
-<text xml:space="preserve" text-anchor="middle" x="3482.25" y="-384.38" font-family="Helvetica,sans-Serif" font-size="10.00">SaveToolOptions</text>
-<polyline fill="none" stroke="#666666" points="3420.25,-377.12 3544.25,-377.12"/>
-<text xml:space="preserve" text-anchor="start" x="3428.25" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; oldXml</text>
-<text xml:space="preserve" text-anchor="start" x="3428.25" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newXml</text>
-<polyline fill="none" stroke="#666666" points="3420.25,-343.62 3544.25,-343.62"/>
-<text xml:space="preserve" text-anchor="start" x="3428.25" y="-330.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ SaveToolOptions()</text>
-<text xml:space="preserve" text-anchor="start" x="3428.25" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~SaveToolOptions()</text>
-<text xml:space="preserve" text-anchor="start" x="3428.25" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="3428.25" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
-<text xml:space="preserve" text-anchor="start" x="3428.25" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
-<text xml:space="preserve" text-anchor="start" x="3428.25" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
-<text xml:space="preserve" text-anchor="start" x="3428.25" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewXml()</text>
-<text xml:space="preserve" text-anchor="start" x="3428.25" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getToolId()</text>
+<g id="a_node31"><a xlink:href="../../d9/d20/classSavePieceOptions.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="3383.88,-233.62 3383.88,-397.88 3514.62,-397.88 3514.62,-233.62 3383.88,-233.62"/>
+<text xml:space="preserve" text-anchor="middle" x="3449.25" y="-384.38" font-family="Helvetica,sans-Serif" font-size="10.00">SavePieceOptions</text>
+<polyline fill="none" stroke="#666666" points="3383.88,-377.12 3514.62,-377.12"/>
+<text xml:space="preserve" text-anchor="start" x="3391.88" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldPiece</text>
+<text xml:space="preserve" text-anchor="start" x="3391.88" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_newPiece</text>
+<polyline fill="none" stroke="#666666" points="3383.88,-343.62 3514.62,-343.62"/>
+<text xml:space="preserve" text-anchor="start" x="3391.88" y="-330.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ SavePieceOptions()</text>
+<text xml:space="preserve" text-anchor="start" x="3391.88" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~SavePieceOptions()</text>
+<text xml:space="preserve" text-anchor="start" x="3391.88" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="3391.88" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="3391.88" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
+<text xml:space="preserve" text-anchor="start" x="3391.88" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
+<text xml:space="preserve" text-anchor="start" x="3391.88" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ pieceId()</text>
+<text xml:space="preserve" text-anchor="start" x="3391.88" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewPiece()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node31 -->
 <g id="edge30" class="edge">
 <title>Node1&#45;&gt;Node31</title>
-<path fill="none" stroke="#63b8ff" d="M2278.18,-578.64C2523.65,-574.04 3222.47,-550.43 3411.25,-430.25 3424.09,-422.07 3435.01,-410.65 3444.15,-398.18"/>
-<polygon fill="none" stroke="#63b8ff" points="2278.28,-575.14 2268.35,-578.82 2278.41,-582.14 2278.28,-575.14"/>
+<path fill="none" stroke="#63b8ff" d="M2426.21,-576.34C2645.2,-566.26 3217.87,-530.73 3375.25,-430.25 3388.14,-422.02 3399.25,-410.65 3408.66,-398.27"/>
+<polygon fill="none" stroke="#63b8ff" points="2426.14,-572.84 2416.31,-576.79 2426.46,-579.83 2426.14,-572.84"/>
 </g>
 <!-- Node32 -->
 <g id="node32" class="node">
 <title>Node32</title>
-<g id="a_node32"><a xlink:href="../../dd/d52/classSetPieceColor.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="3562,-220.88 3562,-410.62 3672.5,-410.62 3672.5,-220.88 3562,-220.88"/>
-<text xml:space="preserve" text-anchor="middle" x="3617.25" y="-397.12" font-family="Helvetica,sans-Serif" font-size="10.00">SetPieceColor</text>
-<polyline fill="none" stroke="#666666" points="3562,-389.88 3672.5,-389.88"/>
-<text xml:space="preserve" text-anchor="start" x="3570" y="-376.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_id</text>
-<text xml:space="preserve" text-anchor="start" x="3570" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_data</text>
-<text xml:space="preserve" text-anchor="start" x="3570" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldColor</text>
-<text xml:space="preserve" text-anchor="start" x="3570" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_newColor</text>
-<polyline fill="none" stroke="#666666" points="3562,-330.88 3672.5,-330.88"/>
-<text xml:space="preserve" text-anchor="start" x="3570" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetPieceColor()</text>
-<text xml:space="preserve" text-anchor="start" x="3570" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~SetPieceColor()</text>
-<text xml:space="preserve" text-anchor="start" x="3570" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="3570" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
-<text xml:space="preserve" text-anchor="start" x="3570" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
-<text xml:space="preserve" text-anchor="start" x="3570" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getpieceId()</text>
-<text xml:space="preserve" text-anchor="start" x="3570" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getColor()</text>
-<text xml:space="preserve" text-anchor="start" x="3570" y="-228.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; doCmd()</text>
+<g id="a_node32"><a xlink:href="../../df/d94/classSavePiecePathOptions.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="3532.38,-220.88 3532.38,-410.62 3684.12,-410.62 3684.12,-220.88 3532.38,-220.88"/>
+<text xml:space="preserve" text-anchor="middle" x="3608.25" y="-397.12" font-family="Helvetica,sans-Serif" font-size="10.00">SavePiecePathOptions</text>
+<polyline fill="none" stroke="#666666" points="3532.38,-389.88 3684.12,-389.88"/>
+<text xml:space="preserve" text-anchor="start" x="3540.38" y="-376.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldPath</text>
+<text xml:space="preserve" text-anchor="start" x="3540.38" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_newPath</text>
+<text xml:space="preserve" text-anchor="start" x="3540.38" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_data</text>
+<text xml:space="preserve" text-anchor="start" x="3540.38" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_pieceId</text>
+<polyline fill="none" stroke="#666666" points="3532.38,-330.88 3684.12,-330.88"/>
+<text xml:space="preserve" text-anchor="start" x="3540.38" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ SavePiecePathOptions()</text>
+<text xml:space="preserve" text-anchor="start" x="3540.38" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~SavePiecePathOptions()</text>
+<text xml:space="preserve" text-anchor="start" x="3540.38" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="3540.38" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="3540.38" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
+<text xml:space="preserve" text-anchor="start" x="3540.38" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
+<text xml:space="preserve" text-anchor="start" x="3540.38" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ pathId()</text>
+<text xml:space="preserve" text-anchor="start" x="3540.38" y="-228.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ newPath()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node32 -->
 <g id="edge31" class="edge">
 <title>Node1&#45;&gt;Node32</title>
-<path fill="none" stroke="#63b8ff" d="M2278.19,-580.32C2543.17,-580.55 3342.37,-569.43 3553.25,-430.25 3561.18,-425.02 3568.23,-418.44 3574.48,-411.12"/>
-<polygon fill="none" stroke="#63b8ff" points="2278.25,-576.82 2268.25,-580.3 2278.24,-583.82 2278.25,-576.82"/>
+<path fill="none" stroke="#63b8ff" d="M2426.49,-577.48C2666.4,-569.82 3336.3,-539 3523.25,-430.25 3532.29,-424.99 3540.68,-418.35 3548.37,-410.93"/>
+<polygon fill="none" stroke="#63b8ff" points="2426.45,-573.98 2416.56,-577.79 2426.67,-580.97 2426.45,-573.98"/>
 </g>
 <!-- Node33 -->
 <g id="node33" class="node">
 <title>Node33</title>
-<g id="a_node33"><a xlink:href="../../d2/dbe/classShowDoublePointName.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="3690.38,-233.62 3690.38,-397.88 3848.12,-397.88 3848.12,-233.62 3690.38,-233.62"/>
-<text xml:space="preserve" text-anchor="middle" x="3769.25" y="-384.38" font-family="Helvetica,sans-Serif" font-size="10.00">ShowDoublePointName</text>
-<polyline fill="none" stroke="#666666" points="3690.38,-377.12 3848.12,-377.12"/>
-<text xml:space="preserve" text-anchor="start" x="3698.38" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_visible</text>
-<text xml:space="preserve" text-anchor="start" x="3698.38" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldVisible</text>
-<text xml:space="preserve" text-anchor="start" x="3698.38" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_scene</text>
-<text xml:space="preserve" text-anchor="start" x="3698.38" y="-325.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_type</text>
-<text xml:space="preserve" text-anchor="start" x="3698.38" y="-312.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_idTool</text>
-<polyline fill="none" stroke="#666666" points="3690.38,-305.38 3848.12,-305.38"/>
-<text xml:space="preserve" text-anchor="start" x="3698.38" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowDoublePointName()</text>
-<text xml:space="preserve" text-anchor="start" x="3698.38" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~ShowDoublePointName()</text>
-<text xml:space="preserve" text-anchor="start" x="3698.38" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="3698.38" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
-<text xml:space="preserve" text-anchor="start" x="3698.38" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setVisibility()</text>
+<g id="a_node33"><a xlink:href="../../d6/d4d/classSaveToolOptions.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="3702.25,-233.62 3702.25,-397.88 3826.25,-397.88 3826.25,-233.62 3702.25,-233.62"/>
+<text xml:space="preserve" text-anchor="middle" x="3764.25" y="-384.38" font-family="Helvetica,sans-Serif" font-size="10.00">SaveToolOptions</text>
+<polyline fill="none" stroke="#666666" points="3702.25,-377.12 3826.25,-377.12"/>
+<text xml:space="preserve" text-anchor="start" x="3710.25" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; oldXml</text>
+<text xml:space="preserve" text-anchor="start" x="3710.25" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newXml</text>
+<polyline fill="none" stroke="#666666" points="3702.25,-343.62 3826.25,-343.62"/>
+<text xml:space="preserve" text-anchor="start" x="3710.25" y="-330.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ SaveToolOptions()</text>
+<text xml:space="preserve" text-anchor="start" x="3710.25" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~SaveToolOptions()</text>
+<text xml:space="preserve" text-anchor="start" x="3710.25" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="3710.25" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="3710.25" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ mergeWith()</text>
+<text xml:space="preserve" text-anchor="start" x="3710.25" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
+<text xml:space="preserve" text-anchor="start" x="3710.25" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewXml()</text>
+<text xml:space="preserve" text-anchor="start" x="3710.25" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getToolId()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node33 -->
 <g id="edge32" class="edge">
 <title>Node1&#45;&gt;Node33</title>
-<path fill="none" stroke="#63b8ff" d="M2278.11,-579.88C2557.64,-578.96 3437.59,-565.16 3681.25,-430.25 3695.65,-422.28 3708.47,-410.87 3719.57,-398.33"/>
-<polygon fill="none" stroke="#63b8ff" points="2278.34,-576.38 2268.35,-579.9 2278.36,-583.38 2278.34,-576.38"/>
+<path fill="none" stroke="#63b8ff" d="M2426.34,-579.83C2689.9,-578.63 3480.79,-563.73 3693.25,-430.25 3706.14,-422.15 3717.08,-410.77 3726.23,-398.31"/>
+<polygon fill="none" stroke="#63b8ff" points="2426.43,-576.33 2416.45,-579.87 2426.46,-583.33 2426.43,-576.33"/>
 </g>
 <!-- Node34 -->
 <g id="node34" class="node">
 <title>Node34</title>
-<g id="a_node34"><a xlink:href="../../dc/d9b/classShowOperationPointName.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="3866.62,-240 3866.62,-391.5 4037.88,-391.5 4037.88,-240 3866.62,-240"/>
-<text xml:space="preserve" text-anchor="middle" x="3952.25" y="-378" font-family="Helvetica,sans-Serif" font-size="10.00">ShowOperationPointName</text>
-<polyline fill="none" stroke="#666666" points="3866.62,-370.75 4037.88,-370.75"/>
-<text xml:space="preserve" text-anchor="start" x="3874.62" y="-357.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_visible</text>
-<text xml:space="preserve" text-anchor="start" x="3874.62" y="-344.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldVisible</text>
-<text xml:space="preserve" text-anchor="start" x="3874.62" y="-331.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_scene</text>
-<text xml:space="preserve" text-anchor="start" x="3874.62" y="-319" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_idTool</text>
-<polyline fill="none" stroke="#666666" points="3866.62,-311.75 4037.88,-311.75"/>
-<text xml:space="preserve" text-anchor="start" x="3874.62" y="-298.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowOperationPointName()</text>
-<text xml:space="preserve" text-anchor="start" x="3874.62" y="-285.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~ShowOperationPointName()</text>
-<text xml:space="preserve" text-anchor="start" x="3874.62" y="-272.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="3874.62" y="-260" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
-<text xml:space="preserve" text-anchor="start" x="3874.62" y="-247.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; Do()</text>
+<g id="a_node34"><a xlink:href="../../dd/d52/classSetPieceColor.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="3844,-220.88 3844,-410.62 3954.5,-410.62 3954.5,-220.88 3844,-220.88"/>
+<text xml:space="preserve" text-anchor="middle" x="3899.25" y="-397.12" font-family="Helvetica,sans-Serif" font-size="10.00">SetPieceColor</text>
+<polyline fill="none" stroke="#666666" points="3844,-389.88 3954.5,-389.88"/>
+<text xml:space="preserve" text-anchor="start" x="3852" y="-376.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_id</text>
+<text xml:space="preserve" text-anchor="start" x="3852" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_data</text>
+<text xml:space="preserve" text-anchor="start" x="3852" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldColor</text>
+<text xml:space="preserve" text-anchor="start" x="3852" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_newColor</text>
+<polyline fill="none" stroke="#666666" points="3844,-330.88 3954.5,-330.88"/>
+<text xml:space="preserve" text-anchor="start" x="3852" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetPieceColor()</text>
+<text xml:space="preserve" text-anchor="start" x="3852" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~SetPieceColor()</text>
+<text xml:space="preserve" text-anchor="start" x="3852" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="3852" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="3852" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
+<text xml:space="preserve" text-anchor="start" x="3852" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getpieceId()</text>
+<text xml:space="preserve" text-anchor="start" x="3852" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getColor()</text>
+<text xml:space="preserve" text-anchor="start" x="3852" y="-228.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; doCmd()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node34 -->
 <g id="edge33" class="edge">
 <title>Node1&#45;&gt;Node34</title>
-<path fill="none" stroke="#63b8ff" d="M2278.16,-580.56C2578.53,-582.1 3578.56,-575.95 3857.25,-430.25 3874.9,-421.02 3890.57,-406.98 3903.84,-391.88"/>
-<polygon fill="none" stroke="#63b8ff" points="2278.46,-577.06 2268.44,-580.51 2278.42,-584.06 2278.46,-577.06"/>
+<path fill="none" stroke="#63b8ff" d="M2426.2,-575.75C2726.45,-561.16 3716.86,-507.57 3835.25,-430.25 3843.3,-424.99 3850.44,-418.35 3856.75,-410.94"/>
+<polygon fill="none" stroke="#63b8ff" points="2426.29,-572.24 2416.47,-576.22 2426.63,-579.24 2426.29,-572.24"/>
 </g>
 <!-- Node35 -->
 <g id="node35" class="node">
 <title>Node35</title>
-<g id="a_node35"><a xlink:href="../../d8/d2c/classShowPointName.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="4055.62,-246.38 4055.62,-385.12 4178.88,-385.12 4178.88,-246.38 4055.62,-246.38"/>
-<text xml:space="preserve" text-anchor="middle" x="4117.25" y="-371.62" font-family="Helvetica,sans-Serif" font-size="10.00">ShowPointName</text>
-<polyline fill="none" stroke="#666666" points="4055.62,-364.38 4178.88,-364.38"/>
-<text xml:space="preserve" text-anchor="start" x="4063.62" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_visible</text>
-<text xml:space="preserve" text-anchor="start" x="4063.62" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldVisible</text>
-<text xml:space="preserve" text-anchor="start" x="4063.62" y="-325.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_scene</text>
-<polyline fill="none" stroke="#666666" points="4055.62,-318.12 4178.88,-318.12"/>
-<text xml:space="preserve" text-anchor="start" x="4063.62" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowPointName()</text>
-<text xml:space="preserve" text-anchor="start" x="4063.62" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~ShowPointName()</text>
-<text xml:space="preserve" text-anchor="start" x="4063.62" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="4063.62" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
-<text xml:space="preserve" text-anchor="start" x="4063.62" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setVisibility()</text>
+<g id="a_node35"><a xlink:href="../../d2/dbe/classShowDoublePointName.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="3972.38,-233.62 3972.38,-397.88 4130.12,-397.88 4130.12,-233.62 3972.38,-233.62"/>
+<text xml:space="preserve" text-anchor="middle" x="4051.25" y="-384.38" font-family="Helvetica,sans-Serif" font-size="10.00">ShowDoublePointName</text>
+<polyline fill="none" stroke="#666666" points="3972.38,-377.12 4130.12,-377.12"/>
+<text xml:space="preserve" text-anchor="start" x="3980.38" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_visible</text>
+<text xml:space="preserve" text-anchor="start" x="3980.38" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldVisible</text>
+<text xml:space="preserve" text-anchor="start" x="3980.38" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_scene</text>
+<text xml:space="preserve" text-anchor="start" x="3980.38" y="-325.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_type</text>
+<text xml:space="preserve" text-anchor="start" x="3980.38" y="-312.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_idTool</text>
+<polyline fill="none" stroke="#666666" points="3972.38,-305.38 4130.12,-305.38"/>
+<text xml:space="preserve" text-anchor="start" x="3980.38" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowDoublePointName()</text>
+<text xml:space="preserve" text-anchor="start" x="3980.38" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~ShowDoublePointName()</text>
+<text xml:space="preserve" text-anchor="start" x="3980.38" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="3980.38" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="3980.38" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setVisibility()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node35 -->
 <g id="edge34" class="edge">
 <title>Node1&#45;&gt;Node35</title>
-<path fill="none" stroke="#63b8ff" d="M2278.3,-577.36C2623.29,-567.14 3895.01,-523.44 4047.25,-430.25 4064.63,-419.61 4078.33,-402.88 4088.83,-385.49"/>
-<polygon fill="none" stroke="#63b8ff" points="2278.31,-573.85 2268.42,-577.65 2278.52,-580.85 2278.31,-573.85"/>
+<path fill="none" stroke="#63b8ff" d="M2426.39,-575.82C2742.56,-560.86 3827.8,-504.52 3963.25,-430.25 3977.79,-422.28 3990.71,-410.79 4001.88,-398.15"/>
+<polygon fill="none" stroke="#63b8ff" points="2426.36,-572.32 2416.54,-576.29 2426.69,-579.31 2426.36,-572.32"/>
 </g>
 <!-- Node36 -->
 <g id="node36" class="node">
 <title>Node36</title>
-<g id="a_node36"><a xlink:href="../../dd/d47/classTogglePieceInLayout.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="4196.88,-220.88 4196.88,-410.62 4339.62,-410.62 4339.62,-220.88 4196.88,-220.88"/>
-<text xml:space="preserve" text-anchor="middle" x="4268.25" y="-397.12" font-family="Helvetica,sans-Serif" font-size="10.00">TogglePieceInLayout</text>
-<polyline fill="none" stroke="#666666" points="4196.88,-389.88 4339.62,-389.88"/>
-<text xml:space="preserve" text-anchor="start" x="4204.88" y="-376.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_id</text>
-<text xml:space="preserve" text-anchor="start" x="4204.88" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_data</text>
-<text xml:space="preserve" text-anchor="start" x="4204.88" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldState</text>
-<text xml:space="preserve" text-anchor="start" x="4204.88" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_newState</text>
-<polyline fill="none" stroke="#666666" points="4196.88,-330.88 4339.62,-330.88"/>
-<text xml:space="preserve" text-anchor="start" x="4204.88" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ TogglePieceInLayout()</text>
-<text xml:space="preserve" text-anchor="start" x="4204.88" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~TogglePieceInLayout()</text>
-<text xml:space="preserve" text-anchor="start" x="4204.88" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="4204.88" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
-<text xml:space="preserve" text-anchor="start" x="4204.88" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
-<text xml:space="preserve" text-anchor="start" x="4204.88" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getPieceId()</text>
-<text xml:space="preserve" text-anchor="start" x="4204.88" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewState()</text>
-<text xml:space="preserve" text-anchor="start" x="4204.88" y="-228.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; doCmd()</text>
+<g id="a_node36"><a xlink:href="../../dc/d9b/classShowOperationPointName.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="4148.62,-240 4148.62,-391.5 4319.88,-391.5 4319.88,-240 4148.62,-240"/>
+<text xml:space="preserve" text-anchor="middle" x="4234.25" y="-378" font-family="Helvetica,sans-Serif" font-size="10.00">ShowOperationPointName</text>
+<polyline fill="none" stroke="#666666" points="4148.62,-370.75 4319.88,-370.75"/>
+<text xml:space="preserve" text-anchor="start" x="4156.62" y="-357.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_visible</text>
+<text xml:space="preserve" text-anchor="start" x="4156.62" y="-344.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldVisible</text>
+<text xml:space="preserve" text-anchor="start" x="4156.62" y="-331.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_scene</text>
+<text xml:space="preserve" text-anchor="start" x="4156.62" y="-319" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_idTool</text>
+<polyline fill="none" stroke="#666666" points="4148.62,-311.75 4319.88,-311.75"/>
+<text xml:space="preserve" text-anchor="start" x="4156.62" y="-298.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowOperationPointName()</text>
+<text xml:space="preserve" text-anchor="start" x="4156.62" y="-285.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~ShowOperationPointName()</text>
+<text xml:space="preserve" text-anchor="start" x="4156.62" y="-272.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="4156.62" y="-260" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="4156.62" y="-247.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; Do()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node36 -->
 <g id="edge35" class="edge">
 <title>Node1&#45;&gt;Node36</title>
-<path fill="none" stroke="#63b8ff" d="M2278.3,-577.61C2639.26,-568.05 4020.27,-525.49 4188.25,-430.25 4197.27,-425.14 4205.51,-418.54 4212.99,-411.1"/>
-<polygon fill="none" stroke="#63b8ff" points="2278.33,-574.11 2268.42,-577.87 2278.51,-581.1 2278.33,-574.11"/>
+<path fill="none" stroke="#63b8ff" d="M2426.18,-576.49C2763.48,-563.16 3985.97,-509.74 4139.25,-430.25 4156.93,-421.08 4172.61,-407.06 4185.88,-391.97"/>
+<polygon fill="none" stroke="#63b8ff" points="2426.4,-572.98 2416.54,-576.87 2426.67,-579.97 2426.4,-572.98"/>
 </g>
 <!-- Node37 -->
 <g id="node37" class="node">
 <title>Node37</title>
-<g id="a_node37"><a xlink:href="../../d9/d39/classTogglePieceLock.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="4357.62,-220.88 4357.62,-410.62 4480.88,-410.62 4480.88,-220.88 4357.62,-220.88"/>
-<text xml:space="preserve" text-anchor="middle" x="4419.25" y="-397.12" font-family="Helvetica,sans-Serif" font-size="10.00">TogglePieceLock</text>
-<polyline fill="none" stroke="#666666" points="4357.62,-389.88 4480.88,-389.88"/>
-<text xml:space="preserve" text-anchor="start" x="4365.62" y="-376.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_id</text>
-<text xml:space="preserve" text-anchor="start" x="4365.62" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_data</text>
-<text xml:space="preserve" text-anchor="start" x="4365.62" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldLock</text>
-<text xml:space="preserve" text-anchor="start" x="4365.62" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_newLock</text>
-<polyline fill="none" stroke="#666666" points="4357.62,-330.88 4480.88,-330.88"/>
-<text xml:space="preserve" text-anchor="start" x="4365.62" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ TogglePieceLock()</text>
-<text xml:space="preserve" text-anchor="start" x="4365.62" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~TogglePieceLock()</text>
-<text xml:space="preserve" text-anchor="start" x="4365.62" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
-<text xml:space="preserve" text-anchor="start" x="4365.62" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
-<text xml:space="preserve" text-anchor="start" x="4365.62" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
-<text xml:space="preserve" text-anchor="start" x="4365.62" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getpieceId()</text>
-<text xml:space="preserve" text-anchor="start" x="4365.62" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewLock()</text>
-<text xml:space="preserve" text-anchor="start" x="4365.62" y="-228.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; doCmd()</text>
+<g id="a_node37"><a xlink:href="../../d8/d2c/classShowPointName.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="4337.62,-246.38 4337.62,-385.12 4460.88,-385.12 4460.88,-246.38 4337.62,-246.38"/>
+<text xml:space="preserve" text-anchor="middle" x="4399.25" y="-371.62" font-family="Helvetica,sans-Serif" font-size="10.00">ShowPointName</text>
+<polyline fill="none" stroke="#666666" points="4337.62,-364.38 4460.88,-364.38"/>
+<text xml:space="preserve" text-anchor="start" x="4345.62" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_visible</text>
+<text xml:space="preserve" text-anchor="start" x="4345.62" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldVisible</text>
+<text xml:space="preserve" text-anchor="start" x="4345.62" y="-325.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_scene</text>
+<polyline fill="none" stroke="#666666" points="4337.62,-318.12 4460.88,-318.12"/>
+<text xml:space="preserve" text-anchor="start" x="4345.62" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowPointName()</text>
+<text xml:space="preserve" text-anchor="start" x="4345.62" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~ShowPointName()</text>
+<text xml:space="preserve" text-anchor="start" x="4345.62" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="4345.62" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="4345.62" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setVisibility()</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node37 -->
 <g id="edge36" class="edge">
 <title>Node1&#45;&gt;Node37</title>
-<path fill="none" stroke="#63b8ff" d="M2278.37,-578.36C2657.65,-571.63 4168.39,-538.19 4348.25,-430.25 4356.82,-425.11 4364.51,-418.49 4371.38,-411.04"/>
-<polygon fill="none" stroke="#63b8ff" points="2278.39,-574.86 2268.46,-578.53 2278.52,-581.86 2278.39,-574.86"/>
+<path fill="none" stroke="#63b8ff" d="M2426.46,-577.85C2787.25,-569.29 4164.91,-530.24 4329.25,-430.25 4346.65,-419.66 4360.37,-402.94 4370.86,-385.55"/>
+<polygon fill="none" stroke="#63b8ff" points="2426.5,-574.35 2416.58,-578.08 2426.66,-581.35 2426.5,-574.35"/>
+</g>
+<!-- Node38 -->
+<g id="node38" class="node">
+<title>Node38</title>
+<g id="a_node38"><a xlink:href="../../dd/d47/classTogglePieceInLayout.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="4478.88,-220.88 4478.88,-410.62 4621.62,-410.62 4621.62,-220.88 4478.88,-220.88"/>
+<text xml:space="preserve" text-anchor="middle" x="4550.25" y="-397.12" font-family="Helvetica,sans-Serif" font-size="10.00">TogglePieceInLayout</text>
+<polyline fill="none" stroke="#666666" points="4478.88,-389.88 4621.62,-389.88"/>
+<text xml:space="preserve" text-anchor="start" x="4486.88" y="-376.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_id</text>
+<text xml:space="preserve" text-anchor="start" x="4486.88" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_data</text>
+<text xml:space="preserve" text-anchor="start" x="4486.88" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldState</text>
+<text xml:space="preserve" text-anchor="start" x="4486.88" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_newState</text>
+<polyline fill="none" stroke="#666666" points="4478.88,-330.88 4621.62,-330.88"/>
+<text xml:space="preserve" text-anchor="start" x="4486.88" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ TogglePieceInLayout()</text>
+<text xml:space="preserve" text-anchor="start" x="4486.88" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~TogglePieceInLayout()</text>
+<text xml:space="preserve" text-anchor="start" x="4486.88" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="4486.88" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="4486.88" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
+<text xml:space="preserve" text-anchor="start" x="4486.88" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getPieceId()</text>
+<text xml:space="preserve" text-anchor="start" x="4486.88" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewState()</text>
+<text xml:space="preserve" text-anchor="start" x="4486.88" y="-228.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; doCmd()</text>
+</a>
+</g>
+</g>
+<!-- Node1&#45;&gt;Node38 -->
+<g id="edge37" class="edge">
+<title>Node1&#45;&gt;Node38</title>
+<path fill="none" stroke="#63b8ff" d="M2426.44,-578.04C2802.62,-569.99 4289.93,-531.93 4470.25,-430.25 4479.38,-425.1 4487.72,-418.42 4495.28,-410.88"/>
+<polygon fill="none" stroke="#63b8ff" points="2426.54,-574.54 2416.62,-578.25 2426.69,-581.53 2426.54,-574.54"/>
+</g>
+<!-- Node39 -->
+<g id="node39" class="node">
+<title>Node39</title>
+<g id="a_node39"><a xlink:href="../../d9/d39/classTogglePieceLock.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="4639.62,-220.88 4639.62,-410.62 4762.88,-410.62 4762.88,-220.88 4639.62,-220.88"/>
+<text xml:space="preserve" text-anchor="middle" x="4701.25" y="-397.12" font-family="Helvetica,sans-Serif" font-size="10.00">TogglePieceLock</text>
+<polyline fill="none" stroke="#666666" points="4639.62,-389.88 4762.88,-389.88"/>
+<text xml:space="preserve" text-anchor="start" x="4647.62" y="-376.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_id</text>
+<text xml:space="preserve" text-anchor="start" x="4647.62" y="-363.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_data</text>
+<text xml:space="preserve" text-anchor="start" x="4647.62" y="-350.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_oldLock</text>
+<text xml:space="preserve" text-anchor="start" x="4647.62" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_newLock</text>
+<polyline fill="none" stroke="#666666" points="4639.62,-330.88 4762.88,-330.88"/>
+<text xml:space="preserve" text-anchor="start" x="4647.62" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ TogglePieceLock()</text>
+<text xml:space="preserve" text-anchor="start" x="4647.62" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~TogglePieceLock()</text>
+<text xml:space="preserve" text-anchor="start" x="4647.62" y="-291.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ undo()</text>
+<text xml:space="preserve" text-anchor="start" x="4647.62" y="-279.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ redo()</text>
+<text xml:space="preserve" text-anchor="start" x="4647.62" y="-266.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ id()</text>
+<text xml:space="preserve" text-anchor="start" x="4647.62" y="-253.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getpieceId()</text>
+<text xml:space="preserve" text-anchor="start" x="4647.62" y="-240.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getNewLock()</text>
+<text xml:space="preserve" text-anchor="start" x="4647.62" y="-228.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; doCmd()</text>
+</a>
+</g>
+</g>
+<!-- Node1&#45;&gt;Node39 -->
+<g id="edge38" class="edge">
+<title>Node1&#45;&gt;Node39</title>
+<path fill="none" stroke="#63b8ff" d="M2426.17,-578.74C2819.59,-573.48 4438.15,-545.01 4630.25,-430.25 4638.83,-425.12 4646.53,-418.52 4653.41,-411.07"/>
+<polygon fill="none" stroke="#63b8ff" points="2426.36,-575.23 2416.41,-578.87 2426.45,-582.23 2426.36,-575.23"/>
 </g>
 <!-- Node2 -->
 <g id="node2" class="node">
 <title>Node2</title>
 <g id="a_node2"><a xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2117.75,-731.75 2117.75,-794 2172.75,-794 2172.75,-731.75 2117.75,-731.75"/>
-<text xml:space="preserve" text-anchor="middle" x="2145.25" y="-780.5" font-family="Helvetica,sans-Serif" font-size="10.00">QObject</text>
-<polyline fill="none" stroke="#666666" points="2117.75,-773.25 2172.75,-773.25"/>
-<text xml:space="preserve" text-anchor="middle" x="2145.25" y="-759.75" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
-<polyline fill="none" stroke="#666666" points="2117.75,-752.5 2172.75,-752.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2145.25" y="-739" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<polygon fill="white" stroke="#666666" points="2265.75,-731.75 2265.75,-794 2320.75,-794 2320.75,-731.75 2265.75,-731.75"/>
+<text xml:space="preserve" text-anchor="middle" x="2293.25" y="-780.5" font-family="Helvetica,sans-Serif" font-size="10.00">QObject</text>
+<polyline fill="none" stroke="#666666" points="2265.75,-773.25 2320.75,-773.25"/>
+<text xml:space="preserve" text-anchor="middle" x="2293.25" y="-759.75" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<polyline fill="none" stroke="#666666" points="2265.75,-752.5 2320.75,-752.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2293.25" y="-739" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
 </a>
 </g>
 </g>
 <!-- Node2&#45;&gt;Node1 -->
 <g id="edge1" class="edge">
 <title>Node2&#45;&gt;Node1</title>
-<path fill="none" stroke="#63b8ff" d="M2156.08,-720.35C2158.13,-712.5 2160.37,-703.93 2162.69,-695.05"/>
-<polygon fill="none" stroke="#63b8ff" points="2152.74,-719.3 2153.61,-729.85 2159.52,-721.06 2152.74,-719.3"/>
+<path fill="none" stroke="#63b8ff" d="M2304.08,-720.35C2306.13,-712.5 2308.37,-703.93 2310.69,-695.05"/>
+<polygon fill="none" stroke="#63b8ff" points="2300.74,-719.3 2301.61,-729.85 2307.52,-721.06 2300.74,-719.3"/>
 </g>
 <!-- Node3 -->
 <g id="node3" class="node">
 <title>Node3</title>
 <g id="a_node3"><a xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2190.62,-731.75 2190.62,-794 2289.88,-794 2289.88,-731.75 2190.62,-731.75"/>
-<text xml:space="preserve" text-anchor="middle" x="2240.25" y="-780.5" font-family="Helvetica,sans-Serif" font-size="10.00">QUndoCommand</text>
-<polyline fill="none" stroke="#666666" points="2190.62,-773.25 2289.88,-773.25"/>
-<text xml:space="preserve" text-anchor="middle" x="2240.25" y="-759.75" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
-<polyline fill="none" stroke="#666666" points="2190.62,-752.5 2289.88,-752.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2240.25" y="-739" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<polygon fill="white" stroke="#666666" points="2338.62,-731.75 2338.62,-794 2437.88,-794 2437.88,-731.75 2338.62,-731.75"/>
+<text xml:space="preserve" text-anchor="middle" x="2388.25" y="-780.5" font-family="Helvetica,sans-Serif" font-size="10.00">QUndoCommand</text>
+<polyline fill="none" stroke="#666666" points="2338.62,-773.25 2437.88,-773.25"/>
+<text xml:space="preserve" text-anchor="middle" x="2388.25" y="-759.75" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<polyline fill="none" stroke="#666666" points="2338.62,-752.5 2437.88,-752.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2388.25" y="-739" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
 </a>
 </g>
 </g>
 <!-- Node3&#45;&gt;Node1 -->
 <g id="edge2" class="edge">
 <title>Node3&#45;&gt;Node1</title>
-<path fill="none" stroke="#63b8ff" d="M2229.19,-720.35C2227.09,-712.5 2224.81,-703.93 2222.44,-695.05"/>
-<polygon fill="none" stroke="#63b8ff" points="2225.76,-721.1 2231.72,-729.86 2232.52,-719.29 2225.76,-721.1"/>
+<path fill="none" stroke="#63b8ff" d="M2377.19,-720.35C2375.09,-712.5 2372.81,-703.93 2370.44,-695.05"/>
+<polygon fill="none" stroke="#63b8ff" points="2373.76,-721.1 2379.72,-729.86 2380.52,-719.29 2373.76,-721.1"/>
 </g>
 <!-- Node19 -->
 <g id="node19" class="node">

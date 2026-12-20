@@ -30,7 +30,9 @@ var searchData=
   ['contentspecnode_27',['ContentSpecNode',['../dd/d17/classContentSpecNode.html',1,'']]],
   ['context_28',['Context',['../d0/d12/classRegularExpression_1_1Context.html',1,'RegularExpression']]],
   ['countedpointerto_29',['CountedPointerTo',['../d0/d5f/classCountedPointerTo.html',1,'']]],
-  ['customsarecord_30',['CustomSARecord',['../dc/d74/structCustomSARecord.html',1,'']]],
-  ['customvariable_31',['CustomVariable',['../d2/d16/classCustomVariable.html',1,'']]],
-  ['customvariabledata_32',['CustomVariableData',['../dc/d49/classCustomVariableData.html',1,'']]]
+  ['cubicfit_30',['CubicFit',['../db/dfc/structCubicFit.html',1,'']]],
+  ['curvehit_31',['CurveHit',['../d7/de0/structanonymous__namespace_02point__drag_8cpp_03_1_1CurveHit.html',1,'anonymous_namespace{point_drag.cpp}']]],
+  ['customsarecord_32',['CustomSARecord',['../dc/d74/structCustomSARecord.html',1,'']]],
+  ['customvariable_33',['CustomVariable',['../d2/d16/classCustomVariable.html',1,'']]],
+  ['customvariabledata_34',['CustomVariableData',['../dc/d49/classCustomVariableData.html',1,'']]]
 ];

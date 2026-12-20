@@ -4,6 +4,7 @@ var classVAbstractSpline =
     [ "~VAbstractSpline", "d3/d64/classVAbstractSpline.html#a70fef99fc9ac9f5e6e5937fd30ec20cb", null ],
     [ "AllowHover", "d3/d64/classVAbstractSpline.html#abc742901494de22f3f5988c86674a792", null ],
     [ "AllowSelecting", "d3/d64/classVAbstractSpline.html#a7c8d77b7a0c13edc20c386819cfcc436", null ],
+    [ "boundingRect", "d3/d64/classVAbstractSpline.html#a1133e422cbaa63f5cd761e71e911558e", null ],
     [ "contextMenuEvent", "d3/d64/classVAbstractSpline.html#acda8096605b49866b75a54d88f021d51", null ],
     [ "correctedSpline", "d3/d64/classVAbstractSpline.html#a59589a44834bc0e039eaf2b904d7c353", null ],
     [ "Disable", "d3/d64/classVAbstractSpline.html#a4d7ab6f74dc94afa3c03aa82c92d8b72", null ],

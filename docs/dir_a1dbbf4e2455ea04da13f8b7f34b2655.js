@@ -1,5 +1,7 @@
 var dir_a1dbbf4e2455ea04da13f8b7f34b2655 =
 [
+    [ "spline_to_curve.cpp", "d1/ddf/spline__to__curve_8cpp.html", "d1/ddf/spline__to__curve_8cpp" ],
+    [ "spline_to_curve.h", "d9/d33/spline__to__curve_8h.html", "d9/d33/spline__to__curve_8h" ],
     [ "vabstractspline.cpp", "d1/d05/vabstractspline_8cpp.html", null ],
     [ "vabstractspline.h", "d9/dcd/vabstractspline_8h.html", "d9/dcd/vabstractspline_8h" ],
     [ "vtoolarc.cpp", "d2/d9b/vtoolarc_8cpp.html", null ],

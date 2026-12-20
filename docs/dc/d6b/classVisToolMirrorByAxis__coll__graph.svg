@@ -269,26 +269,30 @@ var sectionId = 'dynsection-1';
 <g id="node7" class="node">
 <title>Node7</title>
 <g id="a_node7"><a xlink:href="../../dd/da2/classVScaledLine.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="245,-912.25 245,-1051 360,-1051 360,-912.25 245,-912.25"/>
-<text xml:space="preserve" text-anchor="middle" x="302.5" y="-1037.5" font-family="Helvetica,sans-Serif" font-size="10.00">VScaledLine</text>
-<polyline fill="none" stroke="#666666" points="245,-1030.25 360,-1030.25"/>
-<text xml:space="preserve" text-anchor="start" x="253" y="-1016.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_defaultWidth</text>
-<polyline fill="none" stroke="#666666" points="245,-1009.5 360,-1009.5"/>
+<polygon fill="white" stroke="#666666" points="245,-886.75 245,-1076.5 360,-1076.5 360,-886.75 245,-886.75"/>
+<text xml:space="preserve" text-anchor="middle" x="302.5" y="-1063" font-family="Helvetica,sans-Serif" font-size="10.00">VScaledLine</text>
+<polyline fill="none" stroke="#666666" points="245,-1055.75 360,-1055.75"/>
+<text xml:space="preserve" text-anchor="start" x="253" y="-1042.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_defaultWidth</text>
+<text xml:space="preserve" text-anchor="start" x="253" y="-1029.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_hitArea</text>
+<polyline fill="none" stroke="#666666" points="245,-1022.25 360,-1022.25"/>
+<text xml:space="preserve" text-anchor="start" x="253" y="-1008.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ VScaledLine()</text>
 <text xml:space="preserve" text-anchor="start" x="253" y="-996" font-family="Helvetica,sans-Serif" font-size="10.00">+ VScaledLine()</text>
-<text xml:space="preserve" text-anchor="start" x="253" y="-983.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ VScaledLine()</text>
-<text xml:space="preserve" text-anchor="start" x="253" y="-970.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VScaledLine()</text>
-<text xml:space="preserve" text-anchor="start" x="253" y="-957.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ type()</text>
-<text xml:space="preserve" text-anchor="start" x="253" y="-945" font-family="Helvetica,sans-Serif" font-size="10.00">+ paint()</text>
-<text xml:space="preserve" text-anchor="start" x="253" y="-932.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ getDefaultWidth()</text>
-<text xml:space="preserve" text-anchor="start" x="253" y="-919.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ setDefaultWidth()</text>
+<text xml:space="preserve" text-anchor="start" x="253" y="-983.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VScaledLine()</text>
+<text xml:space="preserve" text-anchor="start" x="253" y="-970.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ type()</text>
+<text xml:space="preserve" text-anchor="start" x="253" y="-957.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ paint()</text>
+<text xml:space="preserve" text-anchor="start" x="253" y="-945" font-family="Helvetica,sans-Serif" font-size="10.00">+ shape()</text>
+<text xml:space="preserve" text-anchor="start" x="253" y="-932.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ boundingRect()</text>
+<text xml:space="preserve" text-anchor="start" x="253" y="-919.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getDefaultWidth()</text>
+<text xml:space="preserve" text-anchor="start" x="253" y="-906.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ setDefaultWidth()</text>
+<text xml:space="preserve" text-anchor="start" x="253" y="-894" font-family="Helvetica,sans-Serif" font-size="10.00">+ setHitArea()</text>
 </a>
 </g>
 </g>
 <!-- Node7&#45;&gt;Node3 -->
 <g id="edge6" class="edge">
 <title>Node7&#45;&gt;Node3</title>
-<path fill="none" stroke="#63b8ff" d="M288.45,-900.92C277.36,-837.96 261.84,-749.92 250.12,-683.44"/>
-<polygon fill="none" stroke="#63b8ff" points="284.96,-901.25 290.14,-910.49 291.85,-900.04 284.96,-901.25"/>
+<path fill="none" stroke="#63b8ff" d="M283.95,-875.35C273.4,-815.49 260.3,-741.17 250.09,-683.26"/>
+<polygon fill="none" stroke="#63b8ff" points="280.44,-875.62 285.62,-884.86 287.33,-874.41 280.44,-875.62"/>
 </g>
 <!-- Node8 -->
 <g id="node8" class="node">
@@ -306,7 +310,7 @@ var sectionId = 'dynsection-1';
 <!-- Node8&#45;&gt;Node7 -->
 <g id="edge7" class="edge">
 <title>Node8&#45;&gt;Node7</title>
-<path fill="none" stroke="#63b8ff" d="M311.75,-1497.14C310.04,-1401.98 305.84,-1168.14 303.74,-1051.33"/>
+<path fill="none" stroke="#63b8ff" d="M311.75,-1497.13C310.16,-1408.47 306.4,-1199.48 304.19,-1076.87"/>
 <polygon fill="none" stroke="#63b8ff" points="308.25,-1497.12 311.93,-1507.06 315.25,-1497 308.25,-1497.12"/>
 </g>
 <!-- Node9 -->

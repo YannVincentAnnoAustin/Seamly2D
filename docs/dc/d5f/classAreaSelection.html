@@ -121,8 +121,8 @@ Collaboration diagram for AreaSelection:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a34d5168a6fe3a63d3644d3ef436fb1b9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#a34d5168a6fe3a63d3644d3ef436fb1b9">AreaSelection</a> (QGraphicsScene *scene, const <a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *data, const QString &amp;draftBlock, bool <a class="el" href="../../dc/d5f/classAreaSelection.html#ae4901b6dc1d5986ba29b4ccb7ab84323">thickOnly</a>)</td></tr>
-<tr class="separator:a34d5168a6fe3a63d3644d3ef436fb1b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af76eb5f2929c7463835d2dce797f3f6e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#af76eb5f2929c7463835d2dce797f3f6e">AreaSelection</a> (QGraphicsScene *scene, const <a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *data, const QString &amp;draftBlock, const QStringList &amp;<a class="el" href="../../dc/d5f/classAreaSelection.html#a143a5baf26cf1d7ad60bece90b807f15">borderWeights</a>)</td></tr>
+<tr class="separator:af76eb5f2929c7463835d2dce797f3f6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae9063270b4f89b38b11a4e96665ffcb3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#ae9063270b4f89b38b11a4e96665ffcb3">find</a> (const QPointF &amp;scenePos)</td></tr>
 <tr class="memdesc:ae9063270b4f89b38b11a4e96665ffcb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">find the area around <code>scenePos</code>. False if the click is not inside a closed shape.  <br /></td></tr>
 <tr class="separator:ae9063270b4f89b38b11a4e96665ffcb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -133,18 +133,21 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a1b74c8e85ad4a30023bf810730b89b9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae053f2f44fb9899fc58e09652b4208be"><td class="memItemLeft" align="right" valign="top">QImage&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#ae053f2f44fb9899fc58e09652b4208be">highlight</a> (const QColor &amp;color) const</td></tr>
 <tr class="separator:ae053f2f44fb9899fc58e09652b4208be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9bf2f349b3501c6ec8401618ee6e171a"><td class="memItemLeft" align="right" valign="top">QVector&lt; <a class="el" href="../../d4/de3/structAreaNode.html">AreaNode</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#a9bf2f349b3501c6ec8401618ee6e171a">outline</a> () const</td></tr>
+<tr class="memdesc:a9bf2f349b3501c6ec8401618ee6e171a"><td class="mdescLeft">&#160;</td><td class="mdescRight">outline points and curves on the border of the found area, clockwise, for a pattern piece.  <br /></td></tr>
+<tr class="separator:a9bf2f349b3501c6ec8401618ee6e171a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6f04c1de16e4acfedda4fb8c0cb4e940"><td class="memItemLeft" align="right" valign="top">QRectF&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#a6f04c1de16e4acfedda4fb8c0cb4e940">highlightRect</a> () const</td></tr>
 <tr class="separator:a6f04c1de16e4acfedda4fb8c0cb4e940"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:ae4901b6dc1d5986ba29b4ccb7ab84323"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#ae4901b6dc1d5986ba29b4ccb7ab84323">thickOnly</a> ()</td></tr>
-<tr class="separator:ae4901b6dc1d5986ba29b4ccb7ab84323"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a847abb549af50b3bf777ebe3158c0e8a"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#a847abb549af50b3bf777ebe3158c0e8a">setThickOnly</a> (bool thick)</td></tr>
-<tr class="separator:a847abb549af50b3bf777ebe3158c0e8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a32c0bd7ba0322d655ef83fba6efe83c1"><td class="memItemLeft" align="right" valign="top">static qreal&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#a32c0bd7ba0322d655ef83fba6efe83c1">thickLineWeight</a> ()</td></tr>
-<tr class="memdesc:a32c0bd7ba0322d655ef83fba6efe83c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">thickLineWeight lines at least this thick (mm) count as border when only thick lines are used.  <br /></td></tr>
-<tr class="separator:a32c0bd7ba0322d655ef83fba6efe83c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a143a5baf26cf1d7ad60bece90b807f15"><td class="memItemLeft" align="right" valign="top">static QStringList&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#a143a5baf26cf1d7ad60bece90b807f15">borderWeights</a> ()</td></tr>
+<tr class="separator:a143a5baf26cf1d7ad60bece90b807f15"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab42ce5a3ae7f00d8d3525c7fad29c824"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#ab42ce5a3ae7f00d8d3525c7fad29c824">setBorderWeights</a> (const QStringList &amp;weights)</td></tr>
+<tr class="separator:ab42ce5a3ae7f00d8d3525c7fad29c824"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2195c970f880a1e2f435da52c3a33f2"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="../../d0/d4c/classQMap.html">QMap</a>&lt; QString, int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#ae2195c970f880a1e2f435da52c3a33f2">weightsInBlock</a> (QGraphicsScene *scene, const <a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *data, const QString &amp;draftBlock)</td></tr>
+<tr class="memdesc:ae2195c970f880a1e2f435da52c3a33f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">weightsInBlock visible lines and curves of <code>draftBlock</code> per line weight.  <br /></td></tr>
+<tr class="separator:ae2195c970f880a1e2f435da52c3a33f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -154,6 +157,9 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:a3634436798211a6c93285bee3ef7cfc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae370bdc89bbf7902d8ecea5bd812c1af"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#ae370bdc89bbf7902d8ecea5bd812c1af">isNearFill</a> (const QPoint &amp;pixel, int radius) const</td></tr>
 <tr class="separator:ae370bdc89bbf7902d8ecea5bd812c1af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab757465089912fa59f531b59bd368788"><td class="memItemLeft" align="right" valign="top">QVector&lt; QPoint &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#ab757465089912fa59f531b59bd368788">traceContour</a> () const</td></tr>
+<tr class="memdesc:ab757465089912fa59f531b59bd368788"><td class="mdescLeft">&#160;</td><td class="mdescRight">traceContour the outer border of the found area, clockwise on screen (Moore neighbour tracing).  <br /></td></tr>
+<tr class="separator:ab757465089912fa59f531b59bd368788"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -163,8 +169,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a8c6e583dc4a56ca2bde247b06289e1cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a783065f6f57a4ed0327efbacc7b46edc"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#a783065f6f57a4ed0327efbacc7b46edc">m_block</a></td></tr>
 <tr class="separator:a783065f6f57a4ed0327efbacc7b46edc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a11c9d25a311307bfff76da96f6edf17b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#a11c9d25a311307bfff76da96f6edf17b">m_thickOnly</a></td></tr>
-<tr class="separator:a11c9d25a311307bfff76da96f6edf17b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70463fc9f27bdc2400b9f63ae7b9f233"><td class="memItemLeft" align="right" valign="top">QStringList&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#a70463fc9f27bdc2400b9f63ae7b9f233">m_borderWeights</a></td></tr>
+<tr class="separator:a70463fc9f27bdc2400b9f63ae7b9f233"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab86ecac5dd9de4a29009e78a91d579fa"><td class="memItemLeft" align="right" valign="top">QRectF&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#ab86ecac5dd9de4a29009e78a91d579fa">m_rect</a></td></tr>
 <tr class="separator:ab86ecac5dd9de4a29009e78a91d579fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a27f40916eea50f3c42b460e5ed1ecd86"><td class="memItemLeft" align="right" valign="top">qreal&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d5f/classAreaSelection.html#a27f40916eea50f3c42b460e5ed1ecd86">m_scale</a> {1}</td></tr>
@@ -180,10 +186,10 @@ Private Attributes</h2></td></tr>
 <div class="textblock"><p>The <a class="el" href="../../dc/d5f/classAreaSelection.html" title="The AreaSelection class finds the closed shape around a click.">AreaSelection</a> class finds the closed shape around a click. </p>
 <p>The visible lines and curves of the active draft block are drawn into an image and the area around the click is flood filled. Points and curves on the border of that area or inside it are the result. Drawing instead of building a graph of the lines means crossing lines and curves that end on a line work without extra rules. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00044">44</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00077">77</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a34d5168a6fe3a63d3644d3ef436fb1b9" name="a34d5168a6fe3a63d3644d3ef436fb1b9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a34d5168a6fe3a63d3644d3ef436fb1b9">&#9670;&#160;</a></span>AreaSelection()</h2>
+<a id="af76eb5f2929c7463835d2dce797f3f6e" name="af76eb5f2929c7463835d2dce797f3f6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af76eb5f2929c7463835d2dce797f3f6e">&#9670;&#160;</a></span>AreaSelection()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -209,8 +215,8 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool&#160;</td>
-          <td class="paramname"><em>thickOnly</em>&#160;</td>
+          <td class="paramtype">const QStringList &amp;&#160;</td>
+          <td class="paramname"><em>borderWeights</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -219,14 +225,44 @@ Private Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p><code>borderWeights:</code> line weights (mm, as in the pattern file) that count as border. Empty = all lines. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00092">92</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00234">234</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00121">drawWalls()</a>.</p>
+<p class="reference">References <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00270">drawWalls()</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a143a5baf26cf1d7ad60bece90b807f15" name="a143a5baf26cf1d7ad60bece90b807f15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a143a5baf26cf1d7ad60bece90b807f15">&#9670;&#160;</a></span>borderWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QStringList AreaSelection::borderWeights </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00245">245</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l09051">MainWindow::areaSelectionClicked()</a>, <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l08895">MainWindow::areaSelectionHint()</a>, <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l09001">MainWindow::areaSelectionHover()</a>, and <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l08925">MainWindow::chooseAreaBorderWeights()</a>.</p>
+
+</div>
+</div>
 <a id="ac364f72ead0eec8fbea31c3b8b83f369" name="ac364f72ead0eec8fbea31c3b8b83f369"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac364f72ead0eec8fbea31c3b8b83f369">&#9670;&#160;</a></span>contains()</h2>
 
@@ -243,9 +279,9 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00302">302</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00410">410</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00071">m_fill</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00072">m_found</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00070">m_walls</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00206">toImage()</a>.</p>
+<p class="reference">References <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00111">m_fill</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00112">m_found</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00110">m_walls</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00314">toImage()</a>.</p>
 
 </div>
 </div>
@@ -272,11 +308,11 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00121">121</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00270">270</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d2/dba/vdrawtool_8h_source.html#l00185">VDrawTool::getDraftBlockName()</a>, <a class="el" href="../../d7/d66/vdrawtool_8cpp_source.html#l00291">VDrawTool::getLineType()</a>, <a class="el" href="../../d7/d66/vdrawtool_8cpp_source.html#l00306">VDrawTool::getLineWeight()</a>, <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00165">LineTypeNone</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00065">m_block</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00064">m_data</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00068">m_rect</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00069">m_scale</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00063">m_scene</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00066">m_thickOnly</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00070">m_walls</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00115">thickLineWeight()</a>.</p>
+<p class="reference">References <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00105">m_block</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00106">m_borderWeights</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00104">m_data</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00108">m_rect</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00109">m_scale</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00103">m_scene</a>, and <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00110">m_walls</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00092">AreaSelection()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00234">AreaSelection()</a>.</p>
 
 </div>
 </div>
@@ -298,9 +334,9 @@ Private Attributes</h2></td></tr>
 
 <p>find the area around <code>scenePos</code>. False if the click is not inside a closed shape. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00213">213</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00321">321</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00071">m_fill</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00072">m_found</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00070">m_walls</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00206">toImage()</a>.</p>
+<p class="reference">References <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00111">m_fill</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00112">m_found</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00110">m_walls</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00314">toImage()</a>.</p>
 
 </div>
 </div>
@@ -320,9 +356,9 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00372">372</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00682">682</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00071">m_fill</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00072">m_found</a>, and <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00070">m_walls</a>.</p>
+<p class="reference">References <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00111">m_fill</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00112">m_found</a>, and <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00110">m_walls</a>.</p>
 
 </div>
 </div>
@@ -341,9 +377,9 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00399">399</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00709">709</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00068">m_rect</a>.</p>
+<p class="reference">References <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00108">m_rect</a>.</p>
 
 </div>
 </div>
@@ -381,11 +417,11 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00284">284</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00392">392</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00071">m_fill</a>, and <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00070">m_walls</a>.</p>
+<p class="reference">References <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00111">m_fill</a>, and <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00110">m_walls</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00318">items()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00426">items()</a>.</p>
 
 </div>
 </div>
@@ -406,73 +442,37 @@ Private Attributes</h2></td></tr>
 
 <p>items the selectable points and curves on the border of the found area or inside it. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00318">318</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00426">426</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d2/dba/vdrawtool_8h_source.html#l00185">VDrawTool::getDraftBlockName()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00284">isNearFill()</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00065">m_block</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00072">m_found</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00063">m_scene</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00206">toImage()</a>.</p>
+<p class="reference">References <a class="el" href="../../d2/dba/vdrawtool_8h_source.html#l00187">VDrawTool::getDraftBlockName()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00392">isNearFill()</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00105">m_block</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00112">m_found</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00103">m_scene</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00314">toImage()</a>.</p>
 
 </div>
 </div>
-<a id="a847abb549af50b3bf777ebe3158c0e8a" name="a847abb549af50b3bf777ebe3158c0e8a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a847abb549af50b3bf777ebe3158c0e8a">&#9670;&#160;</a></span>setThickOnly()</h2>
+<a id="a9bf2f349b3501c6ec8401618ee6e171a" name="a9bf2f349b3501c6ec8401618ee6e171a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9bf2f349b3501c6ec8401618ee6e171a">&#9670;&#160;</a></span>outline()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void AreaSelection::setThickOnly </td>
-          <td>(</td>
-          <td class="paramtype">bool&#160;</td>
-          <td class="paramname"><em>thick</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00108">108</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
-
-</div>
-</div>
-<a id="a32c0bd7ba0322d655ef83fba6efe83c1" name="a32c0bd7ba0322d655ef83fba6efe83c1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32c0bd7ba0322d655ef83fba6efe83c1">&#9670;&#160;</a></span>thickLineWeight()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">qreal AreaSelection::thickLineWeight </td>
+          <td class="memname">QVector&lt; <a class="el" href="../../d4/de3/structAreaNode.html">AreaNode</a> &gt; AreaSelection::outline </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
-          <td></td>
+          <td> const</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>thickLineWeight lines at least this thick (mm) count as border when only thick lines are used. </p>
+<p>outline points and curves on the border of the found area, clockwise, for a pattern piece. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00115">115</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00562">562</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00121">drawWalls()</a>.</p>
+<p class="reference">References <a class="el" href="../../d3/df7/vcontainer_8h_source.html#l00404">VContainer::GeometricObject()</a>, <a class="el" href="../../d2/dba/vdrawtool_8h_source.html#l00187">VDrawTool::getDraftBlockName()</a>, <a class="el" href="../../d1/de6/vabstracttool_8h_source.html#l00162">VAbstractTool::getId()</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00105">m_block</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00104">m_data</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00103">m_scene</a>, <a class="el" href="../../d3/da5/ifcdef_8h_source.html#l00076">NULL_ID</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00165">orderOutline()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00314">toImage()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00485">traceContour()</a>.</p>
 
 </div>
 </div>
-<a id="ae4901b6dc1d5986ba29b4ccb7ab84323" name="ae4901b6dc1d5986ba29b4ccb7ab84323"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae4901b6dc1d5986ba29b4ccb7ab84323">&#9670;&#160;</a></span>thickOnly()</h2>
+<a id="ab42ce5a3ae7f00d8d3525c7fad29c824" name="ab42ce5a3ae7f00d8d3525c7fad29c824"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab42ce5a3ae7f00d8d3525c7fad29c824">&#9670;&#160;</a></span>setBorderWeights()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -481,9 +481,10 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool AreaSelection::thickOnly </td>
+          <td class="memname">void AreaSelection::setBorderWeights </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramtype">const QStringList &amp;&#160;</td>
+          <td class="paramname"><em>weights</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -494,9 +495,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00102">102</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00251">251</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l08875">MainWindow::areaSelectionClicked()</a>, <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l08797">MainWindow::areaSelectionHint()</a>, and <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l08825">MainWindow::areaSelectionHover()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l08925">MainWindow::chooseAreaBorderWeights()</a>.</p>
 
 </div>
 </div>
@@ -524,11 +525,93 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00206">206</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00314">314</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00068">m_rect</a>, and <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00069">m_scale</a>.</p>
+<p class="reference">References <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00108">m_rect</a>, and <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00109">m_scale</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00302">contains()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00213">find()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00318">items()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00410">contains()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00321">find()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00426">items()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00562">outline()</a>.</p>
+
+</div>
+</div>
+<a id="ab757465089912fa59f531b59bd368788" name="ab757465089912fa59f531b59bd368788"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab757465089912fa59f531b59bd368788">&#9670;&#160;</a></span>traceContour()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QVector&lt; QPoint &gt; AreaSelection::traceContour </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>traceContour the outer border of the found area, clockwise on screen (Moore neighbour tracing). </p>
+<p>The flood fill never touches the image edge, so every neighbour of a filled pixel is inside the image. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00485">485</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00111">m_fill</a>, <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00112">m_found</a>, and <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00110">m_walls</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00562">outline()</a>.</p>
+
+</div>
+</div>
+<a id="ae2195c970f880a1e2f435da52c3a33f2" name="ae2195c970f880a1e2f435da52c3a33f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2195c970f880a1e2f435da52c3a33f2">&#9670;&#160;</a></span>weightsInBlock()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d0/d4c/classQMap.html">QMap</a>&lt; QString, int &gt; AreaSelection::weightsInBlock </td>
+          <td>(</td>
+          <td class="paramtype">QGraphicsScene *&#160;</td>
+          <td class="paramname"><em>scene</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;&#160;</td>
+          <td class="paramname"><em>draftBlock</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>weightsInBlock visible lines and curves of <code>draftBlock</code> per line weight. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00257">257</a> of file <a class="el" href="../../db/d15/area__selection_8cpp_source.html">area_selection.cpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d8/dd9/mainwindow_8cpp_source.html#l08925">MainWindow::chooseAreaBorderWeights()</a>.</p>
 
 </div>
 </div>
@@ -553,9 +636,35 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00065">65</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00105">105</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00121">drawWalls()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00318">items()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00270">drawWalls()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00426">items()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00562">outline()</a>.</p>
+
+</div>
+</div>
+<a id="a70463fc9f27bdc2400b9f63ae7b9f233" name="a70463fc9f27bdc2400b9f63ae7b9f233"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70463fc9f27bdc2400b9f63ae7b9f233">&#9670;&#160;</a></span>m_borderWeights</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QStringList AreaSelection::m_borderWeights</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00106">106</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00270">drawWalls()</a>.</p>
 
 </div>
 </div>
@@ -579,9 +688,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00064">64</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00104">104</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00121">drawWalls()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00270">drawWalls()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00562">outline()</a>.</p>
 
 </div>
 </div>
@@ -605,9 +714,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00071">71</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00111">111</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00302">contains()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00213">find()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00372">highlight()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00284">isNearFill()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00410">contains()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00321">find()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00682">highlight()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00392">isNearFill()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00485">traceContour()</a>.</p>
 
 </div>
 </div>
@@ -631,9 +740,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00072">72</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00112">112</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00302">contains()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00213">find()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00372">highlight()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00318">items()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00410">contains()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00321">find()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00682">highlight()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00426">items()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00485">traceContour()</a>.</p>
 
 </div>
 </div>
@@ -657,9 +766,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00068">68</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00108">108</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00121">drawWalls()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00399">highlightRect()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00206">toImage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00270">drawWalls()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00709">highlightRect()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00314">toImage()</a>.</p>
 
 </div>
 </div>
@@ -683,9 +792,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00069">69</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00109">109</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00121">drawWalls()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00206">toImage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00270">drawWalls()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00314">toImage()</a>.</p>
 
 </div>
 </div>
@@ -709,35 +818,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00063">63</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00103">103</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00121">drawWalls()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00318">items()</a>.</p>
-
-</div>
-</div>
-<a id="a11c9d25a311307bfff76da96f6edf17b" name="a11c9d25a311307bfff76da96f6edf17b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a11c9d25a311307bfff76da96f6edf17b">&#9670;&#160;</a></span>m_thickOnly</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool AreaSelection::m_thickOnly</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00066">66</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00121">drawWalls()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00270">drawWalls()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00426">items()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00562">outline()</a>.</p>
 
 </div>
 </div>
@@ -761,9 +844,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00070">70</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d9d/area__selection_8h_source.html#l00110">110</a> of file <a class="el" href="../../d3/d9d/area__selection_8h_source.html">area_selection.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00302">contains()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00121">drawWalls()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00213">find()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00372">highlight()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00284">isNearFill()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00410">contains()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00270">drawWalls()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00321">find()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00682">highlight()</a>, <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00392">isNearFill()</a>, and <a class="el" href="../../db/d15/area__selection_8cpp_source.html#l00485">traceContour()</a>.</p>
 
 </div>
 </div>

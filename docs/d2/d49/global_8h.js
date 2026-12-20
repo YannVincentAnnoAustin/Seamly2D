@@ -2,6 +2,8 @@ var global_8h =
 [
     [ "adaptColor", "d2/d49/global_8h.html#af27ecef3347996e1378f66d539431a2b", null ],
     [ "adjustColorForState", "d2/d49/global_8h.html#aa45e60e472ba9ee70c56fde895731add", null ],
+    [ "hitAreaWidth", "d2/d49/global_8h.html#a095c46c9dd92ad50cd3e8e376e1ea731", null ],
+    [ "hitShapeFromPath", "d2/d49/global_8h.html#a544a74a3e7a9fdaba5a659c03b06c4f6", null ],
     [ "isDarkBackground", "d2/d49/global_8h.html#a57cc0833188d8ea0acde8e81e21cbf86", null ],
     [ "itemShapeFromPath", "d2/d49/global_8h.html#aba310f803d156f4ddf980fd6f7f24f5c", null ],
     [ "pointRect", "d2/d49/global_8h.html#a727e022a994af96878f27777ab331af5", null ],

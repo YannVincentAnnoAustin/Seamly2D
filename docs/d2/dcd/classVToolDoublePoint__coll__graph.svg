@@ -757,34 +757,36 @@ var sectionId = 'dynsection-1';
 <g id="node19" class="node">
 <title>Node19</title>
 <g id="a_node19"><a xlink:href="../../dc/d3b/classVScenePoint.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="935.25,-1795.62 935.25,-2036.38 1078,-2036.38 1078,-1795.62 935.25,-1795.62"/>
-<text xml:space="preserve" text-anchor="middle" x="1006.62" y="-2022.88" font-family="Helvetica,sans-Serif" font-size="10.00">VScenePoint</text>
-<polyline fill="none" stroke="#666666" points="935.25,-2015.62 1078,-2015.62"/>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-2002.12" font-family="Helvetica,sans-Serif" font-size="10.00"># m_pointColor</text>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1989.38" font-family="Helvetica,sans-Serif" font-size="10.00"># m_onlyPoint</text>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1976.62" font-family="Helvetica,sans-Serif" font-size="10.00"># m_isHovered</text>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1963.88" font-family="Helvetica,sans-Serif" font-size="10.00"># m_showPointName</text>
-<polyline fill="none" stroke="#666666" points="935.25,-1956.62 1078,-1956.62"/>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1943.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ VScenePoint()</text>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1930.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VScenePoint()</text>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1917.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ type()</text>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1904.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ paint()</text>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1892.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ refreshPointGeometry()</text>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1879.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ refreshLeader()</text>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1866.62" font-family="Helvetica,sans-Serif" font-size="10.00"># hoverEnterEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1853.88" font-family="Helvetica,sans-Serif" font-size="10.00"># hoverLeaveEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1841.12" font-family="Helvetica,sans-Serif" font-size="10.00"># setOnlyPoint()</text>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1828.38" font-family="Helvetica,sans-Serif" font-size="10.00"># isOnlyPoint()</text>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1815.62" font-family="Helvetica,sans-Serif" font-size="10.00"># setPointColor()</text>
-<text xml:space="preserve" text-anchor="start" x="943.25" y="-1802.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setPointPen()</text>
+<polygon fill="white" stroke="#666666" points="935.25,-1782.88 935.25,-2049.12 1078,-2049.12 1078,-1782.88 935.25,-1782.88"/>
+<text xml:space="preserve" text-anchor="middle" x="1006.62" y="-2035.62" font-family="Helvetica,sans-Serif" font-size="10.00">VScenePoint</text>
+<polyline fill="none" stroke="#666666" points="935.25,-2028.38 1078,-2028.38"/>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-2014.88" font-family="Helvetica,sans-Serif" font-size="10.00"># m_pointColor</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-2002.12" font-family="Helvetica,sans-Serif" font-size="10.00"># m_onlyPoint</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1989.38" font-family="Helvetica,sans-Serif" font-size="10.00"># m_isHovered</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1976.62" font-family="Helvetica,sans-Serif" font-size="10.00"># m_showPointName</text>
+<polyline fill="none" stroke="#666666" points="935.25,-1969.38 1078,-1969.38"/>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1955.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ VScenePoint()</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1943.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VScenePoint()</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1930.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ type()</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1917.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ paint()</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1904.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ refreshPointGeometry()</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1892.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ shape()</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1879.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ boundingRect()</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1866.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ refreshLeader()</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1853.88" font-family="Helvetica,sans-Serif" font-size="10.00"># hoverEnterEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1841.12" font-family="Helvetica,sans-Serif" font-size="10.00"># hoverLeaveEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1828.38" font-family="Helvetica,sans-Serif" font-size="10.00"># setOnlyPoint()</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1815.62" font-family="Helvetica,sans-Serif" font-size="10.00"># isOnlyPoint()</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1802.88" font-family="Helvetica,sans-Serif" font-size="10.00"># setPointColor()</text>
+<text xml:space="preserve" text-anchor="start" x="943.25" y="-1790.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setPointPen()</text>
 </a>
 </g>
 </g>
 <!-- Node19&#45;&gt;Node17 -->
 <g id="edge20" class="edge">
 <title>Node19&#45;&gt;Node17</title>
-<path fill="none" stroke="#63b8ff" d="M978.27,-1784.32C965.26,-1724.35 949.61,-1652.2 935.44,-1586.9"/>
-<polygon fill="none" stroke="#63b8ff" points="974.81,-1784.86 980.35,-1793.89 981.65,-1783.38 974.81,-1784.86"/>
+<path fill="none" stroke="#63b8ff" d="M975.52,-1771.62C963.08,-1714.29 948.6,-1647.57 935.42,-1586.78"/>
+<polygon fill="none" stroke="#63b8ff" points="972.03,-1772.07 977.57,-1781.1 978.87,-1770.58 972.03,-1772.07"/>
 </g>
 <!-- Node20 -->
 <g id="node20" class="node">
@@ -802,14 +804,14 @@ var sectionId = 'dynsection-1';
 <!-- Node20&#45;&gt;Node19 -->
 <g id="edge21" class="edge">
 <title>Node20&#45;&gt;Node19</title>
-<path fill="none" stroke="#63b8ff" d="M1034.35,-2826.25C1030.18,-2689.35 1016.8,-2250.63 1010.27,-2036.64"/>
+<path fill="none" stroke="#63b8ff" d="M1034.35,-2826.07C1030.25,-2691.63 1017.31,-2267.43 1010.66,-2049.34"/>
 <polygon fill="none" stroke="#63b8ff" points="1030.84,-2826.03 1034.65,-2835.92 1037.84,-2825.82 1030.84,-2826.03"/>
 </g>
 <!-- Node21&#45;&gt;Node19 -->
 <g id="edge22" class="edge">
 <title>Node21&#45;&gt;Node19</title>
-<path fill="none" stroke="#404040" d="M882.96,-2658.98C891.42,-2530.11 906.23,-2361.83 931.38,-2214.25 940.67,-2159.71 954.82,-2100.46 968.35,-2049.32"/>
-<polygon fill="none" stroke="#404040" points="968.35,-2049.3 966.04,-2042.47 971.45,-2037.71 973.77,-2044.54 968.35,-2049.3"/>
+<path fill="none" stroke="#404040" d="M882.96,-2658.98C891.42,-2530.11 906.23,-2361.83 931.38,-2214.25 939.91,-2164.16 952.54,-2110.11 965.03,-2062"/>
+<polygon fill="none" stroke="#404040" points="965.01,-2062.06 962.66,-2055.25 968.05,-2050.46 970.4,-2057.27 965.01,-2062.06"/>
 <text xml:space="preserve" text-anchor="middle" x="971.5" y="-2287.38" font-family="Helvetica,sans-Serif" font-size="10.00"> #m_pointName</text>
 </g>
 <!-- Node22 -->
@@ -835,26 +837,30 @@ var sectionId = 'dynsection-1';
 <g id="node23" class="node">
 <title>Node23</title>
 <g id="a_node23"><a xlink:href="../../dd/da2/classVScaledLine.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1114.12,-2799.62 1114.12,-2938.38 1229.12,-2938.38 1229.12,-2799.62 1114.12,-2799.62"/>
-<text xml:space="preserve" text-anchor="middle" x="1171.62" y="-2924.88" font-family="Helvetica,sans-Serif" font-size="10.00">VScaledLine</text>
-<polyline fill="none" stroke="#666666" points="1114.12,-2917.62 1229.12,-2917.62"/>
-<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2904.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_defaultWidth</text>
-<polyline fill="none" stroke="#666666" points="1114.12,-2896.88 1229.12,-2896.88"/>
+<polygon fill="white" stroke="#666666" points="1114.12,-2774.12 1114.12,-2963.88 1229.12,-2963.88 1229.12,-2774.12 1114.12,-2774.12"/>
+<text xml:space="preserve" text-anchor="middle" x="1171.62" y="-2950.38" font-family="Helvetica,sans-Serif" font-size="10.00">VScaledLine</text>
+<polyline fill="none" stroke="#666666" points="1114.12,-2943.12 1229.12,-2943.12"/>
+<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2929.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_defaultWidth</text>
+<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2916.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_hitArea</text>
+<polyline fill="none" stroke="#666666" points="1114.12,-2909.62 1229.12,-2909.62"/>
+<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2896.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ VScaledLine()</text>
 <text xml:space="preserve" text-anchor="start" x="1122.12" y="-2883.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ VScaledLine()</text>
-<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2870.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ VScaledLine()</text>
-<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2857.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VScaledLine()</text>
-<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2845.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ type()</text>
-<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2832.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ paint()</text>
-<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2819.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ getDefaultWidth()</text>
-<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2806.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ setDefaultWidth()</text>
+<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2870.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VScaledLine()</text>
+<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2857.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ type()</text>
+<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2845.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ paint()</text>
+<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2832.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ shape()</text>
+<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2819.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ boundingRect()</text>
+<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2806.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getDefaultWidth()</text>
+<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2794.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ setDefaultWidth()</text>
+<text xml:space="preserve" text-anchor="start" x="1122.12" y="-2781.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ setHitArea()</text>
 </a>
 </g>
 </g>
 <!-- Node23&#45;&gt;Node19 -->
 <g id="edge25" class="edge">
 <title>Node23&#45;&gt;Node19</title>
-<path fill="none" stroke="#404040" d="M1163.84,-2799.33C1152.84,-2705.42 1131.19,-2531.79 1105.62,-2384.75 1085.85,-2270.99 1058.33,-2142.75 1037.33,-2049.36"/>
-<polygon fill="none" stroke="#404040" points="1037.31,-2049.29 1032.09,-2044.32 1034.67,-2037.58 1039.89,-2042.56 1037.31,-2049.29"/>
+<path fill="none" stroke="#404040" d="M1160.81,-2773.69C1149.12,-2676.06 1129.02,-2519.27 1105.62,-2384.75 1086.73,-2276.07 1060.77,-2154.18 1040.18,-2062.08"/>
+<polygon fill="none" stroke="#404040" points="1040.2,-2062.16 1034.98,-2057.18 1037.57,-2050.45 1042.79,-2055.43 1040.2,-2062.16"/>
 <text xml:space="preserve" text-anchor="middle" x="1143.14" y="-2287.38" font-family="Helvetica,sans-Serif" font-size="10.00"> #m_pointLeader</text>
 </g>
 <!-- Node24 -->
@@ -873,7 +879,7 @@ var sectionId = 'dynsection-1';
 <!-- Node24&#45;&gt;Node23 -->
 <g id="edge26" class="edge">
 <title>Node24&#45;&gt;Node23</title>
-<path fill="none" stroke="#63b8ff" d="M1171.62,-3626.82C1171.62,-3497.11 1171.62,-3099.67 1171.62,-2938.74"/>
+<path fill="none" stroke="#63b8ff" d="M1171.62,-3627.03C1171.62,-3503.93 1171.62,-3138.37 1171.62,-2964.24"/>
 <polygon fill="none" stroke="#63b8ff" points="1168.13,-3626.66 1171.63,-3636.66 1175.13,-3626.66 1168.13,-3626.66"/>
 </g>
 </g>

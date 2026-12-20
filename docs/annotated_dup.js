@@ -1,7 +1,20 @@
 var annotated_dup =
 [
+    [ "anonymous_namespace{area_selection.cpp}", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html", [
+      [ "DrawnLine", "d2/d9e/structanonymous__namespace_02area__selection_8cpp_03_1_1DrawnLine.html", "d2/d9e/structanonymous__namespace_02area__selection_8cpp_03_1_1DrawnLine" ]
+    ] ],
+    [ "anonymous_namespace{curve_fit.cpp}", "d1/da6/namespaceanonymous__namespace_02curve__fit_8cpp_03.html", [
+      [ "Bezier", "da/d86/structanonymous__namespace_02curve__fit_8cpp_03_1_1Bezier.html", "da/d86/structanonymous__namespace_02curve__fit_8cpp_03_1_1Bezier" ]
+    ] ],
     [ "anonymous_namespace{piece_info_dialog.cpp}", "dc/dd2/namespaceanonymous__namespace_02piece__info__dialog_8cpp_03.html", [
       [ "NumericItem", "d6/dbf/classanonymous__namespace_02piece__info__dialog_8cpp_03_1_1NumericItem.html", "d6/dbf/classanonymous__namespace_02piece__info__dialog_8cpp_03_1_1NumericItem" ]
+    ] ],
+    [ "anonymous_namespace{point_drag.cpp}", "d2/dbb/namespaceanonymous__namespace_02point__drag_8cpp_03.html", [
+      [ "CurveHit", "d7/de0/structanonymous__namespace_02point__drag_8cpp_03_1_1CurveHit.html", "d7/de0/structanonymous__namespace_02point__drag_8cpp_03_1_1CurveHit" ],
+      [ "Slide", "d3/db9/structanonymous__namespace_02point__drag_8cpp_03_1_1Slide.html", "d3/db9/structanonymous__namespace_02point__drag_8cpp_03_1_1Slide" ]
+    ] ],
+    [ "anonymous_namespace{tst_pointdrag.cpp}", "d1/d00/namespaceanonymous__namespace_02tst__pointdrag_8cpp_03.html", [
+      [ "Fixture", "db/d40/structanonymous__namespace_02tst__pointdrag_8cpp_03_1_1Fixture.html", "db/d40/structanonymous__namespace_02tst__pointdrag_8cpp_03_1_1Fixture" ]
     ] ],
     [ "qmu", "da/d92/namespaceqmu.html", [
       [ "Test", "d8/d1e/namespaceqmu_1_1Test.html", [
@@ -94,6 +107,8 @@ var annotated_dup =
     [ "AnyURIDatatypeValidator", "d5/d7b/classAnyURIDatatypeValidator.html", "d5/d7b/classAnyURIDatatypeValidator" ],
     [ "Application2D", "da/db1/classApplication2D.html", "da/db1/classApplication2D" ],
     [ "ApplicationME", "d0/d17/classApplicationME.html", "d0/d17/classApplicationME" ],
+    [ "AreaBorderItem", "d4/d2e/structAreaBorderItem.html", "d4/d2e/structAreaBorderItem" ],
+    [ "AreaNode", "d4/de3/structAreaNode.html", "d4/de3/structAreaNode" ],
     [ "AreaSelection", "dc/d5f/classAreaSelection.html", "dc/d5f/classAreaSelection" ],
     [ "ArrangeDraftBlocks", "dd/dd4/classArrangeDraftBlocks.html", "dd/dd4/classArrangeDraftBlocks" ],
     [ "ArrayJanitor", "dc/db3/classArrayJanitor.html", "dc/db3/classArrayJanitor" ],
@@ -145,6 +160,7 @@ var annotated_dup =
     [ "ContentLeafNameTypeVector", "d2/ddd/classContentLeafNameTypeVector.html", "d2/ddd/classContentLeafNameTypeVector" ],
     [ "ContentSpecNode", "dd/d17/classContentSpecNode.html", "dd/d17/classContentSpecNode" ],
     [ "CountedPointerTo", "d0/d5f/classCountedPointerTo.html", "d0/d5f/classCountedPointerTo" ],
+    [ "CubicFit", "db/dfc/structCubicFit.html", "db/dfc/structCubicFit" ],
     [ "CustomSARecord", "dc/d74/structCustomSARecord.html", "dc/d74/structCustomSARecord" ],
     [ "CustomVariable", "d2/d16/classCustomVariable.html", "d2/d16/classCustomVariable" ],
     [ "CustomVariableData", "dc/d49/classCustomVariableData.html", "dc/d49/classCustomVariableData" ],
@@ -311,6 +327,7 @@ var annotated_dup =
     [ "DoubleDatatypeValidator", "d3/d1e/classDoubleDatatypeValidator.html", "d3/d1e/classDoubleDatatypeValidator" ],
     [ "DoubleLinePointTool", "d0/db5/classDoubleLinePointTool.html", "d0/db5/classDoubleLinePointTool" ],
     [ "DraftBlockDuplicator", "df/d1e/classDraftBlockDuplicator.html", "df/d1e/classDraftBlockDuplicator" ],
+    [ "DraftBlockSwap", "d1/dbf/structDraftBlockSwap.html", "d1/dbf/structDraftBlockSwap" ],
     [ "DraftImage", "d3/df8/structDraftImage.html", "d3/df8/structDraftImage" ],
     [ "DTDAttDef", "de/d80/classDTDAttDef.html", "de/d80/classDTDAttDef" ],
     [ "DTDAttDefList", "de/d19/classDTDAttDefList.html", "de/d19/classDTDAttDefList" ],
@@ -444,6 +461,7 @@ var annotated_dup =
     [ "MoveLabel", "d7/ddb/classMoveLabel.html", "d7/ddb/classMoveLabel" ],
     [ "MoveOperationLabel", "d7/d7b/classMoveOperationLabel.html", "d7/d7b/classMoveOperationLabel" ],
     [ "MovePiece", "d9/da7/classMovePiece.html", "d9/da7/classMovePiece" ],
+    [ "MovePoints", "dd/dbc/classMovePoints.html", "dd/dbc/classMovePoints" ],
     [ "MoveSpline", "de/db1/classMoveSpline.html", "de/db1/classMoveSpline" ],
     [ "MoveSplinePath", "d9/de8/classMoveSplinePath.html", "d9/de8/classMoveSplinePath" ],
     [ "MoveSPoint", "da/df9/classMoveSPoint.html", "da/df9/classMoveSPoint" ],
@@ -480,6 +498,9 @@ var annotated_dup =
     [ "PiecesWidget", "d4/dc9/classPiecesWidget.html", "d4/dc9/classPiecesWidget" ],
     [ "PieceTableWidgetItem", "d7/df0/classPieceTableWidgetItem.html", "d7/df0/classPieceTableWidgetItem" ],
     [ "point2d_s", "dc/d79/structpoint2d__s.html", "dc/d79/structpoint2d__s" ],
+    [ "PointAttributeChange", "d6/d50/structPointAttributeChange.html", "d6/d50/structPointAttributeChange" ],
+    [ "PointDrag", "d5/de1/classPointDrag.html", "d5/de1/classPointDrag" ],
+    [ "PointDragOverlay", "dd/dba/classPointDragOverlay.html", "dd/dba/classPointDragOverlay" ],
     [ "PointIntersectXYDialog", "d1/d64/classPointIntersectXYDialog.html", "d1/d64/classPointIntersectXYDialog" ],
     [ "PointIntersectXYTool", "df/d11/classPointIntersectXYTool.html", "df/d11/classPointIntersectXYTool" ],
     [ "PointIntersectXYVisual", "d3/d38/classPointIntersectXYVisual.html", "d3/d38/classPointIntersectXYVisual" ],
@@ -537,6 +558,7 @@ var annotated_dup =
     [ "RegxUtil", "d1/d3a/classRegxUtil.html", "d1/d3a/classRegxUtil" ],
     [ "RemoveGroupItem", "d7/d18/classRemoveGroupItem.html", "d7/d18/classRemoveGroupItem" ],
     [ "RenameDraftBlock", "dd/d20/classRenameDraftBlock.html", "dd/d20/classRenameDraftBlock" ],
+    [ "ReplaceBlockContent", "d0/dbb/classReplaceBlockContent.html", "d0/dbb/classReplaceBlockContent" ],
     [ "ResizeHandlesItem", "d0/de9/classResizeHandlesItem.html", "d0/de9/classResizeHandlesItem" ],
     [ "RowData", "da/d35/structRowData.html", "da/d35/structRowData" ],
     [ "SavePieceOptions", "d9/d20/classSavePieceOptions.html", "d9/d20/classSavePieceOptions" ],
@@ -575,6 +597,8 @@ var annotated_dup =
     [ "ShowPointName", "d8/d2c/classShowPointName.html", "d8/d2c/classShowPointName" ],
     [ "SimpleContentModel", "d7/d19/classSimpleContentModel.html", "d7/d19/classSimpleContentModel" ],
     [ "SourceItem", "d9/d96/structSourceItem.html", "d9/d96/structSourceItem" ],
+    [ "SplineToCurve", "dc/d9f/classSplineToCurve.html", "dc/d9f/classSplineToCurve" ],
+    [ "SplineToCurveChange", "d8/d99/structSplineToCurveChange.html", "d8/d99/structSplineToCurveChange" ],
     [ "StdInInputSource", "d5/dcb/classStdInInputSource.html", "d5/dcb/classStdInInputSource" ],
     [ "StdMutexMgr", "d8/dba/classStdMutexMgr.html", "d8/dba/classStdMutexMgr" ],
     [ "StDOMNode", "d8/d3c/classStDOMNode.html", "d8/d3c/classStDOMNode" ],
@@ -598,17 +622,23 @@ var annotated_dup =
     [ "TranscodeToStr", "d8/dad/classTranscodeToStr.html", "d8/dad/classTranscodeToStr" ],
     [ "TraverseSchema", "de/d7a/classTraverseSchema.html", "de/d7a/classTraverseSchema" ],
     [ "TST_AbstractRegExp", "d7/d66/classTST__AbstractRegExp.html", "d7/d66/classTST__AbstractRegExp" ],
+    [ "TST_AreaOutline", "d4/d09/classTST__AreaOutline.html", "d4/d09/classTST__AreaOutline" ],
     [ "TST_BuitInRegExp", "d8/d54/classTST__BuitInRegExp.html", "d8/d54/classTST__BuitInRegExp" ],
+    [ "TST_CurveFit", "d4/d10/classTST__CurveFit.html", "d4/d10/classTST__CurveFit" ],
     [ "TST_FindPoint", "d6/d30/classTST__FindPoint.html", "d6/d30/classTST__FindPoint" ],
+    [ "TST_HitShape", "da/d68/classTST__HitShape.html", "da/d68/classTST__HitShape" ],
     [ "TST_MeasurementRegExp", "da/d11/classTST__MeasurementRegExp.html", "da/d11/classTST__MeasurementRegExp" ],
     [ "TST_Measurements", "da/d3b/classTST__Measurements.html", "da/d3b/classTST__Measurements" ],
     [ "TST_Misc", "d5/d79/classTST__Misc.html", "d5/d79/classTST__Misc" ],
     [ "TST_NameRegExp", "d3/d4d/classTST__NameRegExp.html", "d3/d4d/classTST__NameRegExp" ],
+    [ "TST_PointDrag", "de/d19/classTST__PointDrag.html", "de/d19/classTST__PointDrag" ],
     [ "TST_QmuParserErrorMsg", "de/da6/classTST__QmuParserErrorMsg.html", "de/da6/classTST__QmuParserErrorMsg" ],
     [ "TST_QmuTokenParser", "d3/df0/classTST__QmuTokenParser.html", "d3/df0/classTST__QmuTokenParser" ],
     [ "TST_ReadVal", "dc/d3d/classTST__ReadVal.html", "dc/d3d/classTST__ReadVal" ],
     [ "TST_Seamly2DCommandLine", "d2/d3e/classTST__Seamly2DCommandLine.html", "d2/d3e/classTST__Seamly2DCommandLine" ],
     [ "TST_SeamlyMeCommandLine", "d8/dde/classTST__SeamlyMeCommandLine.html", "d8/dde/classTST__SeamlyMeCommandLine" ],
+    [ "TST_SplineToCurve", "d2/dc9/classTST__SplineToCurve.html", "d2/dc9/classTST__SplineToCurve" ],
+    [ "TST_SvgFrame", "db/de4/classTST__SvgFrame.html", "db/de4/classTST__SvgFrame" ],
     [ "TST_TSTranslation", "d9/dd4/classTST__TSTranslation.html", "d9/dd4/classTST__TSTranslation" ],
     [ "TST_VAbstractCurve", "d3/d1d/classTST__VAbstractCurve.html", "d3/d1d/classTST__VAbstractCurve" ],
     [ "TST_VAbstractPiece", "d6/d89/classTST__VAbstractPiece.html", "d6/d89/classTST__VAbstractPiece" ],

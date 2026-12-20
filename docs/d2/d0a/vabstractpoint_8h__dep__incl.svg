@@ -133,9 +133,9 @@ var sectionId = 'dynsection-1';
 <path fill="none" stroke="#63b8ff" d="M637.57,-386.56C934.62,-374.44 2105.43,-326.64 2443.05,-312.86"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="637.5,-383.06 627.65,-386.97 637.78,-390.05 637.5,-383.06"/>
 </g>
-<!-- Node75 -->
+<!-- Node76 -->
 <g id="node50" class="node">
-<title>Node75</title>
+<title>Node76</title>
 <g id="a_node50"><a xlink:href="../../d1/dcd/vabstractpoint_8cpp.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="2757.75,-331.25 2643.5,-331.25 2643.5,-285 2757.75,-285 2757.75,-331.25"/>
 <text xml:space="preserve" text-anchor="start" x="2651.5" y="-317.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
@@ -144,9 +144,9 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node75 -->
+<!-- Node1&#45;&gt;Node76 -->
 <g id="edge83" class="edge">
-<title>Node1&#45;&gt;Node75</title>
+<title>Node1&#45;&gt;Node76</title>
 <path fill="none" stroke="#63b8ff" d="M637.73,-388.64C974.4,-384.9 2434.79,-366.75 2634.62,-331.25 2637.48,-330.74 2640.38,-330.14 2643.29,-329.45"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="637.7,-385.14 627.74,-388.75 637.78,-392.14 637.7,-385.14"/>
 </g>
@@ -503,9 +503,9 @@ var sectionId = 'dynsection-1';
 <path fill="none" stroke="#63b8ff" d="M2431.62,-300.23C2288.41,-290.36 2021.07,-270.98 1793.62,-249 1736.79,-243.51 1672.77,-236.12 1624.01,-230.24"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2431.26,-303.71 2441.47,-300.9 2431.74,-296.73 2431.26,-303.71"/>
 </g>
-<!-- Node61 -->
+<!-- Node62 -->
 <g id="node40" class="node">
-<title>Node61</title>
+<title>Node62</title>
 <g id="a_node40"><a xlink:href="../../db/d8d/vtoollineintersect_8cpp.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="2696.88,-147.62 2496.38,-147.62 2496.38,-101.38 2696.88,-101.38 2696.88,-147.62"/>
 <text xml:space="preserve" text-anchor="start" x="2504.38" y="-134.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
@@ -514,15 +514,15 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node61 -->
+<!-- Node10&#45;&gt;Node62 -->
 <g id="edge62" class="edge">
-<title>Node10&#45;&gt;Node61</title>
+<title>Node10&#45;&gt;Node62</title>
 <path fill="none" stroke="#63b8ff" d="M2506.51,-275.63C2500.82,-267.49 2495.65,-258.37 2492.62,-249 2484.55,-224.05 2479.87,-212.91 2492.62,-190 2502.75,-171.81 2520.36,-158.09 2538.25,-148.09"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2503.61,-277.6 2512.43,-283.48 2509.2,-273.39 2503.61,-277.6"/>
 </g>
-<!-- Node62 -->
+<!-- Node63 -->
 <g id="node41" class="node">
-<title>Node62</title>
+<title>Node63</title>
 <g id="a_node41"><a xlink:href="../../d9/d65/vtoollineintersect_8h.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="2691.25,-242.62 2502,-242.62 2502,-196.38 2691.25,-196.38 2691.25,-242.62"/>
 <text xml:space="preserve" text-anchor="start" x="2510" y="-229.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
@@ -531,15 +531,15 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node62 -->
+<!-- Node10&#45;&gt;Node63 -->
 <g id="edge63" class="edge">
-<title>Node10&#45;&gt;Node62</title>
+<title>Node10&#45;&gt;Node63</title>
 <path fill="none" stroke="#63b8ff" d="M2557.14,-275.67C2564.87,-264.86 2573.37,-252.99 2580.5,-243.03"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2554.45,-273.42 2551.47,-283.59 2560.14,-277.49 2554.45,-273.42"/>
 </g>
-<!-- Node63 -->
+<!-- Node64 -->
 <g id="node42" class="node">
-<title>Node63</title>
+<title>Node64</title>
 <g id="a_node42"><a xlink:href="../../d5/d77/vtoolpointfromarcandtangent_8cpp.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="2132.75,-147.62 1874.5,-147.62 1874.5,-101.38 2132.75,-101.38 2132.75,-147.62"/>
 <text xml:space="preserve" text-anchor="start" x="1882.5" y="-134.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
@@ -548,15 +548,15 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node63 -->
+<!-- Node10&#45;&gt;Node64 -->
 <g id="edge66" class="edge">
-<title>Node10&#45;&gt;Node63</title>
+<title>Node10&#45;&gt;Node64</title>
 <path fill="none" stroke="#63b8ff" d="M2431.72,-305.26C2259.51,-301.05 1928.2,-287.94 1892.62,-249 1874.94,-229.64 1879.55,-212.73 1892.62,-190 1903.24,-171.55 1921.38,-157.89 1939.96,-148.01"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2431.49,-308.75 2441.57,-305.49 2431.65,-301.75 2431.49,-308.75"/>
 </g>
-<!-- Node64 -->
+<!-- Node65 -->
 <g id="node43" class="node">
-<title>Node64</title>
+<title>Node65</title>
 <g id="a_node43"><a xlink:href="../../de/db2/vtoolpointfromarcandtangent_8h.html" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="2149.12,-242.62 1902.12,-242.62 1902.12,-196.38 2149.12,-196.38 2149.12,-242.62"/>
 <text xml:space="preserve" text-anchor="start" x="1910.12" y="-229.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
@@ -565,15 +565,15 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node64 -->
+<!-- Node10&#45;&gt;Node65 -->
 <g id="edge67" class="edge">
-<title>Node10&#45;&gt;Node64</title>
+<title>Node10&#45;&gt;Node65</title>
 <path fill="none" stroke="#63b8ff" d="M2431.68,-292.36C2357.1,-281.33 2253.93,-265.39 2163.62,-249 2153.52,-247.17 2143.01,-245.17 2132.51,-243.1"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2431.04,-295.8 2441.44,-293.8 2432.06,-288.88 2431.04,-295.8"/>
 </g>
-<!-- Node66 -->
+<!-- Node67 -->
 <g id="node44" class="node">
-<title>Node66</title>
+<title>Node67</title>
 <g id="a_node44"><a xlink:href="../../dc/dfe/vtoolpointofintersectionarcs_8cpp.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="2440.38,-147.62 2188.88,-147.62 2188.88,-101.38 2440.38,-101.38 2440.38,-147.62"/>
 <text xml:space="preserve" text-anchor="start" x="2196.88" y="-134.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
@@ -582,15 +582,15 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node66 -->
+<!-- Node10&#45;&gt;Node67 -->
 <g id="edge70" class="edge">
-<title>Node10&#45;&gt;Node66</title>
+<title>Node10&#45;&gt;Node67</title>
 <path fill="none" stroke="#63b8ff" d="M2431.71,-303.57C2343.57,-298.1 2226.31,-284.22 2196.62,-249 2179.73,-228.95 2183.25,-212.55 2196.62,-190 2207.64,-171.42 2226.1,-157.85 2245.19,-148.09"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2431.42,-307.06 2441.61,-304.15 2431.83,-300.07 2431.42,-307.06"/>
 </g>
-<!-- Node67 -->
+<!-- Node68 -->
 <g id="node45" class="node">
-<title>Node67</title>
+<title>Node68</title>
 <g id="a_node45"><a xlink:href="../../dd/d11/vtoolpointofintersectionarcs_8h.html" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="2445.75,-242.62 2205.5,-242.62 2205.5,-196.38 2445.75,-196.38 2445.75,-242.62"/>
 <text xml:space="preserve" text-anchor="start" x="2213.5" y="-229.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
@@ -599,15 +599,15 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node67 -->
+<!-- Node10&#45;&gt;Node68 -->
 <g id="edge71" class="edge">
-<title>Node10&#45;&gt;Node67</title>
+<title>Node10&#45;&gt;Node68</title>
 <path fill="none" stroke="#63b8ff" d="M2469.88,-280.29C2441.09,-268.36 2407.56,-254.46 2380.08,-243.07"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2468.28,-283.42 2478.86,-284.01 2470.96,-276.95 2468.28,-283.42"/>
 </g>
-<!-- Node69 -->
+<!-- Node70 -->
 <g id="node46" class="node">
-<title>Node69</title>
+<title>Node70</title>
 <g id="a_node46"><a xlink:href="../../da/de1/vtoolpointofintersectioncurves_8cpp.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="3016.38,-147.62 2752.88,-147.62 2752.88,-101.38 3016.38,-101.38 3016.38,-147.62"/>
 <text xml:space="preserve" text-anchor="start" x="2760.88" y="-134.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
@@ -616,15 +616,15 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node69 -->
+<!-- Node10&#45;&gt;Node70 -->
 <g id="edge74" class="edge">
-<title>Node10&#45;&gt;Node69</title>
+<title>Node10&#45;&gt;Node70</title>
 <path fill="none" stroke="#63b8ff" d="M2636.92,-283.19C2659.38,-274.82 2682,-263.69 2700.62,-249 2725.12,-229.69 2714.92,-210.27 2738.62,-190 2759.69,-171.99 2786.57,-158.21 2811.52,-148.1"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2635.96,-279.82 2627.71,-286.46 2638.3,-286.42 2635.96,-279.82"/>
 </g>
-<!-- Node70 -->
+<!-- Node71 -->
 <g id="node47" class="node">
-<title>Node70</title>
+<title>Node71</title>
 <g id="a_node47"><a xlink:href="../../d6/d68/vtoolpointofintersectioncurves_8h.html" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="2999.75,-242.62 2747.5,-242.62 2747.5,-196.38 2999.75,-196.38 2999.75,-242.62"/>
 <text xml:space="preserve" text-anchor="start" x="2755.5" y="-229.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
@@ -633,15 +633,15 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node70 -->
+<!-- Node10&#45;&gt;Node71 -->
 <g id="edge75" class="edge">
-<title>Node10&#45;&gt;Node70</title>
+<title>Node10&#45;&gt;Node71</title>
 <path fill="none" stroke="#63b8ff" d="M2633.84,-281.77C2681.79,-269.52 2738.86,-254.94 2785.29,-243.07"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2633.1,-278.35 2624.27,-284.22 2634.83,-285.13 2633.1,-278.35"/>
 </g>
-<!-- Node72 -->
+<!-- Node73 -->
 <g id="node48" class="node">
-<title>Node72</title>
+<title>Node73</title>
 <g id="a_node48"><a xlink:href="../../de/d85/vtooltriangle_8cpp.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="3288.25,-147.62 3111,-147.62 3111,-101.38 3288.25,-101.38 3288.25,-147.62"/>
 <text xml:space="preserve" text-anchor="start" x="3119" y="-134.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
@@ -650,15 +650,15 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node72 -->
+<!-- Node10&#45;&gt;Node73 -->
 <g id="edge79" class="edge">
-<title>Node10&#45;&gt;Node72</title>
+<title>Node10&#45;&gt;Node73</title>
 <path fill="none" stroke="#63b8ff" d="M2637.7,-285.09C2735.14,-277.63 3150.79,-291.16 3192.62,-249 3218.79,-222.63 3212.79,-175.5 3206.15,-147.71"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2637.44,-281.6 2627.85,-286.1 2638.16,-288.56 2637.44,-281.6"/>
 </g>
-<!-- Node73 -->
+<!-- Node74 -->
 <g id="node49" class="node">
-<title>Node73</title>
+<title>Node74</title>
 <g id="a_node49"><a xlink:href="../../dc/db2/vtooltriangle_8h.html" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="3183.62,-242.62 3017.62,-242.62 3017.62,-196.38 3183.62,-196.38 3183.62,-242.62"/>
 <text xml:space="preserve" text-anchor="start" x="3025.62" y="-229.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vtools/tools</text>
@@ -667,9 +667,9 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node73 -->
+<!-- Node10&#45;&gt;Node74 -->
 <g id="edge80" class="edge">
-<title>Node10&#45;&gt;Node73</title>
+<title>Node10&#45;&gt;Node74</title>
 <path fill="none" stroke="#63b8ff" d="M2637.35,-284.67C2801.57,-259.88 2848.42,-281.17 3008.62,-249 3016.66,-247.39 3024.99,-245.35 3033.2,-243.1"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2637.2,-281.15 2627.86,-286.14 2638.28,-288.07 2637.2,-281.15"/>
 </g>
@@ -1064,63 +1064,63 @@ var sectionId = 'dynsection-1';
 <path fill="none" stroke="#63b8ff" d="M1265.33,-85.66C1258.54,-76.9 1251.43,-67.71 1245,-59.4"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1262.42,-87.62 1271.31,-93.39 1267.96,-83.34 1262.42,-87.62"/>
 </g>
-<!-- Node62&#45;&gt;Node6 -->
+<!-- Node63&#45;&gt;Node6 -->
 <g id="edge64" class="edge">
-<title>Node62&#45;&gt;Node6</title>
+<title>Node63&#45;&gt;Node6</title>
 <path fill="none" stroke="#63b8ff" d="M2654.87,-190.68C2672.39,-180.64 2690.86,-168.22 2705.62,-154 2728.09,-132.37 2717.97,-112.74 2743.62,-95 2814.4,-46.07 2915.21,-33.18 2980.28,-30.34"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2653.64,-187.36 2646.59,-195.27 2657.04,-193.48 2653.64,-187.36"/>
 </g>
-<!-- Node62&#45;&gt;Node61 -->
+<!-- Node63&#45;&gt;Node62 -->
 <g id="edge65" class="edge">
-<title>Node62&#45;&gt;Node61</title>
+<title>Node63&#45;&gt;Node62</title>
 <path fill="none" stroke="#63b8ff" d="M2596.62,-184.72C2596.62,-172.43 2596.62,-158.85 2596.62,-147.81"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2593.13,-184.47 2596.63,-194.47 2600.13,-184.47 2593.13,-184.47"/>
 </g>
-<!-- Node64&#45;&gt;Node6 -->
+<!-- Node65&#45;&gt;Node6 -->
 <g id="edge68" class="edge">
-<title>Node64&#45;&gt;Node6</title>
+<title>Node65&#45;&gt;Node6</title>
 <path fill="none" stroke="#63b8ff" d="M2088.68,-190.71C2107.02,-180.78 2126.23,-168.43 2141.62,-154 2164.38,-132.67 2152.82,-110.94 2179.62,-95 2247.94,-54.37 2791.9,-36.89 2980.5,-32.01"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2087.19,-187.53 2079.95,-195.26 2090.43,-193.74 2087.19,-187.53"/>
 </g>
-<!-- Node64&#45;&gt;Node63 -->
+<!-- Node65&#45;&gt;Node64 -->
 <g id="edge69" class="edge">
-<title>Node64&#45;&gt;Node63</title>
+<title>Node65&#45;&gt;Node64</title>
 <path fill="none" stroke="#63b8ff" d="M2017.72,-185.1C2014.79,-172.71 2011.54,-158.97 2008.9,-147.81"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2014.24,-185.59 2019.95,-194.51 2021.05,-183.98 2014.24,-185.59"/>
 </g>
-<!-- Node67&#45;&gt;Node6 -->
+<!-- Node68&#45;&gt;Node6 -->
 <g id="edge72" class="edge">
-<title>Node67&#45;&gt;Node6</title>
+<title>Node68&#45;&gt;Node6</title>
 <path fill="none" stroke="#63b8ff" d="M2393.89,-190.96C2413.24,-181.13 2433.44,-168.76 2449.62,-154 2472.68,-132.99 2461.15,-111.49 2487.62,-95 2568.61,-44.57 2852.09,-33.55 2980.52,-31.16"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2392.36,-187.81 2384.92,-195.35 2395.44,-194.1 2392.36,-187.81"/>
 </g>
-<!-- Node67&#45;&gt;Node66 -->
+<!-- Node68&#45;&gt;Node67 -->
 <g id="edge73" class="edge">
-<title>Node67&#45;&gt;Node66</title>
+<title>Node68&#45;&gt;Node67</title>
 <path fill="none" stroke="#63b8ff" d="M2321.63,-184.72C2320.18,-172.43 2318.57,-158.85 2317.26,-147.81"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2318.13,-184.96 2322.78,-194.48 2325.09,-184.14 2318.13,-184.96"/>
 </g>
-<!-- Node70&#45;&gt;Node6 -->
+<!-- Node71&#45;&gt;Node6 -->
 <g id="edge76" class="edge">
-<title>Node70&#45;&gt;Node6</title>
+<title>Node71&#45;&gt;Node6</title>
 <path fill="none" stroke="#63b8ff" d="M2977.55,-191.25C2995.93,-182.14 3013.15,-170.04 3025.62,-154 3050.26,-122.32 3049.21,-71.93 3046.74,-46.42"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2976.23,-188.01 2968.62,-195.38 2979.17,-194.36 2976.23,-188.01"/>
 </g>
-<!-- Node70&#45;&gt;Node69 -->
+<!-- Node71&#45;&gt;Node70 -->
 <g id="edge77" class="edge">
-<title>Node70&#45;&gt;Node69</title>
+<title>Node71&#45;&gt;Node70</title>
 <path fill="none" stroke="#63b8ff" d="M2877.62,-184.72C2879.07,-172.43 2880.68,-158.85 2881.99,-147.81"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2874.16,-184.14 2876.47,-194.48 2881.12,-184.96 2874.16,-184.14"/>
 </g>
-<!-- Node73&#45;&gt;Node6 -->
+<!-- Node74&#45;&gt;Node6 -->
 <g id="edge81" class="edge">
-<title>Node73&#45;&gt;Node6</title>
+<title>Node74&#45;&gt;Node6</title>
 <path fill="none" stroke="#63b8ff" d="M3090.72,-185.24C3078.61,-144.6 3058.61,-77.45 3049.46,-46.74"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="3087.34,-186.16 3093.55,-194.75 3094.05,-184.16 3087.34,-186.16"/>
 </g>
-<!-- Node73&#45;&gt;Node72 -->
+<!-- Node74&#45;&gt;Node73 -->
 <g id="edge82" class="edge">
-<title>Node73&#45;&gt;Node72</title>
+<title>Node74&#45;&gt;Node73</title>
 <path fill="none" stroke="#63b8ff" d="M3132.98,-188.11C3146.96,-174.97 3163.03,-159.88 3175.88,-147.81"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="3130.59,-185.55 3125.69,-194.95 3135.38,-190.66 3130.59,-185.55"/>
 </g>

@@ -166,60 +166,58 @@
 <g id="node6" class="node">
 <title>Node6</title>
 <g id="a_node6"><a xlink:href="../../da/d5d/classVMainGraphicsView.html" target="_top" xlink:title="The VMainGraphicsView class main scene view.">
-<polygon fill="white" stroke="#666666" points="381.62,-957.62 381.62,-1529.88 535.62,-1529.88 535.62,-957.62 381.62,-957.62"/>
-<text xml:space="preserve" text-anchor="middle" x="458.62" y="-1516.38" font-family="Helvetica,sans-Serif" font-size="10.00">VMainGraphicsView</text>
-<polyline fill="none" stroke="#666666" points="381.62,-1509.12 535.62,-1509.12"/>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1495.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; showToolProperties</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1482.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; showScrollBars</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1470.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isallowRubberBand</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1457.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_addToSelection</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1444.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isZoomToAreaActive</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1431.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isRubberBandActive</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1419.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isRubberBandColorSet</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1406.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isZoomPanActive</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1393.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isPanDragActive</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1380.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; rubberBand</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1368.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; rubberBandRect</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1355.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; startPoint</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1342.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; endPoint</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1329.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_startPos</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1317.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; cursorPos</text>
-<polyline fill="none" stroke="#666666" points="381.62,-1309.88 535.62,-1309.88"/>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1296.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ VMainGraphicsView()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1283.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ setShowToolOptions()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1270.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ allowRubberBand()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1258.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ setAddToSelection()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1245.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoomPanEnabled()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1232.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoomToAreaEnabled()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1219.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ setScene()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1207.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ setRubberBandColor()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1194.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ initScrollBars()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1181.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ NewSceneRect()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1168.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ SceneVisibleArea()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1156.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ snapToOrigin()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1143.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ MinScale()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1130.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ MaxScale()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1117.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoomByScale()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1105.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoomIn()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1092.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoomOut()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1079.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoom100Percent()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1066.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoomToFit()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1054.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoomToRect()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1041.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ updateView()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1028.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ resetScrollBars()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1015.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ resetScrollAnimations()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-1003.12" font-family="Helvetica,sans-Serif" font-size="10.00"># mousePressEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-990.38" font-family="Helvetica,sans-Serif" font-size="10.00"># mouseMoveEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-977.62" font-family="Helvetica,sans-Serif" font-size="10.00"># mouseReleaseEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="389.62" y="-964.88" font-family="Helvetica,sans-Serif" font-size="10.00"># mouseDoubleClickEvent()</text>
+<polygon fill="white" stroke="#666666" points="381.62,-970.38 381.62,-1517.12 535.62,-1517.12 535.62,-970.38 381.62,-970.38"/>
+<text xml:space="preserve" text-anchor="middle" x="458.62" y="-1503.62" font-family="Helvetica,sans-Serif" font-size="10.00">VMainGraphicsView</text>
+<polyline fill="none" stroke="#666666" points="381.62,-1496.38 535.62,-1496.38"/>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1482.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; showToolProperties</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1470.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; showScrollBars</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1457.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isallowRubberBand</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1444.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_addToSelection</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1431.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isZoomToAreaActive</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1419.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isRubberBandActive</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1406.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isRubberBandColorSet</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1393.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isZoomPanActive</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1380.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isPanDragActive</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1368.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_spacePan</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1355.38" font-family="Helvetica,sans-Serif" font-size="10.00">and 6 more...</text>
+<polyline fill="none" stroke="#666666" points="381.62,-1348.12 535.62,-1348.12"/>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1334.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ VMainGraphicsView()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1321.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ setShowToolOptions()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1309.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ allowRubberBand()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1296.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ setAddToSelection()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1283.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoomPanEnabled()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1270.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoomToAreaEnabled()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1258.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ setScene()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1245.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ setRubberBandColor()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1232.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ initScrollBars()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1219.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ NewSceneRect()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1207.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ SceneVisibleArea()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1194.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ snapToOrigin()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1181.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ MinScale()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1168.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ MaxScale()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1156.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoomByScale()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1143.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoomIn()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1130.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoomOut()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1117.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoom100Percent()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1105.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoomToFit()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1092.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ zoomToRect()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1079.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ updateView()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1066.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ resetScrollBars()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1054.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ resetScrollAnimations()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1041.38" font-family="Helvetica,sans-Serif" font-size="10.00"># mousePressEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1028.62" font-family="Helvetica,sans-Serif" font-size="10.00"># keyPressEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1015.88" font-family="Helvetica,sans-Serif" font-size="10.00"># keyReleaseEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-1003.12" font-family="Helvetica,sans-Serif" font-size="10.00"># mouseMoveEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-990.38" font-family="Helvetica,sans-Serif" font-size="10.00"># mouseReleaseEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="389.62" y="-977.62" font-family="Helvetica,sans-Serif" font-size="10.00"># mouseDoubleClickEvent()</text>
 </a>
 </g>
 </g>
 <!-- Node6&#45;&gt;Node2 -->
 <g id="edge5" class="edge">
 <title>Node6&#45;&gt;Node2</title>
-<path fill="none" stroke="#404040" d="M480.36,-957.34C486.35,-878.63 492.7,-795.19 498.17,-723.35"/>
-<polygon fill="none" stroke="#404040" points="498.17,-723.4 494.63,-717.12 499.08,-711.44 502.61,-717.73 498.17,-723.4"/>
+<path fill="none" stroke="#404040" d="M479.39,-970.06C485.65,-887.75 492.39,-799.21 498.16,-723.53"/>
+<polygon fill="none" stroke="#404040" points="498.17,-723.39 494.63,-717.11 499.08,-711.43 502.61,-717.71 498.17,-723.39"/>
 <text xml:space="preserve" text-anchor="middle" x="527.04" y="-732" font-family="Helvetica,sans-Serif" font-size="10.00"> &#45;sceneView</text>
 </g>
 <!-- Node7 -->
@@ -238,7 +236,7 @@
 <!-- Node7&#45;&gt;Node6 -->
 <g id="edge6" class="edge">
 <title>Node7&#45;&gt;Node6</title>
-<path fill="none" stroke="#63b8ff" d="M123.51,-2027.25C121.51,-1969.94 126.51,-1866.38 180.62,-1802.25 239.63,-1732.32 314.46,-1798.62 372.62,-1728 418.33,-1672.5 443.26,-1601.09 456.13,-1530.28"/>
+<path fill="none" stroke="#63b8ff" d="M123.51,-2027.25C121.51,-1969.94 126.51,-1866.38 180.62,-1802.25 239.63,-1732.32 314.46,-1798.62 372.62,-1728 421.11,-1669.13 446.21,-1592.35 458.34,-1517.39"/>
 <polygon fill="none" stroke="#63b8ff" points="120,-2027.07 123.94,-2036.9 126.99,-2026.75 120,-2027.07"/>
 </g>
 <!-- Node8 -->
@@ -257,8 +255,8 @@
 <!-- Node8&#45;&gt;Node6 -->
 <g id="edge7" class="edge">
 <title>Node8&#45;&gt;Node6</title>
-<path fill="none" stroke="#404040" d="M276.63,-2038.31C300.1,-1966.68 357.78,-1788.95 372.62,-1728 387.1,-1668.55 400.22,-1604.43 411.61,-1542.94"/>
-<polygon fill="none" stroke="#404040" points="411.61,-1542.96 408.76,-1536.34 413.78,-1531.16 416.63,-1537.78 411.61,-1542.96"/>
+<path fill="none" stroke="#404040" d="M276.63,-2038.31C300.1,-1966.68 357.78,-1788.95 372.62,-1728 388.11,-1664.41 402.04,-1595.48 413.96,-1530.14"/>
+<polygon fill="none" stroke="#404040" points="413.94,-1530.25 411.08,-1523.64 416.08,-1518.44 418.95,-1525.06 413.94,-1530.25"/>
 <text xml:space="preserve" text-anchor="middle" x="402.89" y="-1762" font-family="Helvetica,sans-Serif" font-size="10.00"> #curMagnifier</text>
 </g>
 <!-- Node9 -->
@@ -301,8 +299,8 @@
 <!-- Node9&#45;&gt;Node6 -->
 <g id="edge8" class="edge">
 <title>Node9&#45;&gt;Node6</title>
-<path fill="none" stroke="#404040" d="M458.62,-1885.37C458.62,-1784.69 458.62,-1657.37 458.62,-1542.8"/>
-<polygon fill="none" stroke="#404040" points="458.63,-1542.88 454.63,-1536.88 458.63,-1530.88 462.63,-1536.88 458.63,-1542.88"/>
+<path fill="none" stroke="#404040" d="M458.62,-1885.37C458.62,-1781.04 458.62,-1648.11 458.62,-1530.4"/>
+<polygon fill="none" stroke="#404040" points="458.63,-1530.5 454.63,-1524.5 458.63,-1518.5 462.63,-1524.5 458.63,-1530.5"/>
 <text xml:space="preserve" text-anchor="middle" x="475.5" y="-1762" font-family="Helvetica,sans-Serif" font-size="10.00"> &#45;zoom</text>
 </g>
 <!-- Node10 -->

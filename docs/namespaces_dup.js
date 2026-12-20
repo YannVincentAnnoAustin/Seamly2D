@@ -1,12 +1,7 @@
 var namespaces_dup =
 [
-    [ "anonymous_namespace{area_selection.cpp}", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html", [
-      [ "curveStyle", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html#a0eb41d22bfac6bf0a0722d7a40dc1f1c", null ],
-      [ "toolOf", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html#a3fdb376e9da5cc87c7a77ccd394919fe", null ],
-      [ "borderRadius", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html#ae84cf69658f4f6c16cfc698f1b30b5e1", null ],
-      [ "maxImageSide", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html#a5f2fcb1975e3fe38543005b67b8ae22e", null ],
-      [ "settingThickOnly", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html#a89e9a16c30783a39bc27cc81ea310ae4", null ]
-    ] ],
+    [ "anonymous_namespace{area_selection.cpp}", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03.html", "d8/df7/namespaceanonymous__namespace_02area__selection_8cpp_03" ],
+    [ "anonymous_namespace{curve_fit.cpp}", "d1/da6/namespaceanonymous__namespace_02curve__fit_8cpp_03.html", "d1/da6/namespaceanonymous__namespace_02curve__fit_8cpp_03" ],
     [ "anonymous_namespace{dialogexporttocsv.cpp}", "d2/d4e/namespaceanonymous__namespace_02dialogexporttocsv_8cpp_03.html", [
       [ "encodingName", "d2/d4e/namespaceanonymous__namespace_02dialogexporttocsv_8cpp_03.html#a6f7c62063135531346d419500b1f7894", null ]
     ] ],
@@ -45,12 +40,18 @@ var namespaces_dup =
       [ "presetAction", "df/d46/namespaceanonymous__namespace_02line__style__presets_8cpp_03.html#a3b7993b2b1749dbb715b72b89d4487d3", null ],
       [ "settingsGroup", "df/d46/namespaceanonymous__namespace_02line__style__presets_8cpp_03.html#ad2cbde43a1117bcd30e5eadcc1a7adf1", null ]
     ] ],
+    [ "anonymous_namespace{mainwindow.cpp}", "d5/d7e/namespaceanonymous__namespace_02mainwindow_8cpp_03.html", [
+      [ "crossBlockUsers", "d5/d7e/namespaceanonymous__namespace_02mainwindow_8cpp_03.html#aa672cc5f9f74762e570e44eb7b72db15", null ]
+    ] ],
     [ "anonymous_namespace{mainwindowsnogui.cpp}", "df/da0/namespaceanonymous__namespace_02mainwindowsnogui_8cpp_03.html", [
       [ "CreateLayoutPath", "df/da0/namespaceanonymous__namespace_02mainwindowsnogui_8cpp_03.html#adc02e3f28db0229af91f2077610c4b9d", null ],
       [ "RemoveLayoutPath", "df/da0/namespaceanonymous__namespace_02mainwindowsnogui_8cpp_03.html#aba458b4f78f014b23015631f3a439456", null ]
     ] ],
     [ "anonymous_namespace{measurements.cpp}", "dc/d48/namespaceanonymous__namespace_02measurements_8cpp_03.html", [
       [ "FileComment", "dc/d48/namespaceanonymous__namespace_02measurements_8cpp_03.html#a6cfc6f484e575ef4a1ed713c707803ef", null ]
+    ] ],
+    [ "anonymous_namespace{move_points.cpp}", "d8/d4e/namespaceanonymous__namespace_02move__points_8cpp_03.html", [
+      [ "mergeIntervalMs", "d8/d4e/namespaceanonymous__namespace_02move__points_8cpp_03.html#a87f7afa53691b0b5383126f2731c4aa0", null ]
     ] ],
     [ "anonymous_namespace{operation_lines.cpp}", "df/d7d/namespaceanonymous__namespace_02operation__lines_8cpp_03.html", [
       [ "layoutContaining", "df/d7d/namespaceanonymous__namespace_02operation__lines_8cpp_03.html#ac2304be36b43c4a4a6b4a00b22e6ef77", null ],
@@ -61,6 +62,11 @@ var namespaces_dup =
       [ "getFormulaFromUser", "d7/d49/namespaceanonymous__namespace_02pattern__piece__dialog_8cpp_03.html#a6e4259470f736c8f847d8d04b3fef36d", null ]
     ] ],
     [ "anonymous_namespace{piece_info_dialog.cpp}", "dc/dd2/namespaceanonymous__namespace_02piece__info__dialog_8cpp_03.html", "dc/dd2/namespaceanonymous__namespace_02piece__info__dialog_8cpp_03" ],
+    [ "anonymous_namespace{point_drag.cpp}", "d2/dbb/namespaceanonymous__namespace_02point__drag_8cpp_03.html", "d2/dbb/namespaceanonymous__namespace_02point__drag_8cpp_03" ],
+    [ "anonymous_namespace{point_drag_overlay.cpp}", "d6/da3/namespaceanonymous__namespace_02point__drag__overlay_8cpp_03.html", [
+      [ "accent", "d6/da3/namespaceanonymous__namespace_02point__drag__overlay_8cpp_03.html#a72c599fea9699e38f346e1dc2bc06875", null ],
+      [ "overlayZ", "d6/da3/namespaceanonymous__namespace_02point__drag__overlay_8cpp_03.html#a7059f45a672ea8a72c49f2b1a3b173a1", null ]
+    ] ],
     [ "anonymous_namespace{preferencespatternpage.cpp}", "d1/dbe/namespaceanonymous__namespace_02preferencespatternpage_8cpp_03.html", [
       [ "initAllStringsComboBox", "d1/dbe/namespaceanonymous__namespace_02preferencespatternpage_8cpp_03.html#a97383a8b46e2afedbc957a5c56b7522f", null ]
     ] ],
@@ -73,6 +79,58 @@ var namespaces_dup =
       [ "settingMargin", "d0/d5f/namespaceanonymous__namespace_02send__to__illustrator__dialog_8cpp_03.html#a46e1166d37b0dcb009a1f2f23f2123f5", null ],
       [ "settingNew", "d0/d5f/namespaceanonymous__namespace_02send__to__illustrator__dialog_8cpp_03.html#a4137f4200c5a191dfd4d079e9837f12a", null ],
       [ "settingPointNames", "d0/d5f/namespaceanonymous__namespace_02send__to__illustrator__dialog_8cpp_03.html#a4b86479d0cc23788ea0d88f0302848b3", null ]
+    ] ],
+    [ "anonymous_namespace{spline_to_curve.cpp}", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html", [
+      [ "allElements", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a3b0eb62330fbcad82badf64ef569be7c", null ],
+      [ "collectElements", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#aee385629b8a68c8693549f01a822c761", null ],
+      [ "curvePath", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a31877f3e659a2b3c1e88f71b6714e383", null ],
+      [ "elements", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#ad338bcc774d7f5dc687275fc4ac11ff2", null ],
+      [ "isPathElement", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#ab0b2434d397d6d9a9bf2b5d080f1525b", null ],
+      [ "normalizedAngle", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a2e012138cbc54a18e7a4e0af92df6f05", null ],
+      [ "uniqueCurveName", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a353786cac4cdbad963c295ecba71d199", null ],
+      [ "attrId", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a15d844a86b751ede7eb45c1912133e0c", null ],
+      [ "attrIdObject", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a19c7dab12a9721dc76edba4ab7de8617", null ],
+      [ "attrName", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#af7036ae7749c711a89edbf3b5909b5d3", null ],
+      [ "attrSpline", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#ab050215475410dce3650e0ea7c2dabcb", null ],
+      [ "attrSplinePath", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a0c9d4f91dbed37b29d864e1bcda3734b", null ],
+      [ "attrType", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a929baeb6f7669f4ffa9ce6487ab3a513", null ],
+      [ "previewColor", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a39b6e564059aae029958c056224be9d9", null ],
+      [ "tagItem", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a386f5063b5fe6a0ba88ffe8cabfdb8f0", null ],
+      [ "tagNode", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a34727c6641db8ecb12e9487bc1026600", null ],
+      [ "tagOperation", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a0b7cf1a84a301b2b44db5ef204108465", null ],
+      [ "tagPoint", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a2ab49d9e84660c090e35c616c539b84e", null ],
+      [ "tagSpline", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a76c8f778022353675800b81c7f45d827", null ],
+      [ "typeCurve", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#af4e78dba6fbb6d824c6b8f3763de2e02", null ],
+      [ "typeCutCurve", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#aad19e48315f2fa3969dadeaf2c2539dd", null ],
+      [ "typeCutPath", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a4d429f8469a9cc5ac9d351f2fcb15029", null ],
+      [ "typeModelingCurve", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a76a0f01691a4b27db4759ede1f6a7aee", null ],
+      [ "typeModelingPath", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a3d408ed5262a0f868e5646421c0249a1", null ],
+      [ "typeOldPath", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#a8b6d2ccfb104e9bb7e8a3d221e2f4746", null ],
+      [ "typePath", "d7/d20/namespaceanonymous__namespace_02spline__to__curve_8cpp_03.html#aaf65c62959ebd94e1f09ffac4429cda6", null ]
+    ] ],
+    [ "anonymous_namespace{svg_frame_filter.cpp}", "d9/d4d/namespaceanonymous__namespace_02svg__frame__filter_8cpp_03.html", [
+      [ "filter", "d9/d4d/namespaceanonymous__namespace_02svg__frame__filter_8cpp_03.html#ad2d3afe8a03e2bada7ab9d1a056b63bf", null ],
+      [ "geometry", "d9/d4d/namespaceanonymous__namespace_02svg__frame__filter_8cpp_03.html#a48a8a5590656d80ae9809286a6fecba2", null ],
+      [ "isDrawing", "d9/d4d/namespaceanonymous__namespace_02svg__frame__filter_8cpp_03.html#aecc98163207346396d66fec7a2a936b2", null ],
+      [ "number", "d9/d4d/namespaceanonymous__namespace_02svg__frame__filter_8cpp_03.html#ad21e9c8c9a15bf994d25a64181e18148", null ],
+      [ "numbers", "d9/d4d/namespaceanonymous__namespace_02svg__frame__filter_8cpp_03.html#a9a7beeee2ed9bfadcf0b94bc0083c5e5", null ],
+      [ "outside", "d9/d4d/namespaceanonymous__namespace_02svg__frame__filter_8cpp_03.html#aa883e5d310f45f7e08d37aa61ad042a3", null ],
+      [ "transformOf", "d9/d4d/namespaceanonymous__namespace_02svg__frame__filter_8cpp_03.html#adca2dbb6f00cac1c1d1e3785acb12fba", null ],
+      [ "tolerance", "d9/d4d/namespaceanonymous__namespace_02svg__frame__filter_8cpp_03.html#a949e0b6f4f60035096e05e3bdfe9ace3", null ]
+    ] ],
+    [ "anonymous_namespace{tst_curvefit.cpp}", "dd/db1/namespaceanonymous__namespace_02tst__curvefit_8cpp_03.html", [
+      [ "cubicPoint", "dd/db1/namespaceanonymous__namespace_02tst__curvefit_8cpp_03.html#a15cc0af78117ffd4715ad46d6e5b5ee3", null ],
+      [ "sampleCubic", "dd/db1/namespaceanonymous__namespace_02tst__curvefit_8cpp_03.html#ad8ab8b780094c62096f617d06d02103f", null ]
+    ] ],
+    [ "anonymous_namespace{tst_hitshape.cpp}", "db/dc2/namespaceanonymous__namespace_02tst__hitshape_8cpp_03.html", [
+      [ "horizontalLine", "db/dc2/namespaceanonymous__namespace_02tst__hitshape_8cpp_03.html#af15cb8dff4c022ea3f52c6041b1dfd2a", null ]
+    ] ],
+    [ "anonymous_namespace{tst_pointdrag.cpp}", "d1/d00/namespaceanonymous__namespace_02tst__pointdrag_8cpp_03.html", "d1/d00/namespaceanonymous__namespace_02tst__pointdrag_8cpp_03" ],
+    [ "anonymous_namespace{tst_splinetocurve.cpp}", "d5/d01/namespaceanonymous__namespace_02tst__splinetocurve_8cpp_03.html", [
+      [ "byId", "d5/d01/namespaceanonymous__namespace_02tst__splinetocurve_8cpp_03.html#a22081b69e2d1a47c67a01ca99879fabf", null ],
+      [ "change", "d5/d01/namespaceanonymous__namespace_02tst__splinetocurve_8cpp_03.html#a5dc1b701e83b324da1fd0237c719856a", null ],
+      [ "pattern", "d5/d01/namespaceanonymous__namespace_02tst__splinetocurve_8cpp_03.html#aa2b6e9afdb04e504f5ff5867934fa30d", null ],
+      [ "renames", "d5/d01/namespaceanonymous__namespace_02tst__splinetocurve_8cpp_03.html#a1e6e7fcb3b12ceb4829a62485330d4ef", null ]
     ] ],
     [ "anonymous_namespace{tst_vdxf.cpp}", "d5/dbd/namespaceanonymous__namespace_02tst__vdxf_8cpp_03.html", [
       [ "configureDevice", "d5/dbd/namespaceanonymous__namespace_02tst__vdxf_8cpp_03.html#af61d27cf3d9e32c58c3ce9cdcaef99ae", null ],

@@ -164,7 +164,8 @@ var searchData=
   ['regxutil_161',['RegxUtil',['../d1/d3a/classRegxUtil.html',1,'']]],
   ['removegroupitem_162',['RemoveGroupItem',['../d7/d18/classRemoveGroupItem.html',1,'']]],
   ['renamedraftblock_163',['RenameDraftBlock',['../dd/d20/classRenameDraftBlock.html',1,'']]],
-  ['resizehandlesitem_164',['ResizeHandlesItem',['../d0/de9/classResizeHandlesItem.html',1,'']]],
-  ['result_165',['Result',['../d1/d4c/structDraftBlockDuplicator_1_1Result.html',1,'DraftBlockDuplicator']]],
-  ['rowdata_166',['RowData',['../da/d35/structRowData.html',1,'']]]
+  ['replaceblockcontent_164',['ReplaceBlockContent',['../d0/dbb/classReplaceBlockContent.html',1,'']]],
+  ['resizehandlesitem_165',['ResizeHandlesItem',['../d0/de9/classResizeHandlesItem.html',1,'']]],
+  ['result_166',['Result',['../d1/d4c/structDraftBlockDuplicator_1_1Result.html',1,'DraftBlockDuplicator']]],
+  ['rowdata_167',['RowData',['../da/d35/structRowData.html',1,'']]]
 ];

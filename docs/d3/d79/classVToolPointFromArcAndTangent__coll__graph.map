@@ -1,8 +1,8 @@
 <map id="VToolPointFromArcAndTangent" name="VToolPointFromArcAndTangent">
-<area shape="rect" id="node1" title=" " alt="" coords="876,4860,1114,5336"/>
-<area shape="rect" id="node2" href="$da/dbc/classVToolSinglePoint.html" title="The VToolSinglePoint class parent for all tools what create points." alt="" coords="883,4234,1108,4811"/>
+<area shape="rect" id="node1" title=" " alt="" coords="950,5114,1188,5589"/>
+<area shape="rect" id="node2" href="$da/dbc/classVToolSinglePoint.html" title="The VToolSinglePoint class parent for all tools what create points." alt="" coords="956,4249,1181,5065"/>
 <area shape="rect" id="node3" href="$da/da4/classVAbstractPoint.html" title=" " alt="" coords="813,3964,1028,4184"/>
-<area shape="rect" id="node4" href="$d2/df2/classVDrawTool.html" title="The VDrawTool abstract class for all draw tool." alt="" coords="801,3337,1008,3915"/>
+<area shape="rect" id="node4" href="$d2/df2/classVDrawTool.html" title="The VDrawTool abstract class for all draw tool." alt="" coords="749,3337,956,3915"/>
 <area shape="rect" id="node5" href="$d4/d36/classVInteractiveTool.html" title=" " alt="" coords="732,3102,941,3288"/>
 <area shape="rect" id="node6" href="$d4/d36/classVAbstractTool.html" title=" " alt="" coords="736,2289,937,3037"/>
 <area shape="rect" id="node7" href="$d5/d68/classVDataTool.html" title="The VDataTool class need for getting access to data container of tool." alt="" coords="750,1468,924,1689"/>
@@ -16,9 +16,10 @@
 <area shape="rect" id="node14" href="$d0/d4c/classQMap.html" title=" " alt="" coords="304,469,524,554"/>
 <area shape="rect" id="node15" href="$da/da1/classQHash.html" title=" " alt="" coords="548,469,776,554"/>
 <area shape="rect" id="node16" href="$dd/daa/classQSharedPointer.html" title=" " alt="" coords="492,2621,712,2705"/>
-<area shape="rect" id="node17" href="$dc/d3b/classVScenePoint.html" title=" " alt="" coords="1019,2502,1209,2824"/>
+<area shape="rect" id="node17" href="$dc/d3b/classVScenePoint.html" title=" " alt="" coords="1019,2485,1209,2841"/>
 <area shape="rect" id="node18" title=" " alt="" coords="948,1536,1109,1621"/>
 <area shape="rect" id="node20" title=" " alt="" coords="1151,469,1341,554"/>
-<area shape="rect" id="node21" href="$dd/da2/classVScaledLine.html" title=" " alt="" coords="1383,1486,1536,1672"/>
+<area shape="rect" id="node21" href="$dd/da2/classVScaledLine.html" title=" " alt="" coords="1383,1452,1536,1706"/>
 <area shape="rect" id="node22" title=" " alt="" coords="1387,469,1532,554"/>
+<area shape="rect" id="node23" href="$dd/dba/classPointDragOverlay.html" title="The PointDragOverlay class draws the preview of a dragged point. Its items belong to the scene and ar..." alt="" coords="1106,3990,1279,4159"/>
 </map>

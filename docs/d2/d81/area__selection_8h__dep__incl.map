@@ -1,4 +1,6 @@
 <map id="src/libs/vtools/tools/drawTools/operation/area_selection.h" name="src/libs/vtools/tools/drawTools/operation/area_selection.h">
-<area shape="rect" id="node1" title=" " alt="" coords="5,5,162,67"/>
-<area shape="rect" id="node2" href="$db/d15/area__selection_8cpp.html" title=" " alt="" coords="5,115,162,177"/>
+<area shape="rect" id="node1" title=" " alt="" coords="219,5,376,67"/>
+<area shape="rect" id="node2" href="$de/d46/pattern__piece__dialog_8cpp.html" title=" " alt="" coords="5,115,195,177"/>
+<area shape="rect" id="node3" href="$db/d15/area__selection_8cpp.html" title=" " alt="" coords="219,115,376,177"/>
+<area shape="rect" id="node4" href="$d5/d8e/tst__areaoutline_8cpp.html" title=" " alt="" coords="400,124,566,168"/>
 </map>

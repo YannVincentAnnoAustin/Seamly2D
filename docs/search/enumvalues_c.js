@@ -41,11 +41,12 @@ var searchData=
   ['movedoublelabel_38',['MoveDoubleLabel',['../d6/dbe/vundocommand_8h.html#aeb42a5e0c886f3719edb15c410d148e6a0065b32ebc01feeebdc4113120ef8d93',1,'vundocommand.h']]],
   ['movelabel_39',['MoveLabel',['../d6/dbe/vundocommand_8h.html#aeb42a5e0c886f3719edb15c410d148e6a102c66ce362e36345ff6ee05da5073a9',1,'vundocommand.h']]],
   ['movepiece_40',['MovePiece',['../d6/dbe/vundocommand_8h.html#aeb42a5e0c886f3719edb15c410d148e6a9a875336313e9e2a92b7d2f5e4ed2bad',1,'vundocommand.h']]],
-  ['movespline_41',['MoveSpline',['../d6/dbe/vundocommand_8h.html#aeb42a5e0c886f3719edb15c410d148e6ac3c54fe88bfb24394bac8d42ca73db55',1,'vundocommand.h']]],
-  ['movesplinepath_42',['MoveSplinePath',['../d6/dbe/vundocommand_8h.html#aeb42a5e0c886f3719edb15c410d148e6ada52c4835d5cda6736523f84934023c1',1,'vundocommand.h']]],
-  ['movespoint_43',['MoveSPoint',['../d6/dbe/vundocommand_8h.html#aeb42a5e0c886f3719edb15c410d148e6a4ad9a4a52b30b30c6a8e9b5ed4d49437',1,'vundocommand.h']]],
-  ['multipleidattrs_44',['MultipleIdAttrs',['../d5/dc5/classXMLValid.html#ac30e7f5d9612c52f5f1208c83f090c86a6e06bf9c5da69748b0a9debce59c55bd',1,'XMLValid']]],
-  ['multisize_45',['Multisize',['../d4/da4/def_8h.html#a55ff83aa1faba5d2fcc34767a5502386afe654bbf4b3083da71b3eb42ae08ebcc',1,'def.h']]],
-  ['multivalue_5ffacet_46',['MULTIVALUE_FACET',['../dc/d80/classXSConstants.html#a60daf162650cd8e58f53b85d8b93b99aaee2a40c9c4d69ad0ab4cbf9892e203ce',1,'XSConstants']]],
-  ['mutex_5fcouldnotdestroy_47',['Mutex_CouldNotDestroy',['../dc/d80/classXMLExcepts.html#a0b13780541d8e00bfae96459fece2e80a6a8f9a1cf4e8054eee34f0305b8a43a2',1,'XMLExcepts']]]
+  ['movepoints_41',['MovePoints',['../d6/dbe/vundocommand_8h.html#aeb42a5e0c886f3719edb15c410d148e6a7e1c84326973122b7f9ee53772b02105',1,'vundocommand.h']]],
+  ['movespline_42',['MoveSpline',['../d6/dbe/vundocommand_8h.html#aeb42a5e0c886f3719edb15c410d148e6ac3c54fe88bfb24394bac8d42ca73db55',1,'vundocommand.h']]],
+  ['movesplinepath_43',['MoveSplinePath',['../d6/dbe/vundocommand_8h.html#aeb42a5e0c886f3719edb15c410d148e6ada52c4835d5cda6736523f84934023c1',1,'vundocommand.h']]],
+  ['movespoint_44',['MoveSPoint',['../d6/dbe/vundocommand_8h.html#aeb42a5e0c886f3719edb15c410d148e6a4ad9a4a52b30b30c6a8e9b5ed4d49437',1,'vundocommand.h']]],
+  ['multipleidattrs_45',['MultipleIdAttrs',['../d5/dc5/classXMLValid.html#ac30e7f5d9612c52f5f1208c83f090c86a6e06bf9c5da69748b0a9debce59c55bd',1,'XMLValid']]],
+  ['multisize_46',['Multisize',['../d4/da4/def_8h.html#a55ff83aa1faba5d2fcc34767a5502386afe654bbf4b3083da71b3eb42ae08ebcc',1,'def.h']]],
+  ['multivalue_5ffacet_47',['MULTIVALUE_FACET',['../dc/d80/classXSConstants.html#a60daf162650cd8e58f53b85d8b93b99aaee2a40c9c4d69ad0ab4cbf9892e203ce',1,'XSConstants']]],
+  ['mutex_5fcouldnotdestroy_48',['Mutex_CouldNotDestroy',['../dc/d80/classXMLExcepts.html#a0b13780541d8e00bfae96459fece2e80a6a8f9a1cf4e8054eee34f0305b8a43a2',1,'XMLExcepts']]]
 ];

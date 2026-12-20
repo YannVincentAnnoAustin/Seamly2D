@@ -41,6 +41,8 @@ var dir_fa16871e366acf28eec42e1eb99c66a0 =
     [ "scene_rect.h", "db/d56/scene__rect_8h.html", "db/d56/scene__rect_8h" ],
     [ "stable.cpp", "d7/d63/libs_2vwidgets_2stable_8cpp.html", null ],
     [ "stable.h", "d7/d4b/libs_2vwidgets_2stable_8h.html", null ],
+    [ "svg_frame_filter.cpp", "d6/d12/svg__frame__filter_8cpp.html", "d6/d12/svg__frame__filter_8cpp" ],
+    [ "svg_frame_filter.h", "d6/dc6/svg__frame__filter_8h.html", "d6/dc6/svg__frame__filter_8h" ],
     [ "vabstractmainwindow.cpp", "dd/df6/vabstractmainwindow_8cpp.html", null ],
     [ "vabstractmainwindow.h", "d0/d9a/vabstractmainwindow_8h.html", "d0/d9a/vabstractmainwindow_8h" ],
     [ "vabstractsimple.cpp", "de/d04/vabstractsimple_8cpp.html", null ],

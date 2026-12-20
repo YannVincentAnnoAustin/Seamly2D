@@ -1,13 +1,13 @@
 <map id="VToolCutSplinePath" name="VToolCutSplinePath">
-<area shape="rect" id="node1" title="The VToolCutSplinePath class for tool CutSplinePath. This tool find point on splinePath and cut splin..." alt="" coords="142,3597,311,3902"/>
-<area shape="rect" id="node2" href="$d0/d8a/classVToolCut.html" title=" " alt="" coords="131,3125,322,3549"/>
-<area shape="rect" id="node3" href="$da/dbc/classVToolSinglePoint.html" title="The VToolSinglePoint class parent for all tools what create points." alt="" coords="114,2499,339,3077"/>
-<area shape="rect" id="node4" href="$da/da4/classVAbstractPoint.html" title=" " alt="" coords="5,2163,221,2383"/>
+<area shape="rect" id="node1" title="The VToolCutSplinePath class for tool CutSplinePath. This tool find point on splinePath and cut splin..." alt="" coords="142,3886,311,4191"/>
+<area shape="rect" id="node2" href="$d0/d8a/classVToolCut.html" title=" " alt="" coords="131,3414,322,3838"/>
+<area shape="rect" id="node3" href="$da/dbc/classVToolSinglePoint.html" title="The VToolSinglePoint class parent for all tools what create points." alt="" coords="114,2533,339,3366"/>
+<area shape="rect" id="node4" href="$da/da4/classVAbstractPoint.html" title=" " alt="" coords="5,2180,221,2400"/>
 <area shape="rect" id="node5" href="$d2/df2/classVDrawTool.html" title="The VDrawTool abstract class for all draw tool." alt="" coords="9,1470,217,2047"/>
 <area shape="rect" id="node6" href="$d4/d36/classVInteractiveTool.html" title=" " alt="" coords="9,1235,217,1422"/>
 <area shape="rect" id="node7" href="$d4/d36/classVAbstractTool.html" title=" " alt="" coords="12,423,214,1187"/>
 <area shape="rect" id="node8" href="$d5/d68/classVDataTool.html" title="The VDataTool class need for getting access to data container of tool." alt="" coords="26,138,200,375"/>
 <area shape="rect" id="node9" title=" " alt="" coords="76,5,150,90"/>
-<area shape="rect" id="node10" href="$dc/d3b/classVScenePoint.html" title=" " alt="" coords="244,2095,435,2451"/>
+<area shape="rect" id="node10" href="$dc/d3b/classVScenePoint.html" title=" " alt="" coords="244,2095,435,2485"/>
 <area shape="rect" id="node11" title=" " alt="" coords="259,1716,420,1800"/>
 </map>

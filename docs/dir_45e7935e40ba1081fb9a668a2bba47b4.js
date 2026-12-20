@@ -1,5 +1,7 @@
 var dir_45e7935e40ba1081fb9a668a2bba47b4 =
 [
+    [ "curve_fit.cpp", "d6/dff/curve__fit_8cpp.html", "d6/dff/curve__fit_8cpp" ],
+    [ "curve_fit.h", "d0/d89/curve__fit_8h.html", "d0/d89/curve__fit_8h" ],
     [ "stable.cpp", "dd/d0c/libs_2vgeometry_2stable_8cpp.html", null ],
     [ "stable.h", "db/d9c/libs_2vgeometry_2stable_8h.html", null ],
     [ "vabstractarc.cpp", "d4/da1/vabstractarc_8cpp.html", null ],
