@@ -190,6 +190,7 @@ void VSimpleCurve::keyReleaseEvent(QKeyEvent *event)
     switch (event->key())
     {
         case Qt::Key_Delete:
+        case Qt::Key_Backspace:
             emit Delete();
             return; //Leave this method immediately after call!!!
         default:

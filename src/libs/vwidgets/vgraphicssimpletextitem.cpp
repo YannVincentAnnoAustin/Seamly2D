@@ -353,6 +353,7 @@ void VGraphicsSimpleTextItem::keyReleaseEvent(QKeyEvent *event)
     switch (event->key())
     {
         case Qt::Key_Delete:
+        case Qt::Key_Backspace:
             emit deleteTool();
             return; //Leave this method immediately after call!!!
         default:

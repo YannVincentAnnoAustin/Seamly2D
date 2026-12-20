@@ -204,6 +204,8 @@ public slots:
 
 protected:
     virtual void          mousePressEvent(QMouseEvent *event) override;
+    virtual void          keyPressEvent(QKeyEvent *event) override;
+    virtual void          keyReleaseEvent(QKeyEvent *event) override;
     virtual void          mouseMoveEvent(QMouseEvent *event) override;
     virtual void          mouseReleaseEvent(QMouseEvent *event) override;
     virtual void          mouseDoubleClickEvent(QMouseEvent *event) override;
@@ -222,6 +224,7 @@ private:
     bool                  isRubberBandColorSet;
     bool                  isZoomPanActive;
     bool                  isPanDragActive;
+    bool                  m_spacePan{false};   // pan while the space bar is held, like in Illustrator
     QRubberBand          *rubberBand;
     QRect                *rubberBandRect;
     QPoint                startPoint;

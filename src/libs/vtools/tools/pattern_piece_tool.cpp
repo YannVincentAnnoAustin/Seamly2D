@@ -1571,6 +1571,7 @@ void PatternPieceTool::keyReleaseEvent(QKeyEvent *event)
     switch (event->key())
     {
         case Qt::Key_Delete:
+        case Qt::Key_Backspace:
             if (!piece.isLocked())
             {
                 try

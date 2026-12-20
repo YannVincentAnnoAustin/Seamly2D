@@ -440,6 +440,7 @@ void VToolLine::keyReleaseEvent(QKeyEvent *event)
     switch (event->key())
     {
         case Qt::Key_Delete:
+        case Qt::Key_Backspace:
             try
             {
                 deleteTool();

@@ -61,6 +61,7 @@
 #include <QList>
 #include <QMessageLogger>
 #include <QMouseEvent>
+#include <QKeyEvent>
 #include <QGestureEvent>
 #include <QPainter>
 #include <QPoint>
@@ -655,7 +656,7 @@ void VMainGraphicsView::mousePressEvent(QMouseEvent *event)
                 qCDebug(vMainGraphicsView, "Start Pan\n");
 
                 const QList<QGraphicsItem *> list = items(event->pos());
-                if (list.size() == 0)
+                if (list.size() == 0 || m_spacePan)
                 {// Only when the user clicks on the scene background
                     m_startPos = event->pos();
                     QGraphicsView::setDragMode(QGraphicsView::ScrollHandDrag);
@@ -719,6 +720,46 @@ void VMainGraphicsView::mousePressEvent(QMouseEvent *event)
         return;
     }
     QGraphicsView::mousePressEvent(event);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief keyPressEvent holding the space bar pans the view with the left mouse button, like in Illustrator.
+ */
+void VMainGraphicsView::keyPressEvent(QKeyEvent *event)
+{
+    if (event->key() == Qt::Key_Space && !event->isAutoRepeat() && !isZoomPanActive && !isZoomToAreaActive
+        && QApplication::mouseButtons() == Qt::NoButton)
+    {
+        m_spacePan = true;
+        zoomPanEnabled(true);
+        event->accept();
+        return;
+    }
+    if (event->key() == Qt::Key_Space && m_spacePan)
+    {
+        event->accept();
+        return;
+    }
+    QGraphicsView::keyPressEvent(event);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VMainGraphicsView::keyReleaseEvent(QKeyEvent *event)
+{
+    if (event->key() == Qt::Key_Space && m_spacePan)
+    {
+        if (!event->isAutoRepeat())
+        {
+            m_spacePan = false;
+            isPanDragActive = false;
+            QGraphicsView::setDragMode(QGraphicsView::NoDrag);
+            zoomPanEnabled(false);
+        }
+        event->accept();
+        return;
+    }
+    QGraphicsView::keyReleaseEvent(event);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
