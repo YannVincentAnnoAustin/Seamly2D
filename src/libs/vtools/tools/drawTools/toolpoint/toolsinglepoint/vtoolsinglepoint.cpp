@@ -523,11 +523,11 @@ bool VToolSinglePoint::startDrag()
 bool VToolSinglePoint::snapTarget(const QPointF &scenePos, QPointF &target) const
 {
     const qreal radius = hitAreaWidth() / qMax(0.01, sceneScale(scene()));
-    const QList<QGraphicsItem *> near = scene()->items(QRectF(scenePos - QPointF(radius, radius),
+    const QList<QGraphicsItem *> nearbyItems = scene()->items(QRectF(scenePos - QPointF(radius, radius),
                                                               QSizeF(2 * radius, 2 * radius)));
     qreal best = radius;
     bool found = false;
-    for (QGraphicsItem *item : near)
+    for (QGraphicsItem *item : nearbyItems)
     {
         auto *point = dynamic_cast<VScenePoint *>(item);
         if (point == nullptr || point == this || !point->isVisible() || !point->isEnabled())

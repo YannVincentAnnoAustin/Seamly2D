@@ -571,7 +571,7 @@ QVector<AreaNode> AreaSelection::outline() const
     auto nearest = [&contour](const QPoint &pixel, int &distance2)
     {
         int best = 0;
-        distance2 = std::numeric_limits<int>::max();
+        distance2 = (std::numeric_limits<int>::max)();
         for (int i = 0; i < contour.size(); ++i)
         {
             const QPoint d = contour.at(i) - pixel;

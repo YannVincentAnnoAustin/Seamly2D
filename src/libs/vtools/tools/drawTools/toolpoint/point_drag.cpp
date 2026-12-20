@@ -95,17 +95,17 @@ bool slideOf(const QDomElement &tool, const VContainer *data, Slide &slide)
     if (type == typeNormal)
     {
         slide.origin = pointOf(data, tool, AttrFirstPoint);
-        const QPointF far = VToolNormal::FindPoint(slide.origin, pointOf(data, tool, AttrSecondPoint), 1000,
+        const QPointF farPoint = VToolNormal::FindPoint(slide.origin, pointOf(data, tool, AttrSecondPoint), 1000,
                                                    tool.attribute(AttrAngle, QStringLiteral("0")).toDouble());
-        slide.direction = unitVector(slide.origin, far);
+        slide.direction = unitVector(slide.origin, farPoint);
         return true;
     }
     if (type == typeBisector)
     {
         slide.origin = pointOf(data, tool, AttrSecondPoint);
-        const QPointF far = VToolBisector::FindPoint(pointOf(data, tool, AttrFirstPoint), slide.origin,
+        const QPointF farPoint = VToolBisector::FindPoint(pointOf(data, tool, AttrFirstPoint), slide.origin,
                                                      pointOf(data, tool, AttrThirdPoint), 1000);
-        slide.direction = unitVector(slide.origin, far);
+        slide.direction = unitVector(slide.origin, farPoint);
         return true;
     }
     return false;

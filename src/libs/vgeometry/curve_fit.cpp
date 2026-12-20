@@ -156,7 +156,7 @@ qreal maxDistance(const QVector<QPointF> &points, const Bezier &curve)
     qreal worst = 0;
     for (const QPointF &p : points)
     {
-        qreal best = std::numeric_limits<qreal>::max();
+        qreal best = (std::numeric_limits<qreal>::max)();
         for (int i = 1; i < polyline.size(); ++i)
         {
             best = qMin(best, distanceToSegment(p, polyline.at(i - 1), polyline.at(i)));
