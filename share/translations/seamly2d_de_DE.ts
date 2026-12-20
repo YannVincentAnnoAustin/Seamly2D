@@ -16661,4 +16661,104 @@ Example: fmod(3.3;2) = 1.3</comment>
         <translation>Entwurfsblock %1 duplizieren</translation>
     </message>
 </context>
+<context>
+    <name>PointDrag</name>
+    <message>
+        <source>Bake the measurements first (Tools &gt; Bake Measurements…). Then dependent points can be dragged.</source>
+        <translation>Erst die Maße backen (Werkzeuge &gt; Maße backen…). Dann lassen sich abhängige Punkte ziehen.</translation>
+    </message>
+</context>
+<context>
+    <name>FreePoint</name>
+    <message>
+        <source>make point independent</source>
+        <translation>Punkt unabhängig machen</translation>
+    </message>
+</context>
+<context>
+    <name>VToolSinglePoint</name>
+    <message>
+        <source>Free point
+Δx %1 · Δy %2</source>
+        <translation>Freier Punkt
+Δx %1 · Δy %2</translation>
+    </message>
+</context>
+<context>
+    <name>VDrawTool</name>
+    <message>
+        <source>Make Independent</source>
+        <translation>Unabhängig machen</translation>
+    </message>
+    <message>
+        <source>Make Independent (bake measurements first)</source>
+        <translation>Unabhängig machen (erst Maße backen)</translation>
+    </message>
+    <message>
+        <source>Properties (Dialog)…</source>
+        <translation>Eigenschaften (Dialog)…</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>Select Whole Groups</source>
+        <translation>Ganze Gruppen auswählen</translation>
+    </message>
+    <message>
+        <source>Clicking an object selects every object of its groups (black arrow)</source>
+        <translation>Ein Klick wählt alle Objekte seiner Gruppen (schwarzer Pfeil)</translation>
+    </message>
+    <message>
+        <source>Select Single Objects</source>
+        <translation>Einzelne Objekte auswählen</translation>
+    </message>
+    <message>
+        <source>Clicking an object selects only this object (white arrow)</source>
+        <translation>Ein Klick wählt nur dieses Objekt (weißer Pfeil)</translation>
+    </message>
+    <message>
+        <source>Select All</source>
+        <translation>Alles auswählen</translation>
+    </message>
+    <message>
+        <source>Deselect All</source>
+        <translation>Auswahl aufheben</translation>
+    </message>
+    <message>
+        <source>Line %1–%2</source>
+        <translation>Linie %1–%2</translation>
+    </message>
+    <message>
+        <source>Point %1</source>
+        <translation>Punkt %1</translation>
+    </message>
+    <message>
+        <source>Arc %1</source>
+        <translation>Bogen %1</translation>
+    </message>
+    <message>
+        <source>Curve %1</source>
+        <translation>Kurve %1</translation>
+    </message>
+</context>
+<context>
+    <name>PreferencesGraphicsViewPage</name>
+    <message>
+        <source>Key scheme:</source>
+        <translation>Tastenschema:</translation>
+    </message>
+    <message>
+        <source>Seamly2D classic</source>
+        <translation>Seamly2D klassisch</translation>
+    </message>
+    <message>
+        <source>Illustrator-like</source>
+        <translation>Illustrator-ähnlich</translation>
+    </message>
+    <message>
+        <source>Illustrator-like: Option-drag makes a point free, Cmd snaps, V/A choose the selection, Cmd+A selects all.</source>
+        <translation>Illustrator-ähnlich: ⌥-Ziehen macht einen Punkt frei, ⌘ rastet ein, V/A wählen die Auswahlart, ⌘A wählt alles.</translation>
+    </message>
+</context>
 </TS>

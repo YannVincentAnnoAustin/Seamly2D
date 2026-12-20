@@ -60,6 +60,9 @@
 #include "core/command_line.h"
 #include "../vmisc/vlockguard.h"
 #include "../vtools/undocommands/arrange_draftblocks.h"
+#include "../vwidgets/selection_rules.h"
+#include "../vwidgets/dependency_overlay.h"
+#include "../vwidgets/hover_label.h"
 
 #include <QMap>
 #include <QPointer>
@@ -467,6 +470,24 @@ private:
     void               bakeMeasurements();
     void               areaSelectionClicked(const QPointF &scenePos, bool *handled);
     void               areaSelectionHover(const QPointF &scenePos, bool active);
+
+    // Illustrator-like selection (see docs/superpowers/plans/2026-12-20-illustrator-controls-rest.md)
+    SelectionHistory   m_selectionHistory;
+    DependencyOverlay  m_dependencyOverlay;
+    HoverLabel         m_hoverLabel;
+    bool               m_adjustingSelection{false};
+    QAction           *m_selectGroupsAction{nullptr};
+    QAction           *m_selectSingleAction{nullptr};
+    QList<quint32>     m_preselected;
+    void               initIllustratorControls();
+    void               draftSelectionChanged();
+    void               undoOrStepBackSelection();
+    void               updateHoverLabel(const QPointF &scenePos);
+    void               showPropertiesPanel(QGraphicsItem *item);
+    void               prefillToolFromSelection(Tool t);
+    void               applyKeyScheme();
+    QList<quint32>     selectedToolIds() const;
+    QString            objectLabel(quint32 id) const;
     bool               isOperationDialog() const;
     void               advanceHistoryCursor(quint32 toolId);
     QString            lineVariable(quint32 first, quint32 second, bool angle, VMainGraphicsScene *scene);

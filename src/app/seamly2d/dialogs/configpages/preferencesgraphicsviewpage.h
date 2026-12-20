@@ -53,6 +53,7 @@ protected:
 private:
     Q_DISABLE_COPY(PreferencesGraphicsViewPage )
     Ui::PreferencesGraphicsViewPage  *ui;
+    class QComboBox                  *m_keySchemeCombo{nullptr};
 
     void                              setIndex(QComboBox *box, const QString &text);
     void                              setupFontComboBox(QComboBox *combo_box, QLabel *label, const QFont &initial_font,

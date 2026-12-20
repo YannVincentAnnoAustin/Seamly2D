@@ -259,6 +259,8 @@ QVariant VAbstractSpline::itemChange(QGraphicsItem::GraphicsItemChange change, c
     if (change == QGraphicsItem::ItemSelectedChange)
     {
         emit ChangedToolSelection(value.toBool(), m_id, m_id);
+        // Illustrator-like: a selected curve shows its handles even when control points are hidden in general.
+        showHandles(value.toBool() || m_piecesMode);
     }
 
     return QGraphicsPathItem::itemChange(change, value);
