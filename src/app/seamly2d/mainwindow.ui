@@ -4937,8 +4937,8 @@
   </action>
   <action name="delete_draft_action">
    <property name="icon">
-    <iconset resource="../../libs/vmisc/share/resources/theme.qrc">
-     <normaloff>:/icons/win.icon.theme/32x32/actions/edit-delete.png</normaloff>:/icons/win.icon.theme/32x32/actions/edit-delete.png</iconset>
+    <iconset resource="../../libs/vmisc/share/resources/icon.qrc">
+     <normaloff>:/icon/32x32/delete_draw.png</normaloff>:/icon/32x32/delete_draw.png</iconset>
    </property>
    <property name="text">
     <string>Delete Draft Block</string>
@@ -4973,8 +4973,8 @@
     <bool>false</bool>
    </property>
    <property name="icon">
-    <iconset resource="share/resources/toolicon.qrc">
-     <normaloff>:/toolicon/32x32/export.png</normaloff>:/toolicon/32x32/export.png</iconset>
+    <iconset resource="../../libs/vmisc/share/resources/icon.qrc">
+     <normaloff>:/icon/32x32/send_to_illustrator.png</normaloff>:/icon/32x32/send_to_illustrator.png</iconset>
    </property>
    <property name="text">
     <string>Send to Illustrator...</string>
@@ -4990,6 +4990,10 @@
    </property>
   </action>
   <action name="bakeMeasurements_Action">
+   <property name="icon">
+    <iconset resource="../../libs/vmisc/share/resources/icon.qrc">
+     <normaloff>:/icon/32x32/bake_measurements.png</normaloff>:/icon/32x32/bake_measurements.png</iconset>
+   </property>
    <property name="enabled">
     <bool>false</bool>
    </property>
@@ -5009,6 +5013,10 @@
    </property>
   </action>
   <action name="lineStylePresets_Action">
+   <property name="icon">
+    <iconset resource="../../libs/vmisc/share/resources/icon.qrc">
+     <normaloff>:/icon/32x32/line_types.png</normaloff>:/icon/32x32/line_types.png</iconset>
+   </property>
    <property name="text">
     <string>Line Styles...</string>
    </property>

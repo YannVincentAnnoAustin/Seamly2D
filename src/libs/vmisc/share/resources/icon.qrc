@@ -175,5 +175,37 @@
         <file>icon/logos/seamly2d_banner_vert.png</file>
         <file>icon/logos/seamlyme_banner_vert.png</file>
         <file>icon/svg/warning.svg</file>
-    </qresource>
+            <file>icon/32x32_dark/add_image.png</file>
+        <file>icon/32x32_dark/add_image@2x.png</file>
+        <file>icon/32x32_dark/anchor_point.png</file>
+        <file>icon/32x32_dark/anchor_point@2x.png</file>
+        <file>icon/32x32/arrange_draw@2x.png</file>
+        <file>icon/32x32_dark/arrange_draw.png</file>
+        <file>icon/32x32_dark/arrange_draw@2x.png</file>
+        <file>icon/32x32/bake_measurements.png</file>
+        <file>icon/32x32/bake_measurements@2x.png</file>
+        <file>icon/32x32_dark/bake_measurements.png</file>
+        <file>icon/32x32_dark/bake_measurements@2x.png</file>
+        <file>icon/32x32/delete_draw.png</file>
+        <file>icon/32x32/delete_draw@2x.png</file>
+        <file>icon/32x32_dark/delete_draw.png</file>
+        <file>icon/32x32_dark/delete_draw@2x.png</file>
+        <file>icon/32x32/duplicate_draw@2x.png</file>
+        <file>icon/32x32_dark/duplicate_draw.png</file>
+        <file>icon/32x32_dark/duplicate_draw@2x.png</file>
+        <file>icon/32x32/line_types.png</file>
+        <file>icon/32x32/line_types@2x.png</file>
+        <file>icon/32x32_dark/line_types.png</file>
+        <file>icon/32x32_dark/line_types@2x.png</file>
+        <file>icon/32x32/new_draw@2x.png</file>
+        <file>icon/32x32_dark/new_draw.png</file>
+        <file>icon/32x32_dark/new_draw@2x.png</file>
+        <file>icon/32x32/only_active_draw@2x.png</file>
+        <file>icon/32x32_dark/only_active_draw.png</file>
+        <file>icon/32x32_dark/only_active_draw@2x.png</file>
+        <file>icon/32x32/send_to_illustrator.png</file>
+        <file>icon/32x32/send_to_illustrator@2x.png</file>
+        <file>icon/32x32_dark/send_to_illustrator.png</file>
+        <file>icon/32x32_dark/send_to_illustrator@2x.png</file>
+</qresource>
 </RCC>

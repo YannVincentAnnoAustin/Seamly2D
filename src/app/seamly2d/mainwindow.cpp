@@ -48,6 +48,7 @@
 //
 //  You should have received a copy of the GNU General Public License
 //  along with Valentina.  If not, see <http://www.gnu.org/licenses/>.
+
 //-----------------------------------------------------------------------------
 
 // Seamly application headers
@@ -158,7 +159,10 @@
 #include <QtGlobal>
 #include <QUndoStack>
 #include <QBuffer>
+#include <QAbstractButton>
+#include <QCryptographicHash>
 #include <QDir>
+#include <QStyleHints>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -191,6 +195,11 @@ const QString strCtrl      = QStringLiteral("Ctrl");
 /// This is the constructor for the Mainwindow class.
 ///
 /// @param parent parent widget.
+
+namespace
+{
+void applyIconScheme(QWidget *root, bool dark);
+}
 
 MainWindow::MainWindow(QWidget *parent)
     : MainWindowsNoGUI(parent)
@@ -387,6 +396,17 @@ MainWindow::MainWindow(QWidget *parent)
         ui->pieces_DockWidget->setVisible(false);
         ui->toolProperties_DockWidget->setVisible(false);
         ui->layoutPages_DockWidget->setVisible(false);
+
+        // Light icons on a dark theme: swap to the light-stroke set, and again whenever the scheme changes.
+        // The Fusion themes set a dark palette without telling the style hints, so look at the palette as well.
+        auto isDark = []()
+        {
+            return qApp->styleHints()->colorScheme() == Qt::ColorScheme::Dark
+                   || qApp->palette().color(QPalette::Window).lightness() < 128;
+        };
+        applyIconScheme(this, isDark());
+        connect(qApp->styleHints(), &QStyleHints::colorSchemeChanged, this,
+                [this, isDark]() { applyIconScheme(this, isDark()); });
     }
 
 
@@ -461,6 +481,60 @@ void MainWindow::addDraftBlock(const QString &blockName)
 //---------------------------------------------------------------------------------------------------------------------
 namespace
 {
+QByteArray iconKey(const QIcon &icon)
+{
+    if (icon.isNull())
+    {
+        return QByteArray();
+    }
+    const QImage image = icon.pixmap(QSize(32, 32), 1.0).toImage().convertToFormat(QImage::Format_ARGB32);
+    return QCryptographicHash::hash(QByteArrayView(image.constBits(), image.sizeInBytes()), QCryptographicHash::Md5);
+}
+
+/**
+ * @brief applyIconScheme use the dark-mode icons (light strokes) in 32x32_dark when @p dark, else the normal ones.
+ *
+ * Icons are set by resource path in the .ui file, and a QIcon does not remember its path, so an icon is recognised by
+ * its picture. Every icon that has a dark twin is listed in :/toolicon/32x32_dark and :/icon/32x32_dark.
+ */
+void applyIconScheme(QWidget *root, bool dark)
+{
+    QHash<QByteArray, QString> swap;
+    for (const QString &prefix : {QStringLiteral(":/toolicon/"), QStringLiteral(":/icon/")})
+    {
+        const QStringList files = QDir(prefix + QStringLiteral("32x32_dark")).entryList({QStringLiteral("*.png")});
+        for (const QString &file : files)
+        {
+            if (file.contains(QLatin1Char('@')))
+            {
+                continue;
+            }
+            const QString lightPath = prefix + QStringLiteral("32x32/") + file;
+            const QString darkPath = prefix + QStringLiteral("32x32_dark/") + file;
+            swap.insert(iconKey(QIcon(dark ? lightPath : darkPath)), dark ? darkPath : lightPath);
+        }
+    }
+
+    const QList<QAction *> actions = root->findChildren<QAction *>();
+    for (QAction *action : actions)
+    {
+        const auto it = swap.constFind(iconKey(action->icon()));
+        if (it != swap.constEnd())
+        {
+            action->setIcon(QIcon(it.value()));
+        }
+    }
+    const QList<QAbstractButton *> buttons = root->findChildren<QAbstractButton *>();
+    for (QAbstractButton *button : buttons)
+    {
+        const auto it = swap.constFind(iconKey(button->icon()));
+        if (it != swap.constEnd())
+        {
+            button->setIcon(QIcon(it.value()));
+        }
+    }
+}
+
 /** Names of the objects in other draft blocks that refer to objects of draft block @p blockName (at most 10). */
 QStringList crossBlockUsers(VAbstractPattern *doc, const QString &blockName)
 {
