@@ -78,6 +78,8 @@
 #include "tst_vtoolmove.h"
 #include "tst_hitshape.h"
 #include "tst_pointdrag.h"
+#include "tst_curvefit.h"
+#include "tst_splinetocurve.h"
 
 #include "../vmisc/def.h"
 #include "../qmuparser/qmudef.h"
@@ -189,6 +191,8 @@ int main(int argc, char** argv)
     ASSERT_TEST(new TST_VToolMove());
     ASSERT_TEST(new TST_HitShape());
     ASSERT_TEST(new TST_PointDrag());
+    ASSERT_TEST(new TST_CurveFit());
+    ASSERT_TEST(new TST_SplineToCurve());
 
     return status;
 }

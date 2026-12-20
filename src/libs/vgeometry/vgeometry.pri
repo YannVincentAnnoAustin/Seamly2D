@@ -15,7 +15,8 @@ SOURCES += \
         $$PWD/vabstractcubicbezierpath.cpp \
         $$PWD/vcubicbezierpath.cpp \
         $$PWD/vabstractarc.cpp \
-        $$PWD/vabstractbezier.cpp
+        $$PWD/vabstractbezier.cpp \
+        $$PWD/curve_fit.cpp
 
 *msvc*:SOURCES += $$PWD/stable.cpp
 
@@ -35,6 +36,7 @@ HEADERS += \
         $$PWD/vsplinepoint.h \
         $$PWD/vsplinepoint_p.h \
         $$PWD/vgeometrydef.h \
+        $$PWD/curve_fit.h \
         $$PWD/vellipticalarc.h \
         $$PWD/vellipticalarc_p.h \
         $$PWD/vabstractcurve_p.h \

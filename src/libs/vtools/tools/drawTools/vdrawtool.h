@@ -53,6 +53,7 @@
 
 
 #include "line_style_presets.h"
+#include "toolcurve/spline_to_curve.h"
 #include "../vinteractivetool.h"
 #include "../ifc/exception/vexceptionbadid.h"
 #include "../ifc/xml/vabstractpattern.h"
@@ -81,6 +82,7 @@
 #include <QActionGroup>
 #include <QByteArray>
 #include <QClipboard>
+#include <QTimer>
 #include <QColor>
 #include <QDomElement>
 #include <QGraphicsSceneContextMenuEvent>
@@ -815,6 +817,14 @@ void VDrawTool::ContextMenu(QGraphicsSceneContextMenuEvent *event, quint32 objec
     // Ready-made line styles on top of the menu for tools that draw a line or curve.
     LineStylePresets::addMenu(&menu, tool_element);
 
+    // A spline can be replaced by one curve of the same shape.
+    QAction *to_curve_action = nullptr;
+    if (tool_type == Tool::SplinePath)
+    {
+        to_curve_action = new QAction(QIcon(":/toolicon/32x32/spline.png"), VDrawTool::tr("Convert to Curve…"), &menu);
+        menu.insertAction(show_point_name_action, to_curve_action);
+    }
+
     // Show menu and handle selcction
     QAction *selected_action = menu.exec(event->screenPos());
     if(selected_action == nullptr)
@@ -823,6 +833,17 @@ void VDrawTool::ContextMenu(QGraphicsSceneContextMenuEvent *event, quint32 objec
     }
     if (LineStylePresets::handle(selected_action, doc, tool_id, dynamic_cast<QGraphicsItem *>(this)))
     {
+        return;
+    }
+    if (to_curve_action != nullptr && selected_action == to_curve_action)
+    {
+        // Converting reparses the pattern, which deletes this tool: run it once this event is over.
+        VAbstractPattern *pattern = doc;
+        const VContainer snapshot = data;
+        QTimer::singleShot(0, qApp, [pattern, snapshot, tool_id]()
+        {
+            SplineToCurve::run(pattern, &snapshot, tool_id, qApp->getMainWindow());
+        });
         return;
     }
     if (selected_action == properties_action)
