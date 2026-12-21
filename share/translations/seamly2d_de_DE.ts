@@ -5543,6 +5543,22 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
         <source>Illustrator files (*.ai)</source>
         <translation>Illustrator-Dateien (*.ai)</translation>
     </message>
+    <message>
+        <source>Draft blocks (one artboard per block)</source>
+        <translation>Entwurfsblöcke (eine Zeichenfläche pro Block)</translation>
+    </message>
+    <message>
+        <source>Pattern folder (one artboard per step)</source>
+        <translation>Schnitt-Mappe (eine Zeichenfläche pro Schritt)</translation>
+    </message>
+    <message>
+        <source>Send as:</source>
+        <translation>Senden als:</translation>
+    </message>
+    <message>
+        <source>Every draft block is one step and gets its own artboard, in the order of the steps, at a scale of 1:1: the pattern in black, the rotated area, the scissors line, the old position, the pivot point and the title, each on a layer of its own. The Illustrator file stays open and is not saved.</source>
+        <translation>Jeder Entwurfsblock ist ein Schritt und bekommt eine eigene Zeichenfläche, in der Reihenfolge der Schritte, im Maßstab 1:1: der Schnitt in Schwarz, die Drehfläche, die Scherenlinie, die alte Lage, der Drehpunkt und der Titel, jeweils auf einer eigenen Ebene. Die Illustrator-Datei bleibt offen und wird nicht gespeichert.</translation>
+    </message>
 </context>
 <context>
     <name>LineStylePresets</name>
@@ -7874,6 +7890,187 @@ Drücken Sie die Eingabetaste, um ihn vorübergehend in die Liste aufzunehmen.</
         <source>Are you sure you want to delete basepoint and current draft block?</source>
         <translation>Sind Sie sicher, dass Sie den Basispunkt und den aktuellen Entwurfsblock löschen möchten?</translation>
     </message>
+    <message>
+        <source>Cut and Pivot</source>
+        <translation>Schneiden und Drehen</translation>
+    </message>
+    <message>
+        <source>Cut to a pivot point and rotate one side: move a dart, add or remove fullness</source>
+        <translation>Bis zu einem Drehpunkt einschneiden und eine Seite drehen: Abnäher verlegen, Mehrweite auf- oder zudrehen</translation>
+    </message>
+    <message>
+        <source>Trace Out</source>
+        <translation>Raustracen</translation>
+    </message>
+    <message>
+        <source>Trace a part out: Option+click in a closed area copies its outline beside the block</source>
+        <translation>Ein Teil raustracen: Option+Klick in eine geschlossene Fläche kopiert ihren Umriss neben den Block</translation>
+    </message>
+    <message>
+        <source>Macro...</source>
+        <translation>Macro...</translation>
+    </message>
+    <message>
+        <source>Insert one of your basic blocks, calculated with a measurement set, baked and independent. Open or create a pattern first.</source>
+        <translation>Einen deiner Grundschnitte einfügen: mit einem Maßsatz berechnet, gebacken und unabhängig. Öffne oder erstelle zuerst einen Schnitt.</translation>
+    </message>
+    <message>
+        <source>Make Block Independent</source>
+        <translation>Block unabhängig machen</translation>
+    </message>
+    <message>
+        <source>Turn every point, line and curve of the active draft block into a free object</source>
+        <translation>Jeden Punkt, jede Linie und jede Kurve des aktiven Entwurfsblocks in ein freies Objekt umwandeln</translation>
+    </message>
+    <message>
+        <source>Steps</source>
+        <translation>Schritte</translation>
+    </message>
+    <message>
+        <source>The pattern cannot be calculated with the steps in this order. The order was put back as it was.</source>
+        <translation>Mit den Schritten in dieser Reihenfolge kann der Schnitt nicht berechnet werden. Die Reihenfolge wurde zurückgestellt.</translation>
+    </message>
+    <message>
+        <source>The area is coloured in the pattern folder (Send to Illustrator). In the draft it looks as before.</source>
+        <translation>Die Fläche wird in der Schnitt-Mappe farbig (An Illustrator senden). Im Entwurf sieht sie aus wie vorher.</translation>
+    </message>
+    <message>
+        <source>This area is already coloured for the pattern folder.</source>
+        <translation>Diese Fläche ist schon für die Schnitt-Mappe eingefärbt.</translation>
+    </message>
+    <message>
+        <source>Make everything independent: points, lines and curves no longer hang on each other</source>
+        <translation>Alles unabhängig machen: Punkte, Linien und Kurven hängen nicht mehr voneinander ab</translation>
+    </message>
+    <message>
+        <source>bake and make independent</source>
+        <translation>backen und unabhängig machen</translation>
+    </message>
+    <message>
+        <source>The pattern could not be made independent:
+%1
+
+Nothing was changed.</source>
+        <translation>Der Schnitt konnte nicht unabhängig gemacht werden:
+%1
+
+Es wurde nichts verändert.</translation>
+    </message>
+    <message>
+        <source>There are no formulas to bake and nothing left to make independent.</source>
+        <translation>Es gibt keine Formeln zum Backen und nichts mehr, das unabhängig gemacht werden muss.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n draft block(s) made independent: every point, line and curve can now be moved on its own.</source>
+        <translation>
+            <numerusform>%n Entwurfsblock unabhängig gemacht: Jeder Punkt, jede Linie und jede Kurve lässt sich jetzt einzeln bewegen.</numerusform>
+            <numerusform>%n Entwurfsblöcke unabhängig gemacht: Jeder Punkt, jede Linie und jede Kurve lässt sich jetzt einzeln bewegen.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>cut and pivot in a new step</source>
+        <translation>Schneiden und Drehen in einem neuen Schritt</translation>
+    </message>
+    <message>
+        <source>New step &quot;%1&quot;: the cut was made in a copy of &quot;%2&quot;.</source>
+        <translation>Neuer Schritt &quot;%1&quot;: Der Schnitt wurde in einer Kopie von &quot;%2&quot; gemacht.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n object(s) of &quot;%1&quot; would have moved (%2).</source>
+        <translation>
+            <numerusform>%n Objekt von &quot;%1&quot; hätte sich verschoben (%2).</numerusform>
+            <numerusform>%n Objekte von &quot;%1&quot; hätten sich verschoben (%2).</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>This draft block still uses measurements or variables. Bake the measurements first (Draft Block &gt; Bake Measurements).</source>
+        <translation>Dieser Entwurfsblock nutzt noch Maße oder Variablen. Backe zuerst die Maße (Entwurfsblock &gt; Maße backen).</translation>
+    </message>
+    <message>
+        <source>The draft block could not be made independent:
+%1
+
+Nothing was changed.</source>
+        <translation>Der Entwurfsblock konnte nicht unabhängig gemacht werden:
+%1
+
+Es wurde nichts verändert.</translation>
+    </message>
+    <message>
+        <source>Everything in this draft block is already independent.</source>
+        <translation>In diesem Entwurfsblock ist schon alles unabhängig.</translation>
+    </message>
+    <message>
+        <source>Calculating the basic block...</source>
+        <translation>Grundschnitt wird berechnet...</translation>
+    </message>
+    <message>
+        <source>Basic block inserted as &quot;%1&quot;: no formulas, every object is independent.</source>
+        <translation>Grundschnitt als &quot;%1&quot; eingefügt: keine Formeln, jedes Objekt ist unabhängig.</translation>
+    </message>
+    <message>
+        <source>Macro</source>
+        <translation>Macro</translation>
+    </message>
+    <message>
+        <source>The basic block could not be inserted:
+
+%1
+
+The open pattern was not changed.</source>
+        <translation>Der Grundschnitt konnte nicht eingefügt werden:
+
+%1
+
+Der offene Schnitt wurde nicht verändert.</translation>
+    </message>
+    <message>
+        <source>The program could not start a second time to calculate the basic block (%1).</source>
+        <translation>Das Programm konnte nicht ein zweites Mal starten, um den Grundschnitt zu berechnen (%1).</translation>
+    </message>
+    <message numerus="yes">
+        <source>Calculating the basic block took longer than %n second(s) and was stopped.</source>
+        <translation>
+            <numerusform>Das Berechnen des Grundschnitts hat länger als %n Sekunde gedauert und wurde abgebrochen.</numerusform>
+            <numerusform>Das Berechnen des Grundschnitts hat länger als %n Sekunden gedauert und wurde abgebrochen.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The calculation ended with error code %1.</source>
+        <translation>Die Berechnung endete mit dem Fehlercode %1.</translation>
+    </message>
+    <message>
+        <source>The calculation ended unexpectedly.</source>
+        <translation>Die Berechnung endete unerwartet.</translation>
+    </message>
+    <message>
+        <source>No basic block was chosen.</source>
+        <translation>Es wurde kein Grundschnitt gewählt.</translation>
+    </message>
+    <message>
+        <source>No temporary folder could be created (%1).</source>
+        <translation>Es konnte kein temporärer Ordner angelegt werden (%1).</translation>
+    </message>
+    <message>
+        <source>The calculated basic block can not be read (%1).</source>
+        <translation>Der berechnete Grundschnitt kann nicht gelesen werden (%1).</translation>
+    </message>
+    <message>
+        <source>The pattern could not be read with the new draft block; it was taken out again.</source>
+        <translation>Der Schnitt konnte mit dem neuen Entwurfsblock nicht gelesen werden; der Block wurde wieder entfernt.</translation>
+    </message>
+    <message>
+        <source>Could not bake and make independent: %1</source>
+        <translation>Backen und unabhängig machen fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <source>Could not insert the basic block: %1</source>
+        <translation>Der Grundschnitt konnte nicht eingefügt werden: %1</translation>
+    </message>
+    <message>
+        <source>Could not write the pattern folder: %1</source>
+        <translation>Die Schnitt-Mappe konnte nicht geschrieben werden: %1</translation>
+    </message>
 </context>
 <context>
     <name>MainWindowsNoGUI</name>
@@ -10148,6 +10345,10 @@ Drücken Sie die Eingabetaste, um ihn vorübergehend in die Liste aufzunehmen.</
     <message>
         <source>My Label Templates</source>
         <translation>Meine Etiketten Vorlagen</translation>
+    </message>
+    <message>
+        <source>My Basic Blocks (Macro)</source>
+        <translation>Meine Grundschnitte (Macro)</translation>
     </message>
 </context>
 <context>
@@ -16674,6 +16875,10 @@ Example: fmod(3.3;2) = 1.3</comment>
         <source>make point independent</source>
         <translation>Punkt unabhängig machen</translation>
     </message>
+    <message>
+        <source>delete point</source>
+        <translation>Punkt löschen</translation>
+    </message>
 </context>
 <context>
     <name>VToolSinglePoint</name>
@@ -16759,6 +16964,552 @@ Example: fmod(3.3;2) = 1.3</comment>
     <message>
         <source>Illustrator-like: Option-drag makes a point free, Cmd snaps, V/A choose the selection, Cmd+A selects all.</source>
         <translation>Illustrator-ähnlich: ⌥-Ziehen macht einen Punkt frei, ⌘ rastet ein, V/A wählen die Auswahlart, ⌘A wählt alles.</translation>
+    </message>
+</context>
+<context>
+    <name>FreeBlock</name>
+    <message>
+        <source>make block independent</source>
+        <translation>Block unabhängig machen</translation>
+    </message>
+    <message>
+        <source>Point %1 has no position.</source>
+        <translation>Punkt %1 hat keine Position.</translation>
+    </message>
+    <message>
+        <source>The curve %1 can&apos;t be read.</source>
+        <translation>Die Kurve %1 kann nicht gelesen werden.</translation>
+    </message>
+    <message>
+        <source>The formula &quot;%1&quot; of %2 can&apos;t be calculated.</source>
+        <translation>Die Formel &quot;%1&quot; von %2 kann nicht berechnet werden.</translation>
+    </message>
+    <message>
+        <source>The copy %1 of an operation can&apos;t be read.</source>
+        <translation>Die Kopie %1 einer Operation kann nicht gelesen werden.</translation>
+    </message>
+</context>
+<context>
+    <name>InsertBakedBlock</name>
+    <message>
+        <source>The file contains no draft block.</source>
+        <translation>Die Datei enthält keinen Entwurfsblock.</translation>
+    </message>
+    <message>
+        <source>Draft block &quot;%1&quot; is not independent.</source>
+        <translation>Der Entwurfsblock &quot;%1&quot; ist nicht unabhängig.</translation>
+    </message>
+    <message>
+        <source>Draft block &quot;%1&quot; still contains the formula &quot;%2&quot;.</source>
+        <translation>Der Entwurfsblock &quot;%1&quot; enthält noch die Formel &quot;%2&quot;.</translation>
+    </message>
+    <message>
+        <source>The file contains no objects.</source>
+        <translation>Die Datei enthält keine Objekte.</translation>
+    </message>
+    <message>
+        <source>The file refers to objects that do not exist (id %1).</source>
+        <translation>Die Datei verweist auf Objekte, die es nicht gibt (ID %1).</translation>
+    </message>
+    <message>
+        <source>The pattern has no room for more objects.</source>
+        <translation>Im Schnitt ist kein Platz mehr für weitere Objekte.</translation>
+    </message>
+    <message>
+        <source>The point name &quot;%1&quot; is already used and can not be changed to &quot;%2&quot;.</source>
+        <translation>Der Punktname &quot;%1&quot; ist schon vergeben und kann nicht in &quot;%2&quot; geändert werden.</translation>
+    </message>
+    <message>
+        <source>The value &quot;%1&quot; can not be converted to the unit of the open pattern.</source>
+        <translation>Der Wert &quot;%1&quot; kann nicht in die Einheit des offenen Schnitts umgerechnet werden.</translation>
+    </message>
+    <message>
+        <source>insert basic block %1</source>
+        <translation>Grundschnitt %1 einfügen</translation>
+    </message>
+</context>
+<context>
+    <name>MacroDialog</name>
+    <message>
+        <source>Reset Values</source>
+        <translation>Werte zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Macro</source>
+        <translation>Macro</translation>
+    </message>
+    <message>
+        <source>Choose Folder...</source>
+        <translation>Ordner wählen...</translation>
+    </message>
+    <message>
+        <source>Basic blocks</source>
+        <translation>Grundschnitte</translation>
+    </message>
+    <message>
+        <source>Measurements:</source>
+        <translation>Maßsatz:</translation>
+    </message>
+    <message>
+        <source>Search values...</source>
+        <translation>Werte suchen...</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Insert</source>
+        <translation>Einfügen</translation>
+    </message>
+    <message>
+        <source>Folder with Basic Blocks</source>
+        <translation>Ordner mit Grundschnitten</translation>
+    </message>
+    <message>
+        <source>No folder with basic blocks has been chosen yet.</source>
+        <translation>Es wurde noch kein Ordner mit Grundschnitten gewählt.</translation>
+    </message>
+    <message>
+        <source>The folder &quot;%1&quot; does not exist.</source>
+        <translation>Den Ordner &quot;%1&quot; gibt es nicht.</translation>
+    </message>
+    <message>
+        <source>Basic blocks in: %1</source>
+        <translation>Grundschnitte in: %1</translation>
+    </message>
+    <message>
+        <source>As linked in the block (none)</source>
+        <translation>Wie im Grundschnitt verknüpft (keiner)</translation>
+    </message>
+    <message>
+        <source>As linked in the block (%1)</source>
+        <translation>Wie im Grundschnitt verknüpft (%1)</translation>
+    </message>
+    <message>
+        <source>As linked in the block (%1 - not found)</source>
+        <translation>Wie im Grundschnitt verknüpft (%1 - nicht gefunden)</translation>
+    </message>
+    <message>
+        <source>Choose File...</source>
+        <translation>Datei wählen...</translation>
+    </message>
+    <message>
+        <source>Choose Measurement File</source>
+        <translation>Maßdatei wählen</translation>
+    </message>
+    <message>
+        <source>Measurement files</source>
+        <translation>Maßdateien</translation>
+    </message>
+    <message>
+        <source>The linked measurement file was not found:
+%1</source>
+        <translation>Die verknüpfte Maßdatei wurde nicht gefunden:
+%1</translation>
+    </message>
+    <message>
+        <source>Measurements (%1)</source>
+        <translation>Maße (%1)</translation>
+    </message>
+    <message>
+        <source>Variables of the basic block</source>
+        <translation>Variablen des Grundschnitts</translation>
+    </message>
+    <message>
+        <source>Calculated: %1</source>
+        <translation>Berechnet: %1</translation>
+    </message>
+    <message>
+        <source>Changed for this insert only.</source>
+        <translation>Nur für dieses Einfügen geändert.</translation>
+    </message>
+    <message>
+        <source>Can not be calculated: %1</source>
+        <translation>Kann nicht berechnet werden: %1</translation>
+    </message>
+    <message>
+        <source>The basic block and the measurement file are not changed. Changed values only count for this insert.</source>
+        <translation>Der Grundschnitt und die Maßdatei werden nicht verändert. Geänderte Werte gelten nur für dieses Einfügen.</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not a number. The value of %2 was not changed.</source>
+        <translation>&quot;%1&quot; ist keine Zahl. Der Wert von %2 wurde nicht geändert.</translation>
+    </message>
+    <message>
+        <source>Choose the folder that holds your basic blocks with &quot;Choose Folder...&quot;. The folder is remembered.</source>
+        <translation>Wähle mit &quot;Ordner wählen...&quot; den Ordner, in dem deine Grundschnitte liegen. Der Ordner wird gemerkt.</translation>
+    </message>
+    <message>
+        <source>This folder contains no pattern files (*.sm2d). Choose another folder with &quot;Choose Folder...&quot;.</source>
+        <translation>In diesem Ordner liegen keine Schnittdateien (*.sm2d). Wähle mit &quot;Ordner wählen...&quot; einen anderen Ordner.</translation>
+    </message>
+    <message>
+        <source>Choose a measurement file under &quot;Measurements&quot;.</source>
+        <translation>Wähle unter &quot;Maßsatz&quot; eine Maßdatei.</translation>
+    </message>
+    <message>
+        <source>This basic block is not linked to a measurement file and is calculated without one. If it needs measurements, choose a file under &quot;Measurements&quot;.</source>
+        <translation>Dieser Grundschnitt ist mit keiner Maßdatei verknüpft und wird ohne Maße berechnet. Wenn er Maße braucht, wähle unter &quot;Maßsatz&quot; eine Datei.</translation>
+    </message>
+    <message>
+        <source>Multisize measurements: the block is calculated with the base size (%1) and base height (%2) of the file. These values can not be changed here.</source>
+        <translation>Konfektionsmaße: Der Grundschnitt wird mit der Basisgröße (%1) und der Basis-Körperhöhe (%2) der Datei berechnet. Diese Werte können hier nicht geändert werden.</translation>
+    </message>
+</context>
+<context>
+    <name>MacroValues</name>
+    <message>
+        <source>The file &quot;%1&quot; can not be opened.</source>
+        <translation>Die Datei &quot;%1&quot; kann nicht geöffnet werden.</translation>
+    </message>
+    <message>
+        <source>The file &quot;%1&quot; can not be read (line %2: %3).</source>
+        <translation>Die Datei &quot;%1&quot; kann nicht gelesen werden (Zeile %2: %3).</translation>
+    </message>
+    <message>
+        <source>The file &quot;%1&quot; can not be written.</source>
+        <translation>Die Datei &quot;%1&quot; kann nicht geschrieben werden.</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not a measurement file.</source>
+        <translation>&quot;%1&quot; ist keine Maßdatei.</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not a pattern file.</source>
+        <translation>&quot;%1&quot; ist keine Schnittdatei.</translation>
+    </message>
+</context>
+<context>
+    <name>PatternFolder</name>
+    <message>
+        <source>Coloured area</source>
+        <translation>Farbfläche</translation>
+    </message>
+    <message>
+        <source>Rotated area</source>
+        <translation>Drehfläche</translation>
+    </message>
+    <message>
+        <source>Old position</source>
+        <translation>Alte Lage</translation>
+    </message>
+    <message>
+        <source>Scissors line</source>
+        <translation>Scherenlinie</translation>
+    </message>
+    <message>
+        <source>Rotation arrow</source>
+        <translation>Drehpfeil</translation>
+    </message>
+    <message>
+        <source>Pivot point</source>
+        <translation>Drehpunkt</translation>
+    </message>
+    <message>
+        <source>Point names</source>
+        <translation>Punktnamen</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titel</translation>
+    </message>
+    <message>
+        <source>Mark as scissors line</source>
+        <translation>Als Scherenlinie markieren</translation>
+    </message>
+    <message>
+        <source>Colour for the pattern folder</source>
+        <translation>Farbe für die Schnitt-Mappe</translation>
+    </message>
+    <message>
+        <source>mark as scissors line</source>
+        <translation>als Scherenlinie markieren</translation>
+    </message>
+    <message>
+        <source>colour for the pattern folder</source>
+        <translation>Farbe für die Schnitt-Mappe</translation>
+    </message>
+</context>
+<context>
+    <name>PivotCut</name>
+    <message>
+        <source>The object %1 is not in this draft block.</source>
+        <translation>Das Objekt %1 liegt nicht in diesem Entwurfsblock.</translation>
+    </message>
+    <message>
+        <source>There is no draft block to cut.</source>
+        <translation>Es gibt keinen Entwurfsblock zum Schneiden.</translation>
+    </message>
+    <message>
+        <source>This draft block is not independent yet. Bake the measurements with &apos;Make everything independent&apos; first.</source>
+        <translation>Dieser Entwurfsblock ist noch nicht unabhängig. Backe zuerst die Maße mit &quot;Alles unabhängig machen&quot;.</translation>
+    </message>
+    <message>
+        <source>Choose a point as pivot.</source>
+        <translation>Wähle einen Punkt als Drehpunkt.</translation>
+    </message>
+    <message>
+        <source>The cut must start away from the pivot.</source>
+        <translation>Der Schnitt darf nicht am Drehpunkt beginnen.</translation>
+    </message>
+    <message>
+        <source>Choose a point of the part that rotates.</source>
+        <translation>Wähle einen Punkt des Teils, das gedreht wird.</translation>
+    </message>
+    <message>
+        <source>There is nothing to rotate.</source>
+        <translation>Es gibt nichts zu drehen.</translation>
+    </message>
+    <message>
+        <source>Choose where to cut: a point on the edge, or a line or curve.</source>
+        <translation>Wähle, wo geschnitten wird: einen Punkt am Rand, eine Linie oder eine Kurve.</translation>
+    </message>
+    <message>
+        <source>This object can&apos;t be cut. Choose a point, a line, a curve or an arc.</source>
+        <translation>Dieses Objekt kann nicht geschnitten werden. Wähle einen Punkt, eine Linie, eine Kurve oder einen Bogen.</translation>
+    </message>
+    <message>
+        <source>The point of the part that rotates must not lie on the cut line.</source>
+        <translation>Der Punkt des Teils, das gedreht wird, darf nicht auf der Schnittlinie liegen.</translation>
+    </message>
+    <message>
+        <source>cut and pivot</source>
+        <translation>Schneiden und Drehen</translation>
+    </message>
+</context>
+<context>
+    <name>PivotCutClicks</name>
+    <message>
+        <source>Click the pivot point (for a dart: its tip)</source>
+        <translation>Klicke den Drehpunkt an (beim Abnäher: die Spitze)</translation>
+    </message>
+    <message>
+        <source>Click where to cut: a point on the edge, or a line or curve</source>
+        <translation>Klicke, wo geschnitten wird: einen Punkt am Rand, eine Linie oder eine Kurve</translation>
+    </message>
+    <message>
+        <source>Click the part that rotates (for a dart: the end of the dart leg)</source>
+        <translation>Klicke das Teil an, das gedreht wird (beim Abnäher: das Ende des Abnäherschenkels)</translation>
+    </message>
+    <message>
+        <source>Set the rotation in the window, or drag in the drawing to rotate. Hold Alt (Option) to rotate without snapping.</source>
+        <translation>Stelle die Drehung im Fenster ein oder ziehe in der Zeichnung. Mit gedrückter Alt-Taste (Option) drehst du ohne Einrasten.</translation>
+    </message>
+    <message>
+        <source>The pivot must be a point. Click a point.</source>
+        <translation>Der Drehpunkt muss ein Punkt sein. Klicke einen Punkt an.</translation>
+    </message>
+    <message>
+        <source>Nothing to cut here. Click a point on the edge, or a line or curve.</source>
+        <translation>Hier gibt es nichts zu schneiden. Klicke einen Punkt am Rand, eine Linie oder eine Kurve an.</translation>
+    </message>
+    <message>
+        <source>The cut must start away from the pivot.</source>
+        <translation>Der Schnitt darf nicht am Drehpunkt beginnen.</translation>
+    </message>
+    <message>
+        <source>Click a point, a line or a curve of the part that rotates.</source>
+        <translation>Klicke einen Punkt, eine Linie oder eine Kurve des Teils an, das gedreht wird.</translation>
+    </message>
+</context>
+<context>
+    <name>PivotCutDialog</name>
+    <message>
+        <source>Close the dart completely</source>
+        <translation>Abnäher ganz zudrehen</translation>
+    </message>
+    <message>
+        <source>Percent of the dart</source>
+        <translation>Prozent des Abnähers</translation>
+    </message>
+    <message>
+        <source>Opening</source>
+        <translation>Öffnung</translation>
+    </message>
+    <message>
+        <source>Keep the old position for the pattern folder</source>
+        <translation>Alte Lage für die Schnitt-Mappe behalten</translation>
+    </message>
+    <message>
+        <source>Create a new step automatically</source>
+        <translation>Automatisch einen neuen Schritt anlegen</translation>
+    </message>
+    <message>
+        <source>Cut and Pivot</source>
+        <translation>Schneiden und Drehen</translation>
+    </message>
+    <message>
+        <source>How far the two sides of the cut move apart at the edge. A negative value lets them overlap.</source>
+        <translation>Wie weit die beiden Seiten des Schnitts am Rand auseinandergehen. Bei einem negativen Wert überlappen sie.</translation>
+    </message>
+    <message>
+        <source>Degrees, counter-clockwise.</source>
+        <translation>Grad, gegen den Uhrzeigersinn.</translation>
+    </message>
+    <message>
+        <source>Hidden copies of the lines before the rotation, for the sheet of this step.</source>
+        <translation>Versteckte Kopien der Linien vor der Drehung, für das Blatt dieses Schritts.</translation>
+    </message>
+    <message>
+        <source>Copy the draft block first and cut the copy, so this draft block stays as it is.</source>
+        <translation>Den Entwurfsblock zuerst kopieren und die Kopie schneiden. So bleibt dieser Entwurfsblock, wie er ist.</translation>
+    </message>
+</context>
+<context>
+    <name>PivotCutTool</name>
+    <message>
+        <source>This draft block is not independent yet. Bake the measurements with &apos;Make everything independent&apos; first.</source>
+        <translation>Dieser Entwurfsblock ist noch nicht unabhängig. Backe zuerst die Maße mit &quot;Alles unabhängig machen&quot;.</translation>
+    </message>
+</context>
+<context>
+    <name>ReorderDraftBlocks</name>
+    <message>
+        <source>change the order of the steps</source>
+        <translation>Reihenfolge der Schritte ändern</translation>
+    </message>
+    <message>
+        <source>The steps changed in the meantime. Please try again.</source>
+        <translation>Die Schritte haben sich inzwischen geändert. Bitte versuche es noch einmal.</translation>
+    </message>
+    <message>
+        <source>The step &quot;%1&quot; cannot be placed above the step &quot;%2&quot;: it is built on points or curves of &quot;%2&quot;.</source>
+        <translation>Der Schritt &quot;%1&quot; kann nicht über den Schritt &quot;%2&quot; gesetzt werden: Er baut auf Punkten oder Kurven von &quot;%2&quot; auf.</translation>
+    </message>
+</context>
+<context>
+    <name>StepsWidget</name>
+    <message>
+        <source>New step from this one</source>
+        <translation>Neuer Schritt aus diesem</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Umbenennen…</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Löschen…</translation>
+    </message>
+    <message>
+        <source>Create a new step
+automatically</source>
+        <translation>Automatisch einen neuen
+Schritt anlegen</translation>
+    </message>
+    <message>
+        <source>Every draft block is a step. Click a step to work in it; drag it to change the order.</source>
+        <translation>Jeder Entwurfsblock ist ein Schritt. Klicke einen Schritt an, um darin zu arbeiten; ziehe ihn, um die Reihenfolge zu ändern.</translation>
+    </message>
+    <message>
+        <source>Create a new step automatically.
+Off: Cut and Pivot changes the open step; you create new steps yourself.
+On: the step is copied first and the change is made in the copy.</source>
+        <translation>Automatisch einen neuen Schritt anlegen.
+Aus: Schneiden und Drehen ändert den offenen Schritt; neue Schritte legst du selbst an.
+An: Der Schritt wird zuerst kopiert und die Änderung in der Kopie gemacht.</translation>
+    </message>
+</context>
+<context>
+    <name>TraceOut</name>
+    <message>
+        <source>The object %1 is not a line or curve of this draft block.</source>
+        <translation>Das Objekt %1 ist keine Linie oder Kurve dieses Entwurfsblocks.</translation>
+    </message>
+    <message>
+        <source>Elliptical arcs and arcs given by their length can&apos;t be traced.</source>
+        <translation>Ellipsenbögen und Bögen mit Längenangabe können nicht getraced werden.</translation>
+    </message>
+    <message>
+        <source>The object %1 has no length.</source>
+        <translation>Das Objekt %1 hat keine Länge.</translation>
+    </message>
+    <message>
+        <source>line</source>
+        <translation>Linie</translation>
+    </message>
+    <message>
+        <source>curve</source>
+        <translation>Kurve</translation>
+    </message>
+    <message>
+        <source>arc</source>
+        <translation>Bogen</translation>
+    </message>
+    <message>
+        <source>Click at least two edges that surround the part.</source>
+        <translation>Klicke mindestens zwei Kanten an, die das Teil umschließen.</translation>
+    </message>
+    <message>
+        <source>The same edge was clicked twice in a row.</source>
+        <translation>Dieselbe Kante wurde zweimal hintereinander angeklickt.</translation>
+    </message>
+    <message>
+        <source>Edge %1 (a %2) and edge %3 (a %4) do not meet: the outline is not closed.</source>
+        <translation>Kante %1 (%2) und Kante %3 (%4) treffen sich nicht: Der Umriss ist nicht geschlossen.</translation>
+    </message>
+    <message>
+        <source>The two edges meet only once: they do not surround a part.</source>
+        <translation>Die beiden Kanten treffen sich nur einmal: Sie umschließen kein Teil.</translation>
+    </message>
+    <message>
+        <source>Edge %1 (a %2) has no stretch between its neighbours: the edges do not surround a part.</source>
+        <translation>Kante %1 (%2) hat kein Stück zwischen ihren Nachbarn: Die Kanten umschließen kein Teil.</translation>
+    </message>
+    <message>
+        <source>This draft block is not independent yet. Bake the measurements with &apos;Make everything independent&apos; first.</source>
+        <translation>Dieser Entwurfsblock ist noch nicht unabhängig. Backe zuerst die Maße mit &quot;Alles unabhängig machen&quot;.</translation>
+    </message>
+    <message>
+        <source>Trace %1</source>
+        <translation>Trace %1</translation>
+    </message>
+    <message>
+        <source>There is no draft block to trace from.</source>
+        <translation>Es gibt keinen Entwurfsblock zum Raustracen.</translation>
+    </message>
+    <message>
+        <source>The edges do not surround a part.</source>
+        <translation>Die Kanten umschließen kein Teil.</translation>
+    </message>
+    <message>
+        <source>trace out</source>
+        <translation>raustracen</translation>
+    </message>
+</context>
+<context>
+    <name>TraceOutTool</name>
+    <message>
+        <source>This draft block is not independent yet. Bake the measurements with &apos;Make everything independent&apos; first.</source>
+        <translation>Dieser Entwurfsblock ist noch nicht unabhängig. Backe zuerst die Maße mit &quot;Alles unabhängig machen&quot;.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Trace Out:&lt;/b&gt; Hold &lt;b&gt;Option&lt;/b&gt; and click inside a closed area to copy its outline beside the block, or right-click in the area. Right-click a traced outline to make a pattern piece. &lt;b&gt;Esc&lt;/b&gt; ends the tool.</source>
+        <translation>&lt;b&gt;Raustracen:&lt;/b&gt; Halte &lt;b&gt;Option&lt;/b&gt; gedrückt und klicke in eine geschlossene Fläche, um ihren Umriss neben den Block zu kopieren, oder klicke mit rechts in die Fläche. Rechtsklick auf einen getraceten Umriss macht daraus ein Schnittteil. &lt;b&gt;Esc&lt;/b&gt; beendet das Werkzeug.</translation>
+    </message>
+    <message>
+        <source>No closed area found here. The outline must be drawn with the chosen border lines (Tools &gt; Area Selection: Border Lines…).</source>
+        <translation>Hier wurde keine geschlossene Fläche gefunden. Der Umriss muss mit den gewählten Randlinien gezeichnet sein (Werkzeuge &gt; Flächenauswahl: Randlinien…).</translation>
+    </message>
+    <message>
+        <source>The border of this area can&apos;t be traced: it is not made of lines, curves and arcs of this draft block alone.</source>
+        <translation>Der Rand dieser Fläche kann nicht getraced werden: Er besteht nicht nur aus Linien, Kurven und Bögen dieses Entwurfsblocks.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The outline was copied beside the block as &quot;%1&quot;: %n new point(s).</source>
+        <translation>
+            <numerusform>Der Umriss wurde als &quot;%1&quot; neben den Block kopiert: %n neuer Punkt.</numerusform>
+            <numerusform>Der Umriss wurde als &quot;%1&quot; neben den Block kopiert: %n neue Punkte.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Trace out this area</source>
+        <translation>Diese Fläche raustracen</translation>
+    </message>
+    <message>
+        <source>Make Pattern Piece</source>
+        <translation>Schnittteil erstellen</translation>
     </message>
 </context>
 </TS>
