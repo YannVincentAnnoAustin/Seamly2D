@@ -9983,6 +9983,10 @@ void MainWindow::applyPivotCut(const PivotCutRequest &request, bool newStep)
     {
         id = shifted(id);
     }
+    for (TraceEdge &edge : inCopy.edges)
+    {
+        edge.object = shifted(edge.object);
+    }
     // The copy is not in the pattern yet, so the ids it uses are not taken there: count on from its highest one.
     quint32 nextId = qMax(VContainer::getId(), PivotCut::highestId(copy.block));
     if (!PivotCut::apply(copy.block, inCopy, [&nextId]() { return ++nextId; },
@@ -10732,6 +10736,12 @@ void MainWindow::processCommandLine()
                 // For trying "Trace Out" without a screen: see TraceOutTool::runScript.
                 toggleTraceOut(true);
                 ok = m_traceOut != nullptr && m_traceOut->runScript(qEnvironmentVariable("SEAMLY2D_TRACE_OUT"), &error);
+            }
+            if (ok && qEnvironmentVariableIsSet("SEAMLY2D_PIVOT_CUT"))
+            {
+                // The same for "Cut and Pivot": see PivotCutTool::runScript.
+                togglePivotCut(true);
+                ok = m_pivotCut != nullptr && m_pivotCut->runScript(qEnvironmentVariable("SEAMLY2D_PIVOT_CUT"), &error);
             }
             if (ok)
             {

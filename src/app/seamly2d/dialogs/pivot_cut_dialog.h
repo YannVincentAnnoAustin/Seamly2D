@@ -15,6 +15,8 @@
 
 class QCheckBox;
 class QDoubleSpinBox;
+class QLabel;
+class QPushButton;
 class QRadioButton;
 
 /**
@@ -26,9 +28,18 @@ class PivotCutDialog : public QDialog
     Q_OBJECT
 public:
     enum class Mode { Close, Percent, Opening, Angle };
+    /** What the user is doing: clicking the part, choosing its lines one by one, or setting the rotation. */
+    enum class Phase { Side, Choose, Adjust };
 
     /** @p unitSuffix is the pattern's unit as shown behind the opening, e.g. " cm". */
     explicit PivotCutDialog(const QString &unitSuffix, int unitDecimals, QWidget *parent = nullptr);
+
+    /** The rotation can be set in Phase::Adjust only; in Phase::Choose OK finishes the choice. */
+    void  setPhase(Phase phase);
+    void  setChooseLines(bool on);
+    /** What the user should know about the choice; hidden when empty. */
+    void  setHint(const QString &text);
+    QString hint() const;
 
     /** With a dart that can be closed the first two choices are offered and "close" is chosen. */
     void  setDart(bool canClose);
@@ -51,9 +62,26 @@ public:
 signals:
     /** A choice or a value was changed by the user. */
     void  changed();
+    /** "Choose the lines yourself" was switched. */
+    void  chooseLinesToggled(bool on);
+    /** OK or Enter in Phase::Choose. */
+    void  choiceFinished();
+    /** Backspace, when no field takes it. */
+    void  backPressed();
+
+public slots:
+    virtual void accept() override;
+
+protected:
+    virtual void keyPressEvent(QKeyEvent *event) override;
 
 private:
     Q_DISABLE_COPY(PivotCutDialog)
+    Phase           m_phase{Phase::Adjust};
+    QCheckBox      *m_chooseLines;
+    QLabel         *m_hint;
+    QWidget        *m_rotation;
+    QPushButton    *m_ok{nullptr};
     QRadioButton   *m_close;
     QRadioButton   *m_percentChoice;
     QRadioButton   *m_openingChoice;

@@ -14,6 +14,8 @@
 #include <QDialogButtonBox>
 #include <QDoubleSpinBox>
 #include <QGridLayout>
+#include <QKeyEvent>
+#include <QLabel>
 #include <QPushButton>
 #include <QRadioButton>
 #include <QSignalBlocker>
@@ -22,6 +24,9 @@
 //---------------------------------------------------------------------------------------------------------------------
 PivotCutDialog::PivotCutDialog(const QString &unitSuffix, int unitDecimals, QWidget *parent)
     : QDialog(parent)
+    , m_chooseLines(new QCheckBox(tr("Choose the lines yourself"), this))
+    , m_hint(new QLabel(this))
+    , m_rotation(new QWidget(this))
     , m_close(new QRadioButton(tr("Close the dart completely"), this))
     , m_percentChoice(new QRadioButton(tr("Percent of the dart"), this))
     , m_openingChoice(new QRadioButton(tr("Opening"), this))
@@ -34,6 +39,17 @@ PivotCutDialog::PivotCutDialog(const QString &unitSuffix, int unitDecimals, QWid
 {
     setWindowTitle(tr("Cut and Pivot"));
     setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint);
+
+    m_chooseLines->setToolTip(tr("Click the lines and curves of the part that rotates one after the other, instead of "
+                                 "letting the program find the part. A line that sticks out is cut off where it meets "
+                                 "the line before."));
+    m_chooseLines->setObjectName(QStringLiteral("chooseLines"));
+    m_newStep->setObjectName(QStringLiteral("newStep"));
+    m_percent->setObjectName(QStringLiteral("percent"));
+    m_opening->setObjectName(QStringLiteral("opening"));
+    m_angle->setObjectName(QStringLiteral("angle"));
+    m_hint->setWordWrap(true);
+    m_hint->setVisible(false);
 
     m_percent->setRange(0, 300);
     m_percent->setDecimals(1);
@@ -58,7 +74,8 @@ PivotCutDialog::PivotCutDialog(const QString &unitSuffix, int unitDecimals, QWid
     m_keepOld->setToolTip(tr("Hidden copies of the lines before the rotation, for the sheet of this step."));
     m_newStep->setToolTip(tr("Copy the draft block first and cut the copy, so this draft block stays as it is."));
 
-    auto *grid = new QGridLayout();
+    auto *grid = new QGridLayout(m_rotation);
+    grid->setContentsMargins(0, 0, 0, 0);
     grid->addWidget(m_close, 0, 0, 1, 2);
     grid->addWidget(m_percentChoice, 1, 0);
     grid->addWidget(m_percent, 1, 1);
@@ -69,12 +86,16 @@ PivotCutDialog::PivotCutDialog(const QString &unitSuffix, int unitDecimals, QWid
     grid->setColumnStretch(0, 1);
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
-    buttons->button(QDialogButtonBox::Ok)->setDefault(true);
-    connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
+    m_ok = buttons->button(QDialogButtonBox::Ok);
+    m_ok->setDefault(true);
+    connect(buttons, &QDialogButtonBox::accepted, this, &PivotCutDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
 
     auto *layout = new QVBoxLayout(this);
-    layout->addLayout(grid);
+    layout->addWidget(m_chooseLines);
+    layout->addWidget(m_hint);
+    layout->addSpacing(8);
+    layout->addWidget(m_rotation);
     layout->addSpacing(8);
     layout->addWidget(m_keepOld);
     layout->addWidget(m_newStep);
@@ -92,6 +113,7 @@ PivotCutDialog::PivotCutDialog(const QString &unitSuffix, int unitDecimals, QWid
             }
         });
     }
+    connect(m_chooseLines, &QCheckBox::toggled, this, &PivotCutDialog::chooseLinesToggled);
     // Typing a value makes its line the choice.
     const auto bind = [this](QDoubleSpinBox *box, QRadioButton *choice)
     {
@@ -112,6 +134,66 @@ PivotCutDialog::PivotCutDialog(const QString &unitSuffix, int unitDecimals, QWid
     bind(m_angle, m_angleChoice);
 
     setDart(false);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void PivotCutDialog::setPhase(Phase phase)
+{
+    m_phase = phase;
+    m_rotation->setEnabled(phase == Phase::Adjust);
+    m_ok->setEnabled(phase != Phase::Side);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void PivotCutDialog::setChooseLines(bool on)
+{
+    const QSignalBlocker block(m_chooseLines);
+    m_chooseLines->setChecked(on);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void PivotCutDialog::setHint(const QString &text)
+{
+    m_hint->setText(text);
+    m_hint->setVisible(!text.isEmpty());
+    adjustSize(); // the text pushes the window longer, it must not squeeze the fields
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QString PivotCutDialog::hint() const
+{
+    return m_hint->text();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void PivotCutDialog::accept()
+{
+    if (m_phase == Phase::Choose)
+    {
+        emit choiceFinished();
+    }
+    else if (m_phase == Phase::Adjust)
+    {
+        QDialog::accept();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void PivotCutDialog::keyPressEvent(QKeyEvent *event)
+{
+    const bool enter = event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter;
+    if (enter && event->isAutoRepeat())
+    {
+        event->accept(); // the Enter that finished the choice, still held down, must not make the cut
+        return;
+    }
+    if (event->key() == Qt::Key_Backspace)
+    {
+        event->accept();
+        emit backPressed();
+        return;
+    }
+    QDialog::keyPressEvent(event);
 }
 
 //---------------------------------------------------------------------------------------------------------------------

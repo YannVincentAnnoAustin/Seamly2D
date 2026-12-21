@@ -58,6 +58,26 @@ private slots:
     void dragTurnsAndSnaps() const;
     void previewShowsTheRotatedOutline() const;
 
+    // the lines of the part chosen one by one
+    void chosenLinesGiveTheAutomaticCut() const;
+    void onlyChosenLinesRotate() const;
+    void chosenLineIsTrimmedAtItsNeighbour() const;
+    void throughLineIsSplitAndTheRestStays() const;
+    void restWithSomethingOnItStays_data() const;
+    void restWithSomethingOnItStays() const;
+    void restBeyondTheCutStays() const;
+    void chosenCurveIsTrimmedInShape() const;
+    void sharedCornerIsDuplicated() const;
+    void clockwiseOrNotIsTheSame() const;
+    void openChainChangesNothing() const;
+    void insideRotatesAndCrossingLinesAreSplit() const;
+    void linesOnTheOutline() const;
+    void chosenPartWithoutDart() const;
+    void chosenCutOnCurve() const;
+    void chosenCopiesTheOldPosition() const;
+    void choiceClicksToggleAndFinish() const;
+    void choiceCanBeSwitchedAnyTime() const;
+
     // on a real pattern file, see the comment in the .cpp
     void fileFromEnvironment() const;
 };
