@@ -117,6 +117,7 @@ HEADERS += \
 
 # The script of the plain Illustrator export, to prove the pattern folder left it alone.
 RESOURCES += ../../app/seamly2d/share/resources/illustrator.qrc
+OTHER_FILES += illustrator/mock_illustrator.js
 
 include(warnings.pri)
 

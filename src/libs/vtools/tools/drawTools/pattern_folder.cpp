@@ -75,7 +75,7 @@ const qreal labelSize     = 11;
 const qreal pointNameSize = 9;
 const qreal ringRadius    = 5;
 const qreal dotRadius     = 1.8;
-const qreal scissorsScale = 1.7;
+const qreal scissorsScale = 2.2;
 const qreal arrowHead     = 9;
 const qreal markWidth     = 1.4;
 
@@ -633,6 +633,24 @@ const char *scriptBody = R"JSX(
         return layer;
     }
 
+    // Every kind of mark has its layer, the same for all sheets. They are made before anything is drawn, from the
+    // bottom one to the top one, so that their order does not depend on which sheet needs which layer first.
+    function prepareLayers(doc) {
+        for (var k = 0; k < cfg.layers.length; k++) {
+            var used = false;
+            for (var s = 0; s < cfg.steps.length && !used; s++) {
+                for (var l = 0; l < cfg.steps[s].layers.length && !used; l++) {
+                    used = cfg.steps[s].layers[l].name === cfg.layers[k];
+                }
+            }
+            if (used) {
+                var layer = layerNamed(doc, cfg.layers[k]);
+                layer.visible = true;
+                layer.locked = false;
+            }
+        }
+    }
+
     function rgb(c) {
         var color = new RGBColor();
         color.red = c[0];
@@ -799,6 +817,7 @@ const char *scriptBody = R"JSX(
         var done = 0;
         var documents = 1;
         var layout = new Layout(doc, cfg.gap, fresh);
+        prepareLayers(doc);
         for (var s = 0; s < cfg.steps.length; s++) {
             var step = cfg.steps[s];
             var boardName = step.name === "" ? step.title : step.title + " " + step.name;
@@ -809,33 +828,23 @@ const char *scriptBody = R"JSX(
                 doc.activate();
                 documents++;
                 layout = new Layout(doc, cfg.gap, true);
+                prepareLayers(doc);
                 rect = layout.place(boardName, step.width, step.height);
                 if (rect === null) {
                     throw new Error("the sheet \"" + boardName + "\" is larger than the Illustrator canvas");
                 }
             }
 
-            // Every kind of mark has its layer, the same for all sheets; inside it one group per sheet.
-            for (var k = 0; k < cfg.layers.length; k++) {
-                var layer = null;
-                for (var l = 0; l < step.layers.length; l++) {
-                    if (step.layers[l].name !== cfg.layers[k]) {
-                        continue;
-                    }
-                    if (layer === null) {
-                        layer = layerNamed(doc, cfg.layers[k]);
-                        layer.visible = true;
-                        layer.locked = false;
-                    }
-                    var group = layer.groupItems.add();
-                    group.name = boardName;
-                    var items = step.layers[l].items;
-                    for (var i = 0; i < items.length; i++) {
-                        if (items[i].text !== undefined) {
-                            drawText(group, items[i], rect);
-                        } else {
-                            drawPath(group, items[i], rect);
-                        }
+            // Inside every layer one group per sheet.
+            for (var l = 0; l < step.layers.length; l++) {
+                var group = layerNamed(doc, step.layers[l].name).groupItems.add();
+                group.name = boardName;
+                var items = step.layers[l].items;
+                for (var i = 0; i < items.length; i++) {
+                    if (items[i].text !== undefined) {
+                        drawText(group, items[i], rect);
+                    } else {
+                        drawPath(group, items[i], rect);
                     }
                 }
             }
@@ -1554,7 +1563,7 @@ FolderStep PatternFolder::step(const QDomElement &draftBlock, int number, const 
         content[QStringLiteral("pivot")].append(ring);
         content[QStringLiteral("pivot")].append(fillItem(circle(pivot, dotRadius), black));
         content[QStringLiteral("pivot")].append(
-            textItem(pivot + QPointF(ringRadius + 5, labelSize * 0.36), pivotWord(), labelSize));
+            textItem(pivot + QPointF(ringRadius + 3, ringRadius + labelSize), pivotWord(), labelSize));
     }
 
     if (options.pointNames)

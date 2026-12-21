@@ -35,6 +35,7 @@ private slots:
     void sheetHoldsEverything() const;
     void pointNamesOnlyWhenAsked() const;
     void jsxIsPlainAsciiAndKeepsOrder() const;
+    void scriptRunsInAMockIllustrator() const;
     void closedOutlinesDropLooseEnds() const;
     void closedOutlinesKeepCurves() const;
     void rotationNeedsTwoPoints() const;

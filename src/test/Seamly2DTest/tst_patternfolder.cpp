@@ -16,6 +16,12 @@
 #include <QCryptographicHash>
 #include <QDomDocument>
 #include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QProcess>
+#include <QStandardPaths>
+#include <QTemporaryDir>
 #include <QLineF>
 #include <QRegularExpression>
 #include <QtMath>
@@ -785,6 +791,116 @@ void TST_PatternFolder::jsxIsPlainAsciiAndKeepsOrder() const
     QCOMPARE(jsx.count(QStringLiteral("\"text\":")), 3 * 2 + 1);
     // The same input gives the same script.
     QCOMPARE(PatternFolder::jsx(f.steps(), target), jsx);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * Runs the script for real: in Node.js, against a stand-in for Illustrator's objects (illustrator/
+ * mock_illustrator.js). Skipped where there is no Node.js.
+ */
+void TST_PatternFolder::scriptRunsInAMockIllustrator() const
+{
+    const QString node = QStandardPaths::findExecutable(QStringLiteral("node"));
+    const QString mock = QFINDTESTDATA("illustrator/mock_illustrator.js");
+    if (node.isEmpty() || mock.isEmpty())
+    {
+        QSKIP("Node.js or the mock was not found.");
+    }
+    QTemporaryDir folder;
+    QVERIFY(folder.isValid());
+
+    const Fixture f;
+    const QVector<FolderStep> steps = f.steps();
+    const auto run = [&](const FolderTarget &target, QJsonObject &report)
+    {
+        const QString path = folder.filePath(QStringLiteral("folder.jsx"));
+        QFile file(path);
+        if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate))
+        {
+            return false;
+        }
+        file.write(PatternFolder::jsx(steps, target).toUtf8());
+        file.close();
+        QProcess process;
+        process.start(node, {mock, path});
+        if (!process.waitForFinished(60000) || process.exitStatus() != QProcess::NormalExit || process.exitCode() != 0)
+        {
+            qWarning("node: %s", process.readAllStandardError().constData());
+            return false;
+        }
+        report = QJsonDocument::fromJson(process.readAllStandardOutput()).object();
+        return !report.isEmpty();
+    };
+
+    QJsonObject report;
+    QVERIFY(run(FolderTarget(), report));
+    // The same answer the plain export gives: "OK:<sheets>:<documents>".
+    QCOMPARE(report.value(QStringLiteral("result")).toString(), QStringLiteral("OK:3:1"));
+    QVERIFY(report.value(QStringLiteral("ascii")).toBool());
+    QVERIFY(report.value(QStringLiteral("es3")).toBool());
+    const QJsonObject document = report.value(QStringLiteral("documents")).toArray().at(0).toObject();
+
+    // One artboard per step, named after it, from left to right in the order of the steps, at full size.
+    const QJsonArray boards = document.value(QStringLiteral("artboards")).toArray();
+    QCOMPARE(boards.size(), 3);
+    qreal right = -1e9;
+    for (int i = 0; i < steps.size(); ++i)
+    {
+        const QJsonObject board = boards.at(i).toObject();
+        const QJsonArray rect = board.value(QStringLiteral("rect")).toArray();
+        QCOMPARE(board.value(QStringLiteral("name")).toString(), steps.at(i).title + QLatin1Char(' ') + steps.at(i).name);
+        QVERIFY(qAbs(rect.at(2).toDouble() - rect.at(0).toDouble() - steps.at(i).width) < 0.01);
+        QVERIFY(qAbs(rect.at(1).toDouble() - rect.at(3).toDouble() - steps.at(i).height) < 0.01);
+        QVERIFY(rect.at(0).toDouble() > right);
+        right = rect.at(2).toDouble();
+    }
+
+    // The layers lie in their order whatever step needs which one first, and hold what the sheets describe.
+    QStringList layers;
+    for (const QJsonValue &value : document.value(QStringLiteral("layers")).toArray())
+    {
+        layers.append(value.toString());
+    }
+    QHash<QString, int> wanted;
+    QHash<QString, QStringList> sheets;
+    QStringList order{QStringLiteral("Layer 1")};
+    for (const QString &key : {QStringLiteral("area"), QStringLiteral("rotated"), QStringLiteral("oldPosition"),
+                               QStringLiteral("pattern"), QStringLiteral("scissors"), QStringLiteral("arrow"),
+                               QStringLiteral("pivot"), QStringLiteral("title")})
+    {
+        for (const FolderStep &step : steps)
+        {
+            const FolderLayer layer = step.layer(key);
+            if (!layer.items.isEmpty())
+            {
+                wanted[layer.name] += static_cast<int>(layer.items.size());
+                sheets[layer.name].append(step.title + QLatin1Char(' ') + step.name);
+                if (!order.contains(layer.name))
+                {
+                    order.append(layer.name);
+                }
+            }
+        }
+    }
+    QCOMPARE(layers, order);
+    QCOMPARE(layers.size(), 9);
+    for (const QString &name : qAsConst(order))
+    {
+        QCOMPARE(document.value(QStringLiteral("items")).toObject().value(name).toInt(), wanted.value(name));
+        QStringList groups;
+        for (const QJsonValue &value : document.value(QStringLiteral("groups")).toObject().value(name).toArray())
+        {
+            groups.append(value.toString());
+        }
+        QCOMPARE(groups, sheets.value(name)); // one group per sheet in every layer it uses
+    }
+
+    // A file that is not there is reported, not ignored.
+    FolderTarget missing;
+    missing.newDocument = false;
+    missing.file = QStringLiteral("/nowhere/at all.ai");
+    QVERIFY(run(missing, report));
+    QCOMPARE(report.value(QStringLiteral("result")).toString(), QStringLiteral("ERR:file not found: /nowhere/at all.ai"));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
