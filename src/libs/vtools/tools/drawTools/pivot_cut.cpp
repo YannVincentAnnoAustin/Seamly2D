@@ -466,16 +466,16 @@ private:
             {
                 continue;
             }
-            const quint32 far = a == m_request.pivot ? b : a;
-            if (far == m_request.sidePoint)
+            const quint32 farEnd = a == m_request.pivot ? b : a;
+            if (farEnd == m_request.sidePoint)
             {
                 info.isDart = true;
                 m_dartLine = e.attribute(aId).toUInt();
             }
-            else if (far != m_request.pivot && m_pos.contains(far) && !spokes.contains(far)
-                     && QLineF(pivotPos, m_pos.value(far)).length() > m_tolerance)
+            else if (farEnd != m_request.pivot && m_pos.contains(farEnd) && !spokes.contains(farEnd)
+                     && QLineF(pivotPos, m_pos.value(farEnd)).length() > m_tolerance)
             {
-                spokes.append(far);
+                spokes.append(farEnd);
             }
         }
 
@@ -492,13 +492,13 @@ private:
         const qreal legLength = QLineF(pivotPos, sidePos).length();
         qreal bestTurn = 1e9;
         qreal bestDifference = 1e9;
-        for (quint32 far : qAsConst(spokes))
+        for (quint32 farEnd : qAsConst(spokes))
         {
-            const QLineF spoke(pivotPos, m_pos.value(far));
+            const QLineF spoke(pivotPos, m_pos.value(farEnd));
             const qreal t = turn(sideAngle, spoke.angle());
             info.snapAngles.append(t);
             const qreal difference = qRound(qAbs(spoke.length() - legLength) / (0.05 * m_mm)) * 0.05 * m_mm;
-            if (far == m_cut || difference > m_mm)
+            if (farEnd == m_cut || difference > m_mm)
             {
                 continue;
             }
@@ -506,7 +506,7 @@ private:
             {
                 bestDifference = difference;
                 bestTurn = qAbs(t);
-                info.otherLeg = far;
+                info.otherLeg = farEnd;
                 info.closingAngle = t;
             }
         }

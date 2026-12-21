@@ -76,7 +76,7 @@ bool isNumber(const QString &text)
     return ok;
 }
 
-bool near(const QPointF &a, const QPointF &b)
+bool isNear(const QPointF &a, const QPointF &b)
 {
     return qAbs(a.x() - b.x()) < samePlace && qAbs(a.y() - b.y()) < samePlace;
 }
@@ -482,14 +482,14 @@ private:
     {
         for (auto it = candidates.constBegin(); it != candidates.constEnd(); ++it)
         {
-            if (near(it.value(), pos))
+            if (isNear(it.value(), pos))
             {
                 return it.key();
             }
         }
         for (auto it = created.constBegin(); it != created.constEnd(); ++it)
         {
-            if (near(it.value(), pos))
+            if (isNear(it.value(), pos))
             {
                 return it.key();
             }

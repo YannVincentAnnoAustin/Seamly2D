@@ -265,7 +265,7 @@ qreal distanceTo(const QPolygonF &line, const QPointF &p)
     return best;
 }
 
-bool near(const QPointF &a, const QPointF &b, qreal tolerance = 1e-4)
+bool isNear(const QPointF &a, const QPointF &b, qreal tolerance = 1e-4)
 {
     return QLineF(a, b).length() <= tolerance;
 }
@@ -351,7 +351,7 @@ void TST_TraceOut::copiesOutline() const
         const QDomElement point = f.element(result.corners.at(i));
         QCOMPARE(point.tagName(), QStringLiteral("point"));
         QCOMPARE(point.attribute(QStringLiteral("type")), QStringLiteral("single"));
-        QVERIFY2(near(f.pos(result.corners.at(i)), wanted.at(i) + offset),
+        QVERIFY2(isNear(f.pos(result.corners.at(i)), wanted.at(i) + offset),
                  qPrintable(QStringLiteral("corner %1").arg(i)));
     }
     // Every line joins the corner before it to the corner behind it: the outline is closed.
@@ -472,8 +472,8 @@ void TST_TraceOut::curvesAreTrimmed() const
     const QDomElement side = f.element(result.objects.at(1));
     const QPointF from = f.pos(side.attribute(QStringLiteral("firstPoint")).toUInt()) - result.offset;
     const QPointF to = f.pos(side.attribute(QStringLiteral("secondPoint")).toUInt()) - result.offset;
-    QVERIFY(near(from, QPointF(20, 10)));
-    QVERIFY(near(to, last));
+    QVERIFY(isNear(from, QPointF(20, 10)));
+    QVERIFY(isNear(to, last));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -641,7 +641,7 @@ void TST_TraceOut::pathKeepsItsInnerNodes() const
     QCOMPARE(copy.elementsByTagName(QStringLiteral("pathPoint")).size(), 3);
     const quint32 inner = copy.firstChildElement(QStringLiteral("pathPoint")).nextSiblingElement()
                               .attribute(QStringLiteral("pSpline")).toUInt();
-    QVERIFY(near(f.pos(inner) - result.offset, QPointF(10, 30)));
+    QVERIFY(isNear(f.pos(inner) - result.offset, QPointF(10, 30)));
     QVERIFY(!result.corners.contains(inner));
 
     const QPolygonF original = f.sampled(16, 4000);
@@ -668,7 +668,7 @@ void TST_TraceOut::arcIsTrimmedAndGetsItsOwnCentre() const
     QCOMPARE(arc.tagName(), QStringLiteral("arc"));
     const quint32 centre = arc.attribute(QStringLiteral("center")).toUInt();
     QVERIFY(centre != 22);
-    QVERIFY(near(f.pos(centre) - result.offset, QPointF(10, 40)));
+    QVERIFY(isNear(f.pos(centre) - result.offset, QPointF(10, 40)));
     QCOMPARE(arc.attribute(QStringLiteral("radius")), QStringLiteral("5"));
     // The arc ran from 350 to 190 degrees; the hem cuts it at 0 and 180.
     QVERIFY2(qAbs(arc.attribute(QStringLiteral("angle1")).toDouble()) < 1e-3
@@ -703,13 +703,13 @@ void TST_TraceOut::eitherWayRoundGivesTheSamePart() const
     for (quint32 id : rb.corners)
     {
         const QPointF p = b.pos(id);
-        QVERIFY(std::any_of(ca.cbegin(), ca.cend(), [&p](const QPointF &q) { return near(p, q); }));
+        QVERIFY(std::any_of(ca.cbegin(), ca.cend(), [&p](const QPointF &q) { return isNear(p, q); }));
     }
     // The curve keeps the direction of the original either way.
     const QPolygonF curveA = a.sampled(ra.objects.at(2), 50);
     const QPolygonF curveB = b.sampled(rb.objects.at(1), 50);
-    QVERIFY(near(curveA.first(), curveB.first()));
-    QVERIFY(near(curveA.last(), curveB.last()));
+    QVERIFY(isNear(curveA.first(), curveB.first()));
+    QVERIFY(isNear(curveA.last(), curveB.last()));
     QVERIFY(curveA.first().x() < curveA.last().x());
 }
 
@@ -948,8 +948,8 @@ void TST_TraceOut::groupOutlineGivesThePiecePath() const
             const QPolygonF curve = f.sampled(nodes.at(k).id, 20);
             const QPointF start = nodes.at(k).reverse ? curve.last() : curve.first();
             const QPointF end = nodes.at(k).reverse ? curve.first() : curve.last();
-            QVERIFY(near(start, f.pos(before.id)));
-            QVERIFY(near(end, f.pos(after.id)));
+            QVERIFY(isNear(start, f.pos(before.id)));
+            QVERIFY(isNear(end, f.pos(after.id)));
         }
     }
 }

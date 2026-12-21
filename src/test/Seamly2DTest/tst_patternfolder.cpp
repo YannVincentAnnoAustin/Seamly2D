@@ -187,7 +187,7 @@ struct Placement
     QPointF map(const QPointF &units) const { return units * pt + offset; }
 };
 
-bool near(const QPointF &a, const QPointF &b, qreal tolerance = 0.01)
+bool isNear(const QPointF &a, const QPointF &b, qreal tolerance = 0.01)
 {
     return QLineF(a, b).length() <= tolerance;
 }
@@ -300,7 +300,7 @@ void TST_PatternFolder::rotatedAreaIsOneClosedFilledPath() const
         moves += path.elementAt(i).isMoveTo() ? 1 : 0;
     }
     QCOMPARE(moves, 1);
-    QVERIFY(near(start(path), end(path)));
+    QVERIFY(isNear(start(path), end(path)));
 
     // It is the paper that turned: pivot, new dart leg, shoulder, armhole down to the cut, back to the pivot.
     const Placement at(scissorsLine(step).path, QPointF(10, 20), false);
@@ -317,8 +317,8 @@ void TST_PatternFolder::rotatedAreaIsOneClosedFilledPath() const
     bool throughTwin = false;
     for (const QPointF &p : outline)
     {
-        throughPivot = throughPivot || near(p, at.map(pivot));
-        throughTwin = throughTwin || near(p, at.map(turned(pivot, QPointF(19, 15), 20)));
+        throughPivot = throughPivot || isNear(p, at.map(pivot));
+        throughTwin = throughTwin || isNear(p, at.map(turned(pivot, QPointF(19, 15), 20)));
     }
     QVERIFY(throughPivot);
     QVERIFY(throughTwin);
@@ -356,7 +356,7 @@ void TST_PatternFolder::scissorsLineCarriesSymbolAt45Percent() const
         }
         else
         {
-            QVERIFY(near(start(item.path), end(item.path)));
+            QVERIFY(isNear(start(item.path), end(item.path)));
             ++rings;
         }
     }
@@ -370,7 +370,7 @@ void TST_PatternFolder::scissorsLineCarriesSymbolAt45Percent() const
     const QPointF edge = at.map(QPointF(19, 15));
     const QPointF pivot = at.map(QPointF(10, 20));
     const QPointF wanted = edge + (pivot - edge) * 0.45;
-    QVERIFY2(near(crossing, wanted), qPrintable(QStringLiteral("%1 %2 / %3 %4").arg(crossing.x()).arg(crossing.y())
+    QVERIFY2(isNear(crossing, wanted), qPrintable(QStringLiteral("%1 %2 / %3 %4").arg(crossing.x()).arg(crossing.y())
                                                     .arg(wanted.x()).arg(wanted.y())));
     // The tips point to the pivot.
     for (const QLineF &blade : qAsConst(blades))
@@ -416,8 +416,8 @@ void TST_PatternFolder::hiddenOldPositionIsExported() const
     bool found = false;
     for (const FolderItem &item : layer.items)
     {
-        found = found || (item.path.elementCount() == 2 && near(start(item.path), at.map(QPointF(12.083778, 8.182307)))
-                          && near(end(item.path), at.map(QPointF(18, 10))));
+        found = found || (item.path.elementCount() == 2 && isNear(start(item.path), at.map(QPointF(12.083778, 8.182307)))
+                          && isNear(end(item.path), at.map(QPointF(18, 10))));
     }
     QVERIFY(found);
 
@@ -529,8 +529,8 @@ void TST_PatternFolder::pivotIsMarkedAndLabelled() const
     const FolderItem dot = layer.items.at(1);
     const FolderItem label = layer.items.at(2);
     QVERIFY(!ring.isText && !dot.isText && label.isText);
-    QVERIFY(near(ring.path.boundingRect().center(), pivot, 0.05));
-    QVERIFY(near(dot.path.boundingRect().center(), pivot, 0.05));
+    QVERIFY(isNear(ring.path.boundingRect().center(), pivot, 0.05));
+    QVERIFY(isNear(dot.path.boundingRect().center(), pivot, 0.05));
     QVERIFY(ring.path.boundingRect().width() > dot.path.boundingRect().width() * 2);
     QCOMPARE(ring.stroke, QStringLiteral("#000000"));
     QCOMPARE(ring.fill, QStringLiteral("#FFFFFF"));
@@ -580,8 +580,8 @@ void TST_PatternFolder::arrowTurnsFromOldToNewLeg() const
         // The head: a filled triangle whose tip is the end of the arc.
         const FolderItem head = layer.items.at(1);
         QCOMPARE(head.fill, QStringLiteral("#000000"));
-        QVERIFY(near(start(head.path), end(arc.path)));
-        QVERIFY(near(start(head.path), end(head.path)));
+        QVERIFY(isNear(start(head.path), end(arc.path)));
+        QVERIFY(isNear(start(head.path), end(head.path)));
     }
 
     // Without the old position nobody knows how far it turned: no arrow.
@@ -612,7 +612,7 @@ void TST_PatternFolder::handColouredAreaIsFilled() const
     QVERIFY(!item.fill.isEmpty());
     QVERIFY(item.fill != QStringLiteral("#F6C445"));
     QVERIFY(item.stroke.isEmpty());
-    QVERIFY(near(start(item.path), end(item.path)));
+    QVERIFY(isNear(start(item.path), end(item.path)));
     QVERIFY(qAbs(area(item.path) - 100 * pt * pt) < 1);
     // Below the black pattern.
     QCOMPARE(step.layers.first().key, QStringLiteral("area"));
@@ -663,7 +663,7 @@ void TST_PatternFolder::handMarkedScissorsLineStartsAtItsFirstPoint() const
     QCOMPARE(blades.size(), 2);
     QPointF crossing;
     QCOMPARE(blades.at(0).intersects(blades.at(1), &crossing), QLineF::BoundedIntersection);
-    QVERIFY(near(crossing, start(cut.path) + (end(cut.path) - start(cut.path)) * 0.45));
+    QVERIFY(isNear(crossing, start(cut.path) + (end(cut.path) - start(cut.path)) * 0.45));
     // No pivot, no arrow.
     QVERIFY(step.layer(QStringLiteral("pivot")).items.isEmpty());
     QVERIFY(step.layer(QStringLiteral("arrow")).items.isEmpty());
@@ -912,7 +912,7 @@ void TST_PatternFolder::closedOutlinesDropLooseEnds() const
     const QVector<QPainterPath> outlines = PatternFolder::closedOutlines(edges, 0.001);
     QCOMPARE(outlines.size(), 1);
     QVERIFY(qAbs(area(outlines.first()) - 100) < 0.01);
-    QVERIFY(near(start(outlines.first()), end(outlines.first()), 0.001));
+    QVERIFY(isNear(start(outlines.first()), end(outlines.first()), 0.001));
     QVERIFY(!outlines.first().contains(QPointF(15, 0.0)));
 
     // Two figures apart give two outlines; open chains give none.
@@ -1074,7 +1074,7 @@ void TST_PatternFolder::domGeometryReadsFreeObjects() const
     QVERIFY(qAbs(QLineF(a, end(quarter)).angle() - 100) < 1e-6);
     QVERIFY(qAbs(QLineF(a, quarter.pointAtPercent(0.5)).angle() - 55) < 1e-3);
     QVERIFY(qAbs(QLineF(start(drawing.items.at(1).path), end(drawing.items.at(1).path)).length() - 10 * mm) < 0.001);
-    QVERIFY(near(start(drawing.items.at(0).path), end(drawing.items.at(0).path), 0.001));
+    QVERIFY(isNear(start(drawing.items.at(0).path), end(drawing.items.at(0).path), 0.001));
 }
 
 //---------------------------------------------------------------------------------------------------------------------

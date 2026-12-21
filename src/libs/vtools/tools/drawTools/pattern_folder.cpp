@@ -1548,7 +1548,7 @@ bool PatternFolder::rotation(const QPointF &pivot, const QVector<QPointF> &befor
         QVector<QPointF> voters;
         qreal sum = 0;
         qreal radius = 0;
-        QPointF far;
+        QPointF farthest;
         for (const Pair &p : qAsConst(pairs))
         {
             // The same angle: the two images of the point are no further apart than the tolerance.
@@ -1562,14 +1562,14 @@ bool PatternFolder::rotation(const QPointF &pivot, const QVector<QPointF> &befor
             if (p.radius > radius)
             {
                 radius = p.radius;
-                far = p.from;
+                farthest = p.from;
             }
         }
         if (voters.size() > bestVotes)
         {
             bestVotes = static_cast<int>(voters.size());
             bestAngle = norm180(candidate.angle + sum / voters.size());
-            bestFrom = far;
+            bestFrom = farthest;
         }
     }
     if (bestVotes < 2)
