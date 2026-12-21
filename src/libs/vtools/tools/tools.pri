@@ -63,9 +63,11 @@ HEADERS += \
     $$PWD/drawTools/toolpoint/point_drag.h \
     $$PWD/drawTools/toolpoint/free_point.h \
     $$PWD/drawTools/free_block.h \
+    $$PWD/drawTools/free_geometry.h \
     $$PWD/drawTools/pivot_cut.h \
     $$PWD/drawTools/pivot_cut_clicks.h \
     $$PWD/drawTools/pivot_cut_overlay.h \
+    $$PWD/drawTools/trace_out.h \
     $$PWD/drawTools/container_geometry.h \
     $$PWD/drawTools/toolcurve/spline_to_curve.h \
     $$PWD/drawTools/toolpoint/point_drag_overlay.h \
@@ -138,6 +140,8 @@ SOURCES += \
     $$PWD/drawTools/pivot_cut_run.cpp \
     $$PWD/drawTools/pivot_cut_clicks.cpp \
     $$PWD/drawTools/pivot_cut_overlay.cpp \
+    $$PWD/drawTools/trace_out.cpp \
+    $$PWD/drawTools/trace_out_run.cpp \
     $$PWD/drawTools/container_geometry.cpp \
     $$PWD/drawTools/toolcurve/spline_to_curve.cpp \
     $$PWD/drawTools/toolpoint/point_drag_overlay.cpp \
