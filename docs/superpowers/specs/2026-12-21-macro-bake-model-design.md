@@ -110,7 +110,7 @@ Ablauf beim Abnäher verlegen (Drehpunktmethode, so wie Yann es von Hand macht):
   Block gespeichert, zum Beispiel „Mappe: Drehfläche“ oder „Mappe: Schere“. Die alte Lage wird als eigene Linien
   gespeichert, die in Seamly ausgeblendet sind.
 - macOS, Apple-Chip. Tasten: ⌥ = `Qt::AltModifier`, ⌘ = `Qt::ControlModifier`.
-- Jeder Teil kommt als macOS-Build über GitHub Actions, mit Download-Link.
+- Alle Teile kommen zusammen in einem macOS-Build über GitHub Actions, mit Download-Link.
 - Alle neuen Texte auf Deutsch (`share/translations/seamly2d_de_DE.ts`).
 
 ## Wege (gewählt: A)
@@ -120,7 +120,7 @@ Ablauf beim Abnäher verlegen (Drehpunktmethode, so wie Yann es von Hand macht):
   mehr Arbeit, braucht ein neues Dateiformat und öffnet sich nur im eigenen Seamly. Abgelehnt.
 - **C:** Seamlys Drehwerkzeug nutzen. Das erzeugt abhängige Kopien und widerspricht damit dem Ziel. Abgelehnt.
 
-## Reihenfolge (je ein Build)
+## Reihenfolge (ein gemeinsamer Build am Ende)
 1. Backen = alles frei (Grundlage für alles andere).
 2. Schneiden und Drehen, mit Mappen-Gruppen.
 3. Schrittliste und Schalter.
@@ -128,7 +128,8 @@ Ablauf beim Abnäher verlegen (Drehpunktmethode, so wie Yann es von Hand macht):
 5. Raustracen und „Als Schnittteil anlegen“.
 6. Macro-Fenster.
 
-Yann kann die Reihenfolge ändern. Das Macro steht hinten, weil es auf „alles frei“ aufbaut und bis dahin der heutige
+Yann möchte **einen Build am Ende** statt einem pro Teil (21.12., 13:22), weil Bauen und Herunterladen lange dauern.
+Gebaut wird trotzdem in dieser Reihenfolge, jeder Teil mit eigenen Tests. Yann kann die Reihenfolge ändern. Das Macro steht hinten, weil es auf „alles frei“ aufbaut und bis dahin der heutige
 Ablauf (Grundschnitt öffnen, Block duplizieren, backen) dasselbe Ergebnis gibt.
 
 ## Meine Entscheidungen (von Yann zu prüfen)
