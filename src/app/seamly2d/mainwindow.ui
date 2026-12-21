@@ -207,6 +207,7 @@
      </property>
      <addaction name="group_Action"/>
      <addaction name="rotation_Action"/>
+     <addaction name="pivotCut_Action"/>
      <addaction name="mirrorByLine_Action"/>
      <addaction name="mirrorByAxis_Action"/>
      <addaction name="move_Action"/>
@@ -732,6 +733,7 @@
    </attribute>
    <addaction name="group_Action"/>
    <addaction name="rotation_Action"/>
+   <addaction name="pivotCut_Action"/>
    <addaction name="mirrorByLine_Action"/>
    <addaction name="mirrorByAxis_Action"/>
    <addaction name="move_Action"/>
@@ -3029,6 +3031,27 @@
    </property>
    <property name="shortcut">
     <string notr="true">R</string>
+   </property>
+  </action>
+  <action name="pivotCut_Action">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="share/resources/toolicon.qrc">
+     <normaloff>:/toolicon/32x32/pivot_cut.png</normaloff>:/toolicon/32x32/pivot_cut.png</iconset>
+   </property>
+   <property name="text">
+    <string>Cut and Pivot</string>
+   </property>
+   <property name="iconText">
+    <string>Cut and Pivot</string>
+   </property>
+   <property name="toolTip">
+    <string>Cut to a pivot point and rotate one side: move a dart, add or remove fullness</string>
    </property>
   </action>
   <action name="mirrorByLine_Action">

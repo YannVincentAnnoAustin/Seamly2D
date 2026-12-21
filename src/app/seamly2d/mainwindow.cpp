@@ -107,6 +107,7 @@
 #include "../vtools/undocommands/arrange_draftblocks.h"
 #include "../vtools/undocommands/bake_formulas.h"
 #include "../vtools/tools/drawTools/free_block.h"
+#include "../vtools/tools/drawTools/pivot_cut.h"
 #include "../vtools/tools/drawTools/container_geometry.h"
 #include "../vtools/tools/drawTools/line_style_presets.h"
 #include "../vtools/tools/drawTools/operation/area_selection.h"
@@ -118,6 +119,7 @@
 #include "dialogs/send_to_illustrator_dialog.h"
 #include "../vtools/tools/drawTools/operation/operation_lines.h"
 #include "dialogs/duplicate_draftblock_dialog.h"
+#include "dialogs/pivot_cut_tool.h"
 #include "../vtools/undocommands/label/showpointname.h"
 #include "../vwidgets/global.h"
 #include "../vwidgets/svg_frame_filter.h"
@@ -699,31 +701,8 @@ void MainWindow::duplicateDraftBlock()
 
     if (dialog.placeBeside())
     {
-        // Move the copy to the right of all draft blocks, at the height of the original.
-        const QMap<QString, QRectF> rects = draftBlockSceneRects();
-        const QRectF sourceRect = rects.value(source);
-        if (!sourceRect.isNull())
-        {
-            qreal right = sourceRect.right();
-            for (const QRectF &rect : rects)
-            {
-                right = qMax(right, rect.right());
-            }
-            const qreal dx = right + qApp->toPixel(UnitConvertor(5, Unit::Cm, qApp->patternUnit())) - sourceRect.left();
-            const QVector<ArrangeDraftBlocks::PointMove> moves = basePointMoves(result.block, dx, 0);
-            const QDomNodeList points = result.block.elementsByTagName(VAbstractPattern::TagPoint);
-            for (int i = 0; i < points.size(); ++i)
-            {
-                QDomElement point = points.at(i).toElement();
-                for (const ArrangeDraftBlocks::PointMove &move : moves)
-                {
-                    if (point.attribute(VAbstractPattern::AttrId).toUInt() == move.id)
-                    {
-                        point.setAttribute(AttrX, move.newX);
-                    }
-                }
-            }
-        }
+        QDomElement block = result.block; // the same element, QDomElement is a handle
+        placeCopyBeside(block, source);
     }
 
     auto *command = new DuplicateDraftBlock(doc, result.block, source, insertAfter, draft_block_combobox);
@@ -741,6 +720,37 @@ void MainWindow::duplicateDraftBlock()
                                           .arg(result.foreignNames.mid(0, 6).join(QStringLiteral(", ")));
     }
     setStatusMessage(message);
+}
+
+/// @brief placeCopyBeside move @p block, a copy of draft block @p source that is not in the pattern yet, to the right
+/// of all draft blocks, at the height of the original.
+void MainWindow::placeCopyBeside(QDomElement &block, const QString &source) const
+{
+    const QMap<QString, QRectF> rects = draftBlockSceneRects();
+    const QRectF sourceRect = rects.value(source);
+    if (sourceRect.isNull())
+    {
+        return;
+    }
+    qreal right = sourceRect.right();
+    for (const QRectF &rect : rects)
+    {
+        right = qMax(right, rect.right());
+    }
+    const qreal dx = right + qApp->toPixel(UnitConvertor(5, Unit::Cm, qApp->patternUnit())) - sourceRect.left();
+    const QVector<ArrangeDraftBlocks::PointMove> moves = basePointMoves(block, dx, 0);
+    const QDomNodeList points = block.elementsByTagName(VAbstractPattern::TagPoint);
+    for (int i = 0; i < points.size(); ++i)
+    {
+        QDomElement point = points.at(i).toElement();
+        for (const ArrangeDraftBlocks::PointMove &move : moves)
+        {
+            if (point.attribute(VAbstractPattern::AttrId).toUInt() == move.id)
+            {
+                point.setAttribute(AttrX, move.newX);
+            }
+        }
+    }
 }
 
 /// @brief draftBlockStartPosition Set start position for draft block.
@@ -4047,6 +4057,7 @@ void MainWindow::CancelTool()
     Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Not all tools were handled.");
 
     qCDebug(vMainWindow, "Canceling tool.");
+    stopPivotCut();
     enableAreaSelection(false);
     dialogTool.clear();
     qCDebug(vMainWindow, "Dialog closed.");
@@ -4283,6 +4294,7 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
     switch (event->key())
     {
         case Qt::Key_Escape:
+            stopPivotCut();
             handleArrowTool(true);
             break;
         case Qt::Key_Return:
@@ -5089,6 +5101,7 @@ void MainWindow::FileClosedCorrect()
 void MainWindow::fullParseFile()
 {
     qCDebug(vMainWindow, "Full parsing file");
+    stopPivotCut(); // it looks at the pattern as it was
     // Parsing deletes every tool of the scene. Selected tools announce their deselection while they are being
     // destroyed; the selection handler must not touch them then.
     const QScopedValueRollback<bool> ignoreSelection(m_adjustingSelection, true);
@@ -5854,6 +5867,7 @@ void MainWindow::setToolsEnabled(bool enable)
     //Operations
     ui->group_Action->setEnabled(draftTools);
     ui->rotation_Action->setEnabled(draftTools);
+    ui->pivotCut_Action->setEnabled(draftTools);
     ui->mirrorByLine_Action->setEnabled(draftTools);
     ui->mirrorByAxis_Action->setEnabled(draftTools);
     ui->move_Action->setEnabled(draftTools);
@@ -6692,6 +6706,7 @@ void MainWindow::createActions()
     connect(ui->sendToIllustrator_Action, &QAction::triggered, this, &MainWindow::sendToIllustrator);
     connect(ui->bakeMeasurements_Action, &QAction::triggered, this, &MainWindow::bakeMeasurements);
     connect(ui->makeBlockIndependent_Action, &QAction::triggered, this, &MainWindow::makeBlockIndependent);
+    connect(ui->pivotCut_Action, &QAction::triggered, this, &MainWindow::togglePivotCut);
     connect(ui->lineStylePresets_Action, &QAction::triggered, this, [this]() { LineStylePresets::edit(this); });
     connect(ui->areaSelectionBorders_Action, &QAction::triggered, this, [this]()
     {
@@ -8456,6 +8471,7 @@ QString MainWindow::checkPathToMeasurements(const QString &patternPath, const QS
 //---------------------------------------------------------------------------------------------------------------------
 void MainWindow::changeDraftBlock(int index, bool zoom_best_fit)
 {
+    stopPivotCut(); // it works on the block that was active
     if (index != -1)
     {
         QString name = draft_block_combobox->itemText(index);
@@ -9413,6 +9429,119 @@ int MainWindow::bakeFormulas(bool onlyActive, int *skipped)
     connect(command, &BakeFormulas::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
     qApp->getUndoStack()->push(command);
     return static_cast<int>(changes.size());
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief togglePivotCut start or end the tool "Cut and Pivot" on the active draft block. The block must be
+ * independent (baked with "Make everything independent"); else a message says so and nothing changes.
+ */
+void MainWindow::togglePivotCut(bool checked)
+{
+    if (!checked)
+    {
+        stopPivotCut();
+        return;
+    }
+    handleArrowTool(true); // ends any other tool
+    if (m_pivotCut == nullptr)
+    {
+        m_pivotCut = new PivotCutTool(draftScene, doc, this);
+        connect(m_pivotCut, &PivotCutTool::prompt, this, &MainWindow::setStatusMessage);
+        connect(m_pivotCut, &PivotCutTool::accepted, this, &MainWindow::applyPivotCut);
+        connect(m_pivotCut, &PivotCutTool::stopped, this, [this]() { ui->pivotCut_Action->setChecked(false); });
+    }
+    QString message;
+    if (!m_pivotCut->start(&message))
+    {
+        ui->pivotCut_Action->setChecked(false);
+        QMessageBox::information(this, tr("Cut and Pivot"), message);
+        return;
+    }
+    ui->pivotCut_Action->setChecked(true);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief stopPivotCut end "Cut and Pivot" without changing the pattern. Does nothing when it is not running.
+void MainWindow::stopPivotCut()
+{
+    if (m_pivotCut != nullptr && m_pivotCut->isActive())
+    {
+        m_pivotCut->stop();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief applyPivotCut make the cut the tool was asked for, as one undo step.
+ * @param newStep cut a copy of the active draft block instead (a new step); the active block stays as it is.
+ */
+void MainWindow::applyPivotCut(const PivotCutRequest &request, bool newStep)
+{
+    const QString source = doc->getActiveDraftBlockName();
+    QString error;
+    if (!newStep)
+    {
+        if (!PivotCut::run(doc, source, request, &error))
+        {
+            QMessageBox::warning(this, tr("Cut and Pivot"), error);
+        }
+        return;
+    }
+
+    DraftBlockDuplicator::Options options;
+    options.sourceBlock = source;
+    options.newBlock = DraftBlockDuplicator::suggestBlockName(*doc, source);
+    options.affix = DraftBlockDuplicator::suggestAffix(*doc, source, false);
+    options.copyPieces = false; // the pieces stay with the block they were made from
+    options.copyGroups = true;
+    DraftBlockDuplicator::Result copy = DraftBlockDuplicator::duplicate(*doc, options, VContainer::getId() + 1);
+    if (!copy.error.isEmpty() || copy.block.isNull())
+    {
+        QMessageBox::warning(this, tr("Cut and Pivot"), copy.error);
+        return;
+    }
+    // What the last step left for the pattern folder belongs to that step, not to this one.
+    PivotCut::clearFolderMarks(copy.block);
+
+    // The same cut in the copy: every id is the old one plus the offset of the copy.
+    PivotCutRequest inCopy = request;
+    const auto shifted = [&copy](quint32 id) { return id == 0 ? 0 : id + copy.offset; };
+    inCopy.pivot = shifted(request.pivot);
+    inCopy.cutPoint = shifted(request.cutPoint);
+    inCopy.cutObject = shifted(request.cutObject);
+    inCopy.sidePoint = shifted(request.sidePoint);
+    for (quint32 &id : inCopy.selection)
+    {
+        id = shifted(id);
+    }
+    // The copy is not in the pattern yet, so the ids it uses are not taken there: count on from its highest one.
+    quint32 nextId = qMax(VContainer::getId(), PivotCut::highestId(copy.block));
+    if (!PivotCut::apply(copy.block, inCopy, [&nextId]() { return ++nextId; },
+                         PivotCut::pointNames(doc->documentElement(), copy.block), &error))
+    {
+        QMessageBox::warning(this, tr("Cut and Pivot"), error);
+        return;
+    }
+    placeCopyBeside(copy.block, source);
+
+    // Behind the original and the copies of it that directly follow.
+    const QStringList blocks = doc->getPatternPieces();
+    QString insertAfter = source;
+    for (int i = blocks.indexOf(source) + 1; i >= 1 && i < blocks.size(); ++i)
+    {
+        if (!blocks.at(i).startsWith(source + QLatin1Char(' ')))
+        {
+            break;
+        }
+        insertAfter = blocks.at(i);
+    }
+    auto *command = new DuplicateDraftBlock(doc, copy.block, source, insertAfter, draft_block_combobox);
+    command->setText(tr("cut and pivot in a new step"));
+    connect(command, &DuplicateDraftBlock::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
+    qApp->getUndoStack()->push(command);
+    setWidgetsEnabled(true);
+    setStatusMessage(tr("New step \"%1\": the cut was made in a copy of \"%2\".").arg(options.newBlock, source));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
