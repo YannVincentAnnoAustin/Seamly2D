@@ -7,6 +7,7 @@ HEADERS += \
     $$PWD/addtocalc.h \
     $$PWD/delete_draftblock.h \
     $$PWD/duplicate_draftblock.h \
+    $$PWD/reorder_draft_blocks.h \
     $$PWD/arrange_draftblocks.h \
     $$PWD/bake_formulas.h \
     $$PWD/move_points.h \
@@ -46,6 +47,7 @@ SOURCES += \
     $$PWD/addtocalc.cpp \
     $$PWD/delete_draftblock.cpp \
     $$PWD/duplicate_draftblock.cpp \
+    $$PWD/reorder_draft_blocks.cpp \
     $$PWD/arrange_draftblocks.cpp \
     $$PWD/bake_formulas.cpp \
     $$PWD/move_points.cpp \
