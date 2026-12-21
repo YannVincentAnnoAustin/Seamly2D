@@ -105,6 +105,14 @@ public:
     /** Cuts and rotates in draft block @p blockName in one undo step. */
     static bool run(VAbstractPattern *doc, const QString &blockName, const PivotCutRequest &request, QString *error);
 
+    /** The highest id used in @p element and below it. */
+    static quint32 highestId(const QDomElement &element);
+    /**
+     * Gives point names nobody uses yet: not in the pattern @p patternRoot, not in @p alsoIn (a block that is not
+     * part of the pattern yet; may be null), not as a variable of the open pattern.
+     */
+    static std::function<QString()> pointNames(const QDomElement &patternRoot, const QDomElement &alsoIn);
+
     // Names of the groups that carry the data for the pattern folder (shared with the export).
     static QString groupRotated();     // "Mappe: Drehfläche"
     static QString groupScissors();    // "Mappe: Schere"

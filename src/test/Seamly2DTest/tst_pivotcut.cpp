@@ -12,6 +12,7 @@
 
 #include "../vtools/tools/drawTools/free_block.h"
 #include "../vtools/tools/drawTools/pivot_cut.h"
+#include "../vtools/tools/drawTools/pivot_cut_clicks.h"
 
 #include <QDomDocument>
 #include <QFile>
@@ -1305,6 +1306,157 @@ void TST_PivotCut::helperOutlineCountsWhenThereIsNoOther() const
         region.insert(id);
     }
     QCOMPARE(region, (QSet<quint32>{3, 5, 11}));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::pickFindsPointThenCurve() const
+{
+    Fixture f;
+    // A point wins over the lines that end in it.
+    PivotCutPick pick = PivotCut::pick(f.calc, QPointF(10.2, 19.9), 0.5);
+    QCOMPARE(pick.point, quint32(1));
+    QCOMPARE(pick.pos, QPointF(10, 20));
+    // Of two points in reach the nearer one.
+    pick = PivotCut::pick(f.calc, QPointF(19.1, 19.9), 1.0);
+    QCOMPARE(pick.point, quint32(14));
+    // On a line.
+    pick = PivotCut::pick(f.calc, QPointF(6, 40.2), 0.5);
+    QCOMPARE(pick.point, quint32(0));
+    QCOMPARE(pick.object, quint32(29));
+    QVERIFY(same(pick.pos, QPointF(6, 40)));
+    // On a curve.
+    const QVector<QPointF> neckline = sample(f, f.element(31), 100);
+    pick = PivotCut::pick(f.calc, neckline.at(40) + QPointF(0.1, 0.1), 0.5);
+    QCOMPARE(pick.object, quint32(31));
+    QVERIFY(distance(pick.pos, neckline) < 0.02);
+    // Nothing in reach.
+    pick = PivotCut::pick(f.calc, QPointF(5, 30), 0.5);
+    QCOMPARE(pick.point, quint32(0));
+    QCOMPARE(pick.object, quint32(0));
+    // The hidden copies of an earlier step can't be clicked.
+    QVERIFY(f.apply(dartRequest(20)));
+    pick = PivotCut::pick(f.calc, QPointF(18, 10), 0.3); // where S was
+    QCOMPARE(pick.point, quint32(0));
+    QCOMPARE(pick.object, quint32(0));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::clicksBuildTheRequest() const
+{
+    Fixture f;
+    PivotCutClicks clicks;
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Pivot);
+    QVERIFY(clicks.prompt().contains(QStringLiteral("pivot")));
+    QString message;
+
+    QVERIFY(clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(10, 20), 0.5), &message));
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Cut);
+    QCOMPARE(clicks.pivotPos(), QPointF(10, 20));
+    QVERIFY(clicks.prompt().contains(QStringLiteral("cut")));
+
+    QVERIFY(clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(19, 15), 0.5), &message));
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Side);
+    QCOMPARE(clicks.cutPos(), QPointF(19, 15));
+
+    QVERIFY(clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(12.083778, 8.182307), 0.5), &message));
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Adjust);
+    QCOMPARE(clicks.request().pivot, quint32(1));
+    QCOMPARE(clicks.request().cutPoint, quint32(10));
+    QCOMPARE(clicks.request().cutObject, quint32(0));
+    QCOMPARE(clicks.request().sidePoint, quint32(3));
+    QVERIFY(PivotCut::analyse(f.calc, clicks.request()).isDart);
+
+    // A cut on a curve, and the part chosen by one of its lines: the shoulder 4-2, clicked near 4.
+    clicks.reset();
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Pivot);
+    QVERIFY(clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(10, 20), 0.5), &message));
+    const QVector<QPointF> neckline = sample(f, f.element(31), 100);
+    QVERIFY(clicks.click(f.calc, PivotCut::pick(f.calc, neckline.at(45), 0.5), &message));
+    QCOMPARE(clicks.request().cutPoint, quint32(0));
+    QCOMPARE(clicks.request().cutObject, quint32(31));
+    QVERIFY(same(clicks.request().cutPos, neckline.at(45), 0.02));
+    QVERIFY(clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(5, 8.05), 0.3), &message));
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Adjust);
+    QCOMPARE(clicks.request().sidePoint, quint32(4));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::badClicksStayAtTheirStep() const
+{
+    Fixture f;
+    PivotCutClicks clicks;
+    QString message;
+    // The pivot must be a point.
+    QVERIFY(!clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(6, 40), 0.5), &message));
+    QVERIFY(!message.isEmpty());
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Pivot);
+    QVERIFY(clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(10, 20), 0.5), &message));
+    // The cut can't be nothing, and not the pivot.
+    message.clear();
+    QVERIFY(!clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(5, 30), 0.5), &message));
+    QVERIFY(!message.isEmpty());
+    QVERIFY(!clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(10, 20), 0.5), &message));
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Cut);
+    QVERIFY(clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(19, 15), 0.5), &message));
+    // The part can't be the pivot, the cut point, or nothing.
+    for (const QPointF &place : {QPointF(10, 20), QPointF(19, 15), QPointF(5, 30)})
+    {
+        message.clear();
+        QVERIFY(!clicks.click(f.calc, PivotCut::pick(f.calc, place, 0.5), &message));
+        QVERIFY(!message.isEmpty());
+        QCOMPARE(clicks.step(), PivotCutClicks::Step::Side);
+    }
+    QCOMPARE(clicks.request().sidePoint, quint32(0));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::dragTurnsAndSnaps() const
+{
+    const QPointF pivot(10, 20);
+    const QPointF press(20, 20); // at 0 degrees
+    const QVector<qreal> snaps{20, 100, -80};
+    // Up on the screen is counter-clockwise: positive.
+    const QPointF at30 = pivot + QLineF::fromPolar(7, 30).p2();
+    QVERIFY(qAbs(PivotCutClicks::dragAngle(pivot, press, at30, 0, snaps, true) - 30) < 1e-9);
+    QVERIFY(qAbs(PivotCutClicks::dragAngle(pivot, press, at30, 5, snaps, true) - 35) < 1e-9);
+    // Close to "dart closed" it catches, with Alt it does not.
+    const QPointF at19 = pivot + QLineF::fromPolar(7, 19).p2();
+    QVERIFY(qAbs(PivotCutClicks::dragAngle(pivot, press, at19, 0, snaps, true) - 20) < 1e-9);
+    QVERIFY(qAbs(PivotCutClicks::dragAngle(pivot, press, at19, 0, snaps, false) - 19) < 1e-9);
+    // Back to where it was catches too.
+    const QPointF at1 = pivot + QLineF::fromPolar(7, 359).p2();
+    QCOMPARE(PivotCutClicks::dragAngle(pivot, press, at1, 0, snaps, true), 0.0);
+    // Across the 0 / 360 seam the turn stays small.
+    const QPointF below = pivot + QLineF::fromPolar(7, 350).p2();
+    QVERIFY(qAbs(PivotCutClicks::dragAngle(pivot, pivot + QLineF::fromPolar(7, 10).p2(), below, 0, {}, true) + 20)
+            < 1e-9);
+    // A press on the pivot can't turn anything.
+    QCOMPARE(PivotCutClicks::dragAngle(pivot, pivot, at30, 12, snaps, true), 12.0);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::previewShowsTheRotatedOutline() const
+{
+    Fixture f;
+    const QString before = f.doc.toString();
+    const PivotCutPreview preview = PivotCut::preview(f.block, dartRequest(20));
+    QCOMPARE(f.doc.toString(), before); // looking changes nothing
+    QVERIFY(preview.valid);
+    const QPointF pivot(10, 20);
+    QCOMPARE(preview.cut, QLineF(pivot, QPointF(19, 15)));
+    QVERIFY(same(preview.opened.p1(), pivot));
+    QVERIFY(same(preview.opened.p2(), rotated(pivot, QPointF(19, 15), 20)));
+    // The shoulder line 3-5 is in it, at its new place.
+    bool shoulder = false;
+    for (const QPolygonF &line : preview.rotated)
+    {
+        QVERIFY(line.size() >= 2);
+        shoulder = shoulder || (line.size() == 2 && same(line.first(), rotated(pivot, QPointF(12.083778, 8.182307), 20))
+                                && same(line.last(), rotated(pivot, QPointF(18, 10), 20)));
+    }
+    QVERIFY(shoulder);
+    QCOMPARE(preview.rotated.size(), 5); // shoulder, leg, armhole curve, half of the helper, the edge of the opening
+    QVERIFY(!PivotCut::preview(f.block, PivotCutRequest()).valid);
 }
 
 //---------------------------------------------------------------------------------------------------------------------

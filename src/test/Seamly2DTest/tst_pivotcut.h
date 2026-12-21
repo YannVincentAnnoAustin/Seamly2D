@@ -51,6 +51,13 @@ private slots:
     void centreLineIsNotTheOtherLeg() const;
     void helperOutlineCountsWhenThereIsNoOther() const;
 
+    // the tool in the draft view, as far as it works without a window
+    void pickFindsPointThenCurve() const;
+    void clicksBuildTheRequest() const;
+    void badClicksStayAtTheirStep() const;
+    void dragTurnsAndSnaps() const;
+    void previewShowsTheRotatedOutline() const;
+
     // on a real pattern file, see the comment in the .cpp
     void fileFromEnvironment() const;
 };

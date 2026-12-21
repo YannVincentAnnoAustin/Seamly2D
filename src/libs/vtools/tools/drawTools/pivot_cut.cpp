@@ -1748,7 +1748,7 @@ private:
     }
 };
 
-quint32 highestId(const QDomElement &root)
+quint32 highestIdBelow(const QDomElement &root)
 {
     quint32 highest = 0;
     QVector<QDomElement> stack{root};
@@ -1793,6 +1793,12 @@ QString PivotCut::groupPivot()
 QString PivotCut::groupArea()
 {
     return QString::fromUtf8("Mappe: Fl\xC3\xA4""che");
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+quint32 PivotCut::highestId(const QDomElement &element)
+{
+    return highestIdBelow(element);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -1912,7 +1918,7 @@ PivotCutPreview PivotCut::preview(const QDomElement &draftBlock, const PivotCutR
     QDomElement calculation = work.firstChildElement(QStringLiteral("calculation"));
     PivotCutRequest plain = request;
     plain.keepOldPosition = false;
-    quint32 id = highestId(draftBlock.ownerDocument().documentElement());
+    quint32 id = highestIdBelow(draftBlock.ownerDocument().documentElement());
     Cutter cutter(calculation, plain);
     if (!cutter.cut([&id]() { return ++id; }, []() { return QStringLiteral("preview"); }))
     {

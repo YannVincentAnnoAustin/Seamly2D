@@ -18,6 +18,38 @@
 #include "../../undocommands/replace_block_content.h"
 
 //---------------------------------------------------------------------------------------------------------------------
+std::function<QString()> PivotCut::pointNames(const QDomElement &patternRoot, const QDomElement &alsoIn)
+{
+    QSet<QString> names;
+    for (const QDomElement &root : {patternRoot, alsoIn})
+    {
+        const QDomNodeList points = root.elementsByTagName(VAbstractPattern::TagPoint);
+        for (int i = 0; i < points.size(); ++i)
+        {
+            const QDomElement point = points.at(i).toElement();
+            for (const QString &attribute : {QStringLiteral("name"), QStringLiteral("name1"), QStringLiteral("name2")})
+            {
+                if (point.hasAttribute(attribute))
+                {
+                    names.insert(point.attribute(attribute));
+                }
+            }
+        }
+    }
+    int counter = 0;
+    return [names, counter]() mutable
+    {
+        QString name;
+        do
+        {
+            name = QStringLiteral("S%1").arg(++counter);
+        } while (names.contains(name) || !VContainer::IsUnique(name));
+        names.insert(name);
+        return name;
+    };
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 bool PivotCut::run(VAbstractPattern *doc, const QString &blockName, const PivotCutRequest &request, QString *error)
 {
     if (doc == nullptr)
@@ -34,35 +66,10 @@ bool PivotCut::run(VAbstractPattern *doc, const QString &blockName, const PivotC
         return false;
     }
 
-    // Point names in use anywhere in the pattern.
-    QSet<QString> names;
-    const QDomNodeList points = doc->documentElement().elementsByTagName(VAbstractPattern::TagPoint);
-    for (int i = 0; i < points.size(); ++i)
-    {
-        const QDomElement point = points.at(i).toElement();
-        for (const QString &attribute : {QStringLiteral("name"), QStringLiteral("name1"), QStringLiteral("name2")})
-        {
-            if (point.hasAttribute(attribute))
-            {
-                names.insert(point.attribute(attribute));
-            }
-        }
-    }
-    int counter = 0;
-    const auto newName = [&names, &counter]()
-    {
-        QString name;
-        do
-        {
-            name = QStringLiteral("S%1").arg(++counter);
-        } while (names.contains(name) || !VContainer::IsUnique(name));
-        names.insert(name);
-        return name;
-    };
-
     // The block the pattern holds is only replaced by the undo command; the cut is made in a copy.
     QDomElement after = block.cloneNode(true).toElement();
-    if (!apply(after, request, []() { return VContainer::getNextId(); }, newName, error))
+    if (!apply(after, request, []() { return VContainer::getNextId(); },
+               pointNames(doc->documentElement(), QDomElement()), error))
     {
         return false;
     }
