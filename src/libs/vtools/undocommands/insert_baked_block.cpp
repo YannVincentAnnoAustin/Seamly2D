@@ -182,7 +182,7 @@ QString uniqueBlockName(const QString &base, const QSet<QString> &taken)
 //---------------------------------------------------------------------------------------------------------------------
 QRectF InsertBakedBlock::pointsRect(const QDomElement &element)
 {
-    qreal left = std::numeric_limits<qreal>::max();
+    qreal left = (std::numeric_limits<qreal>::max)();
     qreal top = left;
     qreal right = std::numeric_limits<qreal>::lowest();
     qreal bottom = right;
@@ -306,7 +306,7 @@ InsertBakedBlock::Prepared InsertBakedBlock::prepare(const QDomDocument &source,
     {
         firstId = qMax(firstId, id + 1);
     }
-    if (static_cast<quint64>(firstId) + (sourceMax - sourceMin) >= std::numeric_limits<quint32>::max())
+    if (static_cast<quint64>(firstId) + (sourceMax - sourceMin) >= (std::numeric_limits<quint32>::max)())
     {
         result.error = tr("The pattern has no room for more objects.");
         return result;
