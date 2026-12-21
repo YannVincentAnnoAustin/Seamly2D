@@ -10,6 +10,8 @@
 
 #include "pattern_folder.h"
 
+#include "pivot_cut.h"
+
 #include "../../../ifc/xml/vabstractpattern.h"
 #include "../../../vmisc/vabstractapplication.h"
 #include "../../../vpatterndb/vcontainer.h"
@@ -40,4 +42,16 @@ bool PatternFolder::mark(VAbstractPattern *doc, const QString &blockName, const 
     QObject::connect(command, &ReplaceBlockContent::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
     qApp->getUndoStack()->push(command);
     return true;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+bool PatternFolder::markScissors(VAbstractPattern *doc, const QString &blockName, quint32 lineId)
+{
+    return mark(doc, blockName, PivotCut::groupScissors(), {lineId}, tr("mark as scissors line"));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+bool PatternFolder::colourArea(VAbstractPattern *doc, const QString &blockName, const QVector<quint32> &borderIds)
+{
+    return mark(doc, blockName, PivotCut::groupArea(), borderIds, tr("colour for the pattern folder"));
 }

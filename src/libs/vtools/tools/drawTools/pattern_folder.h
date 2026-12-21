@@ -188,6 +188,11 @@ public:
     static bool mark(VAbstractPattern *doc, const QString &blockName, const QString &groupName,
                      const QVector<quint32> &ids, const QString &undoText);
 
+    /** The line @p lineId goes into "Mappe: Schere". One undo step. False if it was there already. */
+    static bool markScissors(VAbstractPattern *doc, const QString &blockName, quint32 lineId);
+    /** @p borderIds (see borderObjects) go into "Mappe: Fläche". One undo step. False if nothing changed. */
+    static bool colourArea(VAbstractPattern *doc, const QString &blockName, const QVector<quint32> &borderIds);
+
     static QString markScissorsText(); // "Mark as scissors line"
     static QString colourAreaText();   // "Colour for the pattern folder"
 };
