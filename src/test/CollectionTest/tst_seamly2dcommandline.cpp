@@ -317,6 +317,47 @@ void TST_Seamly2DCommandLine::TestOpenCollection()
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+void TST_Seamly2DCommandLine::bakeFreeCollection_data() const
+{
+    TestOpenCollection_data();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * Every pattern of the collection is baked and made independent. The program itself refuses to save when a point,
+ * a curve or a piece outline moved, so a saved file that loads again proves the geometry is unchanged.
+ */
+void TST_Seamly2DCommandLine::bakeFreeCollection()
+{
+    QFETCH(QString, file);
+    QFETCH(QString, arguments);
+    QFETCH(int, exitCode);
+
+    const QString tmp = QCoreApplication::applicationDirPath() + QDir::separator() + tmpTestCollectionFolder;
+    const QString source = tmp + QDir::separator() + file;
+    const QString result = tmp + QDir::separator() + QStringLiteral("free_") + file;
+    QFile::remove(result);
+    QStringList extra = arguments.split(";;");
+    extra.removeAll(QStringLiteral("--test"));
+
+    QString error;
+    int exit = Run(exitCode, Seamly2DPath(),
+                   QStringList() << source << QStringLiteral("--bakeFree") << result << extra, error);
+    QVERIFY2(exit == exitCode, qUtf8Printable(error));
+    QVERIFY2(QFileInfo::exists(result), "No file was saved.");
+
+    QFile saved(result);
+    QVERIFY(saved.open(QIODevice::ReadOnly));
+    const QString text = QString::fromUtf8(saved.readAll());
+    saved.close();
+    QVERIFY2(!text.contains(QStringLiteral("<operation")), "An operation is left.");
+    QVERIFY2(!text.contains(QStringLiteral("type=\"endLine\"")), "A constructed point is left.");
+
+    exit = Run(exitCode, Seamly2DPath(), QStringList() << result << QStringLiteral("--test") << extra, error);
+    QVERIFY2(exit == exitCode, qUtf8Printable(error));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 void TST_Seamly2DCommandLine::automationDataDirectory_data() const
 {
     QTest::addColumn<bool>("seamlyMe");
