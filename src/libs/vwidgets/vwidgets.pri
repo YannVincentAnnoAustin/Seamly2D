@@ -25,6 +25,8 @@ SOURCES += \
     $$PWD/svg_frame_filter.cpp \
     $$PWD/smart_guides.cpp \
     $$PWD/steps_widget.cpp \
+    $$PWD/favorite_tools.cpp \
+    $$PWD/favorite_tools_page.cpp \
     $$PWD/selection_rules.cpp \
     $$PWD/dependency_graph.cpp \
     $$PWD/dependency_overlay.cpp \
@@ -72,6 +74,8 @@ HEADERS += \
     $$PWD/svg_frame_filter.h \
     $$PWD/smart_guides.h \
     $$PWD/steps_widget.h \
+    $$PWD/favorite_tools.h \
+    $$PWD/favorite_tools_page.h \
     $$PWD/selection_rules.h \
     $$PWD/dependency_graph.h \
     $$PWD/dependency_overlay.h \

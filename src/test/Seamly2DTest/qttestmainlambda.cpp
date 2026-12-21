@@ -90,6 +90,7 @@
 #include "tst_patternfolder.h"
 #include "tst_reorderdraftblocks.h"
 #include "tst_stepswidget.h"
+#include "tst_favoritetools.h"
 #include "tst_insertbakedblock.h"
 #include "tst_macrovalues.h"
 #include "tst_bakedetect.h"
@@ -218,6 +219,7 @@ int main(int argc, char** argv)
     ASSERT_TEST(new TST_PatternFolder());
     ASSERT_TEST(new TST_ReorderDraftBlocks());
     ASSERT_TEST(new TST_StepsWidget());
+    ASSERT_TEST(new TST_FavoriteTools());
     ASSERT_TEST(new TST_InsertBakedBlock());
     ASSERT_TEST(new TST_MacroValues());
     ASSERT_TEST(new TST_BakeDetect());

@@ -69,6 +69,12 @@
         <file>toolicon/32x32/pivot_cut@2x.png</file>
         <file>toolicon/32x32/trace_out.png</file>
         <file>toolicon/32x32/trace_out@2x.png</file>
+        <file>toolicon/32x32/macro.png</file>
+        <file>toolicon/32x32/macro@2x.png</file>
+        <file>toolicon/32x32/make_independent.png</file>
+        <file>toolicon/32x32/make_independent@2x.png</file>
+        <file>toolicon/32x32/favorites_toolbox.png</file>
+        <file>toolicon/32x32/favorites_toolbox@2x.png</file>
         <file>toolicon/32x32/midpoint.png</file>
         <file>toolicon/32x32/midpoint@2x.png</file>
         <file>toolicon/32x32/mirror_by_line@2x.png</file>
@@ -179,6 +185,12 @@
         <file>toolicon/32x32_dark/pivot_cut@2x.png</file>
         <file>toolicon/32x32_dark/trace_out.png</file>
         <file>toolicon/32x32_dark/trace_out@2x.png</file>
+        <file>toolicon/32x32_dark/macro.png</file>
+        <file>toolicon/32x32_dark/macro@2x.png</file>
+        <file>toolicon/32x32_dark/make_independent.png</file>
+        <file>toolicon/32x32_dark/make_independent@2x.png</file>
+        <file>toolicon/32x32_dark/favorites_toolbox.png</file>
+        <file>toolicon/32x32_dark/favorites_toolbox@2x.png</file>
         <file>toolicon/32x32_dark/segment.png</file>
         <file>toolicon/32x32_dark/segment@2x.png</file>
         <file>toolicon/32x32_dark/shoulder.png</file>
