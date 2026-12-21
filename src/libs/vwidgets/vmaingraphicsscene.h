@@ -149,8 +149,8 @@ signals:
     void          SelectedObject(bool selected, quint32 object, quint32 tool);
     void          areaSelectionClicked(const QPointF &scenePos, bool *handled);
     void          areaSelectionHover(const QPointF &scenePos, bool active);
-    /** A right click that no item took: on the paper between the lines. */
-    void          contextMenuOnPaper(const QPointF &scenePos, const QPoint &screenPos);
+    /** A right click that no item took: on the paper between the lines. Set @p handled when a menu was shown. */
+    void          contextMenuOnPaper(const QPointF &scenePos, const QPoint &screenPos, bool *handled);
     void          DisableItem(bool disable, const QString &draftBlockName);
     void          EnableToolMove(bool move);
     void          pieceLockedChanged(quint32 id, bool lock);

@@ -9330,7 +9330,7 @@ bool MainWindow::writePatternFolderScript(const QString &path, QString *error)
  * @brief draftContextMenuOnPaper right click between the lines of the draft: what can be done with the closed area
  * around the click. Nothing is shown where there is no such area or while a tool is at work.
  */
-void MainWindow::draftContextMenuOnPaper(const QPointF &scenePos, const QPoint &screenPos)
+void MainWindow::draftContextMenuOnPaper(const QPointF &scenePos, const QPoint &screenPos, bool *handled)
 {
     if (doc->getDraftStage() != Draw::Calculation || currentTool != Tool::Arrow || VAbstractTool::m_suppressContextMenu
         || doc->draftBlockCount() == 0)
@@ -9353,6 +9353,10 @@ void MainWindow::draftContextMenuOnPaper(const QPointF &scenePos, const QPoint &
         doc->getDraftBlockElement(blockName).firstChildElement(VAbstractPattern::TagCalculation), outline,
         ContainerGeometry(pattern, doc->documentElement()));
 
+    if (handled != nullptr)
+    {
+        *handled = true; // no second menu from the window behind
+    }
     QMenu menu;
     QAction *colour = menu.addAction(PatternFolder::colourAreaText());
     colour->setEnabled(!border.isEmpty());

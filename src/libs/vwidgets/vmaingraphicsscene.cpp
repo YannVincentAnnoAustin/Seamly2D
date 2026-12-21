@@ -163,7 +163,9 @@ void VMainGraphicsScene::contextMenuEvent(QGraphicsSceneContextMenuEvent *event)
     QGraphicsScene::contextMenuEvent(event);
     if (!event->isAccepted())
     {
-        emit contextMenuOnPaper(event->scenePos(), event->screenPos());
+        bool handled = false;
+        emit contextMenuOnPaper(event->scenePos(), event->screenPos(), &handled);
+        event->setAccepted(handled);
     }
 }
 

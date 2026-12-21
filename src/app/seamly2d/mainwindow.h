@@ -489,7 +489,7 @@ private:
     void               runIllustratorScript(const QString &scriptPath, const QStringList &failed);
     QVector<FolderStep> patternFolderSteps(const FolderOptions &options);
     bool               writePatternFolderScript(const QString &path, QString *error);
-    void               draftContextMenuOnPaper(const QPointF &scenePos, const QPoint &screenPos);
+    void               draftContextMenuOnPaper(const QPointF &scenePos, const QPoint &screenPos, bool *handled);
     void               bakeMeasurements();
     void               makeBlockIndependent();
     void               togglePivotCut(bool checked);
