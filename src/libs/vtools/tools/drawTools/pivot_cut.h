@@ -21,6 +21,8 @@
 
 #include <functional>
 
+#include "edge_outline.h"
+
 class VAbstractPattern;
 
 struct PivotCutRequest
@@ -33,6 +35,12 @@ struct PivotCutRequest
     qreal   angle{0};          // degrees, counter-clockwise as in the pattern file
     bool    keepOldPosition{true};
     QVector<quint32> selection; // if not empty: exactly these objects rotate (explicit choice wins)
+    /**
+     * If not empty: the edges of the part that rotates, clicked one after the other, either way round. With the cut
+     * they are its outline: each is cut to the stretch between its neighbours, and what lies inside goes with them.
+     * sidePoint and selection do not count then.
+     */
+    QVector<TraceEdge> edges;
 };
 
 struct PivotCutInfo            // what the tool learned about the situation, for the dialog and the preview
@@ -93,8 +101,15 @@ public:
     /** What apply would do, without changing anything. */
     static PivotCutPreview preview(const QDomElement &draftBlock, const PivotCutRequest &request);
 
-    /** The free point within @p radius of @p pos, else the nearest line or curve within it. */
-    static PivotCutPick pick(const QDomElement &calculation, const QPointF &pos, qreal radius);
+    /** The line, curve or arc @p object as points, in pattern units. */
+    static QPolygonF outline(const QDomElement &calculation, quint32 object);
+
+    enum class Pick { Any, Lines };
+    /**
+     * The free point within @p radius of @p pos, else the nearest line or curve within it. With Pick::Lines points are
+     * not looked at, and neither are lines and curves nobody can see.
+     */
+    static PivotCutPick pick(const QDomElement &calculation, const QPointF &pos, qreal radius, Pick what = Pick::Any);
 
     /**
      * Removes what a step left for the pattern folder: the hidden copies of the old position and the folder groups.

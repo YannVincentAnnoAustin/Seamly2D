@@ -70,6 +70,9 @@ QString PivotCutClicks::prompt() const
             return tr("Click where to cut: a point on the edge, or a line or curve");
         case Step::Side:
             return tr("Click the part that rotates (for a dart: the end of the dart leg)");
+        case Step::Choose:
+            return tr("Click the lines and curves of the part that rotates one after the other, for a dart its leg too. "
+                      "A second click takes a line out, Backspace the last one. Enter finishes.");
         case Step::Adjust:
         default:
             return tr("Set the rotation in the window, or drag in the drawing to rotate. Hold Alt (Option) to rotate "
@@ -84,6 +87,73 @@ void PivotCutClicks::reset()
     m_request = PivotCutRequest();
     m_pivotPos = QPointF();
     m_cutPos = QPointF();
+    m_chosen.clear();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void PivotCutClicks::setChooseLines(bool on)
+{
+    if (on == m_chooseLines)
+    {
+        return;
+    }
+    m_chooseLines = on;
+    m_chosen.clear();
+    m_request.edges.clear();
+    m_request.sidePoint = 0;
+    if (m_step == Step::Side || m_step == Step::Choose || m_step == Step::Adjust)
+    {
+        m_step = on ? Step::Choose : Step::Side;
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+bool PivotCutClicks::finish(const QDomElement &calculation, QString *message)
+{
+    if (m_step != Step::Choose)
+    {
+        return false;
+    }
+    QString problem;
+    PivotCutRequest request = m_request;
+    request.edges = m_chosen;
+    if (m_chosen.isEmpty())
+    {
+        problem = tr("No line is chosen yet. Click the lines and curves of the part that rotates.");
+    }
+    else
+    {
+        const PivotCutInfo info = PivotCut::analyse(calculation, request);
+        if (info.valid)
+        {
+            m_request = request;
+            m_step = Step::Adjust;
+            return true;
+        }
+        problem = info.error;
+    }
+    if (message != nullptr)
+    {
+        *message = problem;
+    }
+    return false;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+bool PivotCutClicks::back()
+{
+    if (m_step == Step::Adjust && m_chooseLines)
+    {
+        m_request.edges.clear();
+        m_step = Step::Choose;
+        return true;
+    }
+    if (m_step == Step::Choose && !m_chosen.isEmpty())
+    {
+        m_chosen.removeLast();
+        return true;
+    }
+    return false;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -122,7 +192,7 @@ bool PivotCutClicks::click(const QDomElement &calculation, const PivotCutPick &p
             m_request.cutObject = pick.point == 0 ? pick.object : 0;
             m_request.cutPos = pick.pos;
             m_cutPos = pick.pos;
-            m_step = Step::Side;
+            m_step = m_chooseLines ? Step::Choose : Step::Side;
             return true;
         case Step::Side:
         {
@@ -164,6 +234,24 @@ bool PivotCutClicks::click(const QDomElement &calculation, const PivotCutPick &p
                 }
             }
             return refuse(problem);
+        }
+        case Step::Choose:
+        {
+            if (pick.object == 0)
+            {
+                return refuse(tr("There is no line or curve here."));
+            }
+            const auto known = std::find_if(m_chosen.begin(), m_chosen.end(), [&pick](const TraceEdge &edge)
+                                            { return edge.object == pick.object; });
+            if (known != m_chosen.end())
+            {
+                m_chosen.erase(known);
+            }
+            else
+            {
+                m_chosen.append({pick.object, pick.pos});
+            }
+            return true;
         }
         case Step::Adjust:
         default:

@@ -19,8 +19,11 @@
 #include <QHash>
 #include <QLineF>
 #include <QSet>
+#include <QTextStream>
 #include <QtMath>
 #include <QtTest>
+
+#include <algorithm>
 
 namespace
 {
@@ -1182,6 +1185,22 @@ void TST_PivotCut::idsAndOrderStayValid() const
     const QByteArray mixedBytes = mixed.toUtf8();
     cases.append({mixedBytes.constData(), halfPlaneRequest(10)});
 
+    // The lines chosen one by one, with a rest that goes, and with one that stays: the ends stand last in the file.
+    PivotCutRequest chosen;
+    chosen.pivot = 1;
+    chosen.cutPoint = 10;
+    chosen.angle = 20;
+    chosen.edges = {{32, QPointF(18, 13)}, {25, QPointF(15, 9.08)}, {21, QPointF(11, 14)}};
+    cases.append({bodice, chosen});
+    QString outside = QString::fromUtf8(bodice);
+    outside.replace(QStringLiteral("<point id=\"11\""),
+                    QStringLiteral("<point id=\"40\" name=\"Out\" type=\"single\" x=\"19.774867\" y=\"10.545308\"/>"
+                                   "<line id=\"25\" firstPoint=\"3\" secondPoint=\"40\"/><point id=\"11\""));
+    outside.remove(QStringLiteral("<line id=\"25\" firstPoint=\"3\" secondPoint=\"5\" lineType=\"solidLine\" "
+                                  "lineColor=\"black\"/>"));
+    const QByteArray outsideBytes = outside.toUtf8();
+    cases.append({outsideBytes.constData(), chosen});
+
     for (const auto &c : qAsConst(cases))
     {
         Fixture f(c.first);
@@ -1457,6 +1476,673 @@ void TST_PivotCut::previewShowsTheRotatedOutline() const
     QVERIFY(shoulder);
     QCOMPARE(preview.rotated.size(), 5); // shoulder, leg, armhole curve, half of the helper, the edge of the opening
     QVERIFY(!PivotCut::preview(f.block, PivotCutRequest()).valid);
+}
+
+namespace
+{
+/** The bodice with @p extra elements in front of the first line, and with each pair of @p changes replaced. */
+QByteArray bodiceWith(const QString &extra, const QVector<QPair<QString, QString>> &changes = {})
+{
+    QString xml = QString::fromUtf8(bodice);
+    for (const QPair<QString, QString> &change : changes)
+    {
+        Q_ASSERT(xml.contains(change.first));
+        xml.replace(change.first, change.second);
+    }
+    xml.replace(QStringLiteral("<line id=\"20\""), extra + QStringLiteral("<line id=\"20\""));
+    return xml.toUtf8();
+}
+
+const QString shoulder = QStringLiteral("<line id=\"25\" firstPoint=\"3\" secondPoint=\"5\"");
+const QString shoulderTo40 = QStringLiteral("<line id=\"25\" firstPoint=\"3\" secondPoint=\"40\"");
+// On the shoulder line 3-5, 1.8 beyond the point 5.
+const QString point40 = QStringLiteral("<point id=\"40\" name=\"Out\" type=\"single\" x=\"19.774867\" y=\"10.545308\"/>");
+
+/** The armhole, the shoulder and the dart leg: the part between the cut 1-10 and the leg 1-3. */
+QVector<TraceEdge> armholeShoulderLeg()
+{
+    return {{32, QPointF(18, 13)}, {25, QPointF(15, 9.08)}, {21, QPointF(11, 14)}};
+}
+
+PivotCutRequest chosenRequest(qreal angle = 20)
+{
+    PivotCutRequest request;
+    request.pivot = 1;
+    request.cutPoint = 10;
+    request.edges = armholeShoulderLeg();
+    request.angle = angle;
+    return request;
+}
+
+QString text(const QDomElement &e)
+{
+    QString result;
+    QTextStream stream(&result);
+    e.save(stream, 0);
+    return result;
+}
+
+/** What is drawn, without ids and names: every line and curve as the places it runs through, sorted. */
+QStringList drawn(const Fixture &f)
+{
+    QStringList list;
+    const auto place = [](const QPointF &p)
+    { return QStringLiteral("%1,%2").arg(qRound64(p.x() * 1000)).arg(qRound64(p.y() * 1000)); };
+    for (QDomElement e = f.calc.firstChildElement(); !e.isNull(); e = e.nextSiblingElement())
+    {
+        QStringList places;
+        if (e.tagName() == QLatin1String("line"))
+        {
+            places << place(f.pos(e.attribute(QStringLiteral("firstPoint")).toUInt()))
+                   << place(f.pos(e.attribute(QStringLiteral("secondPoint")).toUInt()));
+        }
+        else if (e.tagName() == QLatin1String("spline"))
+        {
+            for (const QPointF &p : sample(f, e, 8))
+            {
+                places << place(p);
+            }
+        }
+        else
+        {
+            continue;
+        }
+        if (places.first() > places.last())
+        {
+            std::reverse(places.begin(), places.end());
+        }
+        list << e.tagName() + QLatin1Char(' ') + places.join(QLatin1Char(' '));
+    }
+    list.sort();
+    return list;
+}
+
+/** True if an element of the calculation uses point @p id. */
+bool isUsed(const Fixture &f, quint32 id)
+{
+    const QString wanted = QString::number(id);
+    for (QDomElement e = f.calc.firstChildElement(); !e.isNull(); e = e.nextSiblingElement())
+    {
+        for (const QString &attribute : {QStringLiteral("firstPoint"), QStringLiteral("secondPoint"),
+                                         QStringLiteral("point1"), QStringLiteral("point4"), QStringLiteral("center")})
+        {
+            if (e.attribute(attribute) == wanted)
+            {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+} // namespace
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::chosenLinesGiveTheAutomaticCut() const
+{
+    Fixture chosen;
+    const PivotCutInfo info = PivotCut::analyse(chosen.calc, chosenRequest());
+    QVERIFY2(info.valid, qUtf8Printable(info.error));
+    QVERIFY(info.isDart);
+    QCOMPARE(info.otherLeg, quint32(2));
+    QVERIFY(qAbs(info.closingAngle - 20) < 1e-4);
+    // The opening is measured the same way.
+    QVERIFY(qAbs(PivotCut::angleForOpening(chosen.calc, chosenRequest(), 2)
+                 - PivotCut::angleForOpening(chosen.calc, dartRequest(), 2)) < 1e-9);
+
+    PivotCutRequest request = chosenRequest(info.closingAngle);
+    request.keepOldPosition = false;
+    QVERIFY(chosen.apply(request));
+    PivotCutRequest automaticRequest = dartRequest(info.closingAngle);
+    automaticRequest.keepOldPosition = false;
+    Fixture automatic;
+    QVERIFY(automatic.apply(automaticRequest));
+    QCOMPARE(drawn(chosen), drawn(automatic));
+    QVERIFY(same(chosen.pos(3), chosen.pos(2)));
+    QCOMPARE(chosen.members(PivotCut::groupRotated()).size(), automatic.members(PivotCut::groupRotated()).size());
+    QCOMPARE(chosen.members(PivotCut::groupPivot()), QSet<quint32>{1});
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::onlyChosenLinesRotate() const
+{
+    // The armhole below the cut is one line with it, the other side of the block is joined at the pivot.
+    Fixture f;
+    QHash<quint32, QString> before;
+    for (quint32 id : {2, 4, 6, 7, 8, 9, 12, 13, 14, 15, 20, 23, 24, 26, 27, 28, 29, 30, 31, 33, 1, 10})
+    {
+        before.insert(id, text(f.element(id)));
+    }
+    QVERIFY(f.apply(chosenRequest()));
+    for (auto it = before.constBegin(); it != before.constEnd(); ++it)
+    {
+        QCOMPARE(text(f.element(it.key())), it.value());
+    }
+    const QPointF pivot(10, 20);
+    QVERIFY(same(f.pos(5), rotated(pivot, QPointF(18, 10), 20)));
+    QVERIFY(same(f.pos(3), rotated(pivot, QPointF(12.083778, 8.182307), 20)));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::chosenLineIsTrimmedAtItsNeighbour() const
+{
+    // The shoulder sticks out 1.8 beyond the armhole; its end is in a group of the user.
+    const QByteArray xml = bodiceWith(point40, {{shoulder, shoulderTo40},
+                                                {QStringLiteral("<item object=\"22\" tool=\"22\"/>"),
+                                                 QStringLiteral("<item object=\"22\" tool=\"22\"/><item object=\"40\" "
+                                                                "tool=\"40\"/>")}});
+    Fixture f(xml.constData());
+    PivotCutRequest request = chosenRequest();
+    request.keepOldPosition = false;
+    QVERIFY(f.apply(request));
+    // It ends exactly on the point of the armhole now, which rotated.
+    const QDomElement line = f.element(25);
+    QCOMPARE(line.attribute(QStringLiteral("firstPoint")), QStringLiteral("3"));
+    QCOMPARE(line.attribute(QStringLiteral("secondPoint")), f.element(32).attribute(QStringLiteral("point1")));
+    QVERIFY(same(f.pos(line.attribute(QStringLiteral("secondPoint")).toUInt()),
+                 rotated(QPointF(10, 20), QPointF(18, 10), 20)));
+    // The loose rest is gone with its end, also from the group.
+    QVERIFY(f.element(40).isNull());
+    QVERIFY(!f.members(QStringLiteral("mine")).contains(40));
+    // Apart from that it is the cut of the plain bodice.
+    Fixture plain;
+    QVERIFY(plain.apply(request));
+    QCOMPARE(drawn(f), drawn(plain));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::throughLineIsSplitAndTheRestStays() const
+{
+    // The shoulder line runs on to 40, and another line goes on from there.
+    const QByteArray xml = bodiceWith(point40
+                                          + QStringLiteral("<point id=\"41\" name=\"On\" type=\"single\" x=\"25\" y=\"16\"/>"
+                                                           "<line id=\"50\" firstPoint=\"40\" secondPoint=\"41\"/>"),
+                                      {{shoulder, shoulderTo40}});
+    Fixture f(xml.constData());
+    const QString other = text(f.element(50));
+    PivotCutRequest request = chosenRequest();
+    request.keepOldPosition = false;
+    QVERIFY(f.apply(request));
+    QCOMPARE(text(f.element(50)), other);
+    QCOMPARE(f.xy(40), QStringLiteral("19.774867;10.545308"));
+    // The rest is a line of its own from the old corner to 40.
+    int rests = 0;
+    for (quint32 corner : f.pointsAt(QPointF(18, 10)))
+    {
+        rests += static_cast<int>(f.lines(corner, 40).size());
+    }
+    QCOMPARE(rests, 1);
+    QVERIFY(same(f.pos(f.element(25).attribute(QStringLiteral("secondPoint")).toUInt()),
+                 rotated(QPointF(10, 20), QPointF(18, 10), 20)));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::restWithSomethingOnItStays_data() const
+{
+    QTest::addColumn<QString>("extra");
+    QTest::addColumn<bool>("stays");
+    QTest::newRow("nothing") << QString() << false;
+    QTest::newRow("a line crosses it")
+        << QStringLiteral("<point id=\"41\" name=\"a\" type=\"single\" x=\"19\" y=\"8\"/>"
+                          "<point id=\"42\" name=\"b\" type=\"single\" x=\"19\" y=\"11\"/>"
+                          "<line id=\"50\" firstPoint=\"41\" secondPoint=\"42\"/>") << true;
+    QTest::newRow("a line ends on it")
+        << QStringLiteral("<point id=\"41\" name=\"a\" type=\"single\" x=\"19\" y=\"8\"/>"
+                          "<point id=\"42\" name=\"b\" type=\"single\" x=\"19\" y=\"10.307235\"/>"
+                          "<line id=\"50\" firstPoint=\"41\" secondPoint=\"42\"/>") << true;
+    QTest::newRow("another point at its end carries a line")
+        << QStringLiteral("<point id=\"41\" name=\"a\" type=\"single\" x=\"19.774867\" y=\"10.545308\"/>"
+                          "<point id=\"42\" name=\"b\" type=\"single\" x=\"25\" y=\"16\"/>"
+                          "<line id=\"50\" firstPoint=\"41\" secondPoint=\"42\"/>") << true;
+    QTest::newRow("the centre of an arc")
+        << QStringLiteral("<arc id=\"50\" type=\"simple\" center=\"40\" radius=\"1\" angle1=\"0\" angle2=\"40\"/>") << true;
+    QTest::newRow("a line lies on it")
+        << QStringLiteral("<line id=\"50\" firstPoint=\"5\" secondPoint=\"40\"/>") << true;
+    QTest::newRow("a line at the corner only")
+        << QStringLiteral("<point id=\"41\" name=\"a\" type=\"single\" x=\"22\" y=\"4\"/>"
+                          "<line id=\"50\" firstPoint=\"5\" secondPoint=\"41\"/>") << false;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::restWithSomethingOnItStays() const
+{
+    QFETCH(QString, extra);
+    QFETCH(bool, stays);
+    const QByteArray xml = bodiceWith(point40 + extra, {{shoulder, shoulderTo40}});
+    Fixture f(xml.constData());
+    const QString other = text(f.element(50));
+    PivotCutRequest request = chosenRequest();
+    request.keepOldPosition = false;
+    QVERIFY(f.apply(request));
+    QCOMPARE(text(f.element(50)), other);
+    QCOMPARE(!f.element(40).isNull(), stays);
+    if (stays)
+    {
+        QCOMPARE(f.xy(40), QStringLiteral("19.774867;10.545308"));
+        int rests = 0;
+        for (quint32 corner : f.pointsAt(QPointF(18, 10)))
+        {
+            for (quint32 id : f.lines(corner, 40))
+            {
+                rests += id == 50 ? 0 : 1;
+            }
+        }
+        QCOMPARE(rests, 1);
+    }
+
+    // A pattern piece or another draft block may use the end, too.
+    QByteArray used = bodiceWith(point40, {{shoulder, shoulderTo40},
+                                           {QStringLiteral("<modeling/>"),
+                                            QStringLiteral("<modeling><point id=\"90\" idObject=\"40\" "
+                                                           "type=\"modeling\"/></modeling>")}});
+    Fixture g(used.constData());
+    QVERIFY(g.apply(request));
+    QCOMPARE(g.xy(40), QStringLiteral("19.774867;10.545308"));
+    used = bodiceWith(point40, {{shoulder, shoulderTo40},
+                                {QStringLiteral("</draftBlock>"),
+                                 QStringLiteral("</draftBlock><draftBlock name=\"Back\"><calculation><point id=\"91\" "
+                                                "type=\"endLine\" length=\"Line_L2_Out\"/></calculation>"
+                                                "</draftBlock>")}});
+    Fixture h(used.constData());
+    QVERIFY(h.apply(request));
+    QCOMPARE(h.xy(40), QStringLiteral("19.774867;10.545308"));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::restBeyondTheCutStays() const
+{
+    // The whole armhole is one curve, and nothing hangs on its lower end: it is still the edge of the part that stays.
+    const QByteArray xml = bodiceWith(QString(),
+                                      {{QStringLiteral("<line id=\"27\" firstPoint=\"6\" secondPoint=\"7\" "
+                                                       "lineType=\"solidLine\" lineColor=\"black\"/>"), QString()},
+                                       {QStringLiteral("point1=\"5\" point4=\"10\" angle1=\"250\" angle2=\"90\""),
+                                        QStringLiteral("point1=\"5\" point4=\"6\" angle1=\"280\" angle2=\"100\"")},
+                                       {QStringLiteral("<spline id=\"33\" type=\"simpleInteractive\" point1=\"10\" "
+                                                       "point4=\"6\" angle1=\"270\" angle2=\"110\" length1=\"2\" "
+                                                       "length2=\"2\" color=\"black\"/>"), QString()}});
+    Fixture f(xml.constData());
+    const QVector<QPointF> whole = sample(f, f.element(32));
+    PivotCutRequest request = chosenRequest();
+    request.cutPoint = 0;
+    request.cutObject = 32;
+    request.cutPos = whole.at(100);
+    request.keepOldPosition = false;
+    QVERIFY(f.apply(request));
+    QCOMPARE(f.xy(6), QStringLiteral("20;22"));
+    int stayed = 0;
+    for (QDomElement e = f.calc.firstChildElement(QStringLiteral("spline")); !e.isNull();
+         e = e.nextSiblingElement(QStringLiteral("spline")))
+    {
+        if (e.attribute(QStringLiteral("point4")) == QLatin1String("6"))
+        {
+            ++stayed;
+            const QVector<QPointF> rest = sample(f, e);
+            QVERIFY(same(rest.first(), whole.at(100), 1e-3));
+            for (const QPointF &p : rest)
+            {
+                QVERIFY(distance(p, whole) < 1e-3);
+            }
+        }
+    }
+    QCOMPARE(stayed, 1);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::chosenCurveIsTrimmedInShape() const
+{
+    // The armhole starts above the shoulder, the shoulder sticks out: they cross like an X.
+    const QByteArray xml = bodiceWith(
+        point40 + QStringLiteral("<point id=\"41\" name=\"Top\" type=\"single\" x=\"17.5\" y=\"7.5\"/>"),
+        {{shoulder, shoulderTo40},
+         {QStringLiteral("point1=\"5\" point4=\"10\""), QStringLiteral("point1=\"41\" point4=\"10\"")}});
+    Fixture f(xml.constData());
+    const QVector<QPointF> whole = sample(f, f.element(32), 2000);
+    const QPointF a = f.pos(3);
+    const QPointF b = f.pos(40);
+    PivotCutRequest request = chosenRequest();
+    request.keepOldPosition = false;
+    QVERIFY(f.apply(request));
+    QVERIFY(f.element(40).isNull());
+    QVERIFY(f.element(41).isNull());
+    QVERIFY(!f.element(5).isNull()); // it was not part of the outline, and nobody asked to remove it
+    const QString corner = f.element(32).attribute(QStringLiteral("point1"));
+    QCOMPARE(f.element(25).attribute(QStringLiteral("secondPoint")), corner);
+    const QPointF pivot(10, 20);
+    const QPointF back = rotated(pivot, f.pos(corner.toUInt()), -20);
+    QVERIFY(distance(back, whole) < 1e-3);
+    QVERIFY(distance(back, {a, b}) < 1e-3);
+    const QVector<QPointF> kept = sample(f, f.element(32));
+    for (const QPointF &p : kept)
+    {
+        QVERIFY(distance(rotated(pivot, p, -20), whole) < 1e-3);
+    }
+    QVERIFY(same(rotated(pivot, kept.last(), -20), QPointF(19, 15)));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::sharedCornerIsDuplicated() const
+{
+    // A sleeve line that stays begins at the shoulder point.
+    const QByteArray xml = bodiceWith(QStringLiteral("<point id=\"41\" name=\"a\" type=\"single\" x=\"25\" y=\"8\"/>"
+                                                     "<line id=\"50\" firstPoint=\"5\" secondPoint=\"41\"/>"));
+    Fixture f(xml.constData());
+    const QString line = text(f.element(50));
+    QVERIFY(f.apply(chosenRequest()));
+    QCOMPARE(text(f.element(50)), line);
+    QCOMPARE(f.xy(5), QStringLiteral("18;10"));
+    QCOMPARE(f.xy(41), QStringLiteral("25;8"));
+    const QString twin = f.element(25).attribute(QStringLiteral("secondPoint"));
+    QVERIFY(twin != QLatin1String("5"));
+    QCOMPARE(f.element(32).attribute(QStringLiteral("point1")), twin);
+    QVERIFY(same(f.pos(twin.toUInt()), rotated(QPointF(10, 20), QPointF(18, 10), 20)));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::clockwiseOrNotIsTheSame() const
+{
+    const QByteArray xml = bodiceWith(point40, {{shoulder, shoulderTo40}});
+    Fixture one(xml.constData());
+    Fixture two(xml.constData());
+    Fixture three(xml.constData());
+    PivotCutRequest request = chosenRequest();
+    QVERIFY(one.apply(request));
+    std::reverse(request.edges.begin(), request.edges.end());
+    QVERIFY(two.apply(request));
+    QCOMPARE(two.doc.toString(), one.doc.toString());
+    // Begun in the middle: shoulder, leg, and at last the armhole.
+    request.edges = {armholeShoulderLeg().at(1), armholeShoulderLeg().at(2), armholeShoulderLeg().at(0)};
+    PivotCutRequest open = request;
+    open.edges.removeLast();
+    QVERIFY(!PivotCut::analyse(three.calc, open).valid);
+    // Leg and armhole are both at the cut line: it closes the gap between them.
+    QVERIFY(three.apply(request));
+    QCOMPARE(three.doc.toString(), one.doc.toString());
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::openChainChangesNothing() const
+{
+    // The shoulder ends 2 short of the armhole.
+    const QByteArray xml = bodiceWith(QStringLiteral("<point id=\"40\" name=\"Short\" type=\"single\" x=\"16\" y=\"9.38\"/>"),
+                                      {{shoulder, shoulderTo40}});
+    Fixture f(xml.constData());
+    const QString before = f.doc.toString();
+    QString error;
+    QVERIFY(!f.apply(chosenRequest(), &error));
+    QCOMPARE(f.doc.toString(), before);
+    QVERIFY2(error.contains(QStringLiteral("S–A")) && error.contains(QStringLiteral("L2–Short")), qUtf8Printable(error));
+    QVERIFY(!PivotCut::preview(f.block, chosenRequest()).valid);
+
+    // The part does not come back to the pivot, or does not begin at the cut.
+    Fixture g;
+    const QString plain = g.doc.toString();
+    PivotCutRequest request = chosenRequest();
+    request.edges.removeLast();
+    QVERIFY(!g.apply(request, &error));
+    QVERIFY2(error.contains(QStringLiteral("L2–S")) && error.contains(QStringLiteral("pivot")), qUtf8Printable(error));
+    request = chosenRequest();
+    request.edges.removeFirst();
+    QVERIFY(!g.apply(request, &error));
+    QVERIFY2(error.contains(QStringLiteral("L2–S")) && error.contains(QStringLiteral("cut")), qUtf8Printable(error));
+    // Something that is not there any more.
+    request = chosenRequest();
+    request.edges[1].object = 999;
+    QVERIFY(!g.apply(request, &error));
+    QVERIFY(!error.isEmpty());
+    // The two legs do not surround anything with the cut.
+    request.edges = {{21, QPointF(11, 14)}};
+    QVERIFY(!g.apply(request, &error));
+    QCOMPARE(g.doc.toString(), plain);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::insideRotatesAndCrossingLinesAreSplit() const
+{
+    // A mark inside, a small line inside, a mark outside, a line that leaves the part through the shoulder, an arc
+    // that leaves through the cut.
+    const QByteArray xml = bodiceWith(QStringLiteral(
+        "<point id=\"40\" name=\"In\" type=\"single\" x=\"15\" y=\"12\"/>"
+        "<point id=\"41\" name=\"a\" type=\"single\" x=\"14\" y=\"13\"/>"
+        "<point id=\"42\" name=\"b\" type=\"single\" x=\"15\" y=\"14\"/>"
+        "<point id=\"43\" name=\"Off\" type=\"single\" x=\"15\" y=\"5\"/>"
+        "<point id=\"44\" name=\"c\" type=\"single\" x=\"16\" y=\"13\"/>"
+        "<point id=\"45\" name=\"d\" type=\"single\" x=\"16\" y=\"6\"/>"
+        "<point id=\"46\" name=\"m\" type=\"single\" x=\"13\" y=\"18.333333\"/>"
+        "<line id=\"50\" firstPoint=\"41\" secondPoint=\"42\"/>"
+        "<line id=\"51\" firstPoint=\"44\" secondPoint=\"45\"/>"
+        "<arc id=\"52\" type=\"simple\" center=\"46\" radius=\"1\" angle1=\"-60\" angle2=\"120\"/>"));
+    Fixture f(xml.constData());
+    PivotCutRequest request = chosenRequest();
+    request.keepOldPosition = false;
+    QVERIFY(f.apply(request));
+    const QPointF pivot(10, 20);
+    QVERIFY(same(f.pos(40), rotated(pivot, QPointF(15, 12), 20)));
+    QVERIFY(same(f.pos(41), rotated(pivot, QPointF(14, 13), 20)));
+    QVERIFY(same(f.pos(42), rotated(pivot, QPointF(15, 14), 20)));
+    QCOMPARE(f.xy(43), QStringLiteral("15;5"));
+    QCOMPARE(f.xy(45), QStringLiteral("16;6"));
+    QVERIFY(same(f.pos(44), rotated(pivot, QPointF(16, 13), 20)));
+    // The line 44-45 was split at the shoulder: at x = 16 it is at y = 9.385509.
+    const QPointF cross(16, 9.385509);
+    const QVector<quint32> stayed = f.pointsAt(cross, 1e-3);
+    const QVector<quint32> moved = f.pointsAt(rotated(pivot, cross, 20), 1e-3);
+    QCOMPARE(stayed.size(), 1);
+    QCOMPARE(moved.size(), 1);
+    QCOMPARE(f.lines(45, stayed.first()).size(), 1);
+    QCOMPARE(f.lines(44, moved.first()).size(), 1);
+    // The arc became two that together sweep as far as the one did.
+    qreal sweep = 0;
+    int arcs = 0;
+    for (QDomElement e = f.calc.firstChildElement(QStringLiteral("arc")); !e.isNull();
+         e = e.nextSiblingElement(QStringLiteral("arc")))
+    {
+        ++arcs;
+        qreal s = std::fmod(e.attribute(QStringLiteral("angle2")).toDouble()
+                                - e.attribute(QStringLiteral("angle1")).toDouble() + 720, 360.0);
+        sweep += s;
+    }
+    QCOMPARE(arcs, 2);
+    QVERIFY(qAbs(sweep - 180) < 1e-3);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::linesOnTheOutline() const
+{
+    // On the leg lies a second, shorter line that ends in a line inside the part: both go. On the shoulder lies one
+    // that a line of the part that stays hangs on: it stays.
+    const QByteArray xml = bodiceWith(QStringLiteral(
+        "<point id=\"40\" name=\"a\" type=\"single\" x=\"11.736482\" y=\"10.151922\"/>"
+        "<point id=\"41\" name=\"b\" type=\"single\" x=\"15\" y=\"12\"/>"
+        "<point id=\"42\" name=\"c\" type=\"single\" x=\"15\" y=\"4\"/>"
+        "<line id=\"50\" firstPoint=\"1\" secondPoint=\"40\"/>"
+        "<line id=\"51\" firstPoint=\"40\" secondPoint=\"41\"/>"
+        "<line id=\"52\" firstPoint=\"3\" secondPoint=\"5\"/>"
+        "<line id=\"53\" firstPoint=\"5\" secondPoint=\"42\"/>"));
+    Fixture f(xml.constData());
+    QCOMPARE(PivotCut::analyse(f.calc, chosenRequest()).otherLeg, quint32(2));
+    const QByteArray twice = bodiceWith(QStringLiteral("<line id=\"50\" firstPoint=\"3\" secondPoint=\"1\"/>"
+                                                       "<point id=\"40\" name=\"a\" type=\"single\" x=\"12.083778\" "
+                                                       "y=\"8.182307\"/><line id=\"51\" firstPoint=\"1\" "
+                                                       "secondPoint=\"40\"/>"));
+    Fixture g(twice.constData());
+    QCOMPARE(PivotCut::analyse(g.calc, chosenRequest()).otherLeg, quint32(2));
+    const QString stays = text(f.element(52));
+    QVERIFY(f.apply(chosenRequest()));
+    const QPointF pivot(10, 20);
+    QVERIFY(same(f.pos(40), rotated(pivot, QPointF(11.736482, 10.151922), 20)));
+    QVERIFY(same(f.pos(41), rotated(pivot, QPointF(15, 12), 20)));
+    QCOMPARE(f.lines(1, 40).size(), 1);
+    QCOMPARE(text(f.element(52)), stays);
+    QCOMPARE(f.xy(3), QStringLiteral("12.083778;8.182307"));
+    QCOMPARE(f.xy(5), QStringLiteral("18;10"));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::chosenPartWithoutDart() const
+{
+    // From the armhole down to the hem: the side seam part, as the automatic way finds it.
+    PivotCutRequest request = halfPlaneRequest(10);
+    request.sidePoint = 0;
+    request.keepOldPosition = false;
+    request.edges = {{33, QPointF(19.5, 19)}, {27, QPointF(20, 30)}, {28, QPointF(16, 40)}};
+    Fixture f;
+    const PivotCutInfo info = PivotCut::analyse(f.calc, request);
+    QVERIFY2(info.valid, qUtf8Printable(info.error));
+    QVERIFY(!info.isDart);
+    QCOMPARE(info.otherLeg, quint32(0));
+    QVERIFY(qAbs(PivotCut::angleForOpening(f.calc, request, 2)
+                 - PivotCut::angleForOpening(f.calc, halfPlaneRequest(), 2)) < 1e-9);
+    QVERIFY(f.apply(request));
+    PivotCutRequest automatic = halfPlaneRequest(10);
+    automatic.keepOldPosition = false;
+    Fixture g;
+    QVERIFY(g.apply(automatic));
+    // The bust line and the helper end inside the part in both; the chosen part is the same.
+    for (quint32 id : {6, 7})
+    {
+        QVERIFY(same(f.pos(id), g.pos(id)));
+    }
+    QCOMPARE(f.xy(5), g.xy(5));
+    QCOMPARE(f.xy(8), g.xy(8));
+    QCOMPARE(f.element(33).attribute(QStringLiteral("angle1")), g.element(33).attribute(QStringLiteral("angle1")));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::chosenCutOnCurve() const
+{
+    // Cut to a place on the neckline: the neckline is trimmed at the cut, its other half stays.
+    Fixture f;
+    const QVector<QPointF> neckline = sample(f, f.element(31), 100);
+    PivotCutRequest request;
+    request.pivot = 1;
+    request.cutObject = 31;
+    request.cutPos = neckline.at(45);
+    request.edges = {{20, QPointF(9, 14)}, {26, QPointF(6, 8.1)}, {31, neckline.at(80)}};
+    const PivotCutInfo info = PivotCut::analyse(f.calc, request);
+    QVERIFY2(info.valid, qUtf8Printable(info.error));
+    QCOMPARE(info.otherLeg, quint32(3));
+    QVERIFY(qAbs(info.closingAngle + 20) < 1e-4);
+    request.angle = info.closingAngle;
+    request.keepOldPosition = false;
+    QVERIFY(f.apply(request));
+    QVERIFY(same(f.pos(2), f.pos(3)));
+
+    PivotCutRequest automaticRequest = request;
+    automaticRequest.edges.clear();
+    automaticRequest.sidePoint = 2;
+    Fixture automatic;
+    QVERIFY(automatic.apply(automaticRequest));
+    QCOMPARE(drawn(f), drawn(automatic));
+    QCOMPARE(f.xy(9), QStringLiteral("0;12"));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::chosenCopiesTheOldPosition() const
+{
+    const QByteArray xml = bodiceWith(point40, {{shoulder, shoulderTo40}});
+    Fixture f(xml.constData());
+    QVERIFY(f.apply(chosenRequest()));
+    const QDomElement old = f.group(PivotCut::groupOldPosition());
+    QVERIFY(!old.isNull());
+    QCOMPARE(old.attribute(QStringLiteral("visible")), QStringLiteral("false"));
+    // The trimmed shoulder, at the place it had.
+    int shoulders = 0;
+    for (quint32 id : f.members(PivotCut::groupOldPosition()))
+    {
+        const QDomElement e = f.element(id);
+        QVERIFY(!e.isNull());
+        if (e.tagName() == QLatin1String("line")
+            && same(f.pos(e.attribute(QStringLiteral("firstPoint")).toUInt()), QPointF(12.083778, 8.182307))
+            && same(f.pos(e.attribute(QStringLiteral("secondPoint")).toUInt()), QPointF(18, 10)))
+        {
+            ++shoulders;
+        }
+    }
+    QCOMPARE(shoulders, 1);
+    QVERIFY(f.members(PivotCut::groupRotated()).contains(25));
+    QCOMPARE(f.members(PivotCut::groupScissors()).size(), 1);
+    // A second cut in the result works: the copies are left alone. Close it again.
+    PivotCutRequest second = chosenRequest(-20);
+    second.edges = {{32, f.pos(f.element(32).attribute(QStringLiteral("point1")).toUInt())},
+                    {25, f.pos(3)}, {21, f.pos(3)}};
+    second.cutPoint = f.element(32).attribute(QStringLiteral("point4")).toUInt();
+    const PivotCutInfo info = PivotCut::analyse(f.calc, second);
+    QVERIFY2(info.valid, qUtf8Printable(info.error));
+    QVERIFY(f.apply(second));
+    QVERIFY(same(f.pos(3), QPointF(12.083778, 8.182307)));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::choiceClicksToggleAndFinish() const
+{
+    Fixture f;
+    PivotCutClicks clicks;
+    QString message;
+    clicks.setChooseLines(true);
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Pivot);
+    QVERIFY(clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(10, 20), 0.5), &message));
+    QVERIFY(clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(19, 15), 0.5), &message));
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Choose);
+    const auto choose = [&](const QPointF &at)
+    { return clicks.click(f.calc, PivotCut::pick(f.calc, at, 0.5, PivotCut::Pick::Lines), &message); };
+    QVERIFY(!clicks.finish(f.calc, &message)); // nothing chosen yet
+    QVERIFY(!message.isEmpty());
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Choose);
+    // Points are not in the way of the lines: a click on the corner takes a line.
+    QVERIFY(PivotCut::pick(f.calc, QPointF(18, 10), 0.5, PivotCut::Pick::Lines).object != 0);
+    QVERIFY(choose(QPointF(15, 9.08)));   // shoulder
+    QVERIFY(choose(QPointF(11.04, 14.1))); // leg
+    QVERIFY(choose(QPointF(5, 30.0)) == false); // nothing there
+    QVERIFY(choose(QPointF(6, 40)));      // the hem by mistake
+    QCOMPARE(clicks.chosen().size(), 3);
+    QVERIFY(choose(QPointF(5, 40)));      // and out again
+    QCOMPARE(clicks.chosen().size(), 2);
+    QVERIFY(!clicks.finish(f.calc, &message)); // the armhole is missing
+    QVERIFY2(message.contains(QStringLiteral("L2")), qUtf8Printable(message));
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Choose);
+    QVERIFY(clicks.back());
+    QCOMPARE(clicks.chosen().size(), 1);
+    QVERIFY(clicks.back());
+    QVERIFY(!clicks.back());
+    for (const TraceEdge &edge : armholeShoulderLeg())
+    {
+        QVERIFY(choose(edge.pos));
+    }
+    QCOMPARE(clicks.chosen().size(), 3);
+    QVERIFY2(clicks.finish(f.calc, &message), qUtf8Printable(message));
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Adjust);
+    QCOMPARE(clicks.request().edges.size(), 3);
+    QCOMPARE(PivotCut::analyse(f.calc, clicks.request()).otherLeg, quint32(2));
+    // Back from the window to the choice, which is still there.
+    QVERIFY(clicks.back());
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Choose);
+    QCOMPARE(clicks.chosen().size(), 3);
+    clicks.reset();
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Pivot);
+    QVERIFY(clicks.chosen().isEmpty());
+    QVERIFY(clicks.chooseLines()); // the switch is a setting, not part of one cut
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PivotCut::choiceCanBeSwitchedAnyTime() const
+{
+    Fixture f;
+    PivotCutClicks clicks;
+    QString message;
+    QVERIFY(!clicks.chooseLines()); // the automatic way is the default
+    QVERIFY(clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(10, 20), 0.5), &message));
+    QVERIFY(clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(19, 15), 0.5), &message));
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Side);
+    clicks.setChooseLines(true);
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Choose);
+    QVERIFY(clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(15, 9.08), 0.5, PivotCut::Pick::Lines), &message));
+    clicks.setChooseLines(false);
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Side);
+    QVERIFY(clicks.click(f.calc, PivotCut::pick(f.calc, QPointF(12.083778, 8.182307), 0.5), &message));
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Adjust);
+    QVERIFY(clicks.request().edges.isEmpty());
+    clicks.setChooseLines(true);
+    QCOMPARE(clicks.step(), PivotCutClicks::Step::Choose);
+    QCOMPARE(clicks.request().sidePoint, quint32(0));
 }
 
 //---------------------------------------------------------------------------------------------------------------------

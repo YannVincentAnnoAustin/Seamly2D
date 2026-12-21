@@ -21,13 +21,15 @@
 
 /**
  * @brief The PivotCutClicks class turns the clicks in the draft view into a PivotCutRequest: first the pivot, then
- * where to cut, then the part that rotates. A click that can't be used leaves the step as it is and says why.
+ * where to cut, then the part that rotates: by one click on it (Step::Side), or, with chooseLines(), by clicking its
+ * lines and curves one after the other (Step::Choose). A click that can't be used leaves the step as it is and says
+ * why.
  */
 class PivotCutClicks
 {
     Q_DECLARE_TR_FUNCTIONS(PivotCutClicks)
 public:
-    enum class Step { Pivot, Cut, Side, Adjust };
+    enum class Step { Pivot, Cut, Side, Choose, Adjust };
 
     Step    step() const { return m_step; }
     /** What to do next, for the status bar. */
@@ -35,7 +37,18 @@ public:
 
     /** Takes the click @p pick on the block @p calculation. @return false with @p message if it can't be used. */
     bool click(const QDomElement &calculation, const PivotCutPick &pick, QString *message);
+    /** Back to the first click. chooseLines() stays as it is. */
     void reset();
+
+    /** Whether the user picks the lines of the part. Switching after the cut goes back to that step. */
+    bool chooseLines() const { return m_chooseLines; }
+    void setChooseLines(bool on);
+    /** The lines chosen so far, in the order of the clicks. */
+    const QVector<TraceEdge> &chosen() const { return m_chosen; }
+    /** The choice is complete. @return false with @p message if the lines do not surround a part with the cut. */
+    bool finish(const QDomElement &calculation, QString *message);
+    /** Takes the last chosen line back; from Step::Adjust back to the choice. @return false if there is nothing. */
+    bool back();
 
     const PivotCutRequest &request() const { return m_request; }
     QPointF pivotPos() const { return m_pivotPos; }
@@ -52,10 +65,12 @@ public:
                            const QVector<qreal> &snapAngles, bool snap);
 
 private:
-    Step            m_step{Step::Pivot};
-    PivotCutRequest m_request;
-    QPointF         m_pivotPos;
-    QPointF         m_cutPos;
+    Step               m_step{Step::Pivot};
+    PivotCutRequest    m_request;
+    QPointF            m_pivotPos;
+    QPointF            m_cutPos;
+    bool               m_chooseLines{false};
+    QVector<TraceEdge> m_chosen;
 };
 
 #endif // PIVOT_CUT_CLICKS_H
