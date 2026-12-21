@@ -246,7 +246,6 @@ MainWindow::MainWindow(QWidget *parent)
     , draft_block_combobox(nullptr)
     , draftBlockLabel(nullptr)
     , currentBlockIndex(0)
-    , currentToolBoxIndex(0)
     , isToolOptionsDockVisible(true)
     , isGroupsDockVisible(true)
     , isPiecesDockVisible(true)
@@ -350,7 +349,15 @@ MainWindow::MainWindow(QWidget *parent)
         connect(qApp->getUndoStack(), &QUndoStack::cleanChanged, this, &MainWindow::patternChangesWereSaved);
 
         initializeAutoSave();                       // Initialize pattern auto-save functionality.
-        ui->draft_ToolBox->setCurrentIndex(0);      // Set the current index for the draft toolbox.
+        // Start with the favorites; when the user wants none, with the points.
+        if (ui->favorites_Page->hasFavorites())
+        {
+            ui->draft_ToolBox->setCurrentWidget(ui->favorites_Page);
+        }
+        else
+        {
+            ui->draft_ToolBox->setCurrentWidget(ui->points_Page);
+        }
 
         // Read application settings and initialize toolbar visibility.
         ReadSettings();
@@ -2254,7 +2261,6 @@ void MainWindow::setStatusMessage(const QString &message)
 void MainWindow::handleImageTool()
 {
     qCDebug(vMainWindow, "Add Image");
-    ui->draft_ToolBox->setCurrentWidget(ui->backgroundImage_Page);
     ui->importImage_ToolButton->setChecked(true);
 
     QString filename = getImageFilename(this);
@@ -3599,6 +3605,14 @@ void MainWindow::initializeToolButtons()
     connect(ui->anchorPoint_ToolButton,    &QToolButton::clicked, this, &MainWindow::handleAnchorPointTool);
     connect(ui->importImage_ToolButton,    &QToolButton::clicked, this, &MainWindow::handleImageTool);
     connect(ui->insertNodes_ToolButton,    &QToolButton::clicked, this, &MainWindow::handleInsertNodesTool);
+
+    // These two tools live in their menu action, the buttons only show it.
+    ui->pivotCut_ToolButton->setDefaultAction(ui->pivotCut_Action);
+    ui->traceOut_ToolButton->setDefaultAction(ui->traceOut_Action);
+
+    ui->favorites_Page->addToolsOf(ui->draft_ToolBox);
+    ui->favorites_Page->addTool(ui->macro_Action);
+    ui->favorites_Page->addTool(ui->makeBlockIndependent_Action);
 }
 
 void MainWindow::handlePointsMenu()
@@ -4544,8 +4558,6 @@ void MainWindow::showDraftMode(bool checked)
 
         ui->useToolColor_Action->setChecked(qApp->Settings()->getUseToolColor());
 
-        ui->draft_ToolBox->setCurrentIndex(currentToolBoxIndex);
-
         if (qApp->patternType() == MeasurementsType::Multisize)
         {
             gradationHeightsLabel->setVisible(true);
@@ -4614,10 +4626,6 @@ void MainWindow::showPieceMode(bool checked)
         ui->view->setScene(currentScene);
         RestoreCurrentScene();
 
-        if (doc->getDraftStage() == Draw::Calculation)
-        {
-            currentToolBoxIndex = ui->piece_ToolBox->currentIndex();
-        }
         doc->setDraftStage(Draw::Modeling);
         setToolsEnabled(true);
         setWidgetsEnabled(true);
@@ -4736,10 +4744,6 @@ void MainWindow::showLayoutMode(bool checked)
         emit ui->view->itemClicked(nullptr);  // Clear Property Editor with non valid tool selection
         ui->view->setScene(currentScene);
 
-        if (doc->getDraftStage() == Draw::Calculation)
-        {
-            currentToolBoxIndex = ui->layout_ToolBox->currentIndex();
-        }
         doc->setDraftStage(Draw::Layout);
         setToolsEnabled(true);
         setWidgetsEnabled(true);
@@ -9853,6 +9857,7 @@ void MainWindow::togglePivotCut(bool checked)
         return;
     }
     handleArrowTool(true); // ends any other tool
+    stopTraceOut();        // but not this one, it does not run as a Tool
     if (m_pivotCut == nullptr)
     {
         m_pivotCut = new PivotCutTool(draftScene, doc, this);
@@ -9883,6 +9888,7 @@ void MainWindow::toggleTraceOut(bool checked)
         return;
     }
     handleArrowTool(true); // ends any other tool
+    stopPivotCut();        // but not this one, it does not run as a Tool
     if (m_traceOut == nullptr)
     {
         m_traceOut = new TraceOutTool(draftScene, doc, pattern, this);
@@ -9917,7 +9923,10 @@ void MainWindow::stopTraceOut()
  */
 void MainWindow::makePieceFromTrace(const QVector<AreaNode> &nodes)
 {
-    ui->draft_ToolBox->setCurrentWidget(ui->piece_Page);
+    if (ui->draft_ToolBox->currentWidget() != ui->favorites_Page)
+    {
+        ui->draft_ToolBox->setCurrentWidget(ui->piece_Page);
+    }
     ui->addPatternPiece_ToolButton->setChecked(true);
     handlePatternPieceTool(true); // ends "Trace Out"
     if (PatternPieceDialog *piece = pieceDialogSelecting())

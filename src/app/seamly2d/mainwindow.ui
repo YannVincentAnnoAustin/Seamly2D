@@ -937,11 +937,34 @@
               <string/>
              </property>
              <property name="currentIndex">
-              <number>5</number>
+              <number>0</number>
              </property>
              <property name="tabSpacing">
               <number>4</number>
              </property>
+             <widget class="FavoriteToolsPage" name="favorites_Page">
+              <property name="geometry">
+               <rect>
+                <x>0</x>
+                <y>0</y>
+                <width>128</width>
+                <height>96</height>
+               </rect>
+              </property>
+              <property name="toolTip">
+               <string>Your favorite tools. Right-click a tool to add or remove it.</string>
+              </property>
+              <attribute name="icon">
+               <iconset resource="share/resources/toolicon.qrc">
+                <normaloff>:/toolicon/32x32/favorites_toolbox.png</normaloff>:/toolicon/32x32/favorites_toolbox.png</iconset>
+              </attribute>
+              <attribute name="label">
+               <string>Favorites</string>
+              </attribute>
+              <attribute name="toolTip">
+               <string>Favorites</string>
+              </attribute>
+             </widget>
              <widget class="QWidget" name="points_Page">
               <property name="geometry">
                <rect>
@@ -2135,6 +2158,52 @@
                  <property name="icon">
                   <iconset resource="share/resources/toolicon.qrc">
                    <normaloff>:/toolicon/32x32/export.png</normaloff>:/toolicon/32x32/export.png</iconset>
+                 </property>
+                 <property name="iconSize">
+                  <size>
+                   <width>32</width>
+                   <height>32</height>
+                  </size>
+                 </property>
+                 <property name="checkable">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QToolButton" name="pivotCut_ToolButton">
+                 <property name="enabled">
+                  <bool>false</bool>
+                 </property>
+                 <property name="text">
+                  <string notr="true">...</string>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="share/resources/toolicon.qrc">
+                   <normaloff>:/toolicon/32x32/pivot_cut.png</normaloff>:/toolicon/32x32/pivot_cut.png</iconset>
+                 </property>
+                 <property name="iconSize">
+                  <size>
+                   <width>32</width>
+                   <height>32</height>
+                  </size>
+                 </property>
+                 <property name="checkable">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="0">
+                <widget class="QToolButton" name="traceOut_ToolButton">
+                 <property name="enabled">
+                  <bool>false</bool>
+                 </property>
+                 <property name="text">
+                  <string notr="true">...</string>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="share/resources/toolicon.qrc">
+                   <normaloff>:/toolicon/32x32/trace_out.png</normaloff>:/toolicon/32x32/trace_out.png</iconset>
                  </property>
                  <property name="iconSize">
                   <size>
@@ -5042,6 +5111,10 @@
    <property name="enabled">
     <bool>false</bool>
    </property>
+   <property name="icon">
+    <iconset resource="share/resources/toolicon.qrc">
+     <normaloff>:/toolicon/32x32/macro.png</normaloff>:/toolicon/32x32/macro.png</iconset>
+   </property>
    <property name="text">
     <string>Macro...</string>
    </property>
@@ -5052,6 +5125,10 @@
   <action name="makeBlockIndependent_Action">
    <property name="enabled">
     <bool>false</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="share/resources/toolicon.qrc">
+     <normaloff>:/toolicon/32x32/make_independent.png</normaloff>:/toolicon/32x32/make_independent.png</iconset>
    </property>
    <property name="text">
     <string>Make Block Independent</string>
@@ -5163,6 +5240,12 @@
    <class>VMainGraphicsView</class>
    <extends>QGraphicsView</extends>
    <header>vmaingraphicsview.h</header>
+  </customwidget>
+  <customwidget>
+   <class>FavoriteToolsPage</class>
+   <extends>QWidget</extends>
+   <header>favorite_tools_page.h</header>
+   <container>1</container>
   </customwidget>
  </customwidgets>
  <resources>

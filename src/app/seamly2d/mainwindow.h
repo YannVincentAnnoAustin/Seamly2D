@@ -341,7 +341,6 @@ private:
     QComboBox                        *draft_block_combobox;  /// @brief draft_block_combobox stores names of draft blocks.
     QLabel                           *draftBlockLabel;
     qint32                            currentBlockIndex;   /// @brief currentBlockIndex  current selected draft block.
-    qint32                            currentToolBoxIndex; /// @brief currentToolBoxIndex  current set of tools.
     bool                              isToolOptionsDockVisible;
     bool                              isGroupsDockVisible;
     bool                              isPiecesDockVisible;
