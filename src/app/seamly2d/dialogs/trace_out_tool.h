@@ -72,7 +72,9 @@ public:
      * Runs clicks without a person, to try the tool where there is no screen (environment variable
      * SEAMLY2D_TRACE_OUT together with --bakeFree). Steps, separated by ';', positions in units of the pattern:
      * "alt:X,Y" Option+click, "menu:X,Y:Text" right click and the menu entry with that text, "undo" one step back
-     * (checks that the block is as before the last click), "accept" OK in the pattern piece window.
+     * (checks that the block is as before the last click), "accept" OK in the pattern piece window,
+     * "band:X1,Y1:X2,Y2" selects what the rectangle touches, "drag:X,Y:DX,DY:N" presses there and drags with the
+     * mouse (checks that curves are drawn at their points and that N free points moved, all by the same distance).
      * @return false with @p error at the first step that fails.
      */
     bool runScript(const QString &script, QString *error);
@@ -111,6 +113,7 @@ private:
     bool        contextMenu(const QPointF &scenePos, const QPoint &screenPos);
     void        traceAndTell(const QPointF &scenePos);
     QVector<QRectF> otherBlocks() const;
+    QString     dragAndCheck(const QPointF &from, const QPointF &delta, const QString &expected);
 };
 
 #endif // TRACE_OUT_TOOL_H

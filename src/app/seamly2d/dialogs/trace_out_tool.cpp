@@ -20,20 +20,26 @@
 #include <QGraphicsSceneMouseEvent>
 #include <QGraphicsView>
 #include <QKeyEvent>
+#include <QMap>
 #include <QMenu>
+#include <QMouseEvent>
 #include <QPainter>
+#include <QPainterPath>
 #include <QPushButton>
-#include <QTextStream>
 #include <QTimer>
 
 #include "../core/application_2d.h"
 #include "../ifc/xml/vabstractpattern.h"
+#include "../vgeometry/vabstractcurve.h"
+#include "../vpatterndb/vcontainer.h"
 #include "../vtools/dialogs/tools/piece/pattern_piece_dialog.h"
 #include "../vtools/tools/drawTools/free_block.h"
 #include "../vtools/tools/drawTools/operation/area_selection.h"
 #include "../vtools/tools/drawTools/pivot_cut.h"
+#include "../vtools/tools/drawTools/toolcurve/vabstractspline.h"
 #include "../vtools/tools/drawTools/vdrawtool.h"
 #include "../vwidgets/global.h"
+#include "../vwidgets/vmaingraphicsview.h"
 
 namespace
 {
@@ -50,6 +56,25 @@ QPointF toUnits(const QPointF &scenePos)
 QPointF toScene(const QPointF &units)
 {
     return QPointF(qApp->toPixel(units.x()), qApp->toPixel(units.y()));
+}
+
+/** An element with all it holds as text. The attributes are sorted: their order in a QDomElement is random. */
+QString contentOf(const QDomElement &element)
+{
+    QStringList attributes;
+    const QDomNamedNodeMap map = element.attributes();
+    for (int i = 0; i < map.count(); ++i)
+    {
+        attributes << map.item(i).nodeName() + QLatin1Char('=') + map.item(i).nodeValue();
+    }
+    attributes.sort();
+    QString text = QLatin1Char('<') + element.tagName() + QLatin1Char(' ') + attributes.join(QLatin1Char('|'))
+                   + QLatin1Char('>');
+    for (QDomElement e = element.firstChildElement(); !e.isNull(); e = e.nextSiblingElement())
+    {
+        text += contentOf(e);
+    }
+    return text + QStringLiteral("</>\n");
 }
 
 /** The area an Option+click would trace, as a tint. A QObject, so a pointer to it knows when the scene deleted it. */
@@ -505,6 +530,105 @@ bool TraceOutTool::contextMenu(const QPointF &scenePos, const QPoint &screenPos)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief dragAndCheck drags with real mouse events on the view and checks what is drawn afterwards.
+ * @param from where to press, in scene coordinates.
+ * @param delta how far to drag.
+ * @param expected number of free points that must have moved, empty to skip that check.
+ * @return what is wrong, empty if everything is right.
+ */
+QString TraceOutTool::dragAndCheck(const QPointF &from, const QPointF &delta, const QString &expected)
+{
+    auto *view = qobject_cast<VMainGraphicsView *>(m_scene->views().value(0));
+    if (view == nullptr)
+    {
+        return QStringLiteral("no view");
+    }
+    const auto freePoints = [this]()
+    {
+        QMap<QString, QPointF> points;
+        const QDomNodeList all = draftBlock().elementsByTagName(QStringLiteral("point"));
+        for (int i = 0; i < all.size(); ++i)
+        {
+            const QDomElement point = all.at(i).toElement();
+            if (point.attribute(QStringLiteral("type")) == QLatin1String("single"))
+            {
+                points.insert(point.attribute(QStringLiteral("id")),
+                              toScene(QPointF(point.attribute(QStringLiteral("x")).toDouble(),
+                                              point.attribute(QStringLiteral("y")).toDouble())));
+            }
+        }
+        return points;
+    };
+    const auto send = [view](QEvent::Type type, const QPointF &scenePos, Qt::MouseButton button,
+                             Qt::MouseButtons buttons)
+    {
+        const QPoint pos = view->mapFromScene(scenePos);
+        QMouseEvent event(type, pos, view->viewport()->mapToGlobal(pos), button, buttons, Qt::NoModifier);
+        QApplication::sendEvent(view->viewport(), &event);
+    };
+
+    const QMap<QString, QPointF> before = freePoints();
+    view->zoom100Percent(); // zoomed out, a pixel would be too coarse a step
+    view->centerOn(from);
+    send(QEvent::MouseMove, from, Qt::NoButton, Qt::NoButton);
+    send(QEvent::MouseButtonPress, from, Qt::LeftButton, Qt::LeftButton);
+    const int moves = 10;
+    for (int i = 1; i <= moves; ++i)
+    {
+        send(QEvent::MouseMove, from + delta * i / moves, Qt::NoButton, Qt::LeftButton);
+    }
+    send(QEvent::MouseButtonRelease, from + delta, Qt::LeftButton, Qt::NoButton);
+    QCoreApplication::processEvents();
+
+    const qreal tolerance = 0.01; // pixels
+    int moved = 0;
+    QPointF movedBy;
+    const QMap<QString, QPointF> after = freePoints();
+    for (auto i = after.constBegin(); i != after.constEnd(); ++i)
+    {
+        const QPointF by = i.value() - before.value(i.key());
+        if (QLineF(QPointF(), by).length() < tolerance)
+        {
+            continue;
+        }
+        if (moved > 0 && QLineF(movedBy, by).length() > tolerance)
+        {
+            return QStringLiteral("the points did not move by the same distance");
+        }
+        movedBy = by;
+        ++moved;
+    }
+    if (!expected.isEmpty() && moved != expected.toInt())
+    {
+        return QStringLiteral("%1 points moved, not %2").arg(moved).arg(expected);
+    }
+    const QList<QGraphicsItem *> items = m_scene->items();
+    for (QGraphicsItem *item : items)
+    {
+        const auto *spline = dynamic_cast<VAbstractSpline *>(item);
+        const VDataTool *tool = spline != nullptr ? VAbstractPattern::getTool(spline->getId()) : nullptr;
+        if (tool == nullptr)
+        {
+            continue;
+        }
+        if (!spline->pos().isNull())
+        {
+            return QStringLiteral("curve %1 is drawn shifted by %2,%3").arg(spline->getId()).arg(spline->pos().x())
+                .arg(spline->pos().y());
+        }
+        const VContainer data = tool->getData();
+        const QVector<QPointF> points = data.GeometricObject<VAbstractCurve>(spline->getId())->getPoints();
+        if (QLineF(spline->mapToScene(spline->path().pointAtPercent(0)), points.constFirst()).length() > tolerance
+            || QLineF(spline->mapToScene(spline->path().currentPosition()), points.constLast()).length() > tolerance)
+        {
+            return QStringLiteral("curve %1 is not drawn where its points are").arg(spline->getId());
+        }
+    }
+    return QString();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 bool TraceOutTool::runScript(const QString &script, QString *error)
 {
     const auto fail = [error](const QString &text)
@@ -520,14 +644,8 @@ bool TraceOutTool::runScript(const QString &script, QString *error)
         return toScene(QPointF(text.section(QLatin1Char(','), 0, 0).toDouble(),
                                text.section(QLatin1Char(','), 1, 1).toDouble()));
     };
-    const auto blockText = [this]()
-    {
-        QString text;
-        QTextStream stream(&text);
-        draftBlock().save(stream, 0);
-        return text;
-    };
-    QString before;
+    const auto blockText = [this]() { return contentOf(draftBlock()); };
+    QStringList before; // the block before each change, for "undo"
     const QStringList steps = script.split(QLatin1Char(';'), Qt::SkipEmptyParts);
     for (const QString &step : steps)
     {
@@ -569,13 +687,32 @@ bool TraceOutTool::runScript(const QString &script, QString *error)
             // One step back must give the block as it was before the last click.
             qApp->getUndoStack()->undo();
             QCoreApplication::processEvents();
-            if (blockText() != before)
+            if (before.isEmpty() || blockText() != before.takeLast())
             {
                 return fail(QStringLiteral("undo: one step back did not give the block as it was"));
             }
             continue;
         }
-        before = blockText();
+        if (what == QLatin1String("band") || what == QLatin1String("drag"))
+        {
+            const QPointF first = position(step.section(QLatin1Char(':'), 1, 1));
+            const QPointF second = position(step.section(QLatin1Char(':'), 2, 2));
+            if (what == QLatin1String("band"))
+            {
+                QPainterPath area;
+                area.addRect(QRectF(first, second).normalized());
+                m_scene->setSelectionArea(area);
+                continue;
+            }
+            before.append(blockText());
+            const QString problem = dragAndCheck(first, second, step.section(QLatin1Char(':'), 3, 3));
+            if (!problem.isEmpty())
+            {
+                return fail(QStringLiteral("%1: %2").arg(step, problem));
+            }
+            continue;
+        }
+        before.append(blockText());
         if (!m_active)
         {
             QString message;
