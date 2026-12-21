@@ -28,7 +28,8 @@ class VAbstractPattern;
 
 /**
  * @brief The PivotCutTool class runs "Cut and Pivot" on the active draft block. While it is active it takes the
- * clicks in the draft scene: the pivot, where to cut, the part that rotates. Then a window asks how far to rotate
+ * clicks in the draft scene: the pivot, where to cut, the part that rotates. After the cut a window opens. There the
+ * user can switch from "click the part" to choosing its lines one by one. Then the window asks how far to rotate
  * while the drawing shows the result; dragging in the drawing rotates too. It changes nothing itself: with OK it
  * hands the finished request to the main window (accepted), which makes the cut in one undo step.
  */
@@ -49,10 +50,28 @@ public:
     /** The settings key of "Create a new step automatically" (default: off). */
     static QString autoNewStepKey() { return QStringLiteral("steps/autoNewStep"); }
 
+    /** The settings key of "Choose the lines yourself" (default: off). */
+    static QString chooseLinesKey() { return QStringLiteral("pivotCut/chooseLines"); }
+
     /** The window for the rotation while it is open, else null. For tests. */
     PivotCutDialog *dialog() const;
     /** A left click at @p scenePos, as the draft view sends it. For tests. */
     void click(const QPointF &scenePos);
+    /**
+     * For trying the tool without a screen (SEAMLY2D_PIVOT_CUT with --bakeFree). Clicks and keys are sent as the
+     * events a person makes. The steps are separated by ";":
+     *   start                          the tool; needed again after it ended
+     *   click:X,Y                      a left click there, pattern units
+     *   key:enter|backspace|esc        in the drawing
+     *   choose:on|off, newstep:on|off  the switches in the window
+     *   set:close, set:percent=N, set:opening=N, set:angle=N
+     *   ok                             the OK button of the window
+     *   undo, redo                     one step; the block must be what it was before and after the last ok
+     *   block:NAME, chosen:N, step:pivot|cut|side|choose|adjust|off   checks
+     *   shot:FILE, window:FILE         a picture of the drawing, of the window
+     * @return false with @p error at the first step that fails.
+     */
+    bool runScript(const QString &script, QString *error);
 
 signals:
     /** What the user should do next, for the status bar. */
@@ -90,6 +109,11 @@ private:
     void drag(const QPointF &scenePos, bool snap);
     void release();
     void openDialog();
+    void showStep();
+    void setChooseLines(bool on);
+    void finishChoice();
+    void back();
+    void showChosen();
     void refresh();
     void updateMarks();
     void accept();

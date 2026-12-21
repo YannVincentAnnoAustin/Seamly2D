@@ -11,10 +11,12 @@
 #include "pivot_cut_overlay.h"
 
 #include <QBrush>
+#include <QFont>
 #include <QGraphicsEllipseItem>
 #include <QGraphicsLineItem>
 #include <QGraphicsPathItem>
 #include <QGraphicsScene>
+#include <QGraphicsSimpleTextItem>
 #include <QPainterPath>
 #include <QPen>
 
@@ -24,6 +26,7 @@ namespace
 {
 const QColor accent(0xff, 0x2e, 0x7e);
 const QColor scissors(0xd0, 0x1c, 0x1c);
+const QColor choice(0x00, 0x8c, 0xff);
 const qreal  overlayZ = 10000;
 
 QRectF around(const QPointF &center, qreal radius)
@@ -40,6 +43,7 @@ PivotCutOverlay::PivotCutOverlay(QGraphicsScene *scene)
     , m_cut(new QGraphicsLineItem())
     , m_opened(new QGraphicsLineItem())
     , m_rotated(new QGraphicsPathItem())
+    , m_chosen(new QGraphicsPathItem())
 {
     QPen mark(accent, 1.5);
     mark.setCosmetic(true);
@@ -60,9 +64,14 @@ PivotCutOverlay::PivotCutOverlay(QGraphicsScene *scene)
     m_rotated->setPen(rotated);
     m_rotated->setBrush(Qt::NoBrush);
 
+    QPen chosen(choice, 4);
+    chosen.setCosmetic(true);
+    m_chosen->setPen(chosen);
+    m_chosen->setBrush(Qt::NoBrush);
+
     for (QGraphicsItem *item : {static_cast<QGraphicsItem *>(m_pivot), static_cast<QGraphicsItem *>(m_cutPoint),
                                 static_cast<QGraphicsItem *>(m_cut), static_cast<QGraphicsItem *>(m_opened),
-                                static_cast<QGraphicsItem *>(m_rotated)})
+                                static_cast<QGraphicsItem *>(m_rotated), static_cast<QGraphicsItem *>(m_chosen)})
     {
         item->setZValue(overlayZ);
         item->setAcceptedMouseButtons(Qt::NoButton);
@@ -80,6 +89,8 @@ PivotCutOverlay::~PivotCutOverlay()
     delete m_cut;
     delete m_opened;
     delete m_rotated;
+    delete m_chosen;
+    qDeleteAll(m_numbers);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -119,4 +130,30 @@ void PivotCutOverlay::clearPreview()
 {
     m_rotated->setVisible(false);
     m_opened->setVisible(false);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void PivotCutOverlay::setChosen(const QVector<QPair<QPolygonF, QPointF>> &chosen)
+{
+    qDeleteAll(m_numbers);
+    m_numbers.clear();
+    QPainterPath path;
+    for (const QPair<QPolygonF, QPointF> &line : chosen)
+    {
+        path.addPolygon(line.first);
+        auto *number = new QGraphicsSimpleTextItem(QString::number(m_numbers.size() + 1));
+        QFont font = number->font();
+        font.setPointSize(14);
+        font.setBold(true);
+        number->setFont(font);
+        number->setBrush(choice);
+        number->setPos(line.second);
+        number->setFlag(QGraphicsItem::ItemIgnoresTransformations);
+        number->setAcceptedMouseButtons(Qt::NoButton);
+        number->setZValue(overlayZ);
+        m_scene->addItem(number);
+        m_numbers.append(number);
+    }
+    m_chosen->setPath(path);
+    m_chosen->setVisible(!chosen.isEmpty());
 }
