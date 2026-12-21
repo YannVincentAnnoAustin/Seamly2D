@@ -463,6 +463,217 @@ QRectF boundsOf(const FolderItem &item)
     return item.path.boundingRect();
 }
 
+// ---- lines and curves cut where they meet ----
+
+/** A straight piece or one Bezier curve of a path. */
+struct Piece
+{
+    bool    curve{false};
+    QPointF p[4]; // a line uses p[0] and p[3]
+
+    QPointF at(qreal t) const
+    {
+        if (!curve)
+        {
+            return p[0] + (p[3] - p[0]) * t;
+        }
+        const qreal u = 1 - t;
+        return u * u * u * p[0] + 3 * u * u * t * p[1] + 3 * u * t * t * p[2] + t * t * t * p[3];
+    }
+
+    /** The part between @p from and @p to (0..1). */
+    Piece part(qreal from, qreal to) const
+    {
+        Piece out;
+        out.curve = curve;
+        if (!curve)
+        {
+            out.p[0] = at(from);
+            out.p[3] = at(to);
+            return out;
+        }
+        // De Casteljau twice: cut off the end, then the start of what is left.
+        const auto split = [](const QPointF *q, qreal t, QPointF *first, QPointF *second)
+        {
+            const QPointF a = q[0] + (q[1] - q[0]) * t;
+            const QPointF b = q[1] + (q[2] - q[1]) * t;
+            const QPointF c = q[2] + (q[3] - q[2]) * t;
+            const QPointF ab = a + (b - a) * t;
+            const QPointF bc = b + (c - b) * t;
+            const QPointF mid = ab + (bc - ab) * t;
+            const QPointF f[4] = {q[0], a, ab, mid};
+            const QPointF g[4] = {mid, bc, c, q[3]};
+            for (int i = 0; i < 4; ++i)
+            {
+                first[i] = f[i];
+                second[i] = g[i];
+            }
+        };
+        QPointF head[4];
+        QPointF rest[4];
+        split(p, to, head, rest);
+        QPointF dropped[4];
+        if (from > 0 && to > 0)
+        {
+            split(head, from / to, dropped, out.p);
+        }
+        else
+        {
+            for (int i = 0; i < 4; ++i)
+            {
+                out.p[i] = head[i];
+            }
+        }
+        return out;
+    }
+
+    /** Where on the piece @p point lies (0..1), or -1 if it is further away than @p tolerance. */
+    qreal parameterOf(const QPointF &point, qreal tolerance) const
+    {
+        qreal best = 0;
+        if (!curve)
+        {
+            const QPointF d = p[3] - p[0];
+            const qreal length2 = d.x() * d.x() + d.y() * d.y();
+            if (length2 <= 0)
+            {
+                return -1;
+            }
+            best = qBound(0.0, ((point.x() - p[0].x()) * d.x() + (point.y() - p[0].y()) * d.y()) / length2, 1.0);
+        }
+        else
+        {
+            const int samples = 64;
+            qreal bestDistance = -1;
+            for (int i = 0; i <= samples; ++i)
+            {
+                const qreal distance = QLineF(at(qreal(i) / samples), point).length();
+                if (bestDistance < 0 || distance < bestDistance)
+                {
+                    bestDistance = distance;
+                    best = qreal(i) / samples;
+                }
+            }
+            qreal low = qMax(0.0, best - 1.0 / samples);
+            qreal high = qMin(1.0, best + 1.0 / samples);
+            for (int i = 0; i < 40; ++i)
+            {
+                const qreal a = low + (high - low) / 3;
+                const qreal b = high - (high - low) / 3;
+                if (QLineF(at(a), point).length() < QLineF(at(b), point).length())
+                {
+                    high = b;
+                }
+                else
+                {
+                    low = a;
+                }
+            }
+            best = (low + high) / 2;
+        }
+        return QLineF(at(best), point).length() <= tolerance ? best : -1;
+    }
+
+    QPainterPath path() const
+    {
+        QPainterPath out(p[0]);
+        if (curve)
+        {
+            out.cubicTo(p[1], p[2], p[3]);
+        }
+        else
+        {
+            out.lineTo(p[3]);
+        }
+        return out;
+    }
+};
+
+/**
+ * The lines and curves of @p edges as single pieces, each cut where the end of another one lies on it and where two
+ * straight lines cross. A draft is full of such places: a point on a line, a line that runs on past a corner.
+ */
+QVector<QPainterPath> cutAtJunctions(const QVector<QPainterPath> &edges, qreal tolerance)
+{
+    QVector<Piece> pieces;
+    for (const QPainterPath &edge : edges)
+    {
+        QPointF last;
+        for (int i = 0; i < edge.elementCount(); ++i)
+        {
+            const QPainterPath::Element e = edge.elementAt(i);
+            const QPointF point(e.x, e.y);
+            if (e.isLineTo() && QLineF(last, point).length() > tolerance)
+            {
+                Piece piece;
+                piece.p[0] = last;
+                piece.p[3] = point;
+                pieces.append(piece);
+            }
+            else if (e.isCurveTo() && i + 2 < edge.elementCount())
+            {
+                Piece piece;
+                piece.curve = true;
+                piece.p[0] = last;
+                piece.p[1] = point;
+                piece.p[2] = QPointF(edge.elementAt(i + 1).x, edge.elementAt(i + 1).y);
+                piece.p[3] = QPointF(edge.elementAt(i + 2).x, edge.elementAt(i + 2).y);
+                pieces.append(piece);
+                i += 2;
+                last = piece.p[3];
+                continue;
+            }
+            last = point;
+        }
+    }
+
+    QVector<QPainterPath> out;
+    for (int i = 0; i < pieces.size(); ++i)
+    {
+        const Piece &piece = pieces.at(i);
+        QVector<qreal> cuts;
+        const auto addCut = [&cuts, &piece, tolerance](qreal t)
+        {
+            if (t > 0 && t < 1 && QLineF(piece.at(t), piece.p[0]).length() > tolerance
+                && QLineF(piece.at(t), piece.p[3]).length() > tolerance)
+            {
+                cuts.append(t);
+            }
+        };
+        for (int j = 0; j < pieces.size(); ++j)
+        {
+            if (j == i)
+            {
+                continue;
+            }
+            const Piece &other = pieces.at(j);
+            addCut(piece.parameterOf(other.p[0], tolerance));
+            addCut(piece.parameterOf(other.p[3], tolerance));
+            if (!piece.curve && !other.curve)
+            {
+                QPointF crossing;
+                if (QLineF(piece.p[0], piece.p[3]).intersects(QLineF(other.p[0], other.p[3]), &crossing)
+                    == QLineF::BoundedIntersection)
+                {
+                    addCut(piece.parameterOf(crossing, tolerance));
+                }
+            }
+        }
+        std::sort(cuts.begin(), cuts.end());
+        qreal from = 0;
+        for (qreal t : qAsConst(cuts))
+        {
+            if (QLineF(piece.at(from), piece.at(t)).length() > tolerance)
+            {
+                out.append(piece.part(from, t).path());
+                from = t;
+            }
+        }
+        out.append(piece.part(from, 1).path());
+    }
+    return out;
+}
+
 // ---- the script ----
 
 QString number(qreal value)
@@ -1129,7 +1340,7 @@ QVector<QPainterPath> PatternFolder::closedOutlines(const QVector<QPainterPath> 
 
     QVector<QPainterPath> outlines;
     QVector<Edge> list;
-    for (const QPainterPath &path : edges)
+    for (const QPainterPath &path : cutAtJunctions(edges, tolerance))
     {
         if (path.elementCount() < 2 || path.length() <= tolerance)
         {
@@ -1795,65 +2006,78 @@ bool PatternFolder::addToGroup(QDomElement &draftBlock, const QString &groupName
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-QVector<quint32> PatternFolder::borderObjects(const QDomElement &calculation, const QVector<quint32> &outline)
+QVector<quint32> PatternFolder::borderObjects(const QDomElement &calculation, const QVector<quint32> &outline,
+                                              const BlockGeometry &geometry)
 {
     QHash<quint32, QDomElement> elements;
     for (QDomElement e = calculation.firstChildElement(); !e.isNull(); e = e.nextSiblingElement())
     {
         elements.insert(e.attribute(aId).toUInt(), e);
     }
-    // The points a node of the outline can be joined at: itself, or the two ends of a curve.
-    const auto ends = [&elements](quint32 id)
-    {
-        const QDomElement e = elements.value(id);
-        QVector<quint32> list;
-        if (e.tagName() == tagSpline)
-        {
-            if (e.hasAttribute(aPoint1))
-            {
-                list << e.attribute(aPoint1).toUInt() << e.attribute(aPoint4).toUInt();
-            }
-            else
-            {
-                const QDomElement first = e.firstChildElement(tagPathPoint);
-                const QDomElement last = e.lastChildElement(tagPathPoint);
-                list << first.attribute(aPSpline).toUInt() << last.attribute(aPSpline).toUInt();
-            }
-        }
-        else if (!e.isNull() && e.tagName() != tagPoint)
-        {
-            // An arc: its ends are no points of the file.
-        }
-        else
-        {
-            list << id;
-        }
-        return list;
-    };
 
+    // The outline as it came, and the places it runs through: its points and the ends of its curves.
     QVector<quint32> ids;
+    QVector<QPointF> places;
     for (quint32 id : outline)
     {
-        if (id != 0 && !ids.contains(id))
+        if (id == 0 || ids.contains(id))
         {
-            ids.append(id);
+            continue;
+        }
+        ids.append(id);
+        QPointF pos;
+        QString name;
+        FreeCurve curve;
+        if (geometry.point(id, pos, name))
+        {
+            places.append(pos);
+        }
+        else if (geometry.curve(id, curve) && curve.nodes.size() >= 2)
+        {
+            places.append(curve.nodes.first().pos);
+            places.append(curve.nodes.last().pos);
         }
     }
+
+    // A line is part of the border if the outline runs through two places on it. That is so for a line between
+    // two of its points, and also for one that only passes them (a point set on a line).
+    const qreal unit = pointsPerUnit(calculation);
+    const qreal tolerance = 0.02 * 72.0 / 25.4 / unit; // 0.02 mm in pattern units
     QVector<quint32> lines;
-    for (int i = 0; i < outline.size() && outline.size() > 1; ++i)
+    for (QDomElement e = calculation.firstChildElement(tagLine); !e.isNull(); e = e.nextSiblingElement(tagLine))
     {
-        const QVector<quint32> a = ends(outline.at(i));
-        const QVector<quint32> b = ends(outline.at((i + 1) % outline.size()));
-        for (QDomElement e = calculation.firstChildElement(tagLine); !e.isNull(); e = e.nextSiblingElement(tagLine))
+        const quint32 id = e.attribute(aId).toUInt();
+        QPointF a;
+        QPointF b;
+        QString name;
+        if (ids.contains(id) || e.attribute(aLineType) == none || !geometry.point(e.attribute(aFirstPoint).toUInt(), a, name)
+            || !geometry.point(e.attribute(aSecondPoint).toUInt(), b, name))
         {
-            const quint32 first = e.attribute(aFirstPoint).toUInt();
-            const quint32 second = e.attribute(aSecondPoint).toUInt();
-            const quint32 id = e.attribute(aId).toUInt();
-            if (first != second && ((a.contains(first) && b.contains(second)) || (a.contains(second) && b.contains(first)))
-                && !lines.contains(id) && !ids.contains(id))
+            continue;
+        }
+        Piece piece;
+        piece.p[0] = a;
+        piece.p[3] = b;
+        QVector<QPointF> on;
+        for (const QPointF &place : qAsConst(places))
+        {
+            if (piece.parameterOf(place, tolerance) < 0)
             {
-                lines.append(id);
+                continue;
             }
+            bool known = false;
+            for (const QPointF &other : qAsConst(on))
+            {
+                known = known || QLineF(other, place).length() <= tolerance;
+            }
+            if (!known)
+            {
+                on.append(place);
+            }
+        }
+        if (on.size() >= 2)
+        {
+            lines.append(id);
         }
     }
     std::sort(lines.begin(), lines.end());

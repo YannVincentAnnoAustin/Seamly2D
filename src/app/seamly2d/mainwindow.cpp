@@ -9348,8 +9348,10 @@ void MainWindow::draftContextMenuOnPaper(const QPointF &scenePos, const QPoint &
     {
         outline.append(node.id);
     }
+    // The active block is the one whose calculated objects are at hand.
     const QVector<quint32> border = PatternFolder::borderObjects(
-        doc->getDraftBlockElement(blockName).firstChildElement(VAbstractPattern::TagCalculation), outline);
+        doc->getDraftBlockElement(blockName).firstChildElement(VAbstractPattern::TagCalculation), outline,
+        ContainerGeometry(pattern, doc->documentElement()));
 
     QMenu menu;
     QAction *colour = menu.addAction(PatternFolder::colourAreaText());

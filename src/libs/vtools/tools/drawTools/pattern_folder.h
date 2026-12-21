@@ -155,8 +155,9 @@ public:
     // ---- geometry, public for the tests ----
 
     /**
-     * Joins lines and curves end to end and returns the outer border of every closed figure they make. Ends closer
-     * than @p tolerance count as joined; loose ends are left out. Empty when nothing closes.
+     * Joins lines and curves and returns the outer border of every closed figure they make. Ends closer than
+     * @p tolerance count as joined, also the end of one on the middle of another; straight lines that cross are
+     * joined at the crossing. Loose ends are left out. Empty when nothing closes.
      */
     static QVector<QPainterPath> closedOutlines(const QVector<QPainterPath> &edges, qreal tolerance);
 
@@ -178,11 +179,12 @@ public:
                            const std::function<quint32()> &nextId);
 
     /**
-     * What to put into "Mappe: Fläche" for an area whose border runs through @p outline (points and curves in
-     * order, as AreaSelection::outline() gives them): these, plus the lines of the block that join two
-     * neighbours.
+     * What to put into "Mappe: Fläche" for an area whose border runs through @p outline (points and curves, as
+     * AreaSelection::outline() gives them): these, plus every line of the block that two of these places lie on.
+     * A line inside the area may come along; the sheet fills the outer border of what the group holds.
      */
-    static QVector<quint32> borderObjects(const QDomElement &calculation, const QVector<quint32> &outline);
+    static QVector<quint32> borderObjects(const QDomElement &calculation, const QVector<quint32> &outline,
+                                          const BlockGeometry &geometry);
 
     /** addToGroup on the open pattern, as one undo step named @p undoText. False if nothing changed. */
     static bool mark(VAbstractPattern *doc, const QString &blockName, const QString &groupName,

@@ -38,6 +38,7 @@ private slots:
     void scriptRunsInAMockIllustrator() const;
     void closedOutlinesDropLooseEnds() const;
     void closedOutlinesKeepCurves() const;
+    void closedOutlinesJoinWhereLinesMeet() const;
     void rotationNeedsTwoPoints() const;
     void domGeometryReadsFreeObjects() const;
     void addToGroupCreatesAndExtends() const;

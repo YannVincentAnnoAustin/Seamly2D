@@ -924,6 +924,41 @@ void TST_PatternFolder::closedOutlinesDropLooseEnds() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+void TST_PatternFolder::closedOutlinesJoinWhereLinesMeet() const
+{
+    // A side that runs on past both corners, and sides that end on it: a point set on a line.
+    QVector<QPainterPath> outlines = PatternFolder::closedOutlines(
+        {line(0, -5, 0, 15), line(0, 0, 10, 0), line(10, 0, 10, 10), line(10, 10, 0, 10)}, 0.001);
+    QCOMPARE(outlines.size(), 1);
+    QVERIFY(qAbs(area(outlines.first()) - 100) < 0.01);
+
+    // Four lines that cross like "#": the field in the middle.
+    outlines = PatternFolder::closedOutlines(
+        {line(-3, 0, 13, 0), line(-3, 10, 13, 10), line(0, -3, 0, 13), line(10, -3, 10, 13)}, 0.001);
+    QCOMPARE(outlines.size(), 1);
+    QVERIFY(qAbs(area(outlines.first()) - 100) < 0.01);
+
+    // A line that ends on a curve cuts the curve there; both parts stay curves.
+    QPainterPath curve(QPointF(0, 0));
+    curve.cubicTo(0, 20, 20, 20, 20, 0);
+    const QPointF onCurve = curve.pointAtPercent(0.5); // (10, 15)
+    outlines = PatternFolder::closedOutlines({curve, line(0, 0, 10, 0), line(10, 0, onCurve.x(), onCurve.y())}, 0.001);
+    QCOMPARE(outlines.size(), 1);
+    QVERIFY(outlines.first().contains(QPointF(4, 6)));
+    QVERIFY(!outlines.first().contains(QPointF(16, 6)));
+    int curves = 0;
+    for (int i = 0; i < outlines.first().elementCount(); ++i)
+    {
+        curves += outlines.first().elementAt(i).isCurveTo() ? 1 : 0;
+    }
+    QCOMPARE(curves, 1);
+    // The half that is left follows the curve.
+    QPainterPath whole = curve;
+    whole.lineTo(0, 0);
+    QVERIFY(qAbs(area(outlines.first()) - area(whole) / 2) < 0.05);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 void TST_PatternFolder::closedOutlinesKeepCurves() const
 {
     // A half disc: the curve stays a curve (no polygon), whichever way its edge was drawn.
@@ -1087,19 +1122,34 @@ void TST_PatternFolder::addToGroupCreatesAndExtends() const
 void TST_PatternFolder::borderObjectsAddJoiningLines() const
 {
     const Fixture f(false);
-    // The square of "Marked" as the area selection gives it: its corners in order. The lines between neighbours
-    // come along, the diagonal 300-302 and the tail 301-304 do not.
+    const DomBlockGeometry geometry(f.root);
+    // The square of "Marked" as the area selection gives it: its corners. The lines between them come along (the
+    // diagonal too: it lies inside, the sheet fills the outer border); the tail 301-304 does not.
     const QDomElement calc = f.block(2).firstChildElement(QStringLiteral("calculation"));
-    const QVector<quint32> ids = PatternFolder::borderObjects(calc, {300, 301, 302, 303});
-    QCOMPARE(ids, QVector<quint32>({300, 301, 302, 303, 310, 311, 312, 313}));
+    QCOMPARE(PatternFolder::borderObjects(calc, {300, 301, 302, 303}, geometry),
+             QVector<quint32>({300, 301, 302, 303, 310, 311, 312, 313, 315}));
+    QCOMPARE(PatternFolder::borderObjects(calc, {302, 0, 302}, geometry), QVector<quint32>({302}));
+    QVERIFY(PatternFolder::borderObjects(calc, {}, geometry).isEmpty());
 
-    // Front: the shape below the bust line, by points and the armhole curve 33 (10 -> 6).
+    // Front, the paper above the bust line and left of the dart: the area selection names the points on its border,
+    // among them B1 (13), which only sits on the line 8-9, and the neck curve 31, but no lines.
     const QDomElement front = f.block(0).firstChildElement(QStringLiteral("calculation"));
-    const QVector<quint32> border = PatternFolder::borderObjects(front, {1, 14, 6, 7, 15, 8, 9, 13});
-    QVERIFY(border.contains(24u) && border.contains(27u) && border.contains(28u) && border.contains(29u));
-    QVERIFY(border.contains(23u));
-    QVERIFY(!border.contains(20u) && !border.contains(25u));
-    // A curve stands for its two ends: the line after it starts where it ends.
-    const QVector<quint32> withCurve = PatternFolder::borderObjects(front, {10, 33, 7});
-    QCOMPARE(withCurve, QVector<quint32>({10, 33, 7, 27}));
+    const QVector<quint32> border = PatternFolder::borderObjects(front, {13, 9, 31, 4, 2, 1}, geometry);
+    QCOMPARE(border, QVector<quint32>({13, 9, 31, 4, 2, 1, 20, 23, 26, 30}));
+
+    // What the sheet makes of it: one closed area, although the line 8-9 runs on past B1.
+    Fixture g(false);
+    QDomElement block = g.block(0);
+    quint32 id = 900;
+    QVERIFY(PatternFolder::addToGroup(block, PivotCut::groupArea(), border, [&id]() { return ++id; }));
+    const FolderStep step = g.steps().at(0);
+    const FolderLayer layer = step.layer(QStringLiteral("area"));
+    QCOMPARE(layer.items.size(), 1);
+    QVERIFY(!layer.items.first().fill.isEmpty());
+    const qreal size = area(layer.items.first().path) / (pt * pt);
+    QVERIFY2(size > 85 && size < 105, qPrintable(QString::number(size)));
+    // It ends at the bust line: nothing of the paper below it.
+    const Placement at(step.layer(QStringLiteral("pattern")).items.first().path, QPointF(10, 20), false); // line 20
+    QVERIFY(layer.items.first().path.contains(at.map(QPointF(3, 15))));
+    QVERIFY(!layer.items.first().path.contains(at.map(QPointF(3, 25))));
 }
