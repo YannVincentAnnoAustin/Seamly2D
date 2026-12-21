@@ -104,6 +104,7 @@
 #include "../vtools/undocommands/rename_draftblock.h"
 #include "../vtools/undocommands/delete_draftblock.h"
 #include "../vtools/undocommands/duplicate_draftblock.h"
+#include "../vtools/undocommands/insert_baked_block.h"
 #include "../vtools/undocommands/arrange_draftblocks.h"
 #include "../vtools/undocommands/reorder_draft_blocks.h"
 #include "../vwidgets/steps_widget.h"
@@ -122,6 +123,8 @@
 #include "../vtools/tools/drawTools/operation/operation_lines.h"
 #include "dialogs/duplicate_draftblock_dialog.h"
 #include "dialogs/pivot_cut_tool.h"
+#include "dialogs/macro_dialog.h"
+#include "../vmisc/commandoptions.h"
 #include "../vtools/undocommands/label/showpointname.h"
 #include "../vwidgets/global.h"
 #include "../vwidgets/svg_frame_filter.h"
@@ -144,6 +147,8 @@
 #include <QUndoStack>
 #include <QAction>
 #include <QProcess>
+#include <QRegularExpression>
+#include <QTemporaryDir>
 #include <QSettings>
 #include <QtGlobal>
 #include <QDesktopServices>
@@ -5039,6 +5044,7 @@ void MainWindow::Clear()
     ui->arrangeDraftBlocks_Action->setEnabled(false);
     ui->bakeMeasurements_Action->setEnabled(false);
     ui->makeBlockIndependent_Action->setEnabled(false);
+    ui->macro_Action->setEnabled(false);
     ui->sendToIllustrator_Action->setEnabled(false);
     ui->showOnlyActiveDraftBlock_Action->setEnabled(false);
 
@@ -5443,6 +5449,7 @@ void MainWindow::setWidgetsEnabled(bool enable)
     ui->arrangeDraftBlocks_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 1));
     ui->bakeMeasurements_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->makeBlockIndependent_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
+    ui->macro_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->sendToIllustrator_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->showOnlyActiveDraftBlock_Action->setEnabled(enable && draftStage);
 
@@ -6967,6 +6974,7 @@ void MainWindow::createActions()
     connect(ui->bakeMeasurements_Action, &QAction::triggered, this, &MainWindow::bakeMeasurements);
     connect(ui->makeBlockIndependent_Action, &QAction::triggered, this, &MainWindow::makeBlockIndependent);
     connect(ui->pivotCut_Action, &QAction::triggered, this, &MainWindow::togglePivotCut);
+    connect(ui->macro_Action, &QAction::triggered, this, &MainWindow::showMacroDialog);
     connect(ui->lineStylePresets_Action, &QAction::triggered, this, [this]() { LineStylePresets::edit(this); });
     connect(ui->areaSelectionBorders_Action, &QAction::triggered, this, [this]()
     {
@@ -9924,6 +9932,257 @@ bool MainWindow::bakeAndFreeAll(QString *error)
 
 //---------------------------------------------------------------------------------------------------------------------
 /**
+ * @brief showMacroDialog the "Macro" window: choose a basic block and its values, insert it baked and independent.
+ */
+void MainWindow::showMacroDialog()
+{
+    if (doc->draftBlockCount() == 0)
+    {
+        return;
+    }
+    qApp->getSceneView()->itemClicked(nullptr);
+
+    MacroDialog dialog(this);
+    // After a failure the window comes back as it was, so a wrong value or measurement file can be corrected.
+    while (dialog.exec() == QDialog::Accepted)
+    {
+        QString error;
+        QStringList inserted;
+        QApplication::setOverrideCursor(Qt::WaitCursor);
+        setStatusMessage(tr("Calculating the basic block..."));
+        const bool ok = insertMacroBlock(dialog.request(), &error, &inserted);
+        QApplication::restoreOverrideCursor();
+        if (ok)
+        {
+            setWidgetsEnabled(true);
+            ui->view->zoomToFit();
+            setStatusMessage(tr("Basic block inserted as \"%1\": no formulas, every object is independent.")
+                                 .arg(inserted.join(QStringLiteral("\", \""))));
+            return;
+        }
+        setStatusMessage(QString());
+        QMessageBox::warning(this, tr("Macro"),
+                             tr("The basic block could not be inserted:\n\n%1\n\nThe open pattern was not changed.")
+                                 .arg(error));
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief calculateMacroBlock let a second run of the program calculate the basic block of @p request: copies of the
+ * block and of the measurement file (with the edited values) go into @p folder, and "--bakeFree" turns them into a
+ * baked, independent pattern there. The basic block, its measurement file and the open pattern are not touched.
+ * @param result the file the calculated block was saved to
+ */
+bool MainWindow::calculateMacroBlock(const MacroRequest &request, const QString &folder, QString *result,
+                                     QString *error) const
+{
+    const QDir dir(folder);
+    const QString blockSuffix = QFileInfo(request.blockFile).suffix().isEmpty() ? sm2dExt
+                                                                                : QFileInfo(request.blockFile).suffix();
+    const QString measurementSuffix = QFileInfo(request.measurementFile).suffix().isEmpty()
+                                          ? smisExt : QFileInfo(request.measurementFile).suffix();
+    const QString blockCopy = dir.filePath(QStringLiteral("block.") + blockSuffix);
+    const QString measurementCopy = dir.filePath(QStringLiteral("measurements.") + measurementSuffix);
+    *result = dir.filePath(QStringLiteral("result.") + sm2dExt);
+
+    // A block that is not linked to a measurement file is calculated without one.
+    const bool withMeasurements = !request.measurementFile.isEmpty();
+    if (!MacroValues::writeBlockCopy(request.blockFile, blockCopy, request.block, error)
+        || (withMeasurements && !MacroValues::writeMeasurementCopy(request.measurementFile, measurementCopy,
+                                                                   request.measurements, error)))
+    {
+        return false;
+    }
+
+    QStringList arguments{QStringLiteral("--") + LONG_OPTION_BAKEFREE, *result};
+    if (withMeasurements)
+    {
+        arguments << QStringLiteral("-") + SINGLE_OPTION_MEASUREFILE << measurementCopy;
+    }
+    arguments << blockCopy;
+    QProcess process;
+    process.setProgram(QCoreApplication::applicationFilePath());
+    process.setArguments(arguments);
+    process.setWorkingDirectory(folder);
+    process.setProcessChannelMode(QProcess::SeparateChannels);
+    process.setStandardOutputFile(QProcess::nullDevice());
+    // The output is kept in a file: a pipe nobody reads while waiting would block a talkative child.
+    const QString log = dir.filePath(QStringLiteral("messages.txt"));
+    process.setStandardErrorFile(log);
+    process.start();
+
+    const int timeout = 180000;
+    if (!process.waitForStarted(15000))
+    {
+        *error = tr("The program could not start a second time to calculate the basic block (%1).")
+                     .arg(process.errorString());
+        return false;
+    }
+    if (!process.waitForFinished(timeout))
+    {
+        process.kill();
+        process.waitForFinished(5000);
+        *error = tr("Calculating the basic block took longer than %n second(s) and was stopped.", "",
+                    timeout / 1000);
+        return false;
+    }
+
+    if (process.exitStatus() == QProcess::NormalExit && process.exitCode() == V_EX_OK && QFileInfo::exists(*result))
+    {
+        return true;
+    }
+
+    // What the second run said: its warnings and errors, without the debug chatter.
+    QStringList messages;
+    QFile file(log);
+    if (file.open(QIODevice::ReadOnly))
+    {
+        bool keep = false;
+        const QStringList lines = QString::fromUtf8(file.readAll()).split(QLatin1Char('\n'));
+        for (const QString &line : lines)
+        {
+            static const QRegularExpression level(QStringLiteral("^(DEBUG|INFO|WARNING|CRITICAL|FATAL):"));
+            const QRegularExpressionMatch match = level.match(line);
+            if (match.hasMatch())
+            {
+                keep = match.captured(1) == QLatin1String("CRITICAL") || match.captured(1) == QLatin1String("FATAL");
+                if (keep)
+                {
+                    messages.append(line.mid(match.capturedLength()).trimmed());
+                }
+            }
+            else if (keep && !line.trimmed().isEmpty())
+            {
+                messages.append(line.trimmed());
+            }
+        }
+    }
+    messages.removeAll(QString());
+    // Paths of the copies mean nothing to the user: name the files they stand for.
+    QString text = messages.join(QLatin1Char('\n'));
+    text.replace(measurementCopy, QDir::toNativeSeparators(request.measurementFile));
+    text.replace(blockCopy, QDir::toNativeSeparators(request.blockFile));
+    if (text.isEmpty())
+    {
+        text = process.exitStatus() == QProcess::NormalExit
+                   ? tr("The calculation ended with error code %1.").arg(process.exitCode())
+                   : tr("The calculation ended unexpectedly.");
+    }
+    *error = text;
+    return false;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief insertMacroBlock calculate the basic block of @p request and put it into the open pattern as new draft
+ * blocks: baked, independent, with new ids and unique names, to the right of the existing blocks. One undo step.
+ * On an error the open pattern is as before. Nothing is saved.
+ * @param inserted the names of the new draft blocks
+ */
+bool MainWindow::insertMacroBlock(const MacroRequest &request, QString *error, QStringList *inserted)
+{
+    QString problem;
+    const auto fail = [&problem, error]()
+    {
+        if (error != nullptr)
+        {
+            *error = problem;
+        }
+        return false;
+    };
+
+    if (request.blockFile.isEmpty() || !request.block.error.isEmpty() || !request.measurements.error.isEmpty())
+    {
+        problem = request.blockFile.isEmpty() ? tr("No basic block was chosen.")
+                  : !request.block.error.isEmpty() ? request.block.error : request.measurements.error;
+        return fail();
+    }
+
+    QTemporaryDir folder;
+    if (!folder.isValid())
+    {
+        problem = tr("No temporary folder could be created (%1).").arg(folder.errorString());
+        return fail();
+    }
+    QString resultFile;
+    if (!calculateMacroBlock(request, folder.path(), &resultFile, &problem))
+    {
+        return fail();
+    }
+
+    QDomDocument source;
+    {
+        QFile file(resultFile);
+        QString message;
+        if (!file.open(QIODevice::ReadOnly) || !source.setContent(&file, &message))
+        {
+            problem = tr("The calculated basic block can not be read (%1).").arg(message);
+            return fail();
+        }
+    }
+
+    InsertBakedBlock::Options options;
+    options.minFreeId = VContainer::getId() + 1;
+    const QString sourceUnit = source.documentElement().firstChildElement(QStringLiteral("unit")).text().trimmed();
+    if (!sourceUnit.isEmpty())
+    {
+        options.scale = UnitConvertor(1.0, StrToUnits(sourceUnit), qApp->patternUnit());
+    }
+    // To the right of everything that is there, at the height of its top edge.
+    const QMap<QString, QRectF> rects = draftBlockSceneRects();
+    QRectF all;
+    for (const QRectF &rect : rects)
+    {
+        all = all.isNull() ? rect : all.united(rect);
+    }
+    if (!all.isNull())
+    {
+        options.place = true;
+        options.topLeft = QPointF(qApp->fromPixel(all.right()) + UnitConvertor(5, Unit::Cm, qApp->patternUnit()),
+                                  qApp->fromPixel(all.top()));
+    }
+
+    const InsertBakedBlock::Prepared prepared = InsertBakedBlock::prepare(source, *doc, options);
+    if (!prepared.error.isEmpty())
+    {
+        problem = prepared.error;
+        return fail();
+    }
+
+    const QString previousBlock = doc->getActiveDraftBlockName();
+    auto *command = new InsertBakedBlock(doc, prepared.blocks, previousBlock, draft_block_combobox);
+    connect(command, &InsertBakedBlock::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
+    qApp->getUndoStack()->push(command);
+
+    // The pattern must read with the new blocks. If it does not, they are taken out again by hand: a failed parse
+    // has emptied the undo list.
+    bool complete = guiEnabled;
+    for (const QString &name : prepared.names)
+    {
+        complete = complete && doc->getPatternPieces().contains(name);
+    }
+    if (!complete)
+    {
+        InsertBakedBlock::removeBlocks(doc->documentElement(), prepared.names);
+        fullParseFile();
+        if (draft_block_combobox->findText(previousBlock) != -1)
+        {
+            draft_block_combobox->setCurrentIndex(draft_block_combobox->findText(previousBlock));
+        }
+        problem = tr("The pattern could not be read with the new draft block; it was taken out again.");
+        return fail();
+    }
+
+    if (inserted != nullptr)
+    {
+        *inserted = prepared.names;
+    }
+    return true;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
  * @brief arrangeDraftBlocks place all draft blocks next to each other from left to right, aligned at the top.
  * Only the base points move; everything else follows. One undo step.
  */
@@ -10275,6 +10534,37 @@ void MainWindow::processCommandLine()
             if (!ok)
             {
                 qCritical() << tr("Could not bake and make independent: %1").arg(error);
+            }
+            qApp->exit(ok ? V_EX_OK : V_EX_DATAERR);
+            return;
+        }
+
+        if (loaded && !cmd->insertMacroPath().isEmpty())
+        {
+            // What the macro window does, without the window: calculate the basic block with its measurements,
+            // insert it baked and independent, and save the pattern under the given name.
+            MacroRequest request;
+            request.blockFile = cmd->insertMacroPath();
+            request.block = MacroValues::readBlock(request.blockFile);
+            request.measurementFile = cmd->macroMeasurementsPath().isEmpty() ? request.block.measurementFile
+                                                                             : cmd->macroMeasurementsPath();
+            if (!request.measurementFile.isEmpty())
+            {
+                request.measurements = MacroValues::readMeasurements(request.measurementFile);
+            }
+            QString error = !request.block.error.isEmpty() ? request.block.error : request.measurements.error;
+            bool ok = error.isEmpty() && !cmd->macroOutputPath().isEmpty();
+            if (ok)
+            {
+                ok = insertMacroBlock(request, &error);
+            }
+            if (ok)
+            {
+                ok = doc->SaveDocument(cmd->macroOutputPath(), error);
+            }
+            if (!ok)
+            {
+                qCritical() << tr("Could not insert the basic block: %1").arg(error);
             }
             qApp->exit(ok ? V_EX_OK : V_EX_DATAERR);
             return;

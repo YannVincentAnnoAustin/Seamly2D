@@ -87,6 +87,8 @@
 #include "tst_pivotcut.h"
 #include "tst_reorderdraftblocks.h"
 #include "tst_stepswidget.h"
+#include "tst_insertbakedblock.h"
+#include "tst_macrovalues.h"
 #include "tst_bakedetect.h"
 #include "tst_areaoutline.h"
 
@@ -210,6 +212,8 @@ int main(int argc, char** argv)
     ASSERT_TEST(new TST_PivotCut());
     ASSERT_TEST(new TST_ReorderDraftBlocks());
     ASSERT_TEST(new TST_StepsWidget());
+    ASSERT_TEST(new TST_InsertBakedBlock());
+    ASSERT_TEST(new TST_MacroValues());
     ASSERT_TEST(new TST_BakeDetect());
 
     return status;

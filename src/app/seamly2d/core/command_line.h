@@ -77,6 +77,12 @@ public:
     bool                   isTestModeEnabled() const;
     /** The file to save the baked, independent pattern to; empty if not asked for. */
     QString                bakeFreePath() const;
+    /** --insertMacro: the basic block to insert into the input pattern; empty if not asked for. */
+    QString                insertMacroPath() const;
+    /** --macroMeasurements: the measurement file for that block; empty means the one linked in the block. */
+    QString                macroMeasurementsPath() const;
+    /** --macroOutput: where the pattern with the inserted block is saved. */
+    QString                macroOutputPath() const;
     bool                   isNoScalingEnabled() const;
     bool                   isExportEnabled() const;
     QString                measurementPathOption() const;

@@ -413,6 +413,34 @@ void VCommandLine::initOptions(VCommandLineOptions &options, QMap<QString, int> 
                                   "the result as <file>. The input file is not changed."),
         translate("VCommandLine", "file")));
 
+    // --insertMacro, --macroMeasurements, --macroOutput: what the macro window does, without a window. For tests;
+    // not shown in the help.
+    {
+        m_options_index.insert(LONG_OPTION_INSERTMACRO, index++);
+        auto *insertMacro = new QCommandLineOption({LONG_OPTION_INSERTMACRO},
+            translate("VCommandLine", "Insert the basic block <file> into the pattern, baked and independent, and "
+                                      "save the result as given with --macroOutput. No file but that one is "
+                                      "written."),
+            translate("VCommandLine", "file"));
+        insertMacro->setFlags(QCommandLineOption::HiddenFromHelp);
+        options.append(insertMacro);
+
+        m_options_index.insert(LONG_OPTION_MACROMEASUREMENTS, index++);
+        auto *macroMeasurements = new QCommandLineOption({LONG_OPTION_MACROMEASUREMENTS},
+            translate("VCommandLine", "The measurement file the basic block is calculated with. Without it the "
+                                      "file linked in the basic block is used."),
+            translate("VCommandLine", "file"));
+        macroMeasurements->setFlags(QCommandLineOption::HiddenFromHelp);
+        options.append(macroMeasurements);
+
+        m_options_index.insert(LONG_OPTION_MACROOUTPUT, index++);
+        auto *macroOutput = new QCommandLineOption({LONG_OPTION_MACROOUTPUT},
+            translate("VCommandLine", "The file the pattern with the inserted basic block is saved to."),
+            translate("VCommandLine", "file"));
+        macroOutput->setFlags(QCommandLineOption::HiddenFromHelp);
+        options.append(macroOutput);
+    }
+
     // --test: Run program in test mode with single pattern file without showing mainwindow
     m_options_index.insert(LONG_OPTION_TEST, index++);
     options.append(new QCommandLineOption({SINGLE_OPTION_TEST, LONG_OPTION_TEST},
@@ -665,7 +693,8 @@ VLayoutGeneratorPtr VCommandLine::defaultlayoutGenerator() const
 
      // FIXME: Add more conditions here if new CLI modes are introduced that should disable the GUI
      command_line->m_is_gui_enabled = !(command_line->isExportEnabled() || command_line->isTestModeEnabled()
-                                        || !command_line->bakeFreePath().isEmpty());
+                                        || !command_line->bakeFreePath().isEmpty()
+                                        || !command_line->insertMacroPath().isEmpty());
 
      return command_line;
  }
@@ -699,6 +728,27 @@ void VCommandLine::reset()
 QString VCommandLine::bakeFreePath() const
 {
     return parser.value(*m_options_used.value(m_options_index.value(LONG_OPTION_BAKEFREE)));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief The basic block to insert into the input pattern (--insertMacro); empty if not asked for.
+QString VCommandLine::insertMacroPath() const
+{
+    return parser.value(*m_options_used.value(m_options_index.value(LONG_OPTION_INSERTMACRO)));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief The measurement file for the basic block (--macroMeasurements); empty: the one linked in the block.
+QString VCommandLine::macroMeasurementsPath() const
+{
+    return parser.value(*m_options_used.value(m_options_index.value(LONG_OPTION_MACROMEASUREMENTS)));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief The file the pattern with the inserted basic block is saved to (--macroOutput).
+QString VCommandLine::macroOutputPath() const
+{
+    return parser.value(*m_options_used.value(m_options_index.value(LONG_OPTION_MACROOUTPUT)));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -828,7 +878,8 @@ QString VCommandLine::measurementPathOption() const
 {
     QString measure;
     if (parser.isSet(*m_options_used.value(m_options_index.value(LONG_OPTION_MEASUREFILE)))
-        && (isExportEnabled() || isTestModeEnabled() || !bakeFreePath().isEmpty()))
+        && (isExportEnabled() || isTestModeEnabled() || !bakeFreePath().isEmpty()
+            || !insertMacroPath().isEmpty()))
         // TODO: Currently restricting general use of measure file until window handling is improved
     {
         measure = parser.value(*m_options_used.value(m_options_index.value(LONG_OPTION_MEASUREFILE)));

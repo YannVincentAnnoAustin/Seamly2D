@@ -30,31 +30,6 @@
 
 namespace
 {
-// Attributes that hold an object id (pattern schema v0.7.6).
-const QSet<QString> &idAttributes()
-{
-    static const QSet<QString> attrs {
-        "id", "idObject", "idTool", "firstPoint", "secondPoint", "thirdPoint", "basePoint", "pShoulder",
-        "p1Line", "p2Line", "splinePath", "spline", "p1Line1", "p1Line2", "p2Line1", "p2Line2", "center",
-        "axisP1", "axisP2", "arc", "elArc", "curve", "curve1", "curve2", "firstArc", "secondArc", "c1Center",
-        "c2Center", "tangent", "cCenter", "point1", "point2", "point3", "point4", "dartP1", "dartP2", "dartP3",
-        "baseLineP1", "baseLineP2", "pSpline", "start", "end", "path", "object", "tool", "centerAnchor",
-        "topLeftAnchor", "bottomRightAnchor", "topAnchor", "bottomAnchor", "centerPin", "topLeftPin",
-        "bottomRightPin", "topPin", "bottomPin"};
-    return attrs;
-}
-
-// Attributes that may contain a formula.
-const QStringList &formulaAttributes()
-{
-    static const QStringList attrs {
-        "length", "angle", "angle1", "angle2", "length1", "length2", "radius", "radius1", "radius2",
-        "rotationAngle", "c1Radius", "c2Radius", "cRadius", "formula", "kAsm1", "kAsm2", "kCurve", "width",
-        "height", "rotation", "before", "after", "foldPosition", "notchLength", "notchWidth", "notchAngle",
-        "arrowLength", "f1", "f2"};
-    return attrs;
-}
-
 // Built-in variables that contain point names (longest first).
 const QStringList &curvePrefixes()
 {
@@ -114,35 +89,6 @@ void walk(const QDomElement &e, F fn)
     }
 }
 
-QVector<quint32> definedIds(const QDomElement &block)
-{
-    QVector<quint32> ids;
-    walk(block, [&ids](const QDomElement &e)
-    {
-        const QString id = e.attribute("id");
-        if (isUInt(id))
-        {
-            ids.append(id.toUInt());
-        }
-        if (e.tagName() == "item" && e.parentNode().toElement().tagName() == "destination"
-            && isUInt(e.attribute("idObject")))
-        {
-            ids.append(e.attribute("idObject").toUInt());
-        }
-        if (e.tagName() == "point" && e.attribute("type") == "trueDarts")
-        {
-            for (const QString &a : {QStringLiteral("point1"), QStringLiteral("point2")})
-            {
-                if (isUInt(e.attribute(a)))
-                {
-                    ids.append(e.attribute(a).toUInt());
-                }
-            }
-        }
-    });
-    return ids;
-}
-
 QString applyAffix(const QString &name, const DraftBlockDuplicator::Options &o)
 {
     return o.affixAtFront ? o.affix + name : name + o.affix;
@@ -175,6 +121,122 @@ QHash<QString, QString> planNames(const DraftBlockDuplicator::BlockNames &info,
     return nameMap;
 }
 } // namespace
+
+//---------------------------------------------------------------------------------------------------------------------
+// Attributes that hold an object id (pattern schema v0.7.6).
+const QSet<QString> &DraftBlockDuplicator::idAttributes()
+{
+    static const QSet<QString> attrs {
+        "id", "idObject", "idTool", "firstPoint", "secondPoint", "thirdPoint", "basePoint", "pShoulder",
+        "p1Line", "p2Line", "splinePath", "spline", "p1Line1", "p1Line2", "p2Line1", "p2Line2", "center",
+        "axisP1", "axisP2", "arc", "elArc", "curve", "curve1", "curve2", "firstArc", "secondArc", "c1Center",
+        "c2Center", "tangent", "cCenter", "point1", "point2", "point3", "point4", "dartP1", "dartP2", "dartP3",
+        "baseLineP1", "baseLineP2", "pSpline", "start", "end", "path", "object", "tool", "centerAnchor",
+        "topLeftAnchor", "bottomRightAnchor", "topAnchor", "bottomAnchor", "centerPin", "topLeftPin",
+        "bottomRightPin", "topPin", "bottomPin", "basepoint"};
+    return attrs;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// Attributes that may contain a formula.
+const QStringList &DraftBlockDuplicator::formulaAttributes()
+{
+    static const QStringList attrs {
+        "length", "angle", "angle1", "angle2", "length1", "length2", "radius", "radius1", "radius2",
+        "rotationAngle", "c1Radius", "c2Radius", "cRadius", "formula", "kAsm1", "kAsm2", "kCurve", "width",
+        "height", "rotation", "before", "after", "foldPosition", "notchLength", "notchWidth", "notchAngle",
+        "arrowLength", "f1", "f2"};
+    return attrs;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QVector<quint32> DraftBlockDuplicator::definedIds(const QDomElement &block)
+{
+    QVector<quint32> ids;
+    walk(block, [&ids](const QDomElement &e)
+    {
+        const QString id = e.attribute("id");
+        if (isUInt(id))
+        {
+            ids.append(id.toUInt());
+        }
+        if (e.tagName() == "item" && e.parentNode().toElement().tagName() == "destination"
+            && isUInt(e.attribute("idObject")))
+        {
+            ids.append(e.attribute("idObject").toUInt());
+        }
+        if (e.tagName() == "point" && e.attribute("type") == "trueDarts")
+        {
+            for (const QString &a : {QStringLiteral("point1"), QStringLiteral("point2")})
+            {
+                if (isUInt(e.attribute(a)))
+                {
+                    ids.append(e.attribute(a).toUInt());
+                }
+            }
+        }
+    });
+    return ids;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void DraftBlockDuplicator::remapIds(const QDomElement &root, const std::function<QString(const QString &)> &mapId)
+{
+    walk(root, [&mapId](const QDomElement &e)
+    {
+        QDomElement el = e;
+        const QString tag = el.tagName();
+        const QDomNamedNodeMap attrs = el.attributes();
+        QVector<QPair<QString, QString>> changes;
+        for (int a = 0; a < attrs.count(); ++a)
+        {
+            const QDomAttr attr = attrs.item(a).toAttr();
+            const QString an = attr.name();
+            const QString av = attr.value();
+            if (idAttributes().contains(an) && isUInt(av))
+            {
+                if ((an == "start" || an == "end" || an == "path") && tag != "record")
+                {
+                    continue;
+                }
+                if ((an == "object" || an == "tool") && tag != "item")
+                {
+                    continue;
+                }
+                if (an == "basepoint" && tag != "image")
+                {
+                    continue;
+                }
+                const QString nv = mapId(av);
+                if (nv != av)
+                {
+                    changes.append(qMakePair(an, nv));
+                }
+            }
+        }
+        for (const auto &c : changes)
+        {
+            el.setAttribute(c.first, c.second);
+        }
+        // ids as text content (anchors, union tool children)
+        if ((tag == "record" && el.parentNode().toElement().tagName() == "anchors") || tag == "child")
+        {
+            const QString t = el.text().trimmed();
+            if (isUInt(t))
+            {
+                const QString nt = mapId(t);
+                if (nt != t)
+                {
+                    while (el.hasChildNodes())
+                    {
+                        el.removeChild(el.firstChild());
+                    }
+                    el.appendChild(el.ownerDocument().createTextNode(nt));
+                }
+            }
+        }
+    });
+}
 
 //---------------------------------------------------------------------------------------------------------------------
 QStringList DraftBlockDuplicator::BlockNames::all() const
@@ -673,38 +735,10 @@ DraftBlockDuplicator::Result DraftBlockDuplicator::duplicate(const QDomDocument 
     }
 
     // ids and formulas
+    remapIds(copy, mapId);
     walk(copy, [&](const QDomElement &e)
     {
         QDomElement el = e;
-        const QString tag = el.tagName();
-        const QDomNamedNodeMap attrs = el.attributes();
-        QVector<QPair<QString, QString>> changes;
-        for (int a = 0; a < attrs.count(); ++a)
-        {
-            const QDomAttr attr = attrs.item(a).toAttr();
-            const QString an = attr.name();
-            const QString av = attr.value();
-            if (idAttributes().contains(an) && isUInt(av))
-            {
-                if ((an == "start" || an == "end" || an == "path") && tag != "record")
-                {
-                    continue;
-                }
-                if ((an == "object" || an == "tool") && tag != "item")
-                {
-                    continue;
-                }
-                const QString nv = mapId(av);
-                if (nv != av)
-                {
-                    changes.append(qMakePair(an, nv));
-                }
-            }
-        }
-        for (const auto &c : changes)
-        {
-            el.setAttribute(c.first, c.second);
-        }
         for (const QString &fa : formulaAttributes())
         {
             if (el.hasAttribute(fa))
@@ -715,20 +749,6 @@ DraftBlockDuplicator::Result DraftBlockDuplicator::duplicate(const QDomDocument 
                 {
                     el.setAttribute(fa, nv);
                     ++r.formulas;
-                }
-            }
-        }
-        // ids as text content (anchors, union tool children)
-        if ((tag == "record" && el.parentNode().toElement().tagName() == "anchors") || tag == "child")
-        {
-            const QString t = el.text().trimmed();
-            if (isUInt(t))
-            {
-                const QString nt = mapId(t);
-                if (nt != t)
-                {
-                    clear(el);
-                    el.appendChild(el.ownerDocument().createTextNode(nt));
                 }
             }
         }

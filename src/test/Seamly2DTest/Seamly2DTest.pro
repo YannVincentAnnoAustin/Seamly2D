@@ -64,6 +64,8 @@ SOURCES += \
     tst_pivotcut.cpp \
     tst_reorderdraftblocks.cpp \
     tst_stepswidget.cpp \
+    tst_insertbakedblock.cpp \
+    tst_macrovalues.cpp \
     tst_bakedetect.cpp \
     tst_areaoutline.cpp
 
@@ -106,6 +108,8 @@ HEADERS += \
     tst_pivotcut.h \
     tst_reorderdraftblocks.h \
     tst_stepswidget.h \
+    tst_insertbakedblock.h \
+    tst_macrovalues.h \
     tst_bakedetect.h \
     tst_areaoutline.h
 

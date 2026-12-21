@@ -74,6 +74,8 @@ private slots:
     void TestOpenCollection();
     void bakeFreeCollection_data() const;
     void bakeFreeCollection();
+    void insertMacroCollection_data() const;
+    void insertMacroCollection();
     void cleanupTestCase();
 
 private:
