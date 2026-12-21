@@ -62,6 +62,7 @@ SOURCES += \
     tst_freepoint.cpp \
     tst_freeblock.cpp \
     tst_reorderdraftblocks.cpp \
+    tst_stepswidget.cpp \
     tst_bakedetect.cpp \
     tst_areaoutline.cpp
 
@@ -102,6 +103,7 @@ HEADERS += \
     tst_freepoint.h \
     tst_freeblock.h \
     tst_reorderdraftblocks.h \
+    tst_stepswidget.h \
     tst_bakedetect.h \
     tst_areaoutline.h
 
