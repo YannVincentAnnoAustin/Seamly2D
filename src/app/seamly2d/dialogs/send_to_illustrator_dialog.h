@@ -25,6 +25,7 @@
 #include <QStringList>
 
 class QCheckBox;
+class QComboBox;
 class QDoubleSpinBox;
 class QLabel;
 class QLineEdit;
@@ -42,6 +43,8 @@ public:
     SendToIllustratorDialog(const QStringList &blocks, const QString &activeBlock, const QString &unitName,
                             qreal defaultMargin, QWidget *parent = nullptr);
 
+    /** True: the pattern folder, every draft block as one step. False: the chosen draft blocks as they are. */
+    bool        patternFolder() const;
     QStringList selectedBlocks() const;
     bool        newDocument() const;
     QString     illustratorFile() const;
@@ -52,6 +55,7 @@ protected:
     virtual void accept() override;
 
 private:
+    QComboBox      *m_mode;
     QListWidget    *m_blocks;
     QRadioButton   *m_existing;
     QRadioButton   *m_new;
@@ -59,7 +63,10 @@ private:
     QPushButton    *m_browse;
     QDoubleSpinBox *m_margin;
     QCheckBox      *m_pointNames;
+    QLabel         *m_hint;
     QLabel         *m_error;
+    QPushButton    *m_all;
+    QPushButton    *m_none;
 
     void browse();
     void updateState();

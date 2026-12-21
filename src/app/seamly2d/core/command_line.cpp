@@ -439,6 +439,16 @@ void VCommandLine::initOptions(VCommandLineOptions &options, QMap<QString, int> 
             translate("VCommandLine", "file"));
         macroOutput->setFlags(QCommandLineOption::HiddenFromHelp);
         options.append(macroOutput);
+
+        // --patternFolder: what "Send to Illustrator" writes for the pattern folder, without a window and without
+        // Illustrator. For tests; not shown in the help.
+        m_options_index.insert(LONG_OPTION_PATTERNFOLDER, index++);
+        auto *patternFolder = new QCommandLineOption({LONG_OPTION_PATTERNFOLDER},
+            translate("VCommandLine", "Write the Illustrator script of the pattern folder (one artboard per step) "
+                                      "as <file>. Nothing is sent and the pattern is not changed."),
+            translate("VCommandLine", "file"));
+        patternFolder->setFlags(QCommandLineOption::HiddenFromHelp);
+        options.append(patternFolder);
     }
 
     // --test: Run program in test mode with single pattern file without showing mainwindow
@@ -694,7 +704,8 @@ VLayoutGeneratorPtr VCommandLine::defaultlayoutGenerator() const
      // FIXME: Add more conditions here if new CLI modes are introduced that should disable the GUI
      command_line->m_is_gui_enabled = !(command_line->isExportEnabled() || command_line->isTestModeEnabled()
                                         || !command_line->bakeFreePath().isEmpty()
-                                        || !command_line->insertMacroPath().isEmpty());
+                                        || !command_line->insertMacroPath().isEmpty()
+                                        || !command_line->patternFolderPath().isEmpty());
 
      return command_line;
  }
@@ -749,6 +760,13 @@ QString VCommandLine::macroMeasurementsPath() const
 QString VCommandLine::macroOutputPath() const
 {
     return parser.value(*m_options_used.value(m_options_index.value(LONG_OPTION_MACROOUTPUT)));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief The file the Illustrator script of the pattern folder is written to (--patternFolder).
+QString VCommandLine::patternFolderPath() const
+{
+    return parser.value(*m_options_used.value(m_options_index.value(LONG_OPTION_PATTERNFOLDER)));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -879,7 +897,7 @@ QString VCommandLine::measurementPathOption() const
     QString measure;
     if (parser.isSet(*m_options_used.value(m_options_index.value(LONG_OPTION_MEASUREFILE)))
         && (isExportEnabled() || isTestModeEnabled() || !bakeFreePath().isEmpty()
-            || !insertMacroPath().isEmpty()))
+            || !insertMacroPath().isEmpty() || !patternFolderPath().isEmpty()))
         // TODO: Currently restricting general use of measure file until window handling is improved
     {
         measure = parser.value(*m_options_used.value(m_options_index.value(LONG_OPTION_MEASUREFILE)));

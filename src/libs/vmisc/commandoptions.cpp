@@ -112,6 +112,7 @@ const QString LONG_OPTION_BAKEFREE          = QStringLiteral("bakeFree");
 const QString LONG_OPTION_INSERTMACRO       = QStringLiteral("insertMacro");
 const QString LONG_OPTION_MACROMEASUREMENTS = QStringLiteral("macroMeasurements");
 const QString LONG_OPTION_MACROOUTPUT       = QStringLiteral("macroOutput");
+const QString LONG_OPTION_PATTERNFOLDER     = QStringLiteral("patternFolder");
 const QString SINGLE_OPTION_TEST            = QStringLiteral("t");
 
 const QString LONG_OPTION_GRADATIONSIZE     = QStringLiteral("gsize");
@@ -161,6 +162,7 @@ QStringList AllKeys()
          << LONG_OPTION_INSERTMACRO
          << LONG_OPTION_MACROMEASUREMENTS
          << LONG_OPTION_MACROOUTPUT
+         << LONG_OPTION_PATTERNFOLDER
          << LONG_OPTION_GRADATIONSIZE << SINGLE_OPTION_GRADATIONSIZE
          << LONG_OPTION_GRADATIONHEIGHT << SINGLE_OPTION_GRADATIONHEIGHT
          << LONG_OPTION_IGNORE_MARGINS << SINGLE_OPTION_IGNORE_MARGINS

@@ -65,6 +65,8 @@
 
 #include "../vmisc/def.h"
 
+class QGraphicsSceneContextMenuEvent;
+
 /**
  * @brief The VMainGraphicsScene class main scene.
  */
@@ -125,6 +127,7 @@ protected:
     virtual void  mouseMoveEvent(QGraphicsSceneMouseEvent *event) override;
     virtual void  mousePressEvent(QGraphicsSceneMouseEvent *event) override;
     virtual void  mouseReleaseEvent(QGraphicsSceneMouseEvent *event) override;
+    virtual void  contextMenuEvent(QGraphicsSceneContextMenuEvent *event) override;
 
 signals:
     /**
@@ -146,6 +149,8 @@ signals:
     void          SelectedObject(bool selected, quint32 object, quint32 tool);
     void          areaSelectionClicked(const QPointF &scenePos, bool *handled);
     void          areaSelectionHover(const QPointF &scenePos, bool active);
+    /** A right click that no item took: on the paper between the lines. */
+    void          contextMenuOnPaper(const QPointF &scenePos, const QPoint &screenPos);
     void          DisableItem(bool disable, const QString &draftBlockName);
     void          EnableToolMove(bool move);
     void          pieceLockedChanged(quint32 id, bool lock);

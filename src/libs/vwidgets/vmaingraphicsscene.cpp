@@ -51,6 +51,7 @@
 
 #include "vmaingraphicsscene.h"
 
+#include <QGraphicsSceneContextMenuEvent>
 #include <QBrush>
 #include <QEvent>
 #include <QGraphicsItem>
@@ -151,6 +152,19 @@ void VMainGraphicsScene::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
         emit MouseLeftReleased();
     }
     QGraphicsScene::mouseReleaseEvent(event);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief contextMenuEvent the items get the right click first; one that none of them took is passed on.
+ */
+void VMainGraphicsScene::contextMenuEvent(QGraphicsSceneContextMenuEvent *event)
+{
+    QGraphicsScene::contextMenuEvent(event);
+    if (!event->isAccepted())
+    {
+        emit contextMenuOnPaper(event->scenePos(), event->screenPos());
+    }
 }
 
 //---------------------------------------------------------------------------------------------------------------------
