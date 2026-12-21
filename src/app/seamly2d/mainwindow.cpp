@@ -56,6 +56,7 @@
 #include <algorithm>
 #include <QActionGroup>
 #include <QTimer>
+#include <QScopedValueRollback>
 #include "ui_mainwindow.h"
 
 #include "options.h"
@@ -4959,7 +4960,11 @@ void MainWindow::Clear()
     m_dependencyOverlay.clear();
     m_hoverLabel.hide();
     m_selectionHistory.clear();
-    draftScene->clear();
+    {
+        const QScopedValueRollback<bool> ignoreSelection(m_adjustingSelection, true);
+        draftScene->clearSelection();
+        draftScene->clear();
+    }
     pieceScene->clear();
     handleArrowTool(true);
     draft_block_combobox->clear();
@@ -5081,6 +5086,10 @@ void MainWindow::FileClosedCorrect()
 void MainWindow::fullParseFile()
 {
     qCDebug(vMainWindow, "Full parsing file");
+    // Parsing deletes every tool of the scene. Selected tools announce their deselection while they are being
+    // destroyed; the selection handler must not touch them then.
+    const QScopedValueRollback<bool> ignoreSelection(m_adjustingSelection, true);
+    draftScene->clearSelection();
     m_dependencyOverlay.clear();
 
     toolProperties->clearPropertyBrowser();
