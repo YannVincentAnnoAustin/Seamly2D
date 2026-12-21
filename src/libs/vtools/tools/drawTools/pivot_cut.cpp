@@ -1,0 +1,2068 @@
+/******************************************************************************
+ *   @file   pivot_cut.cpp
+ **  @brief  Cuts a free draft block from the edge to a pivot point and rotates one side (dart transfer, fullness).
+ **
+ **  Seamly2D is free software: you can redistribute it and/or modify
+ **  it under the terms of the GNU General Public License as published by
+ **  the Free Software Foundation, either version 3 of the License, or
+ **  (at your option) any later version.
+ *****************************************************************************/
+
+#include "pivot_cut.h"
+
+#include <QDomDocument>
+#include <QHash>
+#include <QSet>
+#include <QStringList>
+#include <QtMath>
+
+#include <algorithm>
+
+#include "free_block.h"
+
+namespace
+{
+const QString tagPoint     = QStringLiteral("point");
+const QString tagLine      = QStringLiteral("line");
+const QString tagSpline    = QStringLiteral("spline");
+const QString tagArc       = QStringLiteral("arc");
+const QString tagElArc     = QStringLiteral("elArc");
+const QString tagPathPoint = QStringLiteral("pathPoint");
+const QString tagGroups    = QStringLiteral("groups");
+const QString tagGroup     = QStringLiteral("group");
+const QString tagItem      = QStringLiteral("item");
+
+const QString aId          = QStringLiteral("id");
+const QString aType        = QStringLiteral("type");
+const QString aName        = QStringLiteral("name");
+const QString aMx          = QStringLiteral("mx");
+const QString aMy          = QStringLiteral("my");
+const QString aShowName    = QStringLiteral("showPointName");
+const QString aX           = QStringLiteral("x");
+const QString aY           = QStringLiteral("y");
+const QString aFirstPoint  = QStringLiteral("firstPoint");
+const QString aSecondPoint = QStringLiteral("secondPoint");
+const QString aPoint1      = QStringLiteral("point1");
+const QString aPoint4      = QStringLiteral("point4");
+const QString aPSpline     = QStringLiteral("pSpline");
+const QString aAngle1      = QStringLiteral("angle1");
+const QString aAngle2      = QStringLiteral("angle2");
+const QString aLength1     = QStringLiteral("length1");
+const QString aLength2     = QStringLiteral("length2");
+const QString aCenter      = QStringLiteral("center");
+const QString aRadius      = QStringLiteral("radius");
+const QString aRotation    = QStringLiteral("rotationAngle");
+const QString aLineType    = QStringLiteral("lineType");
+const QString aLineWeight  = QStringLiteral("lineWeight");
+const QString aLineColor   = QStringLiteral("lineColor");
+const QString aObject      = QStringLiteral("object");
+const QString aTool        = QStringLiteral("tool");
+const QString aVisible     = QStringLiteral("visible");
+
+const QString typeSingle = QStringLiteral("single");
+const QString typeSimple = QStringLiteral("simple");
+
+QString number(qreal value)
+{
+    QString text = QString::number(value, 'f', 6);
+    if (text.contains(QLatin1Char('.')))
+    {
+        while (text.endsWith(QLatin1Char('0')))
+        {
+            text.chop(1);
+        }
+        if (text.endsWith(QLatin1Char('.')))
+        {
+            text.chop(1);
+        }
+    }
+    return text == QLatin1String("-0") ? QStringLiteral("0") : text;
+}
+
+qreal norm360(qreal angle)
+{
+    angle = std::fmod(angle, 360.0);
+    return angle < 0 ? angle + 360.0 : angle;
+}
+
+/** The turn from @p from to @p to, in (-180, 180]. */
+qreal turn(qreal from, qreal to)
+{
+    const qreal d = norm360(to - from);
+    return d > 180.0 ? d - 360.0 : d;
+}
+
+QPointF polar(const QPointF &from, qreal length, qreal angle)
+{
+    return from + QLineF::fromPolar(length, angle).p2();
+}
+
+QPointF rotatedAround(const QPointF &pivot, const QPointF &p, qreal angle)
+{
+    QLineF line(pivot, p);
+    if (line.length() <= 0)
+    {
+        return p;
+    }
+    line.setAngle(line.angle() + angle);
+    return line.p2();
+}
+
+/** Millimetres of the pattern's unit: the tolerances are meant in millimetres. */
+qreal unitsPerMm(const QDomElement &element)
+{
+    const QString unit = element.ownerDocument().documentElement().firstChildElement(QStringLiteral("unit")).text();
+    if (unit == QLatin1String("mm"))
+    {
+        return 1.0;
+    }
+    if (unit == QLatin1String("inch"))
+    {
+        return 1.0 / 25.4;
+    }
+    return 0.1;
+}
+
+struct Bezier
+{
+    QPointF p1, p2, p3, p4;
+
+    QPointF at(qreal t) const
+    {
+        const qreal u = 1 - t;
+        return u * u * u * p1 + 3 * u * u * t * p2 + 3 * u * t * t * p3 + t * t * t * p4;
+    }
+
+    /** De Casteljau. */
+    void split(qreal t, Bezier &first, Bezier &second) const
+    {
+        const QPointF p12 = p1 + (p2 - p1) * t;
+        const QPointF p23 = p2 + (p3 - p2) * t;
+        const QPointF p34 = p3 + (p4 - p3) * t;
+        const QPointF p123 = p12 + (p23 - p12) * t;
+        const QPointF p234 = p23 + (p34 - p23) * t;
+        const QPointF mid = p123 + (p234 - p123) * t;
+        first = {p1, p12, p123, mid};
+        second = {mid, p234, p34, p4};
+    }
+};
+
+/** A node of a curve: the point and its two handles (1 towards the previous node, 2 towards the next one). */
+struct Node
+{
+    quint32 id{0};
+    qreal   a1{0};
+    qreal   a2{0};
+    qreal   l1{0};
+    qreal   l2{0};
+};
+
+bool isCurve(const QDomElement &e)
+{
+    return e.tagName() == tagSpline;
+}
+
+bool isPath(const QDomElement &e)
+{
+    return e.tagName() == tagSpline && !e.hasAttribute(aPoint1);
+}
+
+bool isArc(const QDomElement &e)
+{
+    return e.tagName() == tagArc || e.tagName() == tagElArc;
+}
+
+/** An arc given by its two angles: the kind that can be split and whose place is known. */
+bool isPlainArc(const QDomElement &e)
+{
+    return e.tagName() == tagArc && e.hasAttribute(aAngle2) && e.hasAttribute(aRadius);
+}
+
+QVector<Node> readNodes(const QDomElement &e)
+{
+    QVector<Node> nodes;
+    if (!isPath(e))
+    {
+        Node first;
+        first.id = e.attribute(aPoint1).toUInt();
+        first.a2 = e.attribute(aAngle1).toDouble();
+        first.l2 = e.attribute(aLength1).toDouble();
+        first.a1 = norm360(first.a2 + 180);
+        Node last;
+        last.id = e.attribute(aPoint4).toUInt();
+        last.a1 = e.attribute(aAngle2).toDouble();
+        last.l1 = e.attribute(aLength2).toDouble();
+        last.a2 = norm360(last.a1 + 180);
+        nodes = {first, last};
+        return nodes;
+    }
+    for (QDomElement c = e.firstChildElement(tagPathPoint); !c.isNull(); c = c.nextSiblingElement(tagPathPoint))
+    {
+        Node node;
+        node.id = c.attribute(aPSpline).toUInt();
+        node.a1 = c.attribute(aAngle1).toDouble();
+        node.a2 = c.attribute(aAngle2).toDouble();
+        node.l1 = c.attribute(aLength1).toDouble();
+        node.l2 = c.attribute(aLength2).toDouble();
+        nodes.append(node);
+    }
+    return nodes;
+}
+
+/** Writes @p nodes into @p e, which keeps its kind (a simple spline takes exactly two nodes). */
+void writeNodes(QDomElement &e, const QVector<Node> &nodes)
+{
+    if (!isPath(e))
+    {
+        e.setAttribute(aPoint1, QString::number(nodes.first().id));
+        e.setAttribute(aPoint4, QString::number(nodes.last().id));
+        e.setAttribute(aAngle1, number(nodes.first().a2));
+        e.setAttribute(aLength1, number(nodes.first().l2));
+        e.setAttribute(aAngle2, number(nodes.last().a1));
+        e.setAttribute(aLength2, number(nodes.last().l1));
+        return;
+    }
+    QDomDocument doc = e.ownerDocument();
+    while (!e.firstChild().isNull())
+    {
+        e.removeChild(e.firstChild());
+    }
+    for (const Node &node : nodes)
+    {
+        QDomElement child = doc.createElement(tagPathPoint);
+        child.setAttribute(aPSpline, QString::number(node.id));
+        child.setAttribute(aAngle1, number(node.a1));
+        child.setAttribute(aAngle2, number(node.a2));
+        child.setAttribute(aLength1, number(node.l1));
+        child.setAttribute(aLength2, number(node.l2));
+        e.appendChild(child);
+    }
+}
+
+/** The ids of the points @p e hangs on (not the centre of an arc). */
+QVector<quint32> endIds(const QDomElement &e)
+{
+    QVector<quint32> ids;
+    if (e.tagName() == tagLine)
+    {
+        ids = {e.attribute(aFirstPoint).toUInt(), e.attribute(aSecondPoint).toUInt()};
+    }
+    else if (isCurve(e))
+    {
+        for (const Node &node : readNodes(e))
+        {
+            ids.append(node.id);
+        }
+    }
+    return ids;
+}
+
+/** The side of the pivot that rotates, as a wedge that starts at the cut ray. */
+struct Wedge
+{
+    QPointF pivot;
+    qreal   cutAngle{0};
+    int     dir{1};          // +1: the wedge opens counter-clockwise from the cut ray
+    qreal   width{180};      // degrees
+    bool    halfPlane{true};
+    qreal   tolerance{1e-3};
+
+    /** The distance of @p p from the ray at @p angle if @p p lies along it, else a negative number. */
+    qreal offRay(const QPointF &p, qreal angle) const
+    {
+        const QPointF d = QLineF::fromPolar(1, angle).p2();
+        const QPointF v = p - pivot;
+        if (QPointF::dotProduct(v, d) <= 0)
+        {
+            return -1;
+        }
+        return qAbs(v.x() * d.y() - v.y() * d.x());
+    }
+
+    bool contains(const QPointF &p) const
+    {
+        if (QLineF(pivot, p).length() <= tolerance)
+        {
+            return false;
+        }
+        const qreal onCut = offRay(p, cutAngle);
+        if (onCut >= 0 && onCut <= tolerance)
+        {
+            return false;
+        }
+        const qreal delta = norm360(dir * (QLineF(pivot, p).angle() - cutAngle));
+        if (halfPlane)
+        {
+            const qreal behind = offRay(p, cutAngle + 180);
+            return !(behind >= 0 && behind <= tolerance) && delta < 180;
+        }
+        const qreal onEdge = offRay(p, cutAngle + dir * width);
+        if (onEdge >= 0 && onEdge <= tolerance)
+        {
+            return true; // on the dart leg: it rotates with the leg
+        }
+        return delta < width;
+    }
+};
+
+QString unknown(quint32 id)
+{
+    return PivotCut::tr("The object %1 is not in this draft block.").arg(id);
+}
+
+/**
+ * Does the work on one draft block. prepare() only reads; cut() changes the calculation and the groups of the block
+ * it was given, so it gets a copy.
+ */
+class Cutter
+{
+public:
+    Cutter(const QDomElement &calculation, const PivotCutRequest &request)
+        : m_calc(calculation),
+          m_block(calculation.parentNode().toElement()),
+          m_doc(calculation.ownerDocument()),
+          m_request(request),
+          m_mm(unitsPerMm(calculation)),
+          m_tolerance(0.01 * m_mm)
+    {}
+
+    PivotCutInfo     info;
+    Wedge            wedge;
+    QPointF          pivotPos;
+    QPointF          cutPos;       // where the cut meets the edge
+    quint32          newCutPoint{0};
+    QVector<quint32> rotatedObjects;
+
+    //-----------------------------------------------------------------------------------------------------------------
+    bool prepare()
+    {
+        info = PivotCutInfo();
+        if (m_calc.isNull())
+        {
+            return fail(PivotCut::tr("There is no draft block to cut."));
+        }
+        if (!FreeBlock::isFree(m_calc))
+        {
+            return fail(PivotCut::tr("This draft block is not independent yet. Bake the measurements with "
+                                     "'Make everything independent' first."));
+        }
+        readOldPosition();
+        index();
+
+        if (!m_pos.contains(m_request.pivot) || m_ignored.contains(m_request.pivot))
+        {
+            return fail(PivotCut::tr("Choose a point as pivot."));
+        }
+        pivotPos = m_pos.value(m_request.pivot);
+
+        m_cut = m_request.cutPoint;
+        if (m_cut != 0)
+        {
+            if (!m_pos.contains(m_cut) || m_ignored.contains(m_cut))
+            {
+                return fail(unknown(m_cut));
+            }
+            cutPos = m_pos.value(m_cut);
+        }
+        else if (!locateCut())
+        {
+            return false;
+        }
+        if (QLineF(pivotPos, cutPos).length() <= m_tolerance)
+        {
+            return fail(PivotCut::tr("The cut must start away from the pivot."));
+        }
+        if (!m_pos.contains(m_request.sidePoint) || m_ignored.contains(m_request.sidePoint)
+            || m_request.sidePoint == m_request.pivot)
+        {
+            return fail(PivotCut::tr("Choose a point of the part that rotates."));
+        }
+        if (!side())
+        {
+            return false;
+        }
+        region();
+        if (m_region.isEmpty())
+        {
+            return fail(PivotCut::tr("There is nothing to rotate."));
+        }
+        info.region = sorted(m_region);
+        info.valid = true;
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------------------------------------------
+    bool cut(const std::function<quint32()> &nextId, const std::function<QString()> &newPointName)
+    {
+        m_nextId = nextId;
+        m_newName = newPointName;
+        if (!prepare())
+        {
+            return false;
+        }
+        if (m_cut == 0)
+        {
+            // The cut meets a line or curve between its ends: it gets a point there.
+            m_cut = newPoint(cutPos, true, m_el.value(m_request.cutObject), true);
+            m_split.insert(m_cut);
+        }
+        newCutPoint = m_cut;
+        // Points on the cut belong to neither side; a twin takes the side that rotates.
+        m_region.remove(m_cut);
+        seam();
+        splitCrossings();
+        decideArcs();
+        twins();
+        collectRotated();
+        if (m_request.keepOldPosition)
+        {
+            keepOldPosition();
+        }
+        rotate();
+        groups();
+        return true;
+    }
+
+    quint32 twinOfCutPoint() const { return m_twin.value(m_cut, 0); }
+
+    /** The outline of a line, curve or arc of the block, in pattern units. */
+    QPolygonF outline(const QDomElement &e) const
+    {
+        QPolygonF points;
+        if (e.tagName() == tagLine)
+        {
+            points << m_pos.value(e.attribute(aFirstPoint).toUInt()) << m_pos.value(e.attribute(aSecondPoint).toUInt());
+        }
+        else if (isCurve(e))
+        {
+            const QVector<Node> nodes = readNodes(e);
+            for (int i = 0; i + 1 < nodes.size(); ++i)
+            {
+                const Bezier b = bezier(nodes.at(i), nodes.at(i + 1));
+                for (int k = (i == 0 ? 0 : 1); k <= 24; ++k)
+                {
+                    points << b.at(k / 24.0);
+                }
+            }
+        }
+        else if (isPlainArc(e))
+        {
+            const QPointF c = m_pos.value(e.attribute(aCenter).toUInt());
+            const qreal r = e.attribute(aRadius).toDouble();
+            const qreal a1 = e.attribute(aAngle1).toDouble();
+            const qreal sweep = arcSweep(e);
+            const int steps = qMax(2, qCeil(sweep / 4));
+            for (int k = 0; k <= steps; ++k)
+            {
+                points << polar(c, r, a1 + sweep * k / steps);
+            }
+        }
+        return points;
+    }
+
+    QDomElement element(quint32 id) const { return m_el.value(id); }
+    QPointF     position(quint32 id) const { return m_pos.value(id); }
+    bool        hasPoint(quint32 id) const { return m_pos.contains(id) && !m_ignored.contains(id); }
+    bool        ignored(quint32 id) const { return m_ignored.contains(id); }
+
+    //-----------------------------------------------------------------------------------------------------------------
+    /** Reads the block without judging the request: enough for outline() and the hit test. */
+    void read()
+    {
+        readOldPosition();
+        index();
+    }
+
+private:
+    QDomElement     m_calc;
+    QDomElement     m_block;
+    QDomDocument    m_doc;
+    PivotCutRequest m_request;
+    qreal           m_mm;
+    qreal           m_tolerance;
+
+    QHash<quint32, QPointF>     m_pos;      // every free point
+    QHash<quint32, QDomElement> m_el;       // every element of the calculation
+    QSet<quint32>               m_ignored;  // the hidden copies of earlier steps
+    QSet<quint32>               m_region;   // points that rotate
+    QSet<quint32>               m_seam;     // points on the cut
+    QSet<quint32>               m_split;    // points made by a split
+    QHash<quint32, quint32>     m_twin;     // point on the cut -> its twin on the rotating side
+    QSet<quint32>               m_turningArcs;
+    QVector<QPolygonF>          m_envelope; // the outline of the paper that rotates, before the cut
+    QVector<quint32>            m_oldCopies;
+    quint32                     m_cut{0};
+    quint32                     m_scissors{0};
+    quint32                     m_dartLine{0};
+    std::function<quint32()>    m_nextId;
+    std::function<QString()>    m_newName;
+
+    bool fail(const QString &message)
+    {
+        info.valid = false;
+        info.error = message;
+        return false;
+    }
+
+    static QVector<quint32> sorted(const QSet<quint32> &set)
+    {
+        QVector<quint32> list;
+        list.reserve(set.size());
+        for (quint32 id : set)
+        {
+            list.append(id);
+        }
+        std::sort(list.begin(), list.end());
+        return list;
+    }
+
+    QDomElement group(const QString &name) const
+    {
+        const QDomElement groups = m_block.firstChildElement(tagGroups);
+        for (QDomElement g = groups.firstChildElement(tagGroup); !g.isNull(); g = g.nextSiblingElement(tagGroup))
+        {
+            if (g.attribute(aName) == name)
+            {
+                return g;
+            }
+        }
+        return QDomElement();
+    }
+
+    void readOldPosition()
+    {
+        m_ignored.clear();
+        const QDomElement old = group(PivotCut::groupOldPosition());
+        for (QDomElement item = old.firstChildElement(tagItem); !item.isNull(); item = item.nextSiblingElement(tagItem))
+        {
+            m_ignored.insert(item.attribute(aObject).toUInt());
+        }
+    }
+
+    void index()
+    {
+        m_pos.clear();
+        m_el.clear();
+        for (QDomElement e = m_calc.firstChildElement(); !e.isNull(); e = e.nextSiblingElement())
+        {
+            const quint32 id = e.attribute(aId).toUInt();
+            m_el.insert(id, e);
+            if (e.tagName() == tagPoint && e.attribute(aType) == typeSingle)
+            {
+                m_pos.insert(id, QPointF(e.attribute(aX).toDouble(), e.attribute(aY).toDouble()));
+            }
+        }
+    }
+
+    /** The lines, curves and arcs that take part, in file order. */
+    QVector<QDomElement> objects() const
+    {
+        QVector<QDomElement> list;
+        for (QDomElement e = m_calc.firstChildElement(); !e.isNull(); e = e.nextSiblingElement())
+        {
+            if ((e.tagName() == tagLine || isCurve(e) || isArc(e)) && !m_ignored.contains(e.attribute(aId).toUInt()))
+            {
+                list.append(e);
+            }
+        }
+        return list;
+    }
+
+    Bezier bezier(const Node &from, const Node &to) const
+    {
+        const QPointF p1 = m_pos.value(from.id);
+        const QPointF p4 = m_pos.value(to.id);
+        return {p1, polar(p1, from.l2, from.a2), polar(p4, to.l1, to.a1), p4};
+    }
+
+    static qreal arcSweep(const QDomElement &e)
+    {
+        const qreal sweep = norm360(e.attribute(aAngle2).toDouble() - e.attribute(aAngle1).toDouble());
+        return sweep <= 0 ? 360.0 : sweep;
+    }
+
+    //-----------------------------------------------------------------------------------------------------------------
+    /** Where the click on cutObject meets it. An end of the object counts as that point. */
+    bool locateCut()
+    {
+        const QDomElement e = m_el.value(m_request.cutObject);
+        if (m_request.cutObject == 0)
+        {
+            return fail(PivotCut::tr("Choose where to cut: a point on the edge, or a line or curve."));
+        }
+        if (e.isNull() || m_ignored.contains(m_request.cutObject))
+        {
+            return fail(unknown(m_request.cutObject));
+        }
+        const QPointF click = m_request.cutPos;
+        if (e.tagName() == tagLine)
+        {
+            const QPointF a = m_pos.value(e.attribute(aFirstPoint).toUInt());
+            const QPointF b = m_pos.value(e.attribute(aSecondPoint).toUInt());
+            const QPointF ab = b - a;
+            const qreal length2 = QPointF::dotProduct(ab, ab);
+            const qreal t = length2 > 0 ? qBound(0.0, QPointF::dotProduct(click - a, ab) / length2, 1.0) : 0;
+            cutPos = a + ab * t;
+            m_cutParam = t;
+        }
+        else if (isCurve(e))
+        {
+            const QVector<Node> nodes = readNodes(e);
+            if (nodes.size() < 2)
+            {
+                return fail(unknown(m_request.cutObject));
+            }
+            qreal best = -1;
+            for (int i = 0; i + 1 < nodes.size(); ++i)
+            {
+                const Bezier b = bezier(nodes.at(i), nodes.at(i + 1));
+                qreal t = 0;
+                const qreal d = nearest(b, click, t);
+                if (best < 0 || d < best)
+                {
+                    best = d;
+                    m_cutSegment = i;
+                    m_cutParam = t;
+                    cutPos = b.at(t);
+                }
+            }
+        }
+        else if (isPlainArc(e))
+        {
+            const QPointF c = m_pos.value(e.attribute(aCenter).toUInt());
+            const qreal a1 = e.attribute(aAngle1).toDouble();
+            const qreal sweep = arcSweep(e);
+            qreal rel = norm360(QLineF(c, click).angle() - a1);
+            if (rel > sweep)
+            {
+                rel = (rel - sweep) < (360 - rel) ? sweep : 0; // the nearer end
+            }
+            m_cutParam = rel;
+            cutPos = polar(c, e.attribute(aRadius).toDouble(), a1 + rel);
+        }
+        else
+        {
+            return fail(PivotCut::tr("This object can't be cut. Choose a point, a line, a curve or an arc."));
+        }
+        // On an end: that point is the cut point.
+        for (quint32 id : endIds(e))
+        {
+            if (QLineF(m_pos.value(id), cutPos).length() <= m_tolerance)
+            {
+                m_cut = id;
+                cutPos = m_pos.value(id);
+                break;
+            }
+        }
+        return true;
+    }
+
+    int   m_cutSegment{0};
+    qreal m_cutParam{0};
+
+    /** The parameter of the place on @p b nearest to @p p; returns the distance. */
+    static qreal nearest(const Bezier &b, const QPointF &p, qreal &t)
+    {
+        const int steps = 64;
+        qreal best = -1;
+        int bestStep = 0;
+        for (int k = 0; k <= steps; ++k)
+        {
+            const qreal d = QLineF(b.at(static_cast<qreal>(k) / steps), p).length();
+            if (best < 0 || d < best)
+            {
+                best = d;
+                bestStep = k;
+            }
+        }
+        qreal lo = qMax(0.0, (bestStep - 1.0) / steps);
+        qreal hi = qMin(1.0, (bestStep + 1.0) / steps);
+        for (int i = 0; i < 60; ++i)
+        {
+            const qreal m1 = lo + (hi - lo) / 3;
+            const qreal m2 = hi - (hi - lo) / 3;
+            if (QLineF(b.at(m1), p).length() < QLineF(b.at(m2), p).length())
+            {
+                hi = m2;
+            }
+            else
+            {
+                lo = m1;
+            }
+        }
+        t = (lo + hi) / 2;
+        return QLineF(b.at(t), p).length();
+    }
+
+    //-----------------------------------------------------------------------------------------------------------------
+    /** Dart or half plane, and which way the side opens from the cut. */
+    bool side()
+    {
+        const QPointF sidePos = m_pos.value(m_request.sidePoint);
+        wedge.pivot = pivotPos;
+        wedge.tolerance = m_tolerance;
+        wedge.cutAngle = QLineF(pivotPos, cutPos).angle();
+        if (QLineF(pivotPos, sidePos).length() <= m_tolerance)
+        {
+            return fail(PivotCut::tr("Choose a point of the part that rotates."));
+        }
+        const qreal sideAngle = QLineF(pivotPos, sidePos).angle();
+        const qreal onCutLine = qAbs(QPointF::dotProduct(sidePos - pivotPos, normal()));
+        if (onCutLine <= m_tolerance)
+        {
+            return fail(PivotCut::tr("The point of the part that rotates must not lie on the cut line."));
+        }
+
+        // Lines through the pivot: dart legs and helpers.
+        QVector<quint32> spokes;
+        for (const QDomElement &e : objects())
+        {
+            if (e.tagName() != tagLine)
+            {
+                continue;
+            }
+            const quint32 a = e.attribute(aFirstPoint).toUInt();
+            const quint32 b = e.attribute(aSecondPoint).toUInt();
+            if (a != m_request.pivot && b != m_request.pivot)
+            {
+                continue;
+            }
+            const quint32 far = a == m_request.pivot ? b : a;
+            if (far == m_request.sidePoint)
+            {
+                info.isDart = true;
+                m_dartLine = e.attribute(aId).toUInt();
+            }
+            else if (far != m_request.pivot && m_pos.contains(far) && !spokes.contains(far)
+                     && QLineF(pivotPos, m_pos.value(far)).length() > m_tolerance)
+            {
+                spokes.append(far);
+            }
+        }
+
+        wedge.dir = turn(wedge.cutAngle, sideAngle) >= 0 ? 1 : -1;
+        if (!info.isDart)
+        {
+            wedge.halfPlane = true;
+            wedge.width = 180;
+            return true;
+        }
+
+        // The other leg is as long as this one. A dart often has a centre line of nearly that length too: the
+        // better match in length wins, the smaller turn decides between equals.
+        const qreal legLength = QLineF(pivotPos, sidePos).length();
+        qreal bestTurn = 1e9;
+        qreal bestDifference = 1e9;
+        for (quint32 far : qAsConst(spokes))
+        {
+            const QLineF spoke(pivotPos, m_pos.value(far));
+            const qreal t = turn(sideAngle, spoke.angle());
+            info.snapAngles.append(t);
+            const qreal difference = qRound(qAbs(spoke.length() - legLength) / (0.05 * m_mm)) * 0.05 * m_mm;
+            if (far == m_cut || difference > m_mm)
+            {
+                continue;
+            }
+            if (difference < bestDifference || (qFuzzyCompare(difference + 1, bestDifference + 1) && qAbs(t) < bestTurn))
+            {
+                bestDifference = difference;
+                bestTurn = qAbs(t);
+                info.otherLeg = far;
+                info.closingAngle = t;
+            }
+        }
+        wedge.halfPlane = false;
+        if (info.otherLeg != 0 && qAbs(info.closingAngle) > 1e-9)
+        {
+            // The side between the cut and this leg is the one without the other leg in it.
+            const qreal otherAngle = QLineF(pivotPos, m_pos.value(info.otherLeg)).angle();
+            const qreal toSide = norm360(sideAngle - wedge.cutAngle);
+            const qreal toOther = norm360(otherAngle - wedge.cutAngle);
+            const bool ccwHasOther = toOther > 1e-9 && toOther < toSide;
+            const bool cwHasOther = (360 - toOther) > 1e-9 && (360 - toOther) < (360 - toSide);
+            if (ccwHasOther != cwHasOther)
+            {
+                wedge.dir = ccwHasOther ? -1 : 1;
+            }
+        }
+        wedge.width = norm360(wedge.dir * (sideAngle - wedge.cutAngle));
+        return true;
+    }
+
+    /** Unit vector across the cut. */
+    QPointF normal() const
+    {
+        const QLineF cut(pivotPos, cutPos);
+        const QPointF d = (cutPos - pivotPos) / cut.length();
+        return QPointF(-d.y(), d.x());
+    }
+
+    /** Signed distance of @p p from the line of the cut. */
+    qreal across(const QPointF &p) const
+    {
+        return QPointF::dotProduct(p - pivotPos, normal());
+    }
+
+    /** Distance of @p p along the cut, from the pivot. */
+    qreal along(const QPointF &p) const
+    {
+        const QLineF cut(pivotPos, cutPos);
+        return QPointF::dotProduct(p - pivotPos, (cutPos - pivotPos) / cut.length());
+    }
+
+    bool onCut(const QPointF &p) const
+    {
+        const qreal u = along(p);
+        return qAbs(across(p)) <= m_tolerance && u >= -m_tolerance
+               && u <= QLineF(pivotPos, cutPos).length() + m_tolerance;
+    }
+
+    //-----------------------------------------------------------------------------------------------------------------
+    void region()
+    {
+        m_region.clear();
+        if (!m_request.selection.isEmpty())
+        {
+            // The user's own choice: the chosen points and the points of the chosen lines and curves.
+            for (quint32 id : m_request.selection)
+            {
+                if (m_ignored.contains(id))
+                {
+                    continue;
+                }
+                if (m_pos.contains(id))
+                {
+                    m_region.insert(id);
+                }
+                for (quint32 end : endIds(m_el.value(id)))
+                {
+                    m_region.insert(end);
+                }
+            }
+            for (quint32 id : sorted(m_region))
+            {
+                if (!m_pos.contains(id) || onCut(m_pos.value(id)))
+                {
+                    m_region.remove(id);
+                }
+            }
+            m_region.remove(m_request.pivot);
+            return;
+        }
+        // Everything on that side of the pivot ...
+        QSet<quint32> inWedge;
+        for (auto it = m_pos.constBegin(); it != m_pos.constEnd(); ++it)
+        {
+            if (!m_ignored.contains(it.key()) && it.key() != m_request.pivot && wedge.contains(it.value()))
+            {
+                inWedge.insert(it.key());
+            }
+        }
+        inWedge.remove(info.otherLeg); // it stays, even when the dart is closed already and the legs lie together
+        inWedge.remove(m_cut);
+
+        // ... that belongs to the same piece of paper. A draft block often holds several pieces side by side
+        // (front and back), tied together by helper lines only. The paper is what hangs together with the clicked
+        // point through curves and solid lines, and what lies inside of that as seen from the pivot.
+        QHash<quint32, QVector<quint32>> outline;
+        QHash<quint32, QVector<quint32>> all;
+        const QVector<QDomElement> list = objects();
+        for (const QDomElement &e : list)
+        {
+            const QVector<quint32> ids = endIds(e);
+            const bool solid = isCurve(e) || e.attribute(aLineType) == QLatin1String("solidLine");
+            for (int i = 0; i + 1 < ids.size(); ++i)
+            {
+                all[ids.at(i)].append(ids.at(i + 1));
+                all[ids.at(i + 1)].append(ids.at(i));
+                if (solid)
+                {
+                    outline[ids.at(i)].append(ids.at(i + 1));
+                    outline[ids.at(i + 1)].append(ids.at(i));
+                }
+            }
+        }
+        const auto walk = [&inWedge, this](const QHash<quint32, QVector<quint32>> &links)
+        {
+            QSet<quint32> reached{m_request.sidePoint};
+            QVector<quint32> todo{m_request.sidePoint};
+            while (!todo.isEmpty())
+            {
+                const quint32 at = todo.takeLast();
+                for (quint32 next : links.value(at))
+                {
+                    if (inWedge.contains(next) && !reached.contains(next))
+                    {
+                        reached.insert(next);
+                        todo.append(next);
+                    }
+                }
+            }
+            return reached;
+        };
+        bool solidOnly = true;
+        m_region = walk(outline);
+        if (m_region.size() < 2)
+        {
+            solidOnly = false; // the clicked point hangs on helper lines only: then they are the outline
+            m_region = walk(all);
+        }
+        m_region.intersect(inWedge + QSet<quint32>{m_request.sidePoint});
+
+        m_envelope.clear();
+        for (const QDomElement &e : list)
+        {
+            if (solidOnly && !isCurve(e) && e.attribute(aLineType) != QLatin1String("solidLine"))
+            {
+                continue;
+            }
+            bool touches = false;
+            for (quint32 id : endIds(e))
+            {
+                touches = touches || m_region.contains(id);
+            }
+            if (touches)
+            {
+                m_envelope.append(outlineOf(e));
+            }
+        }
+        for (quint32 id : sorted(inWedge))
+        {
+            if (!m_region.contains(id) && enclosed(m_pos.value(id)))
+            {
+                m_region.insert(id);
+            }
+        }
+        // What hangs on the paper alone (the end of a helper line that sticks out) goes with it.
+        bool grown = true;
+        while (grown)
+        {
+            grown = false;
+            for (quint32 id : sorted(inWedge))
+            {
+                if (m_region.contains(id) || all.value(id).isEmpty())
+                {
+                    continue;
+                }
+                bool onlyPaper = true;
+                for (quint32 other : all.value(id))
+                {
+                    onlyPaper = onlyPaper && (m_region.contains(other) || other == m_request.pivot
+                                              || (m_pos.contains(other) && onCut(m_pos.value(other))));
+                }
+                if (onlyPaper)
+                {
+                    m_region.insert(id);
+                    grown = true;
+                }
+            }
+        }
+        if (info.isDart || inWedge.contains(m_request.sidePoint))
+        {
+            m_region.insert(m_request.sidePoint);
+        }
+        m_region.remove(info.otherLeg);
+        m_region.remove(m_cut);
+    }
+
+    /** True if @p p is no farther from the pivot than the outline of the rotating paper in that direction. */
+    bool enclosed(const QPointF &p) const
+    {
+        const qreal distance = QLineF(pivotPos, p).length();
+        if (distance <= m_tolerance)
+        {
+            return false;
+        }
+        const QPointF d = (p - pivotPos) / distance;
+        for (const QPolygonF &line : m_envelope)
+        {
+            for (int i = 1; i < line.size(); ++i)
+            {
+                // Ray pivot + t * d against the segment a + s * (b - a).
+                const QPointF a = line.at(i - 1) - pivotPos;
+                const QPointF ab = line.at(i) - line.at(i - 1);
+                const qreal det = d.x() * (-ab.y()) - d.y() * (-ab.x());
+                if (qAbs(det) < 1e-12)
+                {
+                    continue;
+                }
+                const qreal t = (a.x() * (-ab.y()) - a.y() * (-ab.x())) / det;
+                const qreal u = (d.x() * a.y() - d.y() * a.x()) / det;
+                if (u >= -1e-9 && u <= 1 + 1e-9 && t >= distance - m_mm)
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** True if @p p lies on the paper that rotates (for arcs, which hang on no point of their own). */
+    bool onPaper(const QPointF &p) const
+    {
+        if (!wedge.contains(p))
+        {
+            return false;
+        }
+        if (enclosed(p))
+        {
+            return true;
+        }
+        for (quint32 id : m_region)
+        {
+            if (QLineF(m_pos.value(id), p).length() <= m_mm)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    QPolygonF outlineOf(const QDomElement &e) const { return outline(e); }
+
+    bool inRegion(quint32 id) const { return m_region.contains(id); }
+
+    //-----------------------------------------------------------------------------------------------------------------
+    /** A new free point. It is put before @p ref (or after it), so everything that uses it comes later in the file. */
+    quint32 newPoint(const QPointF &pos, bool showName, const QDomElement &ref, bool before)
+    {
+        const quint32 id = m_nextId();
+        QDomElement p = m_doc.createElement(tagPoint);
+        p.setAttribute(aId, QString::number(id));
+        p.setAttribute(aType, typeSingle);
+        p.setAttribute(aName, m_newName());
+        p.setAttribute(aX, number(pos.x()));
+        p.setAttribute(aY, number(pos.y()));
+        p.setAttribute(aMx, QStringLiteral("0.132292"));
+        p.setAttribute(aMy, QStringLiteral("0.264583"));
+        if (!showName)
+        {
+            p.setAttribute(aShowName, QStringLiteral("false"));
+        }
+        if (ref.isNull())
+        {
+            m_calc.appendChild(p);
+        }
+        else if (before)
+        {
+            m_calc.insertBefore(p, ref);
+        }
+        else
+        {
+            m_calc.insertAfter(p, ref);
+        }
+        m_el.insert(id, p);
+        m_pos.insert(id, pos);
+        return id;
+    }
+
+    /** A copy of @p e with a new id, placed right after it. Path nodes are not copied. */
+    QDomElement sibling(const QDomElement &e)
+    {
+        QDomElement copy = e.cloneNode(false).toElement();
+        const quint32 id = m_nextId();
+        copy.setAttribute(aId, QString::number(id));
+        m_calc.insertAfter(copy, e);
+        m_el.insert(id, copy);
+        return copy;
+    }
+
+    void seam()
+    {
+        m_seam.clear();
+        for (auto it = m_pos.constBegin(); it != m_pos.constEnd(); ++it)
+        {
+            if (!m_ignored.contains(it.key()) && onCut(it.value()))
+            {
+                m_seam.insert(it.key());
+            }
+        }
+        m_seam.insert(m_request.pivot);
+        m_seam.insert(m_cut);
+        for (quint32 id : sorted(m_seam))
+        {
+            m_region.remove(id);
+        }
+    }
+
+    /**
+     * The file is read from top to bottom: a point must stand before what hangs on it. A free point depends on
+     * nothing, so it can move up in front of @p object.
+     */
+    void standBefore(quint32 pointId, const QDomElement &object)
+    {
+        const QDomElement point = m_el.value(pointId);
+        for (QDomElement e = object.nextSiblingElement(); !e.isNull(); e = e.nextSiblingElement())
+        {
+            if (e == point)
+            {
+                m_calc.insertBefore(point, object);
+                return;
+            }
+        }
+    }
+
+    /** The point on the cut at @p pos; a new one before @p ref if there is none. */
+    quint32 seamPoint(const QPointF &pos, const QDomElement &ref)
+    {
+        if (QLineF(pos, pivotPos).length() <= m_tolerance)
+        {
+            standBefore(m_request.pivot, ref);
+            return m_request.pivot;
+        }
+        if (QLineF(pos, cutPos).length() <= m_tolerance)
+        {
+            standBefore(m_cut, ref);
+            return m_cut;
+        }
+        for (quint32 id : sorted(m_seam))
+        {
+            if (QLineF(pos, m_pos.value(id)).length() <= m_tolerance)
+            {
+                standBefore(id, ref);
+                return id;
+            }
+        }
+        const quint32 id = newPoint(pos, false, ref, true);
+        m_seam.insert(id);
+        m_split.insert(id);
+        return id;
+    }
+
+    /**
+     * Where @p b crosses the cut between its ends. Looks for a change of side; touching does not count.
+     * @return false if it does not cross.
+     */
+    bool crossing(const Bezier &b, qreal &t) const
+    {
+        const int steps = 96;
+        const qreal length = QLineF(pivotPos, cutPos).length();
+        qreal previous = across(b.at(0));
+        for (int k = 1; k <= steps; ++k)
+        {
+            const qreal current = across(b.at(static_cast<qreal>(k) / steps));
+            if ((previous < 0) != (current < 0))
+            {
+                qreal lo = (k - 1.0) / steps;
+                qreal hi = static_cast<qreal>(k) / steps;
+                const bool loNegative = previous < 0;
+                for (int i = 0; i < 60; ++i)
+                {
+                    const qreal mid = (lo + hi) / 2;
+                    if ((across(b.at(mid)) < 0) == loNegative)
+                    {
+                        lo = mid;
+                    }
+                    else
+                    {
+                        hi = mid;
+                    }
+                }
+                const qreal root = (lo + hi) / 2;
+                const QPointF x = b.at(root);
+                const qreal u = along(x);
+                if (u >= -m_tolerance && u <= length + m_tolerance && QLineF(x, b.p1).length() > m_tolerance
+                    && QLineF(x, b.p4).length() > m_tolerance)
+                {
+                    t = root;
+                    return true;
+                }
+            }
+            previous = current;
+        }
+        return false;
+    }
+
+    /** Splits the curve @p e inside segment @p segment at @p t, at point @p pointId. @return the second part. */
+    QDomElement splitCurve(QDomElement &e, int segment, qreal t, quint32 pointId)
+    {
+        const QVector<Node> nodes = readNodes(e);
+        const Bezier whole = bezier(nodes.at(segment), nodes.at(segment + 1));
+        Bezier a;
+        Bezier b;
+        whole.split(t, a, b);
+
+        Node before = nodes.at(segment);
+        before.l2 = QLineF(a.p1, a.p2).length();
+        Node after = nodes.at(segment + 1);
+        after.l1 = QLineF(b.p4, b.p3).length();
+        Node middle;
+        middle.id = pointId;
+        middle.l1 = QLineF(a.p4, a.p3).length();
+        middle.l2 = QLineF(b.p1, b.p2).length();
+        // A handle of no length has no direction of its own: it takes the one of the curve there.
+        const QLineF tangent(a.p3, b.p2);
+        middle.a1 = middle.l1 > 1e-9 ? QLineF(a.p4, a.p3).angle() : norm360(tangent.angle() + 180);
+        middle.a2 = middle.l2 > 1e-9 ? QLineF(b.p1, b.p2).angle() : tangent.angle();
+
+        QVector<Node> first = nodes.mid(0, segment);
+        first << before << middle;
+        QVector<Node> second;
+        second << middle << after;
+        second += nodes.mid(segment + 2);
+
+        QDomElement other = sibling(e);
+        writeNodes(e, first);
+        writeNodes(other, second);
+        return other;
+    }
+
+    /** Splits the path @p e at its node @p index. @return the second part. */
+    QDomElement splitPathAtNode(QDomElement &e, int index)
+    {
+        const QVector<Node> nodes = readNodes(e);
+        QDomElement other = sibling(e);
+        writeNodes(e, nodes.mid(0, index + 1));
+        writeNodes(other, nodes.mid(index));
+        return other;
+    }
+
+    QDomElement splitLine(QDomElement &e, quint32 pointId)
+    {
+        QDomElement other = sibling(e);
+        other.setAttribute(aFirstPoint, QString::number(pointId));
+        e.setAttribute(aSecondPoint, QString::number(pointId));
+        return other;
+    }
+
+    QDomElement splitArc(QDomElement &e, qreal angle)
+    {
+        QDomElement other = sibling(e);
+        other.setAttribute(aAngle1, number(norm360(angle)));
+        e.setAttribute(aAngle2, number(norm360(angle)));
+        return other;
+    }
+
+    //-----------------------------------------------------------------------------------------------------------------
+    /** Every line and curve that crosses the cut with one side in the region is split there. */
+    void splitCrossings()
+    {
+        // First the object the user clicked, at the new cut point.
+        if (m_request.cutPoint == 0 && m_split.contains(m_cut))
+        {
+            QDomElement e = m_el.value(m_request.cutObject);
+            if (e.tagName() == tagLine)
+            {
+                splitLine(e, m_cut);
+            }
+            else if (isCurve(e))
+            {
+                splitCurve(e, m_cutSegment, m_cutParam, m_cut);
+            }
+            else if (isPlainArc(e))
+            {
+                splitArc(e, e.attribute(aAngle1).toDouble() + m_cutParam);
+            }
+        }
+
+        QVector<QDomElement> queue = objects();
+        const bool geometric = m_request.selection.isEmpty();
+        for (int q = 0; q < queue.size(); ++q)
+        {
+            QDomElement e = queue.at(q);
+            if (e.tagName() == tagLine)
+            {
+                const quint32 first = e.attribute(aFirstPoint).toUInt();
+                const quint32 second = e.attribute(aSecondPoint).toUInt();
+                if (inRegion(first) == inRegion(second))
+                {
+                    continue;
+                }
+                const QPointF a = m_pos.value(first);
+                const QPointF b = m_pos.value(second);
+                const qreal da = across(a);
+                const qreal db = across(b);
+                if (qAbs(da) <= m_tolerance || qAbs(db) <= m_tolerance || (da < 0) == (db < 0))
+                {
+                    continue;
+                }
+                const QPointF x = a + (b - a) * (da / (da - db));
+                const qreal u = along(x);
+                if (u < -m_tolerance || u > QLineF(pivotPos, cutPos).length() + m_tolerance)
+                {
+                    continue;
+                }
+                splitLine(e, seamPoint(x, e));
+            }
+            else if (isCurve(e))
+            {
+                const QVector<Node> nodes = readNodes(e);
+                for (int k = 0; k + 1 < nodes.size(); ++k)
+                {
+                    if (k > 0 && m_seam.contains(nodes.at(k).id) && nodes.at(k).id != m_request.pivot
+                        && inRegion(nodes.at(k - 1).id) != inRegion(nodes.at(k + 1).id))
+                    {
+                        queue.append(splitPathAtNode(e, k));
+                        break;
+                    }
+                    if (inRegion(nodes.at(k).id) == inRegion(nodes.at(k + 1).id))
+                    {
+                        continue;
+                    }
+                    qreal t = 0;
+                    const Bezier b = bezier(nodes.at(k), nodes.at(k + 1));
+                    if (crossing(b, t))
+                    {
+                        queue.append(splitCurve(e, k, t, seamPoint(b.at(t), e)));
+                        break;
+                    }
+                }
+            }
+            else if (geometric && isPlainArc(e))
+            {
+                qreal angle = 0;
+                if (arcCrossing(e, angle))
+                {
+                    queue.append(splitArc(e, angle));
+                }
+            }
+        }
+    }
+
+    QPointF arcMiddle(const QDomElement &e) const
+    {
+        const QPointF c = m_pos.value(e.attribute(aCenter).toUInt());
+        return polar(c, e.attribute(aRadius).toDouble(), e.attribute(aAngle1).toDouble() + arcSweep(e) / 2);
+    }
+
+    /** The angle at which the arc @p e crosses the cut from one side of the region to the other. */
+    bool arcCrossing(const QDomElement &e, qreal &angle) const
+    {
+        const QPointF c = m_pos.value(e.attribute(aCenter).toUInt());
+        const qreal r = e.attribute(aRadius).toDouble();
+        if (r <= m_tolerance)
+        {
+            return false;
+        }
+        const qreal a1 = e.attribute(aAngle1).toDouble();
+        const qreal sweep = arcSweep(e);
+        const qreal margin = qRadiansToDegrees(m_tolerance / r);
+        // Circle against the line of the cut.
+        const qreal length = QLineF(pivotPos, cutPos).length();
+        const QPointF d = (cutPos - pivotPos) / length;
+        const qreal foot = QPointF::dotProduct(c - pivotPos, d);
+        const qreal off = across(c);
+        if (qAbs(off) >= r)
+        {
+            return false;
+        }
+        const qreal half = qSqrt(r * r - off * off);
+        QVector<qreal> hits;
+        for (qreal u : {foot - half, foot + half})
+        {
+            if (u < -m_tolerance || u > length + m_tolerance)
+            {
+                continue;
+            }
+            const qreal rel = norm360(QLineF(c, pivotPos + d * u).angle() - a1);
+            if (rel > margin && rel < sweep - margin)
+            {
+                hits.append(rel);
+            }
+        }
+        std::sort(hits.begin(), hits.end());
+        for (qreal rel : qAsConst(hits))
+        {
+            const QPointF firstMiddle = polar(c, r, a1 + rel / 2);
+            const QPointF secondMiddle = polar(c, r, a1 + rel + (sweep - rel) / 2);
+            if (onPaper(firstMiddle) != onPaper(secondMiddle))
+            {
+                angle = a1 + rel;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    //-----------------------------------------------------------------------------------------------------------------
+    /** Which arcs rotate. An arc hangs on its centre only, so its own place decides. */
+    void decideArcs()
+    {
+        m_turningArcs.clear();
+        for (const QDomElement &e : objects())
+        {
+            if (!isArc(e))
+            {
+                continue;
+            }
+            const quint32 id = e.attribute(aId).toUInt();
+            const quint32 center = e.attribute(aCenter).toUInt();
+            bool turns = false;
+            if (!m_request.selection.isEmpty())
+            {
+                turns = m_request.selection.contains(id);
+            }
+            else if (isPlainArc(e))
+            {
+                turns = inRegion(center) ? wedge.contains(arcMiddle(e)) : onPaper(arcMiddle(e));
+            }
+            else
+            {
+                turns = inRegion(center);
+            }
+            if (turns)
+            {
+                m_turningArcs.insert(id);
+            }
+        }
+    }
+
+    /** Points on the cut get a twin that takes everything of the rotating side; arcs get a centre of their side. */
+    void twins()
+    {
+        for (quint32 s : sorted(m_seam))
+        {
+            if (s == m_request.pivot || QLineF(m_pos.value(s), pivotPos).length() <= m_tolerance)
+            {
+                continue;
+            }
+            const QString from = QString::number(s);
+            QVector<QDomElement> lines;
+            QVector<QPair<QDomElement, int>> curveNodes;
+            QVector<QDomElement> arcs;
+            for (const QDomElement &e : objects())
+            {
+                if (e.tagName() == tagLine)
+                {
+                    const quint32 a = e.attribute(aFirstPoint).toUInt();
+                    const quint32 b = e.attribute(aSecondPoint).toUInt();
+                    if ((a == s && inRegion(b)) || (b == s && inRegion(a)))
+                    {
+                        lines.append(e);
+                    }
+                }
+                else if (isCurve(e))
+                {
+                    const QVector<Node> nodes = readNodes(e);
+                    for (int k = 0; k < nodes.size(); ++k)
+                    {
+                        if (nodes.at(k).id != s)
+                        {
+                            continue;
+                        }
+                        const bool previous = k == 0 || inRegion(nodes.at(k - 1).id);
+                        const bool next = k == nodes.size() - 1 || inRegion(nodes.at(k + 1).id);
+                        if (previous && next && nodes.size() > 1)
+                        {
+                            curveNodes.append({e, k});
+                        }
+                    }
+                }
+                else if (isArc(e) && e.attribute(aCenter) == from
+                         && m_turningArcs.contains(e.attribute(aId).toUInt()))
+                {
+                    arcs.append(e);
+                }
+            }
+            if (lines.isEmpty() && curveNodes.isEmpty() && arcs.isEmpty() && s != m_cut)
+            {
+                continue;
+            }
+            const quint32 twin = newPoint(m_pos.value(s), s == m_cut, m_el.value(s), false);
+            const QString to = QString::number(twin);
+            m_twin.insert(s, twin);
+            m_region.insert(twin);
+            for (QDomElement &line : lines)
+            {
+                for (const QString &attribute : {aFirstPoint, aSecondPoint})
+                {
+                    if (line.attribute(attribute) == from)
+                    {
+                        line.setAttribute(attribute, to);
+                    }
+                }
+            }
+            for (QPair<QDomElement, int> &entry : curveNodes)
+            {
+                QVector<Node> nodes = readNodes(entry.first);
+                nodes[entry.second].id = twin;
+                writeNodes(entry.first, nodes);
+            }
+            for (QDomElement &arc : arcs)
+            {
+                arc.setAttribute(aCenter, to);
+            }
+        }
+
+        // Arcs whose centre is on the other side than they are: the centre gets a copy on the arc's side.
+        for (QDomElement &e : objects())
+        {
+            if (!isArc(e))
+            {
+                continue;
+            }
+            const quint32 center = e.attribute(aCenter).toUInt();
+            const bool turns = m_turningArcs.contains(e.attribute(aId).toUInt());
+            if (center == m_request.pivot || !m_pos.contains(center) || turns == inRegion(center))
+            {
+                continue;
+            }
+            const quint32 copy = newPoint(m_pos.value(center), false, m_el.value(center), false);
+            if (turns)
+            {
+                m_region.insert(copy);
+            }
+            e.setAttribute(aCenter, QString::number(copy));
+        }
+    }
+
+    //-----------------------------------------------------------------------------------------------------------------
+    /** True if every point of @p ids rotates or is the pivot, and at least one rotates. */
+    bool rigid(const QVector<quint32> &ids) const
+    {
+        bool any = false;
+        for (quint32 id : ids)
+        {
+            if (inRegion(id))
+            {
+                any = true;
+            }
+            else if (id != m_request.pivot)
+            {
+                return false;
+            }
+        }
+        return any;
+    }
+
+    void collectRotated()
+    {
+        rotatedObjects.clear();
+        for (const QDomElement &e : objects())
+        {
+            const quint32 id = e.attribute(aId).toUInt();
+            if (isArc(e) ? m_turningArcs.contains(id) : rigid(endIds(e)))
+            {
+                rotatedObjects.append(id);
+            }
+        }
+    }
+
+    /** Hidden copies of what is about to rotate, at the place it has now. */
+    void keepOldPosition()
+    {
+        QHash<quint32, quint32> copyOf;
+        const auto copyPoint = [this, &copyOf](quint32 id)
+        {
+            if (!inRegion(id))
+            {
+                return id; // the pivot
+            }
+            if (!copyOf.contains(id))
+            {
+                const quint32 copy = newPoint(m_pos.value(id), false, QDomElement(), false);
+                copyOf.insert(id, copy);
+                m_oldCopies.append(copy);
+            }
+            return copyOf.value(id);
+        };
+        const auto remap = [&copyPoint](QDomElement &holder, const QString &attribute)
+        {
+            if (holder.hasAttribute(attribute))
+            {
+                holder.setAttribute(attribute, QString::number(copyPoint(holder.attribute(attribute).toUInt())));
+            }
+        };
+
+        QVector<QDomElement> copies;
+        for (quint32 id : qAsConst(rotatedObjects))
+        {
+            QDomElement copy = m_el.value(id).cloneNode(true).toElement();
+            for (const QString &attribute : {aFirstPoint, aSecondPoint, aPoint1, aPoint4, aCenter})
+            {
+                remap(copy, attribute);
+            }
+            for (QDomElement c = copy.firstChildElement(tagPathPoint); !c.isNull();
+                 c = c.nextSiblingElement(tagPathPoint))
+            {
+                remap(c, aPSpline);
+            }
+            copies.append(copy);
+        }
+        // The points were appended while mapping; the copies of the lines and curves follow them.
+        for (QDomElement &copy : copies)
+        {
+            const quint32 id = m_nextId();
+            copy.setAttribute(aId, QString::number(id));
+            m_calc.appendChild(copy);
+            m_el.insert(id, copy);
+            m_oldCopies.append(id);
+        }
+    }
+
+    void rotate()
+    {
+        const qreal angle = m_request.angle;
+        for (const QDomElement &object : objects())
+        {
+            QDomElement e = object;
+            const quint32 id = e.attribute(aId).toUInt();
+            if (m_oldCopies.contains(id))
+            {
+                continue;
+            }
+            if (isCurve(e))
+            {
+                QVector<Node> nodes = readNodes(e);
+                bool changed = false;
+                for (int k = 0; k < nodes.size(); ++k)
+                {
+                    Node &node = nodes[k];
+                    // At the pivot a handle follows the side it points to.
+                    const bool atPivot = node.id == m_request.pivot;
+                    const bool towardsPrevious = inRegion(node.id) || (atPivot && k > 0 && inRegion(nodes.at(k - 1).id));
+                    const bool towardsNext = inRegion(node.id)
+                                             || (atPivot && k + 1 < nodes.size() && inRegion(nodes.at(k + 1).id));
+                    if (towardsPrevious)
+                    {
+                        node.a1 = norm360(node.a1 + angle);
+                        changed = true;
+                    }
+                    if (towardsNext)
+                    {
+                        node.a2 = norm360(node.a2 + angle);
+                        changed = true;
+                    }
+                }
+                if (changed)
+                {
+                    writeNodes(e, nodes);
+                }
+            }
+            else if (isArc(e) && m_turningArcs.contains(id))
+            {
+                if (e.tagName() == tagElArc)
+                {
+                    e.setAttribute(aRotation, number(norm360(e.attribute(aRotation).toDouble() + angle)));
+                }
+                else
+                {
+                    e.setAttribute(aAngle1, number(norm360(e.attribute(aAngle1).toDouble() + angle)));
+                    if (e.hasAttribute(aAngle2))
+                    {
+                        e.setAttribute(aAngle2, number(norm360(e.attribute(aAngle2).toDouble() + angle)));
+                    }
+                }
+            }
+        }
+        for (quint32 id : sorted(m_region))
+        {
+            const QPointF moved = rotatedAround(pivotPos, m_pos.value(id), angle);
+            QDomElement p = m_el.value(id);
+            p.setAttribute(aX, number(moved.x()));
+            p.setAttribute(aY, number(moved.y()));
+            m_pos.insert(id, moved);
+        }
+    }
+
+    //-----------------------------------------------------------------------------------------------------------------
+    QDomElement groupForWriting(const QString &name, bool visible)
+    {
+        QDomElement groups = m_block.firstChildElement(tagGroups);
+        if (groups.isNull())
+        {
+            groups = m_doc.createElement(tagGroups);
+            QDomElement after = m_block.firstChildElement(QStringLiteral("pieces"));
+            if (after.isNull())
+            {
+                after = m_block.firstChildElement(QStringLiteral("modeling"));
+            }
+            if (after.isNull())
+            {
+                after = m_calc;
+            }
+            m_block.insertAfter(groups, after);
+        }
+        QDomElement g = group(name);
+        if (g.isNull())
+        {
+            g = m_doc.createElement(tagGroup);
+            g.setAttribute(aId, QString::number(m_nextId()));
+            g.setAttribute(aName, name);
+            g.setAttribute(aVisible, visible ? QStringLiteral("true") : QStringLiteral("false"));
+            g.setAttribute(QStringLiteral("locked"), QStringLiteral("false"));
+            g.setAttribute(QStringLiteral("groupColor"), QStringLiteral("black"));
+            g.setAttribute(aLineType, QStringLiteral("solidLine"));
+            g.setAttribute(aLineWeight, QStringLiteral("0.35"));
+            groups.appendChild(g);
+        }
+        return g;
+    }
+
+    void addToGroup(const QString &name, const QVector<quint32> &ids, bool visible = true)
+    {
+        if (ids.isEmpty())
+        {
+            return;
+        }
+        QDomElement g = groupForWriting(name, visible);
+        QSet<QString> present;
+        for (QDomElement item = g.firstChildElement(tagItem); !item.isNull(); item = item.nextSiblingElement(tagItem))
+        {
+            present.insert(item.attribute(aObject));
+        }
+        for (quint32 id : ids)
+        {
+            const QString text = QString::number(id);
+            if (present.contains(text))
+            {
+                continue;
+            }
+            present.insert(text);
+            QDomElement item = m_doc.createElement(tagItem);
+            item.setAttribute(aObject, text);
+            item.setAttribute(aTool, text);
+            g.appendChild(item);
+        }
+    }
+
+    void groups()
+    {
+        if (m_block.isNull())
+        {
+            return;
+        }
+        // The cut itself: a dashed line from the pivot to the cut point that stayed.
+        QDomElement line = m_doc.createElement(tagLine);
+        m_scissors = m_nextId();
+        line.setAttribute(aId, QString::number(m_scissors));
+        line.setAttribute(aFirstPoint, QString::number(m_request.pivot));
+        line.setAttribute(aSecondPoint, QString::number(m_cut));
+        line.setAttribute(aLineType, QStringLiteral("dashLine"));
+        line.setAttribute(aLineWeight, QStringLiteral("0.35"));
+        line.setAttribute(aLineColor, QStringLiteral("black"));
+        m_calc.appendChild(line);
+        m_el.insert(m_scissors, line);
+        // The other edge of the opening belongs to the side that rotated. With the cut line it makes the new dart.
+        if (m_twin.contains(m_cut))
+        {
+            QDomElement edge = sibling(line);
+            edge.setAttribute(aSecondPoint, QString::number(m_twin.value(m_cut)));
+            rotatedObjects.append(edge.attribute(aId).toUInt());
+        }
+
+        addToGroup(PivotCut::groupRotated(), sorted(m_region) + rotatedObjects);
+        addToGroup(PivotCut::groupScissors(), {m_scissors});
+        addToGroup(PivotCut::groupPivot(), {m_request.pivot});
+        addToGroup(PivotCut::groupOldPosition(), m_oldCopies, false);
+    }
+};
+
+quint32 highestId(const QDomElement &root)
+{
+    quint32 highest = 0;
+    QVector<QDomElement> stack{root};
+    while (!stack.isEmpty())
+    {
+        const QDomElement element = stack.takeLast();
+        highest = qMax(highest, element.attribute(aId).toUInt());
+        for (QDomElement child = element.firstChildElement(); !child.isNull(); child = child.nextSiblingElement())
+        {
+            stack.append(child);
+        }
+    }
+    return highest;
+}
+} // namespace
+
+//---------------------------------------------------------------------------------------------------------------------
+QString PivotCut::groupRotated()
+{
+    return QString::fromUtf8("Mappe: Drehfl\xC3\xA4""che");
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QString PivotCut::groupScissors()
+{
+    return QStringLiteral("Mappe: Schere");
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QString PivotCut::groupOldPosition()
+{
+    return QStringLiteral("Mappe: Alte Lage");
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QString PivotCut::groupPivot()
+{
+    return QStringLiteral("Mappe: Drehpunkt");
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QString PivotCut::groupArea()
+{
+    return QString::fromUtf8("Mappe: Fl\xC3\xA4""che");
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+PivotCutInfo PivotCut::analyse(const QDomElement &calculation, const PivotCutRequest &request)
+{
+    Cutter cutter(calculation, request);
+    cutter.prepare();
+    return cutter.info;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+bool PivotCut::apply(QDomElement &draftBlock, const PivotCutRequest &request, const std::function<quint32()> &nextId,
+                     const std::function<QString()> &newPointName, QString *error)
+{
+    const auto report = [error](const QString &message)
+    {
+        if (error != nullptr)
+        {
+            *error = message;
+        }
+        return false;
+    };
+    const QString tagCalculation = QStringLiteral("calculation");
+    if (draftBlock.firstChildElement(tagCalculation).isNull())
+    {
+        return report(tr("There is no draft block to cut."));
+    }
+    // Work on a copy, so an error leaves the block as it was.
+    QDomElement work = draftBlock.cloneNode(true).toElement();
+    QDomElement workCalculation = work.firstChildElement(tagCalculation);
+    Cutter cutter(workCalculation, request);
+    if (!cutter.cut(nextId, newPointName))
+    {
+        return report(cutter.info.error);
+    }
+    for (const QString &tag : {tagCalculation, tagGroups})
+    {
+        const QDomElement fresh = work.firstChildElement(tag);
+        const QDomElement old = draftBlock.firstChildElement(tag);
+        if (fresh.isNull())
+        {
+            continue;
+        }
+        if (old.isNull())
+        {
+            QDomElement after = draftBlock.firstChildElement(QStringLiteral("pieces"));
+            if (after.isNull())
+            {
+                after = draftBlock.firstChildElement(QStringLiteral("modeling"));
+            }
+            if (after.isNull())
+            {
+                after = draftBlock.firstChildElement(tagCalculation);
+            }
+            draftBlock.insertAfter(fresh, after);
+        }
+        else
+        {
+            draftBlock.replaceChild(fresh, old);
+        }
+    }
+    if (error != nullptr)
+    {
+        error->clear();
+    }
+    return true;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+qreal PivotCut::angleForOpening(const QDomElement &calculation, const PivotCutRequest &request, qreal openingInUnits)
+{
+    Cutter cutter(calculation, request);
+    if (!cutter.prepare())
+    {
+        return 0;
+    }
+    const qreal radius = QLineF(cutter.pivotPos, cutter.cutPos).length();
+    const qreal half = qBound(-1.0, openingInUnits / (2 * radius), 1.0);
+    return cutter.wedge.dir * 2 * qRadiansToDegrees(qAsin(half));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+qreal PivotCut::openingForAngle(const QDomElement &calculation, const PivotCutRequest &request, qreal angle)
+{
+    Cutter cutter(calculation, request);
+    if (!cutter.prepare())
+    {
+        return 0;
+    }
+    const qreal radius = QLineF(cutter.pivotPos, cutter.cutPos).length();
+    const qreal away = qBound(-180.0, cutter.wedge.dir * angle, 180.0);
+    return 2 * radius * qSin(qDegreesToRadians(away / 2));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+qreal PivotCut::snapped(qreal angle, const QVector<qreal> &snapAngles, qreal tolerance)
+{
+    qreal best = angle;
+    qreal distance = tolerance;
+    for (qreal snap : snapAngles)
+    {
+        const qreal d = qAbs(turn(angle, snap));
+        if (d <= distance)
+        {
+            distance = d;
+            best = snap;
+        }
+    }
+    return best;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+PivotCutPreview PivotCut::preview(const QDomElement &draftBlock, const PivotCutRequest &request)
+{
+    PivotCutPreview result;
+    QDomElement work = draftBlock.cloneNode(true).toElement();
+    QDomElement calculation = work.firstChildElement(QStringLiteral("calculation"));
+    PivotCutRequest plain = request;
+    plain.keepOldPosition = false;
+    quint32 id = highestId(draftBlock.ownerDocument().documentElement());
+    Cutter cutter(calculation, plain);
+    if (!cutter.cut([&id]() { return ++id; }, []() { return QStringLiteral("preview"); }))
+    {
+        return result;
+    }
+    result.valid = true;
+    result.cut = QLineF(cutter.pivotPos, cutter.cutPos);
+    result.opened = QLineF(cutter.pivotPos, cutter.position(cutter.twinOfCutPoint()));
+    for (quint32 object : qAsConst(cutter.rotatedObjects))
+    {
+        const QPolygonF outline = cutter.outline(cutter.element(object));
+        if (outline.size() > 1)
+        {
+            result.rotated.append(outline);
+        }
+    }
+    return result;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+PivotCutPick PivotCut::pick(const QDomElement &calculation, const QPointF &pos, qreal radius)
+{
+    PivotCutPick result;
+    Cutter reader(calculation, PivotCutRequest());
+    reader.read();
+    qreal best = radius;
+    QVector<QDomElement> objects;
+    for (QDomElement e = calculation.firstChildElement(); !e.isNull(); e = e.nextSiblingElement())
+    {
+        const quint32 id = e.attribute(aId).toUInt();
+        if (reader.ignored(id))
+        {
+            continue;
+        }
+        if (reader.hasPoint(id))
+        {
+            const qreal d = QLineF(reader.position(id), pos).length();
+            if (d <= best)
+            {
+                best = d;
+                result.point = id;
+                result.pos = reader.position(id);
+            }
+        }
+        else if (e.tagName() == tagLine || e.tagName() == tagSpline || isPlainArc(e))
+        {
+            objects.append(e);
+        }
+    }
+    if (result.point != 0)
+    {
+        return result;
+    }
+    best = radius;
+    for (const QDomElement &e : qAsConst(objects))
+    {
+        const QPolygonF outline = reader.outline(e);
+        for (int i = 1; i < outline.size(); ++i)
+        {
+            const QPointF a = outline.at(i - 1);
+            const QPointF ab = outline.at(i) - a;
+            const qreal length2 = QPointF::dotProduct(ab, ab);
+            const qreal t = length2 > 0 ? qBound(0.0, QPointF::dotProduct(pos - a, ab) / length2, 1.0) : 0;
+            const QPointF foot = a + ab * t;
+            const qreal d = QLineF(foot, pos).length();
+            if (d <= best)
+            {
+                best = d;
+                result.object = e.attribute(aId).toUInt();
+                result.pos = foot;
+            }
+        }
+    }
+    return result;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+bool PivotCut::clearFolderMarks(QDomElement &draftBlock)
+{
+    QDomElement calculation = draftBlock.firstChildElement(QStringLiteral("calculation"));
+    QDomElement groups = draftBlock.firstChildElement(tagGroups);
+    bool changed = false;
+    QVector<QDomElement> doomedGroups;
+    QSet<QString> copies;
+    const QStringList names{groupRotated(), groupScissors(), groupOldPosition(), groupPivot(), groupArea()};
+    for (QDomElement g = groups.firstChildElement(tagGroup); !g.isNull(); g = g.nextSiblingElement(tagGroup))
+    {
+        if (!names.contains(g.attribute(aName)))
+        {
+            continue;
+        }
+        doomedGroups.append(g);
+        if (g.attribute(aName) == groupOldPosition())
+        {
+            for (QDomElement item = g.firstChildElement(tagItem); !item.isNull();
+                 item = item.nextSiblingElement(tagItem))
+            {
+                copies.insert(item.attribute(aObject));
+            }
+        }
+    }
+    for (QDomElement &g : doomedGroups)
+    {
+        groups.removeChild(g);
+        changed = true;
+    }
+    // The copies go, unless something else uses them: a piece, another group, a line the user drew to one.
+    const QSet<quint32> referenced = FreeBlock::referencedIds(draftBlock.ownerDocument().documentElement());
+    const QStringList pointAttributes{aFirstPoint, aSecondPoint, aPoint1, aPoint4, aCenter, aPSpline};
+    QVector<QDomElement> doomed;
+    QSet<QString> needed;
+    for (QDomElement e = calculation.firstChildElement(); !e.isNull(); e = e.nextSiblingElement())
+    {
+        if (e.tagName() == tagPoint)
+        {
+            continue;
+        }
+        if (copies.contains(e.attribute(aId)) && !referenced.contains(e.attribute(aId).toUInt()))
+        {
+            doomed.append(e);
+            continue;
+        }
+        QVector<QDomElement> holders{e};
+        for (QDomElement c = e.firstChildElement(); !c.isNull(); c = c.nextSiblingElement())
+        {
+            holders.append(c);
+        }
+        for (const QDomElement &holder : qAsConst(holders))
+        {
+            for (const QString &attribute : pointAttributes)
+            {
+                if (holder.hasAttribute(attribute))
+                {
+                    needed.insert(holder.attribute(attribute));
+                }
+            }
+        }
+    }
+    for (QDomElement e = calculation.firstChildElement(tagPoint); !e.isNull(); e = e.nextSiblingElement(tagPoint))
+    {
+        const QString id = e.attribute(aId);
+        if (copies.contains(id) && !needed.contains(id) && !referenced.contains(id.toUInt()))
+        {
+            doomed.append(e);
+        }
+    }
+    for (QDomElement &e : doomed)
+    {
+        calculation.removeChild(e);
+        changed = true;
+    }
+    return changed;
+}
