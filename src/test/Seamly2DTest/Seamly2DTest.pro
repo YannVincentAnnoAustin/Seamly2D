@@ -62,6 +62,7 @@ SOURCES += \
     tst_freepoint.cpp \
     tst_freeblock.cpp \
     tst_insertbakedblock.cpp \
+    tst_macrovalues.cpp \
     tst_bakedetect.cpp \
     tst_areaoutline.cpp
 
@@ -102,6 +103,7 @@ HEADERS += \
     tst_freepoint.h \
     tst_freeblock.h \
     tst_insertbakedblock.h \
+    tst_macrovalues.h \
     tst_bakedetect.h \
     tst_areaoutline.h
 

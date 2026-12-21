@@ -85,6 +85,7 @@
 #include "tst_freepoint.h"
 #include "tst_freeblock.h"
 #include "tst_insertbakedblock.h"
+#include "tst_macrovalues.h"
 #include "tst_bakedetect.h"
 #include "tst_areaoutline.h"
 
@@ -206,6 +207,7 @@ int main(int argc, char** argv)
     ASSERT_TEST(new TST_FreePoint());
     ASSERT_TEST(new TST_FreeBlock());
     ASSERT_TEST(new TST_InsertBakedBlock());
+    ASSERT_TEST(new TST_MacroValues());
     ASSERT_TEST(new TST_BakeDetect());
 
     return status;
