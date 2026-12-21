@@ -8071,6 +8071,14 @@ Der offene Schnitt wurde nicht verändert.</translation>
         <source>Could not write the pattern folder: %1</source>
         <translation>Die Schnitt-Mappe konnte nicht geschrieben werden: %1</translation>
     </message>
+    <message>
+        <source>Favorites</source>
+        <translation>Favoriten</translation>
+    </message>
+    <message>
+        <source>Your favorite tools. Right-click a tool to add or remove it.</source>
+        <translation>Deine Lieblingswerkzeuge. Rechtsklick auf ein Werkzeug fügt es hinzu oder entfernt es.</translation>
+    </message>
 </context>
 <context>
     <name>MainWindowsNoGUI</name>
@@ -17277,6 +17285,50 @@ Example: fmod(3.3;2) = 1.3</comment>
         <source>cut and pivot</source>
         <translation>Schneiden und Drehen</translation>
     </message>
+    <message>
+        <source>line %1–%2</source>
+        <translation>Linie %1–%2</translation>
+    </message>
+    <message>
+        <source>curve %1–%2</source>
+        <translation>Kurve %1–%2</translation>
+    </message>
+    <message>
+        <source>arc around %1</source>
+        <translation>Bogen um %1</translation>
+    </message>
+    <message>
+        <source>No. %1 (%2)</source>
+        <translation>Nr. %1 (%2)</translation>
+    </message>
+    <message>
+        <source>%1 and %2 do not meet: the part is not closed. Lines that end short are not extended.</source>
+        <translation>%1 und %2 treffen sich nicht: Das Teil ist nicht geschlossen. Zu kurze Linien werden nicht verlängert.</translation>
+    </message>
+    <message>
+        <source>%1 does not reach the pivot: the part is not closed. Choose the lines up to the pivot, for a dart its leg too.</source>
+        <translation>%1 reicht nicht bis zum Drehpunkt: Das Teil ist nicht geschlossen. Wähle die Linien bis zum Drehpunkt, beim Abnäher auch den Schenkel.</translation>
+    </message>
+    <message>
+        <source>%1 does not reach the place of the cut: the part is not closed.</source>
+        <translation>%1 reicht nicht bis zur Schnittstelle: Das Teil ist nicht geschlossen.</translation>
+    </message>
+    <message>
+        <source>%1 and %2 reach neither the cut nor the pivot: the part is not closed.</source>
+        <translation>%1 und %2 reichen weder bis zum Schnitt noch bis zum Drehpunkt: Das Teil ist nicht geschlossen.</translation>
+    </message>
+    <message>
+        <source>The chosen lines and the cut do not surround a part.</source>
+        <translation>Die gewählten Linien und der Schnitt umschließen kein Teil.</translation>
+    </message>
+    <message>
+        <source>One of the chosen lines can&apos;t be used. Choose the lines again.</source>
+        <translation>Eine der gewählten Linien kann nicht verwendet werden. Wähle die Linien noch einmal.</translation>
+    </message>
+    <message>
+        <source>Choose the lines and curves of the part that rotates.</source>
+        <translation>Wähle die Linien und Kurven des Teils, das gedreht wird.</translation>
+    </message>
 </context>
 <context>
     <name>PivotCutClicks</name>
@@ -17311,6 +17363,18 @@ Example: fmod(3.3;2) = 1.3</comment>
     <message>
         <source>Click a point, a line or a curve of the part that rotates.</source>
         <translation>Klicke einen Punkt, eine Linie oder eine Kurve des Teils an, das gedreht wird.</translation>
+    </message>
+    <message>
+        <source>Click the lines and curves of the part that rotates one after the other, for a dart its leg too. A second click takes a line out, Backspace the last one. Enter finishes.</source>
+        <translation>Klicke die Linien und Kurven des Teils, das gedreht wird, nacheinander an, beim Abnäher auch den Schenkel. Ein zweiter Klick nimmt eine Linie heraus, die Rückschritt-Taste die letzte. Enter schließt ab.</translation>
+    </message>
+    <message>
+        <source>No line is chosen yet. Click the lines and curves of the part that rotates.</source>
+        <translation>Es ist noch keine Linie gewählt. Klicke die Linien und Kurven des Teils an, das gedreht wird.</translation>
+    </message>
+    <message>
+        <source>There is no line or curve here.</source>
+        <translation>Hier ist keine Linie oder Kurve.</translation>
     </message>
 </context>
 <context>
@@ -17355,12 +17419,35 @@ Example: fmod(3.3;2) = 1.3</comment>
         <source>Copy the draft block first and cut the copy, so this draft block stays as it is.</source>
         <translation>Den Entwurfsblock zuerst kopieren und die Kopie schneiden. So bleibt dieser Entwurfsblock, wie er ist.</translation>
     </message>
+    <message>
+        <source>Choose the lines yourself</source>
+        <translation>Linien selbst auswählen</translation>
+    </message>
+    <message>
+        <source>Click the lines and curves of the part that rotates one after the other, instead of letting the program find the part. A line that sticks out is cut off where it meets the line before.</source>
+        <translation>Klicke die Linien und Kurven des Teils, das gedreht wird, nacheinander an, statt das Teil automatisch finden zu lassen. Eine Linie, die übersteht, wird dort gekürzt, wo sie die vorherige Linie trifft.</translation>
+    </message>
 </context>
 <context>
     <name>PivotCutTool</name>
     <message>
         <source>This draft block is not independent yet. Bake the measurements with &apos;Make everything independent&apos; first.</source>
         <translation>Dieser Entwurfsblock ist noch nicht unabhängig. Backe zuerst die Maße mit &quot;Alles unabhängig machen&quot;.</translation>
+    </message>
+    <message>
+        <source>Or switch on &apos;Choose the lines yourself&apos; in the window.</source>
+        <translation>Oder schalte im Fenster „Linien selbst auswählen“ ein.</translation>
+    </message>
+    <message>
+        <source>Backspace goes back to choosing the lines.</source>
+        <translation>Mit der Rückschritt-Taste kommst du zurück zur Linienauswahl.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n line(s) chosen. OK or Enter when the part is complete.</source>
+        <translation>
+            <numerusform>%n Linie gewählt. OK oder Enter, wenn das Teil vollständig ist.</numerusform>
+            <numerusform>%n Linien gewählt. OK oder Enter, wenn das Teil vollständig ist.</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -17510,6 +17597,33 @@ An: Der Schritt wird zuerst kopiert und die Änderung in der Kopie gemacht.</tra
     <message>
         <source>Make Pattern Piece</source>
         <translation>Schnittteil erstellen</translation>
+    </message>
+</context>
+<context>
+    <name>FavoriteToolsPage</name>
+    <message>
+        <source>Add to Favorites</source>
+        <translation>Zu Favoriten hinzufügen</translation>
+    </message>
+    <message>
+        <source>Remove from Favorites</source>
+        <translation>Aus Favoriten entfernen</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Nach oben</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Nach unten</translation>
+    </message>
+    <message>
+        <source>Add &quot;%1&quot;</source>
+        <translation>„%1“ hinzufügen</translation>
+    </message>
+    <message>
+        <source>Right-click a tool on another page and choose &quot;Add to Favorites&quot;.</source>
+        <translation>Klicke auf einer anderen Seite mit rechts auf ein Werkzeug und wähle „Zu Favoriten hinzufügen“.</translation>
     </message>
 </context>
 </TS>

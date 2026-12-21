@@ -3550,6 +3550,12 @@ void MainWindow::zoomToObject(const QString &object_name)
 void MainWindow::initializeToolButtons()
 {
     connect(ui->arrowPointer_ToolButton, &QToolButton::clicked, this, &MainWindow::handleArrowTool);
+    connect(ui->arrowPointer_ToolButton, &QToolButton::clicked, this, [this]()
+    {
+        // These two do not run as a Tool, so handleArrowTool does not end them.
+        stopPivotCut();
+        stopTraceOut();
+    });
 
     // This check helps to find missed tools
     Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Check if all tools were connected.");
