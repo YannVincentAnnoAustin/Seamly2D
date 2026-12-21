@@ -167,7 +167,7 @@ QStringList SendToIllustratorDialog::selectedBlocks() const
     for (int i = 0; i < m_blocks->count(); ++i)
     {
         // The pattern folder shows every step.
-        if (patternFolder() || m_blocks->item(i)->checkState() == Qt::Checked)
+        if (m_showsAll || m_blocks->item(i)->checkState() == Qt::Checked)
         {
             blocks.append(m_blocks->item(i)->text());
         }
@@ -246,6 +246,27 @@ void SendToIllustratorDialog::updateState()
 {
     m_file->setEnabled(m_existing->isChecked());
     m_browse->setEnabled(m_existing->isChecked());
+    // The pattern folder takes every block: show them all ticked, and bring the user's ticks back afterwards.
+    if (patternFolder() != m_showsAll)
+    {
+        m_showsAll = patternFolder();
+        if (m_showsAll)
+        {
+            m_chosen.clear();
+        }
+        for (int i = 0; i < m_blocks->count(); ++i)
+        {
+            if (m_showsAll)
+            {
+                m_chosen.append(m_blocks->item(i)->checkState());
+                m_blocks->item(i)->setCheckState(Qt::Checked);
+            }
+            else
+            {
+                m_blocks->item(i)->setCheckState(static_cast<Qt::CheckState>(m_chosen.value(i, Qt::Unchecked)));
+            }
+        }
+    }
     m_blocks->setEnabled(!patternFolder());
     m_all->setEnabled(!patternFolder());
     m_none->setEnabled(!patternFolder());

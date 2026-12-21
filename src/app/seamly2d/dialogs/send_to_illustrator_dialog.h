@@ -23,6 +23,7 @@
 
 #include <QDialog>
 #include <QStringList>
+#include <QVector>
 
 class QCheckBox;
 class QComboBox;
@@ -67,6 +68,8 @@ private:
     QLabel         *m_error;
     QPushButton    *m_all;
     QPushButton    *m_none;
+    QVector<int>    m_chosen;  // the ticks of the plain export while the pattern folder shows all blocks ticked
+    bool            m_showsAll{false};
 
     void browse();
     void updateState();
