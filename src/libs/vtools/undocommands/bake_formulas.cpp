@@ -32,6 +32,7 @@
 #include "../ifc/ifcdef.h"
 #include "../vgeometry/vpointf.h"
 #include "../vmisc/vabstractapplication.h"
+#include "../vmisc/def.h"
 
 #include <QLineF>
 #include <QScopedPointer>
@@ -192,6 +193,110 @@ bool BakeFormulas::bake(const VContainer *data, const QDomElement &element, cons
         return false;
     }
     result = text;
+    return true;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+bool BakeFormulas::isBaked(const QString &formula)
+{
+    const QString text = formula.trimmed();
+    if (text.isEmpty())
+    {
+        return true;
+    }
+    bool isNumber = false;
+    text.toDouble(&isNumber);
+    if (isNumber)
+    {
+        return true;
+    }
+
+    QMap<int, QString> tokens;
+    try
+    {
+        QScopedPointer<qmu::QmuTokenParser> parser(new qmu::QmuTokenParser(text, false, false));
+        tokens = parser->GetTokens();
+    }
+    catch (const qmu::QmuParserError &)
+    {
+        return false;
+    }
+
+    for (const QString &token : qAsConst(tokens))
+    {
+        if (token.isEmpty())
+        {
+            continue;
+        }
+        const QChar first = token.at(0);
+        const bool isName = first.isLetter() || first == QLatin1Char('_') || first == QLatin1Char('#')
+                            || first == QLatin1Char('@');
+        if (!isName)
+        {
+            continue; // operators
+        }
+        if (token == currentLength || token == currentSeamAllowance || builInFunctions.contains(token))
+        {
+            continue;
+        }
+        return false;
+    }
+    return true;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QVector<VFormulaField> BakeFormulas::collectFields(const VAbstractPattern *doc)
+{
+    QVector<VFormulaField> fields = doc->ListExpressions();
+    // Control points of curves are formulas too, but not part of the list.
+    auto addCurveFields = [doc, &fields](const QString &tag)
+    {
+        const QDomNodeList nodes = doc->elementsByTagName(tag);
+        for (int i = 0; i < nodes.size(); ++i)
+        {
+            const QDomElement element = nodes.at(i).toElement();
+            for (const QString &attribute : {AttrAngle1, AttrAngle2, AttrLength1, AttrLength2})
+            {
+                if (element.hasAttribute(attribute))
+                {
+                    fields.append({element.attribute(attribute), element, attribute});
+                }
+            }
+        }
+    };
+    addCurveFields(VAbstractPattern::TagSpline);
+    addCurveFields(AttrPathPoint);
+    return fields;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QString BakeFormulas::blockOf(const QDomElement &element)
+{
+    for (QDomNode node = element; !node.isNull(); node = node.parentNode())
+    {
+        if (node.isElement() && node.toElement().tagName() == VAbstractPattern::TagDraftBlock)
+        {
+            return node.toElement().attribute(AttrName);
+        }
+    }
+    return QString();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+bool BakeFormulas::blockIsBaked(const VAbstractPattern *doc, const QString &blockName)
+{
+    if (doc == nullptr)
+    {
+        return false;
+    }
+    const QVector<VFormulaField> fields = collectFields(doc);
+    for (const VFormulaField &field : fields)
+    {
+        if (blockOf(field.element) == blockName && !isBaked(field.expression))
+        {
+            return false;
+        }
+    }
     return true;
 }
 

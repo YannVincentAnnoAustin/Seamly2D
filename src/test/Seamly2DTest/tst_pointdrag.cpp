@@ -137,3 +137,40 @@ void TST_PointDrag::keepChildrenUsesChildPositionLookup() const
     QCOMPARE(changes.at(0).newValue, QStringLiteral("10"));
     QCOMPARE(changes.at(1).newValue, QStringLiteral("270"));
 }
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PointDrag::dragModeIllustrator() const
+{
+    const int scheme = PointDrag::IllustratorKeys;
+    DragMode mode = PointDrag::dragMode(Qt::AltModifier, scheme);
+    QVERIFY(mode.makeFree && !mode.snap && !mode.keepChildren && !mode.snap45);
+    mode = PointDrag::dragMode(Qt::ControlModifier, scheme);
+    QVERIFY(!mode.makeFree && mode.snap && !mode.keepChildren && !mode.snap45);
+    mode = PointDrag::dragMode(Qt::ControlModifier | Qt::AltModifier, scheme);
+    QVERIFY(!mode.makeFree && !mode.snap && mode.keepChildren && !mode.snap45);
+    mode = PointDrag::dragMode(Qt::ShiftModifier, scheme);
+    QVERIFY(!mode.makeFree && !mode.snap && !mode.keepChildren && mode.snap45);
+    mode = PointDrag::dragMode(Qt::NoModifier, scheme);
+    QVERIFY(!mode.makeFree && !mode.snap && !mode.keepChildren && !mode.snap45);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PointDrag::dragModeClassic() const
+{
+    const int scheme = PointDrag::ClassicKeys;
+    DragMode mode = PointDrag::dragMode(Qt::AltModifier, scheme);
+    QVERIFY(!mode.makeFree && mode.snap && !mode.keepChildren);
+    mode = PointDrag::dragMode(Qt::ControlModifier, scheme);
+    QVERIFY(!mode.makeFree && !mode.snap && mode.keepChildren);
+    mode = PointDrag::dragMode(Qt::ShiftModifier | Qt::AltModifier, scheme);
+    QVERIFY(mode.makeFree && !mode.snap && !mode.snap45);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_PointDrag::mayDragRules() const
+{
+    QVERIFY(PointDrag::mayDrag(QStringLiteral("single"), false));
+    QVERIFY(!PointDrag::mayDrag(QStringLiteral("endLine"), false));
+    QVERIFY(PointDrag::mayDrag(QStringLiteral("endLine"), true));
+    QVERIFY(!PointDrag::mayDrag(QStringLiteral("trueDarts"), true));
+}

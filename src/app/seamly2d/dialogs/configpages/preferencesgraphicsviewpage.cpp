@@ -142,6 +142,25 @@ PreferencesGraphicsViewPage::PreferencesGraphicsViewPage (QWidget *parent)
     ui->constrainModKey_CheckBox->setChecked(qApp->Seamly2DSettings()->getConstrainModKey());
     ui->cvontrol_select_checkbox->setChecked(qApp->Seamly2DSettings()->useControlSelect());
 
+    // Key scheme: Seamly2D classic or Illustrator-like modifiers and shortcuts.
+    if (QWidget *box = ui->cvontrol_select_checkbox->parentWidget())
+    {
+        if (auto *layout = qobject_cast<QBoxLayout *>(box->layout()))
+        {
+            auto *row = new QHBoxLayout();
+            row->addWidget(new QLabel(tr("Key scheme:"), box));
+            m_keySchemeCombo = new QComboBox(box);
+            m_keySchemeCombo->addItem(tr("Seamly2D classic"), 0);
+            m_keySchemeCombo->addItem(tr("Illustrator-like"), 1);
+            m_keySchemeCombo->setToolTip(tr("Illustrator-like: Option-drag makes a point free, Cmd snaps, "
+                                            "V/A choose the selection, Cmd+A selects all."));
+            m_keySchemeCombo->setCurrentIndex(qApp->Seamly2DSettings()->keyScheme() == 0 ? 0 : 1);
+            row->addWidget(m_keySchemeCombo);
+            row->addStretch();
+            layout->addLayout(row);
+        }
+    }
+
     // Zoom double mouse click to selected isTestModeEnabled
     ui->zoomDoubleClick_CheckBox->setChecked(qApp->Seamly2DSettings()->isZoomDoubleClick());
 
@@ -288,6 +307,10 @@ void PreferencesGraphicsViewPage::Apply()
     settings->setConstrainValue(ui->constrainValue_DoubleSpinBox->value());
     settings->setConstrainModKey(ui->constrainModKey_CheckBox->isChecked());
     settings->setControlSelect(ui->cvontrol_select_checkbox->isChecked());
+    if (m_keySchemeCombo != nullptr)
+    {
+        settings->setKeyScheme(m_keySchemeCombo->currentData().toInt());
+    }
     
     // Zoom double mouse click to selected isTestModeEnabled
     settings->setZoomDoubleClick(ui->zoomDoubleClick_CheckBox->isChecked());

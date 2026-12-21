@@ -61,6 +61,7 @@ HEADERS += \
     $$PWD/drawTools/operation/operation_lines.h \
     $$PWD/drawTools/operation/area_selection.h \
     $$PWD/drawTools/toolpoint/point_drag.h \
+    $$PWD/drawTools/toolpoint/free_point.h \
     $$PWD/drawTools/toolcurve/spline_to_curve.h \
     $$PWD/drawTools/toolpoint/point_drag_overlay.h \
     $$PWD/drawTools/line_style_presets.h \
@@ -126,6 +127,7 @@ SOURCES += \
     $$PWD/drawTools/operation/operation_lines.cpp \
     $$PWD/drawTools/operation/area_selection.cpp \
     $$PWD/drawTools/toolpoint/point_drag.cpp \
+    $$PWD/drawTools/toolpoint/free_point.cpp \
     $$PWD/drawTools/toolcurve/spline_to_curve.cpp \
     $$PWD/drawTools/toolpoint/point_drag_overlay.cpp \
     $$PWD/drawTools/line_style_presets.cpp \

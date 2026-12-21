@@ -60,6 +60,10 @@
 #include <QString>
 #include <QVariant>
 #include <QtGlobal>
+#include <QVector>
+#include "../vwidgets/smart_guides.h"
+
+class QGraphicsLineItem;
 
 #include "../vabstractpoint.h"
 #include "../vmisc/def.h"
@@ -130,6 +134,12 @@ private:
     QPointF           m_dragTarget;
     bool              m_dragSnap45{false};
     PointDragOverlay *m_overlay{nullptr};
+    bool              m_dragFree{false};     // the drop makes the point free
+    bool              m_dragFreeOnly{false}; // this kind of point can only be dragged by freeing it
+    QVector<QPointF>  m_guidePoints;         // other points the drag lines up with
+    QGraphicsLineItem *m_guideX{nullptr};
+    QGraphicsLineItem *m_guideY{nullptr};
+    GuideHit          m_guideHit;
 
     bool              startDrag();
     void              updateDrag(const QPointF &scenePos, Qt::KeyboardModifiers modifiers);
@@ -137,6 +147,9 @@ private:
     void              cancelDrag();
     bool              snapTarget(const QPointF &scenePos, QPointF &target) const;
     void              nudge(const QPointF &delta);
+    QPointF           alignToGuides(const QPointF &target);
+    void              updateGuideLines(const QPointF &landed);
+    void              clearGuideLines();
 };
 
 #endif // VTOOLSINGLEPOINT_H

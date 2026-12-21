@@ -18,6 +18,9 @@ private slots:
     void cutSplineBackwardMeasuresFromEnd() const;
     void intersectionsCannotBeDragged() const;
     void keepChildrenUsesChildPositionLookup() const;
+    void dragModeIllustrator() const;
+    void dragModeClassic() const;
+    void mayDragRules() const;
 };
 
 #endif // TST_POINTDRAG_H

@@ -5485,7 +5485,7 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
     </message>
     <message>
         <source>Browse...</source>
-        <translation>Durchsuchen …</translation>
+        <translation>Durchsuchen...</translation>
     </message>
     <message>
         <source>Include point names</source>
@@ -5572,7 +5572,7 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
     </message>
     <message>
         <source>Edit line styles...</source>
-        <translation>Linienarten bearbeiten …</translation>
+        <translation>Linienarten bearbeiten...</translation>
     </message>
     <message>
         <source>Line styles</source>
@@ -5762,7 +5762,7 @@ Lösche oder ändere sie zuerst.</translation>
     </message>
     <message>
         <source>Bake Measurements...</source>
-        <translation>Maße backen …</translation>
+        <translation>Maße backen...</translation>
     </message>
     <message>
         <source>Replace every formula by its value for the current measurements</source>
@@ -5778,7 +5778,7 @@ Lösche oder ändere sie zuerst.</translation>
     </message>
     <message>
         <source>Line Styles...</source>
-        <translation>Linienarten …</translation>
+        <translation>Linienarten...</translation>
     </message>
     <message>
         <source>Edit the ready-made line styles of the right-click menu</source>
@@ -5889,7 +5889,7 @@ Es wurde nichts geändert.</translation>
     </message>
     <message>
         <source>Send to Illustrator...</source>
-        <translation>An Illustrator senden …</translation>
+        <translation>An Illustrator senden...</translation>
     </message>
     <message>
         <source>Place draft blocks at 1:1 on new artboards in an Illustrator file (E, I)</source>
@@ -5944,7 +5944,7 @@ Es wurde nichts geändert.</translation>
     </message>
     <message>
         <source>Sending to Illustrator...</source>
-        <translation>Wird an Illustrator gesendet …</translation>
+        <translation>Wird an Illustrator gesendet...</translation>
     </message>
     <message>
         <source>Illustrator can only be controlled automatically on macOS.</source>
@@ -5952,7 +5952,7 @@ Es wurde nichts geändert.</translation>
     </message>
     <message>
         <source>Arrange Draft Blocks Side by Side...</source>
-        <translation>Entwurfsblöcke nebeneinander anordnen …</translation>
+        <translation>Entwurfsblöcke nebeneinander anordnen...</translation>
     </message>
     <message>
         <source>Place all draft blocks next to each other so they do not overlap</source>
@@ -6004,7 +6004,7 @@ Die Teile, die auf diesen Punkten aufbauen, wandern mit dem anderen Block mit. T
     </message>
     <message>
         <source>Duplicate Draft Block...</source>
-        <translation>Entwurfsblock duplizieren …</translation>
+        <translation>Entwurfsblock duplizieren...</translation>
     </message>
     <message>
         <source>Create a copy of the draft block with new point names (Ctrl+Shift+B)</source>
@@ -16659,6 +16659,106 @@ Example: fmod(3.3;2) = 1.3</comment>
     <message>
         <source>duplicate draft block %1</source>
         <translation>Entwurfsblock %1 duplizieren</translation>
+    </message>
+</context>
+<context>
+    <name>PointDrag</name>
+    <message>
+        <source>Bake the measurements first (Tools &gt; Bake Measurements…). Then dependent points can be dragged.</source>
+        <translation>Erst die Maße backen (Werkzeuge &gt; Maße backen…). Dann lassen sich abhängige Punkte ziehen.</translation>
+    </message>
+</context>
+<context>
+    <name>FreePoint</name>
+    <message>
+        <source>make point independent</source>
+        <translation>Punkt unabhängig machen</translation>
+    </message>
+</context>
+<context>
+    <name>VToolSinglePoint</name>
+    <message>
+        <source>Free point
+Δx %1 · Δy %2</source>
+        <translation>Freier Punkt
+Δx %1 · Δy %2</translation>
+    </message>
+</context>
+<context>
+    <name>VDrawTool</name>
+    <message>
+        <source>Make Independent</source>
+        <translation>Unabhängig machen</translation>
+    </message>
+    <message>
+        <source>Make Independent (bake measurements first)</source>
+        <translation>Unabhängig machen (erst Maße backen)</translation>
+    </message>
+    <message>
+        <source>Properties (Dialog)…</source>
+        <translation>Eigenschaften (Dialog)…</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>Select Whole Groups</source>
+        <translation>Ganze Gruppen auswählen</translation>
+    </message>
+    <message>
+        <source>Clicking an object selects every object of its groups (black arrow)</source>
+        <translation>Ein Klick wählt alle Objekte seiner Gruppen (schwarzer Pfeil)</translation>
+    </message>
+    <message>
+        <source>Select Single Objects</source>
+        <translation>Einzelne Objekte auswählen</translation>
+    </message>
+    <message>
+        <source>Clicking an object selects only this object (white arrow)</source>
+        <translation>Ein Klick wählt nur dieses Objekt (weißer Pfeil)</translation>
+    </message>
+    <message>
+        <source>Select All</source>
+        <translation>Alles auswählen</translation>
+    </message>
+    <message>
+        <source>Deselect All</source>
+        <translation>Auswahl aufheben</translation>
+    </message>
+    <message>
+        <source>Line %1–%2</source>
+        <translation>Linie %1–%2</translation>
+    </message>
+    <message>
+        <source>Point %1</source>
+        <translation>Punkt %1</translation>
+    </message>
+    <message>
+        <source>Arc %1</source>
+        <translation>Bogen %1</translation>
+    </message>
+    <message>
+        <source>Curve %1</source>
+        <translation>Kurve %1</translation>
+    </message>
+</context>
+<context>
+    <name>PreferencesGraphicsViewPage</name>
+    <message>
+        <source>Key scheme:</source>
+        <translation>Tastenschema:</translation>
+    </message>
+    <message>
+        <source>Seamly2D classic</source>
+        <translation>Seamly2D klassisch</translation>
+    </message>
+    <message>
+        <source>Illustrator-like</source>
+        <translation>Illustrator-ähnlich</translation>
+    </message>
+    <message>
+        <source>Illustrator-like: Option-drag makes a point free, Cmd snaps, V/A choose the selection, Cmd+A selects all.</source>
+        <translation>Illustrator-ähnlich: ⌥-Ziehen macht einen Punkt frei, ⌘ rastet ein, V/A wählen die Auswahlart, ⌘A wählt alles.</translation>
     </message>
 </context>
 </TS>

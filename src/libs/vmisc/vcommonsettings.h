@@ -305,6 +305,14 @@ public:
     void                 setConstrainModKey(const bool &value);
 
     bool                 useControlSelect() const;
+
+    /** Keys and modifiers: 0 = Seamly2D classic, 1 = Illustrator-like (default). */
+    int                  keyScheme() const;
+    void                 setKeyScheme(int scheme);
+
+    /** Draft selection: 0 = single objects, 1 = whole groups. */
+    int                  draftSelectionMode() const;
+    void                 setDraftSelectionMode(int mode);
     void                 setControlSelect(const bool &value);
 
     QString              getCompanyName() const;

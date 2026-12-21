@@ -23,6 +23,11 @@ SOURCES += \
     $$PWD/vmaingraphicsscene.cpp \
     $$PWD/vmaingraphicsview.cpp \
     $$PWD/svg_frame_filter.cpp \
+    $$PWD/smart_guides.cpp \
+    $$PWD/selection_rules.cpp \
+    $$PWD/dependency_graph.cpp \
+    $$PWD/dependency_overlay.cpp \
+    $$PWD/hover_label.cpp \
     $$PWD/vwidgetpopup.cpp \
     $$PWD/vcontrolpointspline.cpp \
     $$PWD/vgraphicssimpletextitem.cpp \
@@ -64,6 +69,11 @@ HEADERS += \
     $$PWD/vmaingraphicsscene.h \
     $$PWD/vmaingraphicsview.h \
     $$PWD/svg_frame_filter.h \
+    $$PWD/smart_guides.h \
+    $$PWD/selection_rules.h \
+    $$PWD/dependency_graph.h \
+    $$PWD/dependency_overlay.h \
+    $$PWD/hover_label.h \
     $$PWD/vwidgetpopup.h \
     $$PWD/vcontrolpointspline.h \
     $$PWD/vgraphicssimpletextitem.h \

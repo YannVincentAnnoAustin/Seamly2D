@@ -54,6 +54,8 @@
 
 #include "line_style_presets.h"
 #include "toolcurve/spline_to_curve.h"
+#include "toolpoint/free_point.h"
+#include "../../undocommands/bake_formulas.h"
 #include "../vinteractivetool.h"
 #include "../ifc/exception/vexceptionbadid.h"
 #include "../ifc/xml/vabstractpattern.h"
@@ -825,6 +827,22 @@ void VDrawTool::ContextMenu(QGraphicsSceneContextMenuEvent *event, quint32 objec
         menu.insertAction(show_point_name_action, to_curve_action);
     }
 
+    // A constructed point can be turned into a free point once the measurements are baked.
+    QAction *make_free_action = nullptr;
+    if (tool_element.tagName() == VAbstractPattern::TagPoint
+        && FreePoint::canFree(tool_element.attribute(VAbstractPattern::AttrType)))
+    {
+        const bool baked = BakeFormulas::blockIsBaked(doc, doc->getActiveDraftBlockName());
+        make_free_action = new QAction(baked ? VDrawTool::tr("Make Independent")
+                                             : VDrawTool::tr("Make Independent (bake measurements first)"), &menu);
+        make_free_action->setEnabled(baked);
+        menu.insertAction(show_point_name_action, make_free_action);
+    }
+
+    // The properties open in the docked panel; the dialog stays available.
+    QAction *dialog_action = new QAction(VDrawTool::tr("Properties (Dialog)…"), &menu);
+    menu.insertAction(show_point_name_action, dialog_action);
+
     // Show menu and handle selcction
     QAction *selected_action = menu.exec(event->screenPos());
     if(selected_action == nullptr)
@@ -846,7 +864,55 @@ void VDrawTool::ContextMenu(QGraphicsSceneContextMenuEvent *event, quint32 objec
         });
         return;
     }
+    if (make_free_action != nullptr && selected_action == make_free_action)
+    {
+        // The clicked point and every selected point that can be freed, at their current positions.
+        QVector<FreePointRequest> requests;
+        auto addRequest = [&requests, this](quint32 id, const QPointF &scenePos)
+        {
+            const QDomElement element = doc->elementById(id, VAbstractPattern::TagPoint);
+            if (element.isNull() || !FreePoint::canFree(element.attribute(VAbstractPattern::AttrType)))
+            {
+                return;
+            }
+            for (const FreePointRequest &request : qAsConst(requests))
+            {
+                if (request.id == id)
+                {
+                    return;
+                }
+            }
+            requests.append({id, QPointF(qApp->fromPixel(scenePos.x()), qApp->fromPixel(scenePos.y()))});
+        };
+        if (auto *item = dynamic_cast<QGraphicsItem *>(this))
+        {
+            addRequest(tool_id, item->scenePos());
+            if (item->scene() != nullptr)
+            {
+                const QList<QGraphicsItem *> selected = item->scene()->selectedItems();
+                for (QGraphicsItem *other : selected)
+                {
+                    if (auto *tool = dynamic_cast<VDrawTool *>(other))
+                    {
+                        addRequest(tool->getId(), other->scenePos());
+                    }
+                }
+            }
+        }
+        VAbstractPattern *pattern = doc;
+        QTimer::singleShot(0, qApp, [pattern, requests]() { FreePoint::run(pattern, requests); });
+        return;
+    }
     if (selected_action == properties_action)
+    {
+        qCDebug(vTool, "Show options in the panel.");
+        if (auto *item = dynamic_cast<QGraphicsItem *>(this))
+        {
+            emit qApp->getSceneView()->propertiesRequested(item);
+            return;
+        }
+    }
+    if (selected_action == properties_action || selected_action == dialog_action)
     {
         qCDebug(vTool, "Show options.");
         emit qApp->getSceneView()->itemClicked(nullptr);
