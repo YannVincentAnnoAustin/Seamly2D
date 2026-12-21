@@ -83,6 +83,8 @@ public:
     QString                macroMeasurementsPath() const;
     /** --macroOutput: where the pattern with the inserted block is saved. */
     QString                macroOutputPath() const;
+    /** --patternFolder: the file the Illustrator script of the pattern folder is written to; empty if not asked. */
+    QString                patternFolderPath() const;
     bool                   isNoScalingEnabled() const;
     bool                   isExportEnabled() const;
     QString                measurementPathOption() const;

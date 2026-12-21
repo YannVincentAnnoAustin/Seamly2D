@@ -53,6 +53,8 @@
 
 
 #include "line_style_presets.h"
+#include "pattern_folder.h"
+#include "pivot_cut.h"
 #include "toolcurve/spline_to_curve.h"
 #include "toolpoint/free_point.h"
 #include "../../undocommands/bake_formulas.h"
@@ -839,6 +841,16 @@ void VDrawTool::ContextMenu(QGraphicsSceneContextMenuEvent *event, quint32 objec
         menu.insertAction(show_point_name_action, make_free_action);
     }
 
+    // A line can be marked as scissors line for the pattern folder.
+    QAction *scissors_action = nullptr;
+    if (tool_type == Tool::Line)
+    {
+        scissors_action = new QAction(PatternFolder::markScissorsText(), &menu);
+        scissors_action->setEnabled(!PatternFolder::members(doc->getDraftBlockElement(getDraftBlockName()),
+                                                            PivotCut::groupScissors()).contains(tool_id));
+        menu.insertAction(show_point_name_action, scissors_action);
+    }
+
     // The properties open in the docked panel; the dialog stays available.
     QAction *dialog_action = new QAction(VDrawTool::tr("Properties (Dialog)…"), &menu);
     menu.insertAction(show_point_name_action, dialog_action);
@@ -861,6 +873,17 @@ void VDrawTool::ContextMenu(QGraphicsSceneContextMenuEvent *event, quint32 objec
         QTimer::singleShot(0, qApp, [pattern, snapshot, tool_id]()
         {
             SplineToCurve::run(pattern, &snapshot, tool_id, qApp->getMainWindow());
+        });
+        return;
+    }
+    if (scissors_action != nullptr && selected_action == scissors_action)
+    {
+        // Marking reparses the pattern, which deletes this tool: run it once this event is over.
+        VAbstractPattern *pattern = doc;
+        const QString block = getDraftBlockName();
+        QTimer::singleShot(0, qApp, [pattern, block, tool_id]()
+        {
+            PatternFolder::markScissors(pattern, block, tool_id);
         });
         return;
     }

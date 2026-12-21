@@ -21,6 +21,7 @@
 #include "send_to_illustrator_dialog.h"
 
 #include <QCheckBox>
+#include <QComboBox>
 #include <QDialogButtonBox>
 #include <QDoubleSpinBox>
 #include <QFileDialog>
@@ -42,12 +43,14 @@ const QString settingFile       = QStringLiteral("illustrator/lastFile");
 const QString settingNew        = QStringLiteral("illustrator/newDocument");
 const QString settingMargin     = QStringLiteral("illustrator/margin");
 const QString settingPointNames = QStringLiteral("illustrator/pointNames");
+const QString settingFolder     = QStringLiteral("illustrator/patternFolder");
 }
 
 //---------------------------------------------------------------------------------------------------------------------
 SendToIllustratorDialog::SendToIllustratorDialog(const QStringList &blocks, const QString &activeBlock,
                                                  const QString &unitName, qreal defaultMargin, QWidget *parent)
     : QDialog(parent)
+    , m_mode(new QComboBox(this))
     , m_blocks(new QListWidget(this))
     , m_existing(new QRadioButton(tr("Into this Illustrator file:"), this))
     , m_new(new QRadioButton(tr("Into a new Illustrator document"), this))
@@ -55,7 +58,10 @@ SendToIllustratorDialog::SendToIllustratorDialog(const QStringList &blocks, cons
     , m_browse(new QPushButton(tr("Browse..."), this))
     , m_margin(new QDoubleSpinBox(this))
     , m_pointNames(new QCheckBox(tr("Include point names"), this))
+    , m_hint(new QLabel(this))
     , m_error(new QLabel(this))
+    , m_all(new QPushButton(tr("All"), this))
+    , m_none(new QPushButton(tr("None"), this))
 {
     setWindowTitle(tr("Send to Illustrator"));
     setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint);
@@ -70,16 +76,18 @@ SendToIllustratorDialog::SendToIllustratorDialog(const QStringList &blocks, cons
     }
     m_blocks->setMinimumHeight(140);
 
-    auto *all = new QPushButton(tr("All"), this);
-    auto *none = new QPushButton(tr("None"), this);
-    connect(all, &QPushButton::clicked, this, [this]()
+    m_mode->addItem(tr("Draft blocks (one artboard per block)"));
+    m_mode->addItem(tr("Pattern folder (one artboard per step)"));
+    m_mode->setCurrentIndex(settings.value(settingFolder, false).toBool() ? 1 : 0);
+
+    connect(m_all, &QPushButton::clicked, this, [this]()
     {
         for (int i = 0; i < m_blocks->count(); ++i)
         {
             m_blocks->item(i)->setCheckState(Qt::Checked);
         }
     });
-    connect(none, &QPushButton::clicked, this, [this]()
+    connect(m_none, &QPushButton::clicked, this, [this]()
     {
         for (int i = 0; i < m_blocks->count(); ++i)
         {
@@ -87,8 +95,8 @@ SendToIllustratorDialog::SendToIllustratorDialog(const QStringList &blocks, cons
         }
     });
     auto *selectRow = new QHBoxLayout;
-    selectRow->addWidget(all);
-    selectRow->addWidget(none);
+    selectRow->addWidget(m_all);
+    selectRow->addWidget(m_none);
     selectRow->addStretch();
 
     m_file->setText(settings.value(settingFile).toString());
@@ -108,16 +116,15 @@ SendToIllustratorDialog::SendToIllustratorDialog(const QStringList &blocks, cons
 
     m_pointNames->setChecked(settings.value(settingPointNames, true).toBool());
 
-    auto *hint = new QLabel(tr("Every draft block gets its own artboard to the right of the existing ones, at a "
-                               "scale of 1:1. The Illustrator file stays open and is not saved."), this);
-    hint->setWordWrap(true);
-    hint->setStyleSheet(QStringLiteral("color: gray;"));
+    m_hint->setWordWrap(true);
+    m_hint->setStyleSheet(QStringLiteral("color: gray;"));
 
     m_error->setStyleSheet(QStringLiteral("color: #c00;"));
     m_error->setWordWrap(true);
     m_error->hide();
 
     auto *form = new QFormLayout;
+    form->addRow(tr("Send as:"), m_mode);
     form->addRow(tr("Draft blocks:"), m_blocks);
     form->addRow(QString(), selectRow);
     form->addRow(tr("Destination:"), m_existing);
@@ -125,7 +132,7 @@ SendToIllustratorDialog::SendToIllustratorDialog(const QStringList &blocks, cons
     form->addRow(QString(), m_new);
     form->addRow(tr("Margin around the drawing:"), m_margin);
     form->addRow(QString(), m_pointNames);
-    form->addRow(QString(), hint);
+    form->addRow(QString(), m_hint);
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
     buttons->button(QDialogButtonBox::Ok)->setText(tr("Send"));
@@ -139,6 +146,7 @@ SendToIllustratorDialog::SendToIllustratorDialog(const QStringList &blocks, cons
 
     connect(m_browse, &QPushButton::clicked, this, [this]() { browse(); });
     connect(m_existing, &QRadioButton::toggled, this, [this]() { updateState(); });
+    connect(m_mode, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this]() { updateState(); });
     connect(m_blocks, &QListWidget::itemChanged, this, [this]() { m_error->hide(); });
     connect(m_file, &QLineEdit::textChanged, this, [this]() { m_error->hide(); });
 
@@ -147,12 +155,19 @@ SendToIllustratorDialog::SendToIllustratorDialog(const QStringList &blocks, cons
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+bool SendToIllustratorDialog::patternFolder() const
+{
+    return m_mode->currentIndex() == 1;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 QStringList SendToIllustratorDialog::selectedBlocks() const
 {
     QStringList blocks;
     for (int i = 0; i < m_blocks->count(); ++i)
     {
-        if (m_blocks->item(i)->checkState() == Qt::Checked)
+        // The pattern folder shows every step.
+        if (m_showsAll || m_blocks->item(i)->checkState() == Qt::Checked)
         {
             blocks.append(m_blocks->item(i)->text());
         }
@@ -205,6 +220,7 @@ void SendToIllustratorDialog::accept()
     settings.setValue(settingNew, newDocument());
     settings.setValue(settingMargin, margin());
     settings.setValue(settingPointNames, pointNames());
+    settings.setValue(settingFolder, patternFolder());
     QDialog::accept();
 }
 
@@ -230,5 +246,36 @@ void SendToIllustratorDialog::updateState()
 {
     m_file->setEnabled(m_existing->isChecked());
     m_browse->setEnabled(m_existing->isChecked());
+    // The pattern folder takes every block: show them all ticked, and bring the user's ticks back afterwards.
+    if (patternFolder() != m_showsAll)
+    {
+        m_showsAll = patternFolder();
+        if (m_showsAll)
+        {
+            m_chosen.clear();
+        }
+        for (int i = 0; i < m_blocks->count(); ++i)
+        {
+            if (m_showsAll)
+            {
+                m_chosen.append(m_blocks->item(i)->checkState());
+                m_blocks->item(i)->setCheckState(Qt::Checked);
+            }
+            else
+            {
+                m_blocks->item(i)->setCheckState(static_cast<Qt::CheckState>(m_chosen.value(i, Qt::Unchecked)));
+            }
+        }
+    }
+    m_blocks->setEnabled(!patternFolder());
+    m_all->setEnabled(!patternFolder());
+    m_none->setEnabled(!patternFolder());
+    m_hint->setText(patternFolder()
+                        ? tr("Every draft block is one step and gets its own artboard, in the order of the steps, at "
+                             "a scale of 1:1: the pattern in black, the rotated area, the scissors line, the old "
+                             "position, the pivot point and the title, each on a layer of its own. The Illustrator "
+                             "file stays open and is not saved.")
+                        : tr("Every draft block gets its own artboard to the right of the existing ones, at a "
+                             "scale of 1:1. The Illustrator file stays open and is not saved."));
     m_error->hide();
 }

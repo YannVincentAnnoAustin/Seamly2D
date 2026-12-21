@@ -111,6 +111,7 @@
 #include "../vtools/undocommands/bake_formulas.h"
 #include "../vtools/tools/drawTools/free_block.h"
 #include "../vtools/tools/drawTools/pivot_cut.h"
+#include "../vtools/tools/drawTools/pattern_folder.h"
 #include "../vtools/tools/drawTools/container_geometry.h"
 #include "../vtools/tools/drawTools/line_style_presets.h"
 #include "../vtools/tools/drawTools/operation/area_selection.h"
@@ -853,6 +854,7 @@ void MainWindow::initializeScenes()
     qApp->setCurrentScene(&currentScene);
 
     // Option+click area selection in the rotation, move and mirror tools
+    connect(draftScene, &VMainGraphicsScene::contextMenuOnPaper, this, &MainWindow::draftContextMenuOnPaper);
     connect(draftScene, &VMainGraphicsScene::areaSelectionClicked, this, &MainWindow::areaSelectionClicked,
             Qt::DirectConnection);
     connect(draftScene, &VMainGraphicsScene::areaSelectionHover, this, &MainWindow::areaSelectionHover);
@@ -9067,6 +9069,29 @@ void MainWindow::sendToIllustrator()
         return;
     }
 
+    if (dialog.patternFolder())
+    {
+        // The pattern folder is drawn by its script alone: one artboard per step, the marks on their layers.
+        FolderOptions options;
+        options.margin = dialog.margin();
+        options.pointNames = dialog.pointNames();
+        FolderTarget target;
+        target.newDocument = dialog.newDocument();
+        target.file = dialog.illustratorFile();
+        target.gap = qApp->toPixel(UnitConvertor(2, Unit::Cm, qApp->patternUnit())) * 72.0 / PrintDPI;
+        const QString scriptPath = QDir(folder).filePath(QStringLiteral("seamly_pattern_folder.jsx"));
+        QFile scriptFile(scriptPath);
+        if (!scriptFile.open(QIODevice::WriteOnly)
+            || scriptFile.write(PatternFolder::jsx(patternFolderSteps(options), target).toUtf8()) < 0)
+        {
+            QMessageBox::warning(this, tr("Send to Illustrator"), tr("Could not write %1.").arg(scriptPath));
+            return;
+        }
+        scriptFile.close();
+        runIllustratorScript(scriptPath, QStringList());
+        return;
+    }
+
     // Draw every block like the active one: black on nothing, without selection and origins.
     draftScene->clearSelection();
     m_hoverLabel.hide();
@@ -9093,7 +9118,7 @@ void MainWindow::sendToIllustrator()
     const QMap<QString, QRectF> rects = draftBlockSceneRects();
     const qreal marginPx = qApp->toPixel(dialog.margin());
     const qreal pointsPerPixel = 72.0 / PrintDPI;
-    QJsonArray jsonBlocks;
+    QVector<IllustratorBlock> exported;
     QStringList failed;
     const QStringList selected = dialog.selectedBlocks();
     for (int n = 0; n < selected.size(); ++n)
@@ -9121,12 +9146,12 @@ void MainWindow::sendToIllustrator()
         }
         svgFile.close();
 
-        QJsonObject jsonBlock;
-        jsonBlock.insert(QStringLiteral("name"), block);
-        jsonBlock.insert(QStringLiteral("svg"), svgPath);
-        jsonBlock.insert(QStringLiteral("width"), rect.width() * pointsPerPixel);
-        jsonBlock.insert(QStringLiteral("height"), rect.height() * pointsPerPixel);
-        jsonBlocks.append(jsonBlock);
+        IllustratorBlock done;
+        done.name = block;
+        done.svg = svgPath;
+        done.width = rect.width() * pointsPerPixel;
+        done.height = rect.height() * pointsPerPixel;
+        exported.append(done);
     }
 
     // Back to the normal view.
@@ -9145,23 +9170,17 @@ void MainWindow::sendToIllustrator()
     draftScene->setOriginsVisible(qApp->Settings()->getShowAxisOrigin());
     updateDraftBlockStacking();
 
-    if (jsonBlocks.isEmpty())
+    if (exported.isEmpty())
     {
         QMessageBox::warning(this, tr("Send to Illustrator"), tr("No draft block could be exported."));
         return;
     }
 
-    QJsonObject config;
-    config.insert(QStringLiteral("newDocument"), dialog.newDocument());
-    config.insert(QStringLiteral("file"), dialog.illustratorFile());
-    config.insert(QStringLiteral("gap"), qApp->toPixel(UnitConvertor(2, Unit::Cm, qApp->patternUnit())) * pointsPerPixel);
-    config.insert(QStringLiteral("blocks"), jsonBlocks);
-
     QFile scriptResource(QStringLiteral(":/illustrator/seamly_to_illustrator.jsx"));
     scriptResource.open(QIODevice::ReadOnly);
-    QString script = QString::fromUtf8(scriptResource.readAll());
-    script.replace(QStringLiteral("/*@CONFIG@*/null"),
-                   QString::fromUtf8(QJsonDocument(config).toJson(QJsonDocument::Compact)));
+    const QString script = PatternFolder::blocksJsx(
+        QString::fromUtf8(scriptResource.readAll()), dialog.newDocument(), dialog.illustratorFile(),
+        qApp->toPixel(UnitConvertor(2, Unit::Cm, qApp->patternUnit())) * pointsPerPixel, exported);
     const QString scriptPath = QDir(folder).filePath(QStringLiteral("seamly_to_illustrator.jsx"));
     QFile scriptFile(scriptPath);
     if (!scriptFile.open(QIODevice::WriteOnly) || scriptFile.write(script.toUtf8()) < 0)
@@ -9170,7 +9189,16 @@ void MainWindow::sendToIllustrator()
         return;
     }
     scriptFile.close();
+    runIllustratorScript(scriptPath, failed);
+}
 
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief runIllustratorScript let Illustrator run the script at @p scriptPath (macOS), or tell where it is.
+ * @p failed are the draft blocks that could not be exported.
+ */
+void MainWindow::runIllustratorScript(const QString &scriptPath, const QStringList &failed)
+{
     const QString skipped = failed.isEmpty()
         ? QString()
         : QStringLiteral("\n\n") + tr("Not exported: %1").arg(failed.join(QStringLiteral(", ")));
@@ -9240,6 +9268,115 @@ void MainWindow::sendToIllustrator()
                              tr("Illustrator can only be controlled automatically on macOS.") + skipped
                              + QStringLiteral("\n\n") + manual);
 #endif
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief patternFolderSteps the sheets of the pattern folder: every draft block as one step, in file order.
+ * An independent block is read from the file. For any other block the calculated objects are asked, and those end
+ * at the active draft block: such a block is made the active one while it is read.
+ */
+QVector<FolderStep> MainWindow::patternFolderSteps(const FolderOptions &options)
+{
+    const QString activeBefore = doc->getActiveDraftBlockName();
+    const QDomElement root = doc->documentElement();
+    const DomBlockGeometry fromFile(root);
+    QVector<FolderStep> steps;
+    int number = 0;
+    for (const QDomElement &block : PatternFolder::blocks(root))
+    {
+        ++number;
+        if (FreeBlock::isFree(block.firstChildElement(VAbstractPattern::TagCalculation)))
+        {
+            steps.append(PatternFolder::step(block, number, fromFile, options));
+            continue;
+        }
+        const QString name = block.attribute(VAbstractPattern::AttrName);
+        if (doc->getActiveDraftBlockName() != name)
+        {
+            changeDraftBlockGlobally(name);
+        }
+        const ContainerGeometry calculated(pattern, root);
+        // The parse may have replaced the elements: take the block as the pattern holds it now.
+        steps.append(PatternFolder::step(doc->getDraftBlockElement(name), number, calculated, options));
+    }
+    if (doc->getActiveDraftBlockName() != activeBefore)
+    {
+        changeDraftBlockGlobally(activeBefore);
+    }
+    return steps;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief writePatternFolderScript write the Illustrator script of the pattern folder (into a new document) to
+ * @p path, without sending it. For the command line.
+ */
+bool MainWindow::writePatternFolderScript(const QString &path, QString *error)
+{
+    FolderTarget target;
+    target.gap = qApp->toPixel(UnitConvertor(2, Unit::Cm, qApp->patternUnit())) * 72.0 / PrintDPI;
+    QFile file(path);
+    if (!file.open(QIODevice::WriteOnly)
+        || file.write(PatternFolder::jsx(patternFolderSteps(FolderOptions()), target).toUtf8()) < 0)
+    {
+        if (error != nullptr)
+        {
+            *error = tr("Could not write %1.").arg(path);
+        }
+        return false;
+    }
+    return true;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief draftContextMenuOnPaper right click between the lines of the draft: what can be done with the closed area
+ * around the click. Nothing is shown where there is no such area or while a tool is at work.
+ */
+void MainWindow::draftContextMenuOnPaper(const QPointF &scenePos, const QPoint &screenPos, bool *handled)
+{
+    if (doc->getDraftStage() != Draw::Calculation || currentTool != Tool::Arrow || VAbstractTool::m_suppressContextMenu
+        || doc->draftBlockCount() == 0)
+    {
+        return;
+    }
+    const QString blockName = doc->getActiveDraftBlockName();
+    AreaSelection area(draftScene, pattern, blockName, AreaSelection::borderWeights());
+    if (!area.find(scenePos))
+    {
+        return;
+    }
+    QVector<quint32> outline;
+    for (const AreaNode &node : area.outline())
+    {
+        outline.append(node.id);
+    }
+    // The active block is the one whose calculated objects are at hand.
+    const QVector<quint32> border = PatternFolder::borderObjects(
+        doc->getDraftBlockElement(blockName).firstChildElement(VAbstractPattern::TagCalculation), outline,
+        ContainerGeometry(pattern, doc->documentElement()));
+
+    if (handled != nullptr)
+    {
+        *handled = true; // no second menu from the window behind
+    }
+    QMenu menu;
+    QAction *colour = menu.addAction(PatternFolder::colourAreaText());
+    colour->setEnabled(!border.isEmpty());
+    if (menu.exec(screenPos) != colour)
+    {
+        return;
+    }
+    if (PatternFolder::colourArea(doc, blockName, border))
+    {
+        ui->statusBar->showMessage(tr("The area is coloured in the pattern folder (Send to Illustrator). In the draft "
+                                      "it looks as before."), 8000);
+    }
+    else
+    {
+        ui->statusBar->showMessage(tr("This area is already coloured for the pattern folder."), 5000);
+    }
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -10632,6 +10769,19 @@ void MainWindow::processCommandLine()
             if (!ok)
             {
                 qCritical() << tr("Could not insert the basic block: %1").arg(error);
+            }
+            qApp->exit(ok ? V_EX_OK : V_EX_DATAERR);
+            return;
+        }
+
+        if (loaded && !cmd->patternFolderPath().isEmpty())
+        {
+            // The script "Send to Illustrator" writes for the pattern folder, without a window.
+            QString error;
+            const bool ok = writePatternFolderScript(cmd->patternFolderPath(), &error);
+            if (!ok)
+            {
+                qCritical() << tr("Could not write the pattern folder: %1").arg(error);
             }
             qApp->exit(ok ? V_EX_OK : V_EX_DATAERR);
             return;
