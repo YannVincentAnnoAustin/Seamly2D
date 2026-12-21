@@ -60,6 +60,7 @@ SOURCES += \
     tst_svgframe.cpp \
     tst_illustratorcontrols.cpp \
     tst_freepoint.cpp \
+    tst_freeblock.cpp \
     tst_bakedetect.cpp \
     tst_areaoutline.cpp
 
@@ -98,6 +99,7 @@ HEADERS += \
     tst_svgframe.h \
     tst_illustratorcontrols.h \
     tst_freepoint.h \
+    tst_freeblock.h \
     tst_bakedetect.h \
     tst_areaoutline.h
 
