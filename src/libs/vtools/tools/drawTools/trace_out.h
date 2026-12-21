@@ -22,16 +22,10 @@
 
 #include <functional>
 
+#include "edge_outline.h"
 #include "operation/area_selection.h"
 
 class VAbstractPattern;
-
-/** One edge of the part to trace. */
-struct TraceEdge
-{
-    quint32 object{0};   // id of a line, curve or arc of the block
-    QPointF pos;         // a place on the stretch of it that belongs to the part (the click), pattern units
-};
 
 struct TraceRequest
 {
