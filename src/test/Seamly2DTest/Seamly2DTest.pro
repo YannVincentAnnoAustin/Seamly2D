@@ -61,6 +61,7 @@ SOURCES += \
     tst_illustratorcontrols.cpp \
     tst_freepoint.cpp \
     tst_freeblock.cpp \
+    tst_insertbakedblock.cpp \
     tst_bakedetect.cpp \
     tst_areaoutline.cpp
 
@@ -100,6 +101,7 @@ HEADERS += \
     tst_illustratorcontrols.h \
     tst_freepoint.h \
     tst_freeblock.h \
+    tst_insertbakedblock.h \
     tst_bakedetect.h \
     tst_areaoutline.h
 
