@@ -62,6 +62,7 @@ SOURCES += \
     tst_freepoint.cpp \
     tst_freeblock.cpp \
     tst_pivotcut.cpp \
+    tst_patternfolder.cpp \
     tst_reorderdraftblocks.cpp \
     tst_stepswidget.cpp \
     tst_insertbakedblock.cpp \
@@ -106,12 +107,16 @@ HEADERS += \
     tst_freepoint.h \
     tst_freeblock.h \
     tst_pivotcut.h \
+    tst_patternfolder.h \
     tst_reorderdraftblocks.h \
     tst_stepswidget.h \
     tst_insertbakedblock.h \
     tst_macrovalues.h \
     tst_bakedetect.h \
     tst_areaoutline.h
+
+# The script of the plain Illustrator export, to prove the pattern folder left it alone.
+RESOURCES += ../../app/seamly2d/share/resources/illustrator.qrc
 
 include(warnings.pri)
 
