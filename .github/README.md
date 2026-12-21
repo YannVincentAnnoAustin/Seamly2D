@@ -1,43 +1,4 @@
-![Seamly2D banner](../share/img/Seamly2D_banner_700x200.png)
-
------
-
-
-
-
-[![GitHub release (latest)](https://img.shields.io/github/v/release/fashionfreedom/seamly2d?logo=github?color=blue&style=flat-square)](https://github.com/FashionFreedom/Seamly2D/releases/latest)
-[![GitHub weekly build](https://img.shields.io/github/actions/workflow/status/fashionfreedom/seamly2d/ci.yml?logo=github&style=flat-square)](https://github.com/FashionFreedom/Seamly2D/actions/workflows/ci.yml)
-[![GitHub commit activity](https://img.shields.io/github/commit-activity/m/fashionfreedom/seamly2d?logo=github&color=brightgreen&style=flat-square)](https://github.com/FashionFreedom/Seamly2D/graphs/commit-activity)
-[![GitHub contributors](https://img.shields.io/github/contributors/fashionfreedom/seamly2d?style=flat-square&logo=github)](https://github.com/FashionFreedom/Seamly2D/graphs/contributors)
-[![GitHub](https://img.shields.io/github/license/fashionfreedom/seamly2d?color=blue&style=flat-square&logo=creativecommons)](../LICENSE)
-[![Translate](https://hosted.weblate.org/widget/seamly/seamly2d/svg-badge.svg)](https://hosted.weblate.org/engage/seamly/)
-[![Website](https://img.shields.io/website?down_message=Down&style=flat-square&up_color=brightgreen&up_message=Up&url=https%3A%2F%2Fseamly.io&logo=wordpress)](https://seamly.io/)
-[![Forum posts](https://img.shields.io/discourse/posts?server=https%3A%2F%2Fforum.seamly.io&style=flat-square&logo=discourse)](https://forum.seamly.io/)  
-[![Qt](https://sourceforge.net/p/seamly2d/wiki/_discuss/thread/65e38fbf32/a54b/attachment/Built_with_Qt_RGB_logo_vertical_transparent_60x65px.png)](https://qt.io)  
-
-Click here -->[![GitHub Stars](https://img.shields.io/github/stars/fashionfreedom/seamly2d?style=social)](https://github.com/fashionfreedom/seamly2d)<-- to star Seamly2D.
-
-
-
-<big>Seamly2D</big> is open source patternmaking software to democratize fashion, released under the GPLv3+ license, and available for Windows, MacOS, and Linux.
-
-Design what **you** want to wear. Each Seamly2D pattern can read multi-size measurement files for standardized sizes *and* read individual measurement files for custom-fit.
-Don't know how? Join our multi-lingual Discourse [forum](https://forum.seamly.io).
-
-### Supported platforms:
-   * Windows 10 & 11 (64-bit) 
-   * macOS Ventura (13), Sonoma (14), Sequoia (15), Tahoe (26)
-   * Most current Linux distros as Flatpak via [Flathub](https://flathub.org/apps/io.seamly.seamly2d)
-   * Most current Linux distros as AppImage
-___________________________________________________
-### Download:
-
-| Windows 64-bit | Windows ARM64 | MacOS | Linux AppImage | Linux Flatpak |
-| :---:          | :---:         | :---: | :---:          | :---:         |
-| [![Seamly2D-windows.zip](./img/Microsoft_logo-60x60px.png)](https://github.com/FashionFreedom/Seamly2D/releases/latest/download/Seamly2D-windows.zip) | [![Seamly2D-win-arm64.zip](./img/Microsoft_logo-60x60px.png)](https://github.com/FashionFreedom/Seamly2D/releases/latest/download/Seamly2D-win-arm64.zip) | [![Seamly2D-macos.zip](./img/MacOS_logo_60x60.png)](https://github.com/FashionFreedom/Seamly2D/releases/latest/download/Seamly2D-macos.zip) | [![Seamly2D AppImage](./img/linux-svgrepo-com-60x71.png)](https://github.com/FashionFreedom/Seamly2D/releases/latest/download/Seamly2D-x86_64.AppImage) | [![Seamly2D Flatpak](./img/flathub-badge-en.png)](https://flathub.org/apps/io.seamly.seamly2d) |
-| Intel or AMD 64bit | ARM 64bit | Apple Silicon or Intel | Intel or AMD 64bit | Intel or AMD 64bit |
-| Windows 10<br>Windows 11 | Windows 11 | macOS 13 Ventura<br>macOS 14 Sonoma<br>macOS 15 Sequoia<br>macOS Tahoe 26 | Debian 12+ (bookworm or later)<br>Ubuntu 22.04+ (jammy or later)<br>ArchLinux<br>Manjaro | Everywhere, where flathub is supported|
-
+This is my personal Hotfix for Seamly2D, all vibecoded with Claude cause i can
 ___________________________________________________
 ### Community :
    * [Website and downloads](https://seamly.io) - _active, current_
