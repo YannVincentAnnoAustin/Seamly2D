@@ -7,6 +7,7 @@ HEADERS += \
     $$PWD/calculator_dialog.h \
     $$PWD/decimalchart_dialog.h \
     $$PWD/duplicate_draftblock_dialog.h \
+    $$PWD/macro_dialog.h \
     $$PWD/send_to_illustrator_dialog.h \
     $$PWD/dialogs.h \
     $$PWD/dialogpatternproperties.h \
@@ -38,6 +39,7 @@ SOURCES += \
     $$PWD/calculator_dialog.cpp \
     $$PWD/decimalchart_dialog.cpp \
     $$PWD/duplicate_draftblock_dialog.cpp \
+    $$PWD/macro_dialog.cpp \
     $$PWD/send_to_illustrator_dialog.cpp \
     $$PWD/dialogpatternproperties.cpp \
     $$PWD/dialognewpattern.cpp \

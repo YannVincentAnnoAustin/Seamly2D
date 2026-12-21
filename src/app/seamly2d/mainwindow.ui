@@ -331,6 +331,7 @@
      </property>
      <addaction name="importImage_Action"/>
     </widget>
+    <addaction name="macro_Action"/>
     <addaction name="newDraft_Action"/>
     <addaction name="renameDraft_Action"/>
     <addaction name="duplicateDraft_Action"/>
@@ -442,6 +443,7 @@
    <addaction name="newDraft_Action"/>
    <addaction name="duplicateDraft_Action"/>
    <addaction name="delete_draft_action"/>
+   <addaction name="macro_Action"/>
   </widget>
   <widget class="QToolBar" name="edit_Toolbar">
    <property name="enabled">
@@ -4988,6 +4990,17 @@
    </property>
    <property name="menuRole">
     <enum>QAction::NoRole</enum>
+   </property>
+  </action>
+  <action name="macro_Action">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="text">
+    <string>Macro...</string>
+   </property>
+   <property name="toolTip">
+    <string>Insert one of your basic blocks, calculated with a measurement set, baked and independent. Open or create a pattern first.</string>
    </property>
   </action>
   <action name="makeBlockIndependent_Action">

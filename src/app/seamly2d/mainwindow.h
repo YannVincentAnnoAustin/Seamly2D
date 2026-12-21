@@ -78,6 +78,7 @@ class MeasurementDoc;
 class QFileSystemWatcher;
 class VAbstractOperation;
 class AreaSelection;
+struct MacroRequest;
 class QGraphicsPixmapItem;
 class QLabel;
 class QTimer;
@@ -473,6 +474,10 @@ private:
     int                bakeFormulas(bool onlyActive, int *skipped);
     int                freeBlocks(const QStringList &names, QString *error);
     bool               bakeAndFreeAll(QString *error);
+    void               showMacroDialog();
+    bool               insertMacroBlock(const MacroRequest &request, QString *error, QStringList *inserted = nullptr);
+    bool               calculateMacroBlock(const MacroRequest &request, const QString &folder, QString *result,
+                                           QString *error) const;
     /** How many blocks freeBlocks changed before it failed. */
     int                m_freeBlocksDone{0};
     void               areaSelectionClicked(const QPointF &scenePos, bool *handled);
