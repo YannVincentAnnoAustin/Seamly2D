@@ -24,6 +24,7 @@ SOURCES += \
     $$PWD/vmaingraphicsview.cpp \
     $$PWD/svg_frame_filter.cpp \
     $$PWD/smart_guides.cpp \
+    $$PWD/steps_widget.cpp \
     $$PWD/selection_rules.cpp \
     $$PWD/dependency_graph.cpp \
     $$PWD/dependency_overlay.cpp \
@@ -70,6 +71,7 @@ HEADERS += \
     $$PWD/vmaingraphicsview.h \
     $$PWD/svg_frame_filter.h \
     $$PWD/smart_guides.h \
+    $$PWD/steps_widget.h \
     $$PWD/selection_rules.h \
     $$PWD/dependency_graph.h \
     $$PWD/dependency_overlay.h \

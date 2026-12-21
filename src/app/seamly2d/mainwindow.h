@@ -94,6 +94,8 @@ class LogViewerDialog;
 class ShowInfoDialog;
 class ShortcutsDialog;
 class GroupsWidget;
+class StepsWidget;
+class QDockWidget;
 class PiecesWidget;
 class DraftToolBox;
 class PieceToolBox;
@@ -340,6 +342,11 @@ private:
     bool                              isPiecesDockVisible;
     bool                              isLayoutsDockVisible;
     bool                              isToolboxDockVisible;
+    QDockWidget                      *m_stepsDock{nullptr};        /// The dock "Steps": one row per draft block.
+    StepsWidget                      *m_stepsWidget{nullptr};
+    QAction                          *actionDockWidgetSteps{nullptr};
+    bool                              m_stepsDockWanted{true};     /// The user wants the dock in draft mode.
+    int                               m_toolboxWidthToKeep{-1};    /// See initializeStepsDock().
     bool                              drawMode;            /// @brief drawMode true if draft scene active.
 
     enum { MaxRecentFiles = 5 };
@@ -457,6 +464,12 @@ private:
     void               UpdateSizesList(const QStringList &list);
 
     void               initializeDocksContain();
+    void               initializeStepsDock();
+    void               updateStepsDock();
+    bool               chooseStep(int row);
+    void               moveStep(int from, int to);
+    bool               restoreStepOrder(const QStringList &names, bool wasModified);
+    void               setStepsDockWanted(bool wanted);
     bool               startNewSeamly2D(const QString &fileName = QString())const;
     void               FileClosedCorrect();
     QStringList        getUnlockedRestoreFileList()const;
