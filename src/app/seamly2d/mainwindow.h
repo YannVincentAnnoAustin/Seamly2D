@@ -469,6 +469,12 @@ private:
     QByteArray         draftBlockSvg(const QRectF &rect, bool pointNames) const;
     void               sendToIllustrator();
     void               bakeMeasurements();
+    void               makeBlockIndependent();
+    int                bakeFormulas(bool onlyActive, int *skipped);
+    int                freeBlocks(const QStringList &names, QString *error);
+    bool               bakeAndFreeAll(QString *error);
+    /** How many blocks freeBlocks changed before it failed. */
+    int                m_freeBlocksDone{0};
     void               areaSelectionClicked(const QPointF &scenePos, bool *handled);
     void               areaSelectionHover(const QPointF &scenePos, bool active);
 

@@ -107,6 +107,7 @@ extern const QString LONG_OPTION_GROUPPING;
 extern const QString SINGLE_OPTION_GROUPPING;
 
 extern const QString LONG_OPTION_TEST;
+extern const QString LONG_OPTION_BAKEFREE;
 extern const QString SINGLE_OPTION_TEST;
 
 extern const QString LONG_OPTION_GRADATIONSIZE;

@@ -406,6 +406,13 @@ void VCommandLine::initOptions(VCommandLineOptions &options, QMap<QString, int> 
                                  .arg(LayoutSettingsDialog::MakeGroupsHelp()),
         translate("VCommandLine", "Grouping type"), "2"));
 
+    // --bakeFree: bake all formulas, make every draft block independent and save to the given file
+    m_options_index.insert(LONG_OPTION_BAKEFREE, index++);
+    options.append(new QCommandLineOption({LONG_OPTION_BAKEFREE},
+        translate("VCommandLine", "Replace all formulas by their values, make every object independent and save "
+                                  "the result as <file>. The input file is not changed."),
+        translate("VCommandLine", "file")));
+
     // --test: Run program in test mode with single pattern file without showing mainwindow
     m_options_index.insert(LONG_OPTION_TEST, index++);
     options.append(new QCommandLineOption({SINGLE_OPTION_TEST, LONG_OPTION_TEST},
@@ -657,7 +664,8 @@ VLayoutGeneratorPtr VCommandLine::defaultlayoutGenerator() const
      }
 
      // FIXME: Add more conditions here if new CLI modes are introduced that should disable the GUI
-     command_line->m_is_gui_enabled = !(command_line->isExportEnabled() || command_line->isTestModeEnabled());
+     command_line->m_is_gui_enabled = !(command_line->isExportEnabled() || command_line->isTestModeEnabled()
+                                        || !command_line->bakeFreePath().isEmpty());
 
      return command_line;
  }
@@ -684,6 +692,13 @@ VCommandLine::~VCommandLine()
 void VCommandLine::reset()
 {
     command_line.reset(); // Calls the VCommandLine destructor.
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief The file the baked, independent pattern is saved to (--bakeFree); empty if not asked for.
+QString VCommandLine::bakeFreePath() const
+{
+    return parser.value(*m_options_used.value(m_options_index.value(LONG_OPTION_BAKEFREE)));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -813,7 +828,7 @@ QString VCommandLine::measurementPathOption() const
 {
     QString measure;
     if (parser.isSet(*m_options_used.value(m_options_index.value(LONG_OPTION_MEASUREFILE)))
-        && (isExportEnabled() || isTestModeEnabled()))
+        && (isExportEnabled() || isTestModeEnabled() || !bakeFreePath().isEmpty()))
         // TODO: Currently restricting general use of measure file until window handling is improved
     {
         measure = parser.value(*m_options_used.value(m_options_index.value(LONG_OPTION_MEASUREFILE)));

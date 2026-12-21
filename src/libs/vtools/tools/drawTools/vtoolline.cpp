@@ -75,7 +75,7 @@
 #include "../vwidgets/vmaingraphicsscene.h"
 #include "../vabstracttool.h"
 #include "vdrawtool.h"
-#include "../../vwidgets/global.h"
+#include "../../../vwidgets/global.h"
 
 template <class T> class QSharedPointer;
 

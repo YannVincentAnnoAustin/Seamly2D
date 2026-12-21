@@ -106,6 +106,8 @@
 #include "../vtools/undocommands/duplicate_draftblock.h"
 #include "../vtools/undocommands/arrange_draftblocks.h"
 #include "../vtools/undocommands/bake_formulas.h"
+#include "../vtools/tools/drawTools/free_block.h"
+#include "../vtools/tools/drawTools/container_geometry.h"
 #include "../vtools/tools/drawTools/line_style_presets.h"
 #include "../vtools/tools/drawTools/operation/area_selection.h"
 #include "../vtools/tools/drawTools/vdrawtool.h"
@@ -4977,6 +4979,7 @@ void MainWindow::Clear()
     ui->duplicateDraft_Action->setEnabled(false);
     ui->arrangeDraftBlocks_Action->setEnabled(false);
     ui->bakeMeasurements_Action->setEnabled(false);
+    ui->makeBlockIndependent_Action->setEnabled(false);
     ui->sendToIllustrator_Action->setEnabled(false);
     ui->showOnlyActiveDraftBlock_Action->setEnabled(false);
 
@@ -5374,6 +5377,7 @@ void MainWindow::setWidgetsEnabled(bool enable)
     ui->duplicateDraft_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->arrangeDraftBlocks_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 1));
     ui->bakeMeasurements_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
+    ui->makeBlockIndependent_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->sendToIllustrator_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->showOnlyActiveDraftBlock_Action->setEnabled(enable && draftStage);
 
@@ -6687,6 +6691,7 @@ void MainWindow::createActions()
     connect(ui->arrangeDraftBlocks_Action, &QAction::triggered, this, &MainWindow::arrangeDraftBlocks);
     connect(ui->sendToIllustrator_Action, &QAction::triggered, this, &MainWindow::sendToIllustrator);
     connect(ui->bakeMeasurements_Action, &QAction::triggered, this, &MainWindow::bakeMeasurements);
+    connect(ui->makeBlockIndependent_Action, &QAction::triggered, this, &MainWindow::makeBlockIndependent);
     connect(ui->lineStylePresets_Action, &QAction::triggered, this, [this]() { LineStylePresets::edit(this); });
     connect(ui->areaSelectionBorders_Action, &QAction::triggered, this, [this]()
     {
@@ -9258,6 +9263,9 @@ void MainWindow::bakeMeasurements()
                                        : tr("Save a copy first: %1").arg(QFileInfo(copyPath).fileName()), &dialog);
     saveCopy->setChecked(!filePath.isEmpty());
     saveCopy->setEnabled(!filePath.isEmpty());
+    auto *makeFree = new QCheckBox(tr("Make everything independent: points, lines and curves no longer hang on "
+                                      "each other"), &dialog);
+    makeFree->setChecked(QSettings().value(QStringLiteral("bake/makeIndependent"), true).toBool());
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
     buttons->button(QDialogButtonBox::Ok)->setText(tr("Bake"));
     connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
@@ -9268,6 +9276,7 @@ void MainWindow::bakeMeasurements()
     layout->addWidget(allBlocks);
     layout->addWidget(activeOnly);
     layout->addSpacing(6);
+    layout->addWidget(makeFree);
     layout->addWidget(saveCopy);
     layout->addWidget(buttons);
     dialog.resize(520, dialog.sizeHint().height());
@@ -9291,8 +9300,66 @@ void MainWindow::bakeMeasurements()
     }
 
     const bool onlyActive = activeOnly->isChecked();
-    QVector<BakeFormulas::Change> changes;
+    const bool free = makeFree->isChecked();
+    QSettings().setValue(QStringLiteral("bake/makeIndependent"), free);
+
+    qApp->getUndoStack()->beginMacro(free ? tr("bake and make independent") : tr("bake measurements"));
     int skipped = 0;
+    const int baked = bakeFormulas(onlyActive, &skipped);
+    QString error;
+    int freed = 0;
+    if (free)
+    {
+        freed = freeBlocks(onlyActive ? QStringList{activeBlock} : doc->getPatternPieces(), &error);
+    }
+    qApp->getUndoStack()->endMacro();
+
+    if (freed < 0)
+    {
+        // Nothing may be half done: take back the baking, too.
+        qApp->getUndoStack()->undo();
+        QMessageBox::warning(this, tr("Bake Measurements"),
+                             tr("The pattern could not be made independent:\n%1\n\nNothing was changed.")
+                                 .arg(error));
+        return;
+    }
+    if (baked == 0 && freed == 0)
+    {
+        // An empty step would only clutter the undo list.
+        qApp->getUndoStack()->undo();
+        QMessageBox::information(this, tr("Bake Measurements"),
+                                 free ? tr("There are no formulas to bake and nothing left to make independent.")
+                                      : tr("There are no formulas to bake."));
+        return;
+    }
+
+    QString message = tr("%n formula(s) replaced by their values.", "", baked);
+    if (skipped > 0)
+    {
+        message += QLatin1Char('\n') + tr("%n formula(s) kept because they could not be calculated.", "",
+                                          skipped);
+    }
+    if (freed > 0)
+    {
+        message += QLatin1Char('\n') + tr("%n draft block(s) made independent: every point, line and curve can "
+                                          "now be moved on its own.", "", freed);
+    }
+    if (saveCopy->isChecked() && !copyPath.isEmpty())
+    {
+        message += QLatin1Char('\n') + tr("The original is saved as %1.").arg(QFileInfo(copyPath).fileName());
+    }
+    QMessageBox::information(this, tr("Bake Measurements"), message);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief bakeFormulas replace the formulas by their values in one undo command.
+ * @return the number of formulas replaced.
+ */
+int MainWindow::bakeFormulas(bool onlyActive, int *skipped)
+{
+    const QString activeBlock = doc->getActiveDraftBlockName();
+    QVector<BakeFormulas::Change> changes;
     const QVector<VFormulaField> fields = BakeFormulas::collectFields(doc);
 
     QSet<QString> seen;
@@ -9328,7 +9395,10 @@ void MainWindow::bakeMeasurements()
         QString baked;
         if (!BakeFormulas::bake(pattern, field.element, field.expression, baked))
         {
-            ++skipped;
+            if (skipped != nullptr)
+            {
+                ++*skipped;
+            }
             continue;
         }
         changes.append({path, field.attribute, field.expression, baked});
@@ -9336,25 +9406,131 @@ void MainWindow::bakeMeasurements()
 
     if (changes.isEmpty())
     {
-        QMessageBox::information(this, tr("Bake Measurements"), tr("There are no formulas to bake."));
-        return;
+        return 0;
     }
 
     auto *command = new BakeFormulas(doc, changes, tr("bake measurements"));
     connect(command, &BakeFormulas::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
     qApp->getUndoStack()->push(command);
+    return static_cast<int>(changes.size());
+}
 
-    QString message = tr("%n formula(s) replaced by their values.", "", static_cast<int>(changes.size()));
-    if (skipped > 0)
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief freeBlocks make every object of the draft blocks @p names independent and prove that nothing moved.
+ * @return the number of blocks changed, or -1 with @p error set. After -1 the caller has to undo.
+ */
+int MainWindow::freeBlocks(const QStringList &names, QString *error)
+{
+    const QString activeBefore = doc->getActiveDraftBlockName();
+    const qreal mm = 96.0 / 25.4;
+    int freed = 0;
+    QString problem;
+    for (const QString &name : names)
     {
-        message += QLatin1Char('\n') + tr("%n formula(s) kept because they could not be calculated.", "",
-                                          skipped);
+        // The calculated objects at hand end at the active draft block, so every block is done while it is active.
+        if (doc->getActiveDraftBlockName() != name)
+        {
+            changeDraftBlockGlobally(name);
+        }
+        const GeometrySnapshot before = takeSnapshot(pattern);
+        if (!FreeBlock::run(doc, pattern, name, &problem))
+        {
+            if (!problem.isEmpty())
+            {
+                break;
+            }
+            continue;
+        }
+        ++freed;
+        if (doc->getActiveDraftBlockName() != name)
+        {
+            changeDraftBlockGlobally(name);
+        }
+        const GeometrySnapshot after = takeSnapshot(pattern);
+        QStringList wrong = movedObjects(before, after, 0.001 * mm, 0.05 * mm);
+        for (auto it = before.constBegin(); it != before.constEnd(); ++it)
+        {
+            // A point or a piece that is gone means the pattern no longer reads.
+            if (!after.contains(it.key()) && (it.value().size() == 1 || it.key().startsWith(QLatin1Char('p'))))
+            {
+                wrong.append(it.key());
+            }
+        }
+        if (!wrong.isEmpty())
+        {
+            problem = tr("%n object(s) of \"%1\" would have moved (%2).", "", static_cast<int>(wrong.size()))
+                          .arg(name, wrong.mid(0, 8).join(QStringLiteral(", ")));
+            break;
+        }
     }
-    if (saveCopy->isChecked() && !copyPath.isEmpty())
+    if (doc->getActiveDraftBlockName() != activeBefore)
     {
-        message += QLatin1Char('\n') + tr("The original is saved as %1.").arg(QFileInfo(copyPath).fileName());
+        changeDraftBlockGlobally(activeBefore);
     }
-    QMessageBox::information(this, tr("Bake Measurements"), message);
+    if (!problem.isEmpty())
+    {
+        if (error != nullptr)
+        {
+            *error = problem;
+        }
+        // Take back what was done so far; a caller inside an undo macro does it for the whole macro.
+        m_freeBlocksDone = freed;
+        return -1;
+    }
+    return freed;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief makeBlockIndependent free the active draft block without the bake dialog.
+ */
+void MainWindow::makeBlockIndependent()
+{
+    const QString block = doc->getActiveDraftBlockName();
+    if (!BakeFormulas::blockIsBaked(doc, block))
+    {
+        QMessageBox::information(this, tr("Make Block Independent"),
+                                 tr("This draft block still uses measurements or variables. Bake the measurements "
+                                    "first (Draft Block > Bake Measurements)."));
+        return;
+    }
+    QString error;
+    const int freed = freeBlocks({block}, &error);
+    if (freed < 0)
+    {
+        for (int i = 0; i < m_freeBlocksDone; ++i)
+        {
+            qApp->getUndoStack()->undo();
+        }
+        QMessageBox::warning(this, tr("Make Block Independent"),
+                             tr("The draft block could not be made independent:\n%1\n\nNothing was changed.")
+                                 .arg(error));
+    }
+    else if (freed == 0)
+    {
+        QMessageBox::information(this, tr("Make Block Independent"),
+                                 tr("Everything in this draft block is already independent."));
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief bakeAndFreeAll bake every formula and make every draft block independent, without questions. For the
+ * command line and for inserting a block from another pattern.
+ */
+bool MainWindow::bakeAndFreeAll(QString *error)
+{
+    qApp->getUndoStack()->beginMacro(tr("bake and make independent"));
+    bakeFormulas(false, nullptr);
+    const int freed = freeBlocks(doc->getPatternPieces(), error);
+    qApp->getUndoStack()->endMacro();
+    if (freed < 0)
+    {
+        qApp->getUndoStack()->undo();
+        return false;
+    }
+    return true;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -9696,6 +9872,23 @@ void MainWindow::processCommandLine()
             {
                 hSetted = setHeight(cmd->gradationHeightOption());
             }
+        }
+
+        if (loaded && !cmd->bakeFreePath().isEmpty())
+        {
+            // Bake, make everything independent, check that nothing moved, and save under the given name.
+            QString error;
+            bool ok = bakeAndFreeAll(&error);
+            if (ok)
+            {
+                ok = doc->SaveDocument(cmd->bakeFreePath(), error);
+            }
+            if (!ok)
+            {
+                qCritical() << tr("Could not bake and make independent: %1").arg(error);
+            }
+            qApp->exit(ok ? V_EX_OK : V_EX_DATAERR);
+            return;
         }
 
         if (!cmd->isTestModeEnabled())

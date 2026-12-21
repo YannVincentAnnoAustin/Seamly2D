@@ -75,6 +75,8 @@ public:
     virtual               ~VCommandLine();
 
     bool                   isTestModeEnabled() const;
+    /** The file to save the baked, independent pattern to; empty if not asked for. */
+    QString                bakeFreePath() const;
     bool                   isNoScalingEnabled() const;
     bool                   isExportEnabled() const;
     QString                measurementPathOption() const;

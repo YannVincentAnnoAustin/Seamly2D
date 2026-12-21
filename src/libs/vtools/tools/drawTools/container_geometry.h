@@ -11,7 +11,9 @@
 #ifndef CONTAINER_GEOMETRY_H
 #define CONTAINER_GEOMETRY_H
 
+#include <QHash>
 #include <QSet>
+#include <QStringList>
 
 #include "free_block.h"
 
@@ -32,5 +34,17 @@ private:
     mutable QSet<QString> m_names;
     mutable int           m_counter{0};
 };
+
+/** Where every point, curve and piece outline of the pattern is, in pixels. Keys: "o<id>" objects, "p<id>" pieces. */
+using GeometrySnapshot = QHash<QString, QVector<QPointF>>;
+
+GeometrySnapshot takeSnapshot(const VContainer *data);
+
+/**
+ * The keys present in both snapshots whose geometry differs: points by more than @p pointTolerance, outlines by
+ * more than @p curveTolerance (pixels). Used to prove that freeing a block moved nothing.
+ */
+QStringList movedObjects(const GeometrySnapshot &before, const GeometrySnapshot &after, qreal pointTolerance,
+                         qreal curveTolerance);
 
 #endif // CONTAINER_GEOMETRY_H

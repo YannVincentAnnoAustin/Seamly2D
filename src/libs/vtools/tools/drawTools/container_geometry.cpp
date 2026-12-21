@@ -18,7 +18,12 @@
 #include "../../../vgeometry/vpointf.h"
 #include "../../../vgeometry/vspline.h"
 #include "../../../vmisc/vabstractapplication.h"
+#include "../../../vgeometry/vabstractcurve.h"
 #include "../../../vpatterndb/vcontainer.h"
+#include "../../../vpatterndb/vpiece.h"
+#include "../../../ifc/exception/vexception.h"
+#include "../vdatatool.h"
+#include <QLineF>
 #include "../../undocommands/bake_formulas.h"
 #include "../../undocommands/replace_block_content.h"
 
@@ -151,7 +156,7 @@ bool ContainerGeometry::arc(quint32 id, FreeArc &arc) const
         arc.center = units(static_cast<QPointF>(a->GetCenter()));
         arc.radius1 = qApp->fromPixel(a->GetRadius1());
         arc.radius2 = qApp->fromPixel(a->GetRadius2());
-        arc.rotation = a->GetRotationAngle();
+        arc.rotation = a->getRotationAngle();
         arc.f1 = a->GetStartAngle();
         arc.f2 = a->GetEndAngle();
         if (a->IsFlipped())
@@ -213,4 +218,117 @@ bool FreeBlock::run(VAbstractPattern *doc, const VContainer *data, const QString
     QObject::connect(command, &ReplaceBlockContent::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
     qApp->getUndoStack()->push(command);
     return true;
+}
+
+namespace
+{
+qreal distanceToPolyline(const QPointF &p, const QVector<QPointF> &line)
+{
+    if (line.isEmpty())
+    {
+        return 1e9;
+    }
+    qreal best = QLineF(p, line.first()).length();
+    for (int i = 1; i < line.size(); ++i)
+    {
+        const QPointF a = line.at(i - 1);
+        const QPointF ab = line.at(i) - a;
+        const qreal length2 = ab.x() * ab.x() + ab.y() * ab.y();
+        qreal t = 0;
+        if (length2 > 0)
+        {
+            const QPointF ap = p - a;
+            t = qBound(0.0, (ap.x() * ab.x() + ap.y() * ab.y()) / length2, 1.0);
+        }
+        best = qMin(best, QLineF(p, a + ab * t).length());
+    }
+    return best;
+}
+
+bool covers(const QVector<QPointF> &points, const QVector<QPointF> &line, qreal tolerance)
+{
+    for (const QPointF &p : points)
+    {
+        if (distanceToPolyline(p, line) > tolerance)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+} // namespace
+
+//---------------------------------------------------------------------------------------------------------------------
+GeometrySnapshot takeSnapshot(const VContainer *data)
+{
+    GeometrySnapshot snapshot;
+    if (data == nullptr)
+    {
+        return snapshot;
+    }
+    const QHash<quint32, QSharedPointer<VGObject>> *objects = data->DataGObjects();
+    for (auto it = objects->constBegin(); it != objects->constEnd(); ++it)
+    {
+        const QSharedPointer<VGObject> o = it.value();
+        if (o.isNull() || o->getMode() != Draw::Calculation)
+        {
+            continue;
+        }
+        const QString key = QLatin1Char('o') + QString::number(it.key());
+        if (o->getType() == GOType::Point)
+        {
+            snapshot.insert(key, {o.staticCast<VPointF>()->toQPointF()});
+        }
+        else if (o->getType() != GOType::Unknown)
+        {
+            snapshot.insert(key, o.staticCast<VAbstractCurve>()->getPoints());
+        }
+    }
+    const QHash<quint32, VPiece> *pieces = data->DataPieces();
+    for (auto it = pieces->constBegin(); it != pieces->constEnd(); ++it)
+    {
+        // A piece is drawn from the data its own tool keeps; the container at hand ends at the active draft block.
+        try
+        {
+            const VDataTool *tool = VAbstractPattern::getTool(it.key());
+            const VContainer own = tool->getData();
+            snapshot.insert(QLatin1Char('p') + QString::number(it.key()), it.value().mainPathPoints(&own));
+        }
+        catch (const VException &)
+        {
+            continue;
+        }
+    }
+    return snapshot;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QStringList movedObjects(const GeometrySnapshot &before, const GeometrySnapshot &after, qreal pointTolerance,
+                         qreal curveTolerance)
+{
+    QStringList moved;
+    for (auto it = before.constBegin(); it != before.constEnd(); ++it)
+    {
+        if (!after.contains(it.key()))
+        {
+            continue;
+        }
+        const QVector<QPointF> a = it.value();
+        const QVector<QPointF> b = after.value(it.key());
+        bool same = false;
+        if (a.size() == 1 || b.size() == 1)
+        {
+            same = a.size() == b.size() && QLineF(a.first(), b.first()).length() <= pointTolerance;
+        }
+        else
+        {
+            same = a.isEmpty() == b.isEmpty() && covers(a, b, curveTolerance) && covers(b, a, curveTolerance);
+        }
+        if (!same)
+        {
+            moved.append(it.key());
+        }
+    }
+    moved.sort();
+    return moved;
 }

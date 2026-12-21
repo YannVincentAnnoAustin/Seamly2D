@@ -338,6 +338,7 @@
     <addaction name="delete_draft_action"/>
     <addaction name="separator"/>
     <addaction name="bakeMeasurements_Action"/>
+    <addaction name="makeBlockIndependent_Action"/>
     <addaction name="lineStylePresets_Action"/>
     <addaction name="areaSelectionBorders_Action"/>
     <addaction name="separator"/>
@@ -4987,6 +4988,17 @@
    </property>
    <property name="menuRole">
     <enum>QAction::NoRole</enum>
+   </property>
+  </action>
+  <action name="makeBlockIndependent_Action">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="text">
+    <string>Make Block Independent</string>
+   </property>
+   <property name="toolTip">
+    <string>Turn every point, line and curve of the active draft block into a free object</string>
    </property>
   </action>
   <action name="bakeMeasurements_Action">
