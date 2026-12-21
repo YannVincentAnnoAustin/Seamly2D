@@ -63,7 +63,7 @@
 //---------------------------------------------------------------------------------------------------------------------
 MoveSPoint::MoveSPoint(VAbstractPattern *doc, const double &x, const double &y, const quint32 &id,
                        QGraphicsScene *scene, QUndoCommand *parent)
-    : VUndoCommand(QDomElement(), doc, parent), oldX(0.0), oldY(0.0), newX(x), newY(y), scene(scene)
+    : VUndoCommand(QDomElement(), doc, parent), newX(x), newY(y), scene(scene)
 {
     setText(tr("move single point"));
     nodeId = id;
@@ -76,11 +76,9 @@ MoveSPoint::MoveSPoint(VAbstractPattern *doc, const double &x, const double &y, 
     QDomElement domElement = doc->elementById(id, VAbstractPattern::TagPoint);
     if (domElement.isElement())
     {
-        oldX = qApp->toPixel(doc->GetParametrDouble(domElement, AttrX, "0.0"));
-        oldY = qApp->toPixel(doc->GetParametrDouble(domElement, AttrY, "0.0"));
-
-        qCDebug(vUndo, "SPoint oldX %f", oldX);
-        qCDebug(vUndo, "SPoint oldY %f", oldY);
+        // The text of the file, so undo puts back exactly what was there.
+        m_oldX = domElement.attribute(AttrX);
+        m_oldY = domElement.attribute(AttrY);
     }
     else
     {
@@ -98,7 +96,7 @@ void MoveSPoint::undo()
 {
     qCDebug(vUndo, "Undo.");
 
-    Do(oldX, oldY);
+    Do(m_oldX, m_oldY);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -106,7 +104,7 @@ void MoveSPoint::redo()
 {
     qCDebug(vUndo, "Redo.");
 
-    Do(newX, newY);
+    Do(QString().setNum(qApp->fromPixel(newX)), QString().setNum(qApp->fromPixel(newY)));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -138,16 +136,16 @@ int MoveSPoint::id() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void MoveSPoint::Do(double x, double y)
+void MoveSPoint::Do(const QString &x, const QString &y)
 {
-    qCDebug(vUndo, "Move to x %f", x);
-    qCDebug(vUndo, "Move to y %f", y);
+    qCDebug(vUndo, "Move to x %s", qUtf8Printable(x));
+    qCDebug(vUndo, "Move to y %s", qUtf8Printable(y));
 
     QDomElement domElement = doc->elementById(nodeId, VAbstractPattern::TagPoint);
     if (domElement.isElement())
     {
-        doc->SetAttribute(domElement, AttrX, QString().setNum(qApp->fromPixel(x)));
-        doc->SetAttribute(domElement, AttrY, QString().setNum(qApp->fromPixel(y)));
+        doc->SetAttribute(domElement, AttrX, x);
+        doc->SetAttribute(domElement, AttrY, y);
 
         emit NeedLiteParsing(Document::LiteBlockParse);
     }
