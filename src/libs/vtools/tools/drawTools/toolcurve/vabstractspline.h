@@ -125,6 +125,9 @@ protected:
     SceneObject          m_sceneType;
     bool                 m_isHovered;
     bool                 m_piecesMode;
+    /** The mouse may bend the curve. Not the item flag ItemIsMovable: with it Qt would also shift the item when a
+     *  selection is dragged, but the path is in scene coordinates, so the item must stay at (0, 0). */
+    bool                 m_dragEnabled{true};
 
     virtual void         refreshGeometry();
     virtual void         ShowTool(quint32 id, bool enable) override;

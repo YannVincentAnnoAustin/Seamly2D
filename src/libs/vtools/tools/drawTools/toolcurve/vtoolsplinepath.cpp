@@ -109,7 +109,6 @@ VToolSplinePath::VToolSplinePath(VAbstractPattern *doc, VContainer *data, quint3
 {
     m_sceneType = SceneObject::SplinePath;
 
-    this->setFlag(QGraphicsItem::ItemIsMovable, true);
     this->setFlag(QGraphicsItem::ItemIsFocusable, true);// For keyboard input focus
 
     const QSharedPointer<VSplinePath> splPath = data->GeometricObject<VSplinePath>(id);
@@ -284,7 +283,7 @@ void VToolSplinePath::controlPointPositionChanged(const qint32 &splineIndex, con
 //---------------------------------------------------------------------------------------------------------------------
 void VToolSplinePath::EnableToolMove(bool move)
 {
-    this->setFlag(QGraphicsItem::ItemIsMovable, move);
+    m_dragEnabled = move;
 
     for (auto *point : qAsConst(m_controlPoints))
     {
@@ -477,7 +476,7 @@ void VToolSplinePath::mousePressEvent(QGraphicsSceneMouseEvent *event)
     {
         return;
     }
-    if (flags() & QGraphicsItem::ItemIsMovable)
+    if (m_dragEnabled)
     {
         if (event->button() == Qt::LeftButton && event->type() != QEvent::GraphicsSceneMouseDoubleClick)
         {
@@ -503,7 +502,7 @@ void VToolSplinePath::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
     {
         return;
     }
-    if (flags() & QGraphicsItem::ItemIsMovable)
+    if (m_dragEnabled)
     {
         if (event->button() == Qt::LeftButton && event->type() != QEvent::GraphicsSceneMouseDoubleClick)
         {
@@ -605,7 +604,7 @@ void VToolSplinePath::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
 // @param event hover enter event.
 void VToolSplinePath::hoverEnterEvent(QGraphicsSceneHoverEvent *event)
 {
-    if (flags() & QGraphicsItem::ItemIsMovable)
+    if (m_dragEnabled)
     {
         oldPosition = event->scenePos();
         const auto splPath = VAbstractTool::data.GeometricObject<VSplinePath>(m_id);
@@ -623,7 +622,7 @@ void VToolSplinePath::hoverEnterEvent(QGraphicsSceneHoverEvent *event)
 // @param event hover leave event.
 void VToolSplinePath::hoverLeaveEvent(QGraphicsSceneHoverEvent *event)
 {
-    if (flags() & QGraphicsItem::ItemIsMovable)
+    if (m_dragEnabled)
     {
         oldPosition = event->scenePos();
         setCursor(QCursor());
