@@ -105,6 +105,8 @@
 #include "../vtools/undocommands/delete_draftblock.h"
 #include "../vtools/undocommands/duplicate_draftblock.h"
 #include "../vtools/undocommands/arrange_draftblocks.h"
+#include "../vtools/undocommands/reorder_draft_blocks.h"
+#include "../vwidgets/steps_widget.h"
 #include "../vtools/undocommands/bake_formulas.h"
 #include "../vtools/tools/drawTools/free_block.h"
 #include "../vtools/tools/drawTools/container_geometry.h"
@@ -407,6 +409,7 @@ MainWindow::MainWindow(QWidget *parent)
         ui->pieces_DockWidget->setVisible(false);
         ui->toolProperties_DockWidget->setVisible(false);
         ui->layoutPages_DockWidget->setVisible(false);
+        m_stepsDock->setVisible(false);
 
         // Light icons on a dark theme: swap to the light-stroke set, and again whenever the scheme changes.
         // The Fusion themes set a dark palette without telling the style hints, so look at the palette as well.
@@ -476,6 +479,7 @@ void MainWindow::addDraftBlock(const QString &blockName)
         draft_block_combobox->setCurrentIndex(0);
     }
     draft_block_combobox->blockSignals(false); // Unblock signals.
+    updateStepsDock();
 
     // Adjust the view to fit the new pattern piece.
     VMainGraphicsView::NewSceneRect(ui->view->scene(), ui->view, spoint);
@@ -545,6 +549,34 @@ void applyIconScheme(QWidget *root, bool dark)
         }
     }
 }
+
+const QString settingStepsDockVisible = QStringLiteral("steps/dockVisible");
+
+/** Tells when the user closes a dock with its close button (hiding it from the code is no close), or when it is resized. */
+class DockEventWatcher : public QObject
+{
+public:
+    explicit DockEventWatcher(QObject *parent)
+        : QObject(parent)
+    {}
+
+    std::function<void()> closed;
+    std::function<void()> resized;
+
+protected:
+    virtual bool eventFilter(QObject *watched, QEvent *event) override
+    {
+        if (event->type() == QEvent::Close && closed)
+        {
+            closed();
+        }
+        else if (event->type() == QEvent::Resize && resized)
+        {
+            resized();
+        }
+        return QObject::eventFilter(watched, event);
+    }
+};
 
 /** Names of the objects in other draft blocks that refer to objects of draft block @p blockName (at most 10). */
 QStringList crossBlockUsers(VAbstractPattern *doc, const QString &blockName)
@@ -3052,6 +3084,18 @@ void MainWindow::initializeDraftToolBar()
     connect(draft_block_combobox, QOverload<int>::of(&QComboBox::currentIndexChanged),
             this, [this](int index){changeDraftBlock(index);});
 
+    // The list of steps shows what this combo box holds. The model reports every change of the names, also while
+    // the signals of the combo box are blocked; where the current index is set silently, updateStepsDock() is
+    // called by hand.
+    const QAbstractItemModel *blockNames = draft_block_combobox->model();
+    connect(blockNames, &QAbstractItemModel::rowsInserted, this, &MainWindow::updateStepsDock);
+    connect(blockNames, &QAbstractItemModel::rowsRemoved, this, &MainWindow::updateStepsDock);
+    connect(blockNames, &QAbstractItemModel::rowsMoved, this, &MainWindow::updateStepsDock);
+    connect(blockNames, &QAbstractItemModel::modelReset, this, &MainWindow::updateStepsDock);
+    connect(blockNames, &QAbstractItemModel::dataChanged, this, &MainWindow::updateStepsDock);
+    connect(draft_block_combobox, QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this, &MainWindow::updateStepsDock);
+
     connect(ui->renameDraft_Action, &QAction::triggered, this, [this]()
     {
         const QString activeDraftBlock = doc->getActiveDraftBlockName();
@@ -4454,6 +4498,7 @@ void MainWindow::showDraftMode(bool checked)
         ui->pieces_DockWidget->setVisible(false);
         ui->toolProperties_DockWidget->setVisible(true);
         ui->layoutPages_DockWidget->setVisible(false);
+        m_stepsDock->setVisible(m_stepsDockWanted);
 
         SaveCurrentScene();
 
@@ -4524,6 +4569,7 @@ void MainWindow::showPieceMode(bool checked)
         ui->pieces_DockWidget->setVisible(true);
         ui->toolProperties_DockWidget->setVisible(false);
         ui->layoutPages_DockWidget->setVisible(false);
+        m_stepsDock->setVisible(false);
 
         if(!qApp->getOpeningPattern())
         {
@@ -4607,6 +4653,7 @@ void MainWindow::showLayoutMode(bool checked)
         ui->pieces_DockWidget->setVisible(false);
         ui->toolProperties_DockWidget->setVisible(false);
         ui->layoutPages_DockWidget->setVisible(true);
+        m_stepsDock->setVisible(false);
 
         QHash<quint32, VPiece> pieces;
         if(!qApp->getOpeningPattern())
@@ -5004,6 +5051,7 @@ void MainWindow::Clear()
     //disable group actions
     ui->groups_DockWidget->setEnabled(false);
     ui->pieces_DockWidget->setEnabled(false);
+    m_stepsDock->setEnabled(false);
 
     //disable history menu actions
     ui->history_Action->setEnabled(false);
@@ -5050,6 +5098,8 @@ void MainWindow::Clear()
     ui->pieces_DockWidget->setVisible(false);
     ui->toolProperties_DockWidget->setVisible(false);
     ui->layoutPages_DockWidget->setVisible(false);
+    m_stepsDock->setVisible(false);
+    updateStepsDock();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -5217,6 +5267,7 @@ void MainWindow::fullParseFile()
     ui->patternPreferences_Action->setEnabled(true);
 
     changeDraftBlockGlobally(draftBlock);
+    updateStepsDock();
 
     setToolsEnabled(draft_block_combobox->count() > 0);
     piecesWidget->updateList();
@@ -5262,6 +5313,7 @@ void MainWindow::changeDraftBlockGlobally(const QString &draftBlock)
         {
             changeDraftBlock(0, false);
         }
+        updateStepsDock();
     }
 
     catch (VExceptionBadId &exception)
@@ -5408,6 +5460,8 @@ void MainWindow::setWidgetsEnabled(bool enable)
     actionDockWidgetGroups->setEnabled(enable && draftStage);
     actionDockWidgetPieces->setEnabled(enable && pieceStage);
     actionDockWidgetLayouts->setEnabled(enable && layoutStage);
+    m_stepsDock->setEnabled(enable && draftStage);
+    actionDockWidgetSteps->setEnabled(enable && draftStage);
 
     //Now we don't want allow user call context menu
     draftScene->setToolsDisabled(!enable, doc->getActiveDraftBlockName());
@@ -6203,6 +6257,12 @@ void MainWindow::createMenus()
         isToolboxDockVisible  = visible;
     });
 
+    actionDockWidgetSteps = m_stepsDock->toggleViewAction();
+    actionDockWidgetSteps->setEnabled(false);
+    ui->view_Menu->addAction(actionDockWidgetSteps);
+    // Only what the user does counts: the dock is also hidden when the mode changes.
+    connect(actionDockWidgetSteps, &QAction::triggered, this, [this](bool checked) { setStepsDockWanted(checked); });
+
     // Add separator
     separatorAct = new QAction(this);
     separatorAct->setSeparator(true);
@@ -6488,7 +6548,207 @@ void MainWindow::initializeDocksContain()
 
     tabifyDockWidget(ui->groups_DockWidget, ui->toolProperties_DockWidget);
 
+    initializeStepsDock();
+
     ui->toolbox_StackedWidget->setCurrentIndex(0);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief initializeStepsDock The dock "Steps": every draft block is a step, listed in file order.
+///
+/// The dock sits beside the toolbox and is shown in draft mode. The list only mirrors the draft block combo box
+/// (see updateStepsDock); everything the user asks for there runs through the same code as the menu actions.
+void MainWindow::initializeStepsDock()
+{
+    m_stepsDock = new QDockWidget(tr("Steps"), this);
+    m_stepsDock->setObjectName(QStringLiteral("steps_DockWidget"));
+    m_stepsDock->setAllowedAreas(Qt::LeftDockWidgetArea|Qt::RightDockWidgetArea);
+    m_stepsWidget = new StepsWidget(m_stepsDock);
+    m_stepsDock->setWidget(m_stepsWidget);
+    // Beside the toolbox, not below it: the toolbox needs 530 pixels of height, and both on top of each other
+    // would make the window too tall for a small screen.
+    addDockWidget(Qt::LeftDockWidgetArea, m_stepsDock);
+    splitDockWidget(ui->toolbox_DockWidget, m_stepsDock, Qt::Horizontal);
+    m_stepsDock->setEnabled(false);
+
+    m_stepsDockWanted = qApp->Seamly2DSettings()->value(settingStepsDockVisible, true).toBool();
+    auto *watcher = new DockEventWatcher(m_stepsDock);
+    watcher->closed = [this]() { setStepsDockWanted(false); };
+    m_stepsDock->installEventFilter(watcher);
+
+    // When the dock goes away (other mode, closed) Qt gives its width to the toolbox beside it. The drawing should
+    // get the room instead: the toolbox is set back to the width it had as soon as it has grown.
+    connect(m_stepsDock, &QDockWidget::visibilityChanged, this, [this](bool visible)
+    {
+        m_toolboxWidthToKeep = -1;
+        if (visible || m_stepsDock->isFloating() || ui->toolbox_DockWidget->isFloating()
+            || !ui->toolbox_DockWidget->isVisible()
+            || dockWidgetArea(m_stepsDock) != dockWidgetArea(ui->toolbox_DockWidget))
+        {
+            return;
+        }
+        m_toolboxWidthToKeep = ui->toolbox_DockWidget->width();
+        // Only the growth caused by this very change is taken back, not what the user does later.
+        QTimer::singleShot(1000, this, [this]() { m_toolboxWidthToKeep = -1; });
+    });
+    auto *toolboxWatcher = new DockEventWatcher(ui->toolbox_DockWidget);
+    toolboxWatcher->resized = [this]()
+    {
+        if (m_toolboxWidthToKeep <= 0 || m_stepsDock->isVisible()
+            || ui->toolbox_DockWidget->width() <= m_toolboxWidthToKeep)
+        {
+            return;
+        }
+        const int width = m_toolboxWidthToKeep;
+        m_toolboxWidthToKeep = -1;
+        QTimer::singleShot(0, this, [this, width]()
+        {
+            if (!m_stepsDock->isVisible() && ui->toolbox_DockWidget->isVisible()
+                && !ui->toolbox_DockWidget->isFloating())
+            {
+                resizeDocks({ui->toolbox_DockWidget}, {width}, Qt::Horizontal);
+            }
+        });
+    };
+    ui->toolbox_DockWidget->installEventFilter(toolboxWatcher);
+
+    connect(m_stepsWidget, &StepsWidget::stepChosen, this, &MainWindow::chooseStep);
+    connect(m_stepsWidget, &StepsWidget::newStepRequested, this, [this](int row)
+    {
+        if (chooseStep(row))
+        {
+            duplicateDraftBlock();
+        }
+    });
+    connect(m_stepsWidget, &StepsWidget::renameRequested, this, [this](int row)
+    {
+        if (chooseStep(row))
+        {
+            ui->renameDraft_Action->trigger();
+        }
+    });
+    connect(m_stepsWidget, &StepsWidget::deleteRequested, this, [this](int row)
+    {
+        if (chooseStep(row))
+        {
+            deleteDraftBlock();
+        }
+    });
+    connect(m_stepsWidget, &StepsWidget::moveRequested, this, &MainWindow::moveStep);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief updateStepsDock Fill the list of steps from the draft block combo box: same names, same order, same
+/// current block.
+void MainWindow::updateStepsDock()
+{
+    if (m_stepsWidget == nullptr || draft_block_combobox == nullptr)
+    {
+        return;
+    }
+    QStringList names;
+    for (int i = 0; i < draft_block_combobox->count(); ++i)
+    {
+        names.append(draft_block_combobox->itemText(i));
+    }
+    m_stepsWidget->setSteps(names, draft_block_combobox->currentIndex());
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief chooseStep Open the draft block of row @p row, as if it was picked in the draft block combo box.
+/// @return true if that block is the open one afterwards.
+bool MainWindow::chooseStep(int row)
+{
+    if (!drawMode || row < 0 || row >= draft_block_combobox->count())
+    {
+        updateStepsDock();
+        return false;
+    }
+    if (draft_block_combobox->currentIndex() != row)
+    {
+        draft_block_combobox->setCurrentIndex(row);
+    }
+    else if (doc->getActiveDraftBlockName() != draft_block_combobox->itemText(row))
+    {
+        // The combo box shows this block but another one is open (after undoing a delete, for example).
+        changeDraftBlock(row);
+    }
+    updateStepsDock();
+    return draft_block_combobox->currentIndex() == row
+           && doc->getActiveDraftBlockName() == draft_block_combobox->itemText(row);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief moveStep Move the draft block of row @p from to row @p to in the pattern file. One undo step.
+///
+/// A draft block cannot be placed above a block it is built on; the user is told which blocks are in the way.
+void MainWindow::moveStep(int from, int to)
+{
+    QStringList shown;
+    for (int i = 0; i < draft_block_combobox->count(); ++i)
+    {
+        shown.append(draft_block_combobox->itemText(i));
+    }
+    const QStringList names = ReorderDraftBlocks::blockNames(doc->documentElement());
+    if (!drawMode || names != shown)
+    {
+        updateStepsDock();
+        return;
+    }
+
+    QString error;
+    ReorderDraftBlocks *command = ReorderDraftBlocks::create(doc, ReorderDraftBlocks::moved(names, from, to), &error);
+    if (command == nullptr)
+    {
+        if (!error.isEmpty())
+        {
+            QMessageBox::information(this, tr("Steps"), error);
+        }
+        updateStepsDock();
+        return;
+    }
+
+    qApp->getSceneView()->itemClicked(nullptr);
+    const bool wasModified = isWindowModified();
+    connect(command, &ReorderDraftBlocks::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
+    qApp->getUndoStack()->push(command);
+    if (!guiEnabled)
+    {
+        // The pattern cannot be calculated in this order although the check found nothing. Put the blocks back.
+        restoreStepOrder(names, wasModified);
+        QMessageBox::warning(this, tr("Steps"),
+                             tr("The pattern cannot be calculated with the steps in this order. The order was put "
+                                "back as it was."));
+        return;
+    }
+    setWidgetsEnabled(true);
+    updateStepsDock();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief restoreStepOrder Put the draft blocks back into the order @p names after a new order could not be parsed.
+///
+/// A failed parse disables the window and empties the undo stack, so undo cannot do this.
+/// @return true if the pattern is calculated again.
+bool MainWindow::restoreStepOrder(const QStringList &names, bool wasModified)
+{
+    ReorderDraftBlocks::apply(doc->documentElement(), names);
+    fullParseFile();
+    if (guiEnabled)
+    {
+        setWidgetsEnabled(true);
+        patternChangesWereSaved(!wasModified);
+    }
+    updateStepsDock();
+    return guiEnabled;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief setStepsDockWanted Remember whether the user wants to see the steps in draft mode.
+void MainWindow::setStepsDockWanted(bool wanted)
+{
+    m_stepsDockWanted = wanted;
+    qApp->Seamly2DSettings()->setValue(settingStepsDockVisible, wanted);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
