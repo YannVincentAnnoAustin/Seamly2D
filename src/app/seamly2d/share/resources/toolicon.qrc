@@ -65,6 +65,8 @@
         <file>toolicon/32x32/cubic_bezier_path@2x.png</file>
         <file>toolicon/32x32/rotation.png</file>
         <file>toolicon/32x32/rotation@2x.png</file>
+        <file>toolicon/32x32/pivot_cut.png</file>
+        <file>toolicon/32x32/pivot_cut@2x.png</file>
         <file>toolicon/32x32/midpoint.png</file>
         <file>toolicon/32x32/midpoint@2x.png</file>
         <file>toolicon/32x32/mirror_by_line@2x.png</file>
@@ -171,6 +173,8 @@
         <file>toolicon/32x32_dark/point_of_intersection_circles@2x.png</file>
         <file>toolicon/32x32_dark/rotation.png</file>
         <file>toolicon/32x32_dark/rotation@2x.png</file>
+        <file>toolicon/32x32_dark/pivot_cut.png</file>
+        <file>toolicon/32x32_dark/pivot_cut@2x.png</file>
         <file>toolicon/32x32_dark/segment.png</file>
         <file>toolicon/32x32_dark/segment@2x.png</file>
         <file>toolicon/32x32_dark/shoulder.png</file>
