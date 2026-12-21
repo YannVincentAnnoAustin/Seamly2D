@@ -66,6 +66,7 @@ HEADERS += \
     $$PWD/drawTools/free_geometry.h \
     $$PWD/drawTools/pivot_cut.h \
     $$PWD/drawTools/pattern_folder.h \
+    $$PWD/drawTools/selection_move.h \
     $$PWD/drawTools/pivot_cut_clicks.h \
     $$PWD/drawTools/pivot_cut_overlay.h \
     $$PWD/drawTools/trace_out.h \
@@ -141,6 +142,7 @@ SOURCES += \
     $$PWD/drawTools/pivot_cut_run.cpp \
     $$PWD/drawTools/pattern_folder.cpp \
     $$PWD/drawTools/pattern_folder_run.cpp \
+    $$PWD/drawTools/selection_move.cpp \
     $$PWD/drawTools/pivot_cut_clicks.cpp \
     $$PWD/drawTools/pivot_cut_overlay.cpp \
     $$PWD/drawTools/trace_out.cpp \

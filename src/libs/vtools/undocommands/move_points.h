@@ -38,7 +38,8 @@ struct PointAttributeChange
 
 /**
  * @brief The MovePoints class changes attributes of point tools (length, angle, x, y) in one undo step.
- * Nudges with the arrow keys are mergeable: presses on the same points within a second become one step.
+ * Nudges with the arrow keys are mergeable: presses on the same points within a second become one step. A drag of
+ * several points gives all its commands the same gesture number and is one step as a whole.
  */
 class MovePoints : public VUndoCommand
 {
@@ -47,6 +48,9 @@ public:
                   MovePoints(VAbstractPattern *doc, const QVector<PointAttributeChange> &changes, bool mergeable,
                              QUndoCommand *parent = nullptr);
     virtual      ~MovePoints() override = default;
+
+    /** Makes this a step of drag number @p gesture (not 0): steps with the same number merge however long it takes. */
+    void          setGesture(quint32 gesture) { m_gesture = gesture; }
 
     virtual void  undo() override;
     virtual void  redo() override;
@@ -60,6 +64,7 @@ private:
     Q_DISABLE_COPY(MovePoints)
     QVector<PointAttributeChange> m_changes;
     bool                          m_mergeable;
+    quint32                       m_gesture{0};
     QElapsedTimer                 m_timer;
 
     void          apply(bool forward);

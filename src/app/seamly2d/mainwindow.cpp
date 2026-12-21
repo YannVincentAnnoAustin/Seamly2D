@@ -111,6 +111,7 @@
 #include "../vtools/undocommands/bake_formulas.h"
 #include "../vtools/tools/drawTools/free_block.h"
 #include "../vtools/tools/drawTools/pivot_cut.h"
+#include "../vtools/tools/drawTools/selection_move.h"
 #include "../vtools/tools/drawTools/pattern_folder.h"
 #include "../vtools/tools/drawTools/container_geometry.h"
 #include "../vtools/tools/drawTools/line_style_presets.h"
@@ -290,6 +291,7 @@ MainWindow::MainWindow(QWidget *parent)
         //  - draftScene - draft mode scene.
         //  - pieceScene - piece mode scene.
         doc = new VPattern(pattern, draftScene, pieceScene);
+        new SelectionMove(draftScene, doc, this); // drags a selected part as a whole
 
         // Connect signals to slots for handling application events in the doc VPattern object.
         connect(doc, &VPattern::ClearMainWindow, this, &MainWindow::Clear);
