@@ -123,6 +123,7 @@
 #include "../vtools/tools/drawTools/operation/operation_lines.h"
 #include "dialogs/duplicate_draftblock_dialog.h"
 #include "dialogs/pivot_cut_tool.h"
+#include "dialogs/trace_out_tool.h"
 #include "dialogs/macro_dialog.h"
 #include "../vmisc/commandoptions.h"
 #include "../vtools/undocommands/label/showpointname.h"
@@ -4107,6 +4108,7 @@ void MainWindow::CancelTool()
 
     qCDebug(vMainWindow, "Canceling tool.");
     stopPivotCut();
+    stopTraceOut();
     enableAreaSelection(false);
     dialogTool.clear();
     qCDebug(vMainWindow, "Dialog closed.");
@@ -5929,6 +5931,7 @@ void MainWindow::setToolsEnabled(bool enable)
     ui->group_Action->setEnabled(draftTools);
     ui->rotation_Action->setEnabled(draftTools);
     ui->pivotCut_Action->setEnabled(draftTools);
+    ui->traceOut_Action->setEnabled(draftTools);
     ui->mirrorByLine_Action->setEnabled(draftTools);
     ui->mirrorByAxis_Action->setEnabled(draftTools);
     ui->move_Action->setEnabled(draftTools);
@@ -6974,6 +6977,7 @@ void MainWindow::createActions()
     connect(ui->bakeMeasurements_Action, &QAction::triggered, this, &MainWindow::bakeMeasurements);
     connect(ui->makeBlockIndependent_Action, &QAction::triggered, this, &MainWindow::makeBlockIndependent);
     connect(ui->pivotCut_Action, &QAction::triggered, this, &MainWindow::togglePivotCut);
+    connect(ui->traceOut_Action, &QAction::triggered, this, &MainWindow::toggleTraceOut);
     connect(ui->macro_Action, &QAction::triggered, this, &MainWindow::showMacroDialog);
     connect(ui->lineStylePresets_Action, &QAction::triggered, this, [this]() { LineStylePresets::edit(this); });
     connect(ui->areaSelectionBorders_Action, &QAction::triggered, this, [this]()
@@ -9730,6 +9734,63 @@ void MainWindow::togglePivotCut(bool checked)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief toggleTraceOut start or end the tool "Trace Out" on the active draft block. The block must be independent;
+ * else a message says so and nothing changes. The work is done by TraceOutTool.
+ */
+void MainWindow::toggleTraceOut(bool checked)
+{
+    if (!checked)
+    {
+        stopTraceOut();
+        return;
+    }
+    handleArrowTool(true); // ends any other tool
+    if (m_traceOut == nullptr)
+    {
+        m_traceOut = new TraceOutTool(draftScene, doc, pattern, this);
+        connect(m_traceOut, &TraceOutTool::prompt, this, &MainWindow::setStatusMessage);
+        connect(m_traceOut, &TraceOutTool::makePiece, this, &MainWindow::makePieceFromTrace);
+        connect(m_traceOut, &TraceOutTool::stopped, this, [this]() { ui->traceOut_Action->setChecked(false); });
+    }
+    QString message;
+    if (!m_traceOut->start(&message))
+    {
+        ui->traceOut_Action->setChecked(false);
+        QMessageBox::information(this, tr("Trace Out"), message);
+        return;
+    }
+    ui->traceOut_Action->setChecked(true);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief stopTraceOut end "Trace Out". Does nothing when it is not running.
+void MainWindow::stopTraceOut()
+{
+    if (m_traceOut != nullptr && m_traceOut->isActive())
+    {
+        m_traceOut->stop();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief makePieceFromTrace open the new pattern piece window with a traced outline as the main path, the way an
+ * Option+click in a closed shape fills it. OK in that window adds the piece (one undo step).
+ */
+void MainWindow::makePieceFromTrace(const QVector<AreaNode> &nodes)
+{
+    ui->draft_ToolBox->setCurrentWidget(ui->piece_Page);
+    ui->addPatternPiece_ToolButton->setChecked(true);
+    handlePatternPieceTool(true); // ends "Trace Out"
+    if (PatternPieceDialog *piece = pieceDialogSelecting())
+    {
+        piece->appendNodes(nodes);
+        EndVisualization();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 /// @brief stopPivotCut end "Cut and Pivot" without changing the pattern. Does nothing when it is not running.
 void MainWindow::stopPivotCut()
 {
@@ -10527,6 +10588,12 @@ void MainWindow::processCommandLine()
             // Bake, make everything independent, check that nothing moved, and save under the given name.
             QString error;
             bool ok = bakeAndFreeAll(&error);
+            if (ok && qEnvironmentVariableIsSet("SEAMLY2D_TRACE_OUT"))
+            {
+                // For trying "Trace Out" without a screen: see TraceOutTool::runScript.
+                toggleTraceOut(true);
+                ok = m_traceOut != nullptr && m_traceOut->runScript(qEnvironmentVariable("SEAMLY2D_TRACE_OUT"), &error);
+            }
             if (ok)
             {
                 ok = doc->SaveDocument(cmd->bakeFreePath(), error);

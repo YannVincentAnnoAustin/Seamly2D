@@ -208,6 +208,7 @@
      <addaction name="group_Action"/>
      <addaction name="rotation_Action"/>
      <addaction name="pivotCut_Action"/>
+     <addaction name="traceOut_Action"/>
      <addaction name="mirrorByLine_Action"/>
      <addaction name="mirrorByAxis_Action"/>
      <addaction name="move_Action"/>
@@ -736,6 +737,7 @@
    <addaction name="group_Action"/>
    <addaction name="rotation_Action"/>
    <addaction name="pivotCut_Action"/>
+   <addaction name="traceOut_Action"/>
    <addaction name="mirrorByLine_Action"/>
    <addaction name="mirrorByAxis_Action"/>
    <addaction name="move_Action"/>
@@ -3054,6 +3056,27 @@
    </property>
    <property name="toolTip">
     <string>Cut to a pivot point and rotate one side: move a dart, add or remove fullness</string>
+   </property>
+  </action>
+  <action name="traceOut_Action">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="share/resources/toolicon.qrc">
+     <normaloff>:/toolicon/32x32/trace_out.png</normaloff>:/toolicon/32x32/trace_out.png</iconset>
+   </property>
+   <property name="text">
+    <string>Trace Out</string>
+   </property>
+   <property name="iconText">
+    <string>Trace Out</string>
+   </property>
+   <property name="toolTip">
+    <string>Trace a part out: Option+click in a closed area copies its outline beside the block</string>
    </property>
   </action>
   <action name="mirrorByLine_Action">

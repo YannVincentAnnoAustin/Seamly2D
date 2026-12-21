@@ -9,6 +9,7 @@ HEADERS += \
     $$PWD/duplicate_draftblock_dialog.h \
     $$PWD/pivot_cut_dialog.h \
     $$PWD/pivot_cut_tool.h \
+    $$PWD/trace_out_tool.h \
     $$PWD/macro_dialog.h \
     $$PWD/send_to_illustrator_dialog.h \
     $$PWD/dialogs.h \
@@ -43,6 +44,7 @@ SOURCES += \
     $$PWD/duplicate_draftblock_dialog.cpp \
     $$PWD/pivot_cut_dialog.cpp \
     $$PWD/pivot_cut_tool.cpp \
+    $$PWD/trace_out_tool.cpp \
     $$PWD/macro_dialog.cpp \
     $$PWD/send_to_illustrator_dialog.cpp \
     $$PWD/dialogpatternproperties.cpp \
