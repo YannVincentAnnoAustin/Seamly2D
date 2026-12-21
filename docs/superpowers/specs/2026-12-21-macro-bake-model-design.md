@@ -22,11 +22,14 @@ nur per visuelles Ändern des Schnittes mit Hand.“
 ### 1. Macro-Fenster
 - Neues Fenster „Macro“ (Menü und Werkzeugleiste). Links stehen die Grundschnitte aus einem festen Ordner, einstellbar
   in den Einstellungen. Vorschlag: `…/Techpack/Seamly_Grundschnitte`.
-- Rechts stehen die Variablen des gewählten Grundschnitts (seine Inkremente) mit ihren gespeicherten Werten. Yann kann
-  sie vor dem Einfügen ändern. Die Grundschnitt-Datei selbst bleibt unverändert.
-- Maßsatz: einen vorhandenen auswählen oder eine .smis/.vit-Datei hochladen (über einen Dateidialog). Ohne Auswahl
-  wird Größe 38 genommen. Das ist ein Beispiel-Maßsatz, der mit dem Programm mitkommt; welche Datei das ist, wird
-  beim Bauen mit Yann geklärt.
+- Rechts stehen die Werte, mit denen gerechnet wird. Yanns Grundschnitte haben keine eigenen Inkremente; ihre
+  Variablen (Maße und Konstruktionsmaße wie `@Konstr_…` mit den Zugaben) stehen in der Maßdatei. Das Fenster zeigt
+  deshalb die Werte des gewählten Maßsatzes und, falls ein Grundschnitt Inkremente hat, auch diese. Yann kann Werte
+  vor dem Einfügen ändern. Weder die Grundschnitt-Datei noch die Maßdatei werden dabei verändert.
+- Maßsatz: einen vorhandenen auswählen oder eine .smis/.vit-Datei hochladen (über einen Dateidialog). **Ohne Auswahl
+  gilt der Maßsatz, mit dem der Grundschnitt schon verknüpft ist** (bei der Bluse `DA_Gr38_PK7_0,7.smis`, also
+  Größe 38). Eine eigene Größe-38-Datei im Programm gibt es nicht. Fehlt die verknüpfte Datei, fragt das Fenster nach
+  einem Maßsatz.
 - „Einfügen“ rechnet den Grundschnitt mit diesem Maßsatz und diesen Variablen aus und legt in der offenen Datei einen
   **neuen Entwurfsblock** an. Der Block ist sofort gebacken und frei (siehe 2). Die Maßdatei der offenen Datei wird
   dabei nicht geändert. So passen mehrere Blöcke mit verschiedenen Maßsätzen in eine Datei.
