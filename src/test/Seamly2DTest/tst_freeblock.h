@@ -17,6 +17,7 @@ private slots:
     void orderKept() const;
     void alreadyFreeChangesNothing() const;
     void formulasBecomeNumbers() const;
+    void olderCurvesGetHandles() const;
     void unevaluableFormulaAborts() const;
     void operationBecomesObjects() const;
     void missingEndPointsAreCreated() const;

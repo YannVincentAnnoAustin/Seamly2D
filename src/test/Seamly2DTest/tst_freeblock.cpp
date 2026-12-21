@@ -24,6 +24,12 @@ const char *pattern = R"(<pattern><draw><draftBlock name="B1">
       <pathPoint pSpline="2" angle1="90" angle2="270" length1="1" length2="1"/>
       <pathPoint pSpline="3" angle1="90" angle2="270" length1="1" length2="0"/>
     </spline>
+    <spline id="16" type="cubicBezier" point1="1" point2="4" point3="3" point4="2" color="red" penStyle="dashLine"/>
+    <spline id="17" type="path" kCurve="1" color="black">
+      <pathPoint pSpline="1" angle="10" kAsm1="1" kAsm2="1"/>
+      <pathPoint pSpline="2" angle="20" kAsm1="1" kAsm2="1"/>
+      <pathPoint pSpline="3" angle="30" kAsm1="1" kAsm2="1"/>
+    </spline>
     <operation id="19" type="rotation" center="1" angle="45" suffix="r">
       <source><item idObject="1"/><item idObject="2"/><item idObject="6"/></source>
       <destination><item idObject="20" mx="0.7" my="0.8"/><item idObject="21" mx="1" my="1"/><item idObject="22" mx="2e+09" my="2e+09"/></destination>
@@ -62,6 +68,10 @@ public:
         curves.insert(22, c);
         c.nodes = {{QPointF(3, 0), 180, 0, 0, 1}, {QPointF(8, 5), 180, 0, 1, 0}};
         curves.insert(30, c);
+        c.nodes = {{QPointF(0, 0), 190, 10, 0, 1.1}, {QPointF(5, 5), 200, 20, 1.2, 0}};
+        curves.insert(16, c);
+        c.nodes = {{QPointF(0, 0), 190, 10, 0, 1.1}, {QPointF(5, 5), 200, 20, 1.2, 1.3}, {QPointF(0, -10), 210, 30, 1.4, 0}};
+        curves.insert(17, c);
         FreeArc a;
         a.center = QPointF(0, 0);
         a.radius1 = 5;
@@ -271,6 +281,34 @@ void TST_FreeBlock::formulasBecomeNumbers() const
     QCOMPARE(a(f.byId(6), "length2"), QStringLiteral("1"));
     QCOMPARE(a(f.byId(11), "radius"), QStringLiteral("5"));
     QCOMPARE(a(f.byId(15).firstChildElement(QStringLiteral("pathPoint")), "length2"), QStringLiteral("1.25"));
+}
+
+void TST_FreeBlock::olderCurvesGetHandles() const
+{
+    Fixture f;
+    f.run();
+    const QDomElement bezier = f.byId(16);
+    QCOMPARE(a(bezier, "type"), QStringLiteral("simpleInteractive"));
+    QCOMPARE(a(bezier, "point1"), QStringLiteral("1"));
+    QCOMPARE(a(bezier, "point4"), QStringLiteral("2"));
+    QCOMPARE(a(bezier, "angle1"), QStringLiteral("10"));
+    QCOMPARE(a(bezier, "angle2"), QStringLiteral("200"));
+    QCOMPARE(a(bezier, "length1"), QStringLiteral("1.1"));
+    QCOMPARE(a(bezier, "length2"), QStringLiteral("1.2"));
+    QCOMPARE(a(bezier, "color"), QStringLiteral("red"));
+    QCOMPARE(a(bezier, "penStyle"), QStringLiteral("dashLine"));
+    QVERIFY(!bezier.hasAttribute(QStringLiteral("point2")));
+
+    const QDomElement path = f.byId(17);
+    QCOMPARE(a(path, "type"), QStringLiteral("pathInteractive"));
+    QStringList points;
+    for (QDomElement child = path.firstChildElement(); !child.isNull(); child = child.nextSiblingElement())
+    {
+        points.append(a(child, "pSpline"));
+        QVERIFY(!child.hasAttribute(QStringLiteral("kAsm1")));
+    }
+    QCOMPARE(points, QStringList({"1", "2", "3"}));
+    QCOMPARE(a(path.lastChildElement(), "length1"), QStringLiteral("1.4"));
 }
 
 void TST_FreeBlock::unevaluableFormulaAborts() const

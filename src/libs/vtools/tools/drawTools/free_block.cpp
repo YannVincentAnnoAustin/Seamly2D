@@ -196,6 +196,11 @@ public:
             {
                 ok = point(element);
             }
+            else if (tag == tagSpline && !interactiveTypes().contains(element.attribute(aType))
+                     && !element.attribute(aType).startsWith(QLatin1String("modeling")))
+            {
+                ok = plainSpline(element);
+            }
             else if (tag == tagSpline || tag == tagArc || tag == tagElArc)
             {
                 ok = formulas(element);
@@ -331,6 +336,80 @@ private:
             }
         }
         replace(old, list);
+        return true;
+    }
+
+    static QStringList interactiveTypes()
+    {
+        return {QStringLiteral("simpleInteractive"), QStringLiteral("pathInteractive")};
+    }
+
+    QDomElement splineElement(quint32 id, const FreeCurve &curve, const QVector<quint32> &ids)
+    {
+        QDomElement spline = m_doc.createElement(tagSpline);
+        spline.setAttribute(aId, QString::number(id));
+        if (curve.nodes.size() == 2)
+        {
+            spline.setAttribute(aType, QStringLiteral("simpleInteractive"));
+            spline.setAttribute(QStringLiteral("point1"), QString::number(ids.at(0)));
+            spline.setAttribute(QStringLiteral("point4"), QString::number(ids.at(1)));
+            spline.setAttribute(QStringLiteral("angle1"), number(curve.nodes.at(0).angle2));
+            spline.setAttribute(QStringLiteral("angle2"), number(curve.nodes.at(1).angle1));
+            spline.setAttribute(QStringLiteral("length1"), number(curve.nodes.at(0).length2));
+            spline.setAttribute(QStringLiteral("length2"), number(curve.nodes.at(1).length1));
+        }
+        else
+        {
+            spline.setAttribute(aType, QStringLiteral("pathInteractive"));
+            for (int i = 0; i < curve.nodes.size(); ++i)
+            {
+                const FreeNode &node = curve.nodes.at(i);
+                QDomElement child = m_doc.createElement(tagPathPoint);
+                child.setAttribute(QStringLiteral("pSpline"), QString::number(ids.at(i)));
+                child.setAttribute(QStringLiteral("angle1"), number(node.angle1));
+                child.setAttribute(QStringLiteral("angle2"), number(node.angle2));
+                child.setAttribute(QStringLiteral("length1"), number(node.length1));
+                child.setAttribute(QStringLiteral("length2"), number(node.length2));
+                spline.appendChild(child);
+            }
+        }
+        return spline;
+    }
+
+    /**
+     * Curves of the older kinds (through control points, or with curvature factors) become curves with handles,
+     * so everything that edits a free block only meets two kinds of curve. The shape stays.
+     */
+    bool plainSpline(QDomElement &old)
+    {
+        const QString type = old.attribute(aType);
+        const quint32 id = old.attribute(aId).toUInt();
+        QVector<quint32> ids;
+        if (old.hasAttribute(QStringLiteral("point1")))
+        {
+            ids = {old.attribute(QStringLiteral("point1")).toUInt(), old.attribute(QStringLiteral("point4")).toUInt()};
+        }
+        else
+        {
+            const bool throughControls = type == QLatin1String("cubicBezierPath");
+            int index = 0;
+            for (QDomElement child = old.firstChildElement(tagPathPoint); !child.isNull();
+                 child = child.nextSiblingElement(tagPathPoint), ++index)
+            {
+                if (!throughControls || index % 3 == 0)
+                {
+                    ids.append(child.attribute(QStringLiteral("pSpline")).toUInt());
+                }
+            }
+        }
+        FreeCurve curve;
+        if (!m_geometry.curve(id, curve) || curve.nodes.size() != ids.size() || ids.size() < 2)
+        {
+            return fail(FreeBlock::tr("The curve %1 can't be read.").arg(id));
+        }
+        QDomElement spline = splineElement(id, curve, ids);
+        copyStyle(old, spline);
+        replace(old, {spline});
         return true;
     }
 
@@ -495,33 +574,7 @@ private:
                 {
                     ids.append(pointAt(node.pos, copies, points, created));
                 }
-                QDomElement spline = m_doc.createElement(tagSpline);
-                spline.setAttribute(aId, QString::number(id));
-                if (curve.nodes.size() == 2)
-                {
-                    spline.setAttribute(aType, QStringLiteral("simpleInteractive"));
-                    spline.setAttribute(QStringLiteral("point1"), QString::number(ids.at(0)));
-                    spline.setAttribute(QStringLiteral("point4"), QString::number(ids.at(1)));
-                    spline.setAttribute(QStringLiteral("angle1"), number(curve.nodes.at(0).angle2));
-                    spline.setAttribute(QStringLiteral("angle2"), number(curve.nodes.at(1).angle1));
-                    spline.setAttribute(QStringLiteral("length1"), number(curve.nodes.at(0).length2));
-                    spline.setAttribute(QStringLiteral("length2"), number(curve.nodes.at(1).length1));
-                }
-                else
-                {
-                    spline.setAttribute(aType, QStringLiteral("pathInteractive"));
-                    for (int i = 0; i < curve.nodes.size(); ++i)
-                    {
-                        const FreeNode &node = curve.nodes.at(i);
-                        QDomElement child = m_doc.createElement(tagPathPoint);
-                        child.setAttribute(QStringLiteral("pSpline"), QString::number(ids.at(i)));
-                        child.setAttribute(QStringLiteral("angle1"), number(node.angle1));
-                        child.setAttribute(QStringLiteral("angle2"), number(node.angle2));
-                        child.setAttribute(QStringLiteral("length1"), number(node.length1));
-                        child.setAttribute(QStringLiteral("length2"), number(node.length2));
-                        spline.appendChild(child);
-                    }
-                }
+                QDomElement spline = splineElement(id, curve, ids);
                 copyStyle(style, spline);
                 others.append(spline);
             }
@@ -599,6 +652,11 @@ bool FreeBlock::isFree(const QDomElement &calculation)
     {
         const QString tag = e.tagName();
         if (tag == tagOperation || (tag == tagPoint && e.attribute(aType) != typeSingle))
+        {
+            return false;
+        }
+        if (tag == tagSpline && e.attribute(aType) != QLatin1String("simpleInteractive")
+            && e.attribute(aType) != QLatin1String("pathInteractive"))
         {
             return false;
         }
