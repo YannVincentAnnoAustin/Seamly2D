@@ -75,6 +75,10 @@ public:
      * (checks that the block is as before the last click), "accept" OK in the pattern piece window,
      * "band:X1,Y1:X2,Y2" selects what the rectangle touches, "drag:X,Y:DX,DY:N" presses there and drags with the
      * mouse (checks that curves are drawn at their points and that N free points moved, all by the same distance).
+     * "click:X,Y" clicks there with the mouse, "click:X,Y:add" with Ctrl held down,
+     * "key:delete:TEXT" and "key:backspace:TEXT" press that key, "context:X,Y:ENTRY:TEXT" chooses ENTRY in the menu
+     * of the object there (both answer questions with Yes, and exactly one message with TEXT must come, none if TEXT
+     * is missing), "original" goes back to the pattern as it was loaded, before it was made independent.
      * @return false with @p error at the first step that fails.
      */
     bool runScript(const QString &script, QString *error);

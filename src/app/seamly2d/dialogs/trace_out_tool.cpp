@@ -20,13 +20,17 @@
 #include <QGraphicsSceneMouseEvent>
 #include <QGraphicsView>
 #include <QKeyEvent>
+#include <QContextMenuEvent>
 #include <QMap>
 #include <QMenu>
+#include <QMessageBox>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
 #include <QPushButton>
 #include <QTimer>
+
+#include <functional>
 
 #include "../core/application_2d.h"
 #include "../ifc/xml/vabstractpattern.h"
@@ -75,6 +79,94 @@ QString contentOf(const QDomElement &element)
         text += contentOf(e);
     }
     return text + QStringLiteral("</>\n");
+}
+
+/**
+ * Does @p action with somebody at hand who answers: questions with Yes, messages with OK, and picks @p entry in a
+ * menu. @return what is wrong, empty if everything is right: exactly one message with @p expected must come, none if
+ * it is empty, and @p entry must have been there.
+ */
+QString answered(const std::function<void()> &action, const QString &expected, const QString &entry = QString())
+{
+    QStringList messages;
+    QStringList problems;
+    int questions = 0;
+    bool chosen = false;
+    QTimer person;
+    person.setInterval(20);
+    QObject::connect(&person, &QTimer::timeout, &person, [&]()
+    {
+        if (auto *menu = qobject_cast<QMenu *>(QApplication::activePopupWidget()))
+        {
+            const QList<QAction *> actions = menu->actions();
+            QStringList entries;
+            for (QAction *candidate : actions)
+            {
+                entries << candidate->text() + (candidate->isEnabled() ? QString() : QStringLiteral(" (off)"));
+                if (candidate->text() == entry && candidate->isEnabled() && !chosen)
+                {
+                    chosen = true;
+                    menu->setActiveAction(candidate);
+                    QKeyEvent enter(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier);
+                    QApplication::sendEvent(menu, &enter);
+                    return;
+                }
+            }
+            problems << QStringLiteral("in the menu: %1").arg(entries.join(QStringLiteral(", ")));
+            menu->close();
+            return;
+        }
+        QWidget *window = QApplication::activeModalWidget();
+        if (window == nullptr)
+        {
+            return;
+        }
+        QAbstractButton *button = nullptr;
+        if (auto *box = qobject_cast<QMessageBox *>(window))
+        {
+            button = box->button(QMessageBox::Yes);
+            if (button == nullptr)
+            {
+                button = box->button(QMessageBox::Ok);
+                messages << box->text();
+                qInfo().noquote() << "message:" << box->text();
+            }
+        }
+        else if (auto *buttons = window->findChild<QDialogButtonBox *>())
+        {
+            button = buttons->button(QDialogButtonBox::Yes);
+        }
+        if (button == nullptr)
+        {
+            problems << QStringLiteral("a window that can't be answered: %1").arg(window->windowTitle());
+            window->close();
+            return;
+        }
+        const auto *message = qobject_cast<QMessageBox *>(window);
+        qInfo().noquote() << "answered:" << window->windowTitle() << button->text();
+        questions += message != nullptr && button == message->button(QMessageBox::Ok) ? 0 : 1;
+        button->click();
+    });
+    person.start();
+    action();
+    for (int i = 0; i < 5; ++i)
+    {
+        QCoreApplication::processEvents(); // what was put off until the event is over
+    }
+    person.stop();
+    if (questions > 1)
+    {
+        problems << QStringLiteral("%1 questions").arg(questions);
+    }
+    if (!entry.isEmpty() && !chosen)
+    {
+        problems << QStringLiteral("no entry \"%1\" that can be chosen").arg(entry);
+    }
+    if (expected.isEmpty() ? !messages.isEmpty() : (messages.size() != 1 || !messages.first().contains(expected)))
+    {
+        problems << QStringLiteral("%1 message(s): %2").arg(messages.size()).arg(messages.join(QLatin1Char('|')));
+    }
+    return problems.join(QStringLiteral("; "));
 }
 
 /** The area an Option+click would trace, as a tint. A QObject, so a pointer to it knows when the scene deleted it. */
@@ -690,6 +782,70 @@ bool TraceOutTool::runScript(const QString &script, QString *error)
             if (before.isEmpty() || blockText() != before.takeLast())
             {
                 return fail(QStringLiteral("undo: one step back did not give the block as it was"));
+            }
+            continue;
+        }
+        if (what == QLatin1String("original"))
+        {
+            stop();
+            qApp->getUndoStack()->setIndex(0);
+            QCoreApplication::processEvents();
+            before.clear();
+            continue;
+        }
+        if (what == QLatin1String("click") || what == QLatin1String("key") || what == QLatin1String("context"))
+        {
+            auto *view = qobject_cast<VMainGraphicsView *>(m_scene->views().value(0));
+            if (view == nullptr)
+            {
+                return fail(QStringLiteral("no view"));
+            }
+            const bool isKey = what == QLatin1String("key");
+            const QPointF at = position(step.section(QLatin1Char(':'), 1, 1));
+            if (!isKey)
+            {
+                view->zoom100Percent();
+                view->centerOn(at);
+            }
+            const QPoint pos = view->mapFromScene(at);
+            const QPoint global = view->viewport()->mapToGlobal(pos);
+            QString problem;
+            if (what == QLatin1String("click"))
+            {
+                const Qt::KeyboardModifiers modifiers = step.section(QLatin1Char(':'), 2, 2) == QLatin1String("add")
+                                                            ? Qt::ControlModifier : Qt::NoModifier;
+                QMouseEvent press(QEvent::MouseButtonPress, pos, global, Qt::LeftButton, Qt::LeftButton, modifiers);
+                QApplication::sendEvent(view->viewport(), &press);
+                QMouseEvent release(QEvent::MouseButtonRelease, pos, global, Qt::LeftButton, Qt::NoButton, modifiers);
+                QApplication::sendEvent(view->viewport(), &release);
+                problem = m_scene->selectedItems().isEmpty() ? QStringLiteral("nothing is selected") : QString();
+            }
+            else if (isKey)
+            {
+                before.append(blockText());
+                const int code = step.section(QLatin1Char(':'), 1, 1) == QLatin1String("delete") ? Qt::Key_Delete
+                                                                                                : Qt::Key_Backspace;
+                problem = answered([view, code]()
+                {
+                    QKeyEvent press(QEvent::KeyPress, code, Qt::NoModifier);
+                    QApplication::sendEvent(view, &press);
+                    QKeyEvent release(QEvent::KeyRelease, code, Qt::NoModifier);
+                    QApplication::sendEvent(view, &release);
+                }, step.section(QLatin1Char(':'), 2));
+            }
+            else
+            {
+                stop(); // this tool has a menu of its own
+                before.append(blockText());
+                problem = answered([view, pos, global]()
+                {
+                    QContextMenuEvent event(QContextMenuEvent::Mouse, pos, global);
+                    QApplication::sendEvent(view->viewport(), &event);
+                }, step.section(QLatin1Char(':'), 3), step.section(QLatin1Char(':'), 2, 2));
+            }
+            if (!problem.isEmpty())
+            {
+                return fail(QStringLiteral("%1: %2").arg(step, problem));
             }
             continue;
         }
