@@ -18,6 +18,7 @@
 #include <QtMath>
 
 #include <algorithm>
+#include <cmath>
 
 #include "block_use.h"
 #include "chosen_part.h"
@@ -1890,6 +1891,7 @@ private:
         // point through curves and solid lines, and what lies inside of that as seen from the pivot.
         QHash<quint32, QVector<quint32>> outline;
         QHash<quint32, QVector<quint32>> all;
+        QVector<QPair<quint32, quint32>> touching;
         const QVector<QDomElement> list = objects();
         for (const QDomElement &e : list)
         {
@@ -1905,6 +1907,43 @@ private:
                     outline[ids.at(i + 1)].append(ids.at(i));
                 }
             }
+        }
+        // An edge may end on another one between its nodes, or up to 1 mm beside it (a shoulder on an armhole that runs
+        // on a little): they hang together there, too.
+        const EdgeOutline::Block block(m_calc);
+        const QSet<quint32> hidden = EdgeOutline::hiddenIds(m_block);
+        for (const QDomElement &e : list)
+        {
+            const quint32 edgeId = e.attribute(aId).toUInt();
+            EdgeOutline::Edge edge;
+            if (hidden.contains(edgeId) || isPlainArc(e) || !isPaperEdge(e) || !EdgeOutline::Block::isDrawn(e)
+                || !block.edge(edgeId, edge))
+            {
+                continue;
+            }
+            const QVector<quint32> ids = endIds(e);
+            for (auto it = outline.constBegin(), end = outline.constEnd(); it != end; ++it)
+            {
+                const quint32 id = it.key();
+                if (!inWedge.contains(id) || ids.contains(id) || edge.roughDistance(m_pos.value(id)) > 2 * gap())
+                {
+                    continue;
+                }
+                qreal away = 0;
+                const qreal u = edge.nearest(m_pos.value(id), &away);
+                if (away > gap())
+                {
+                    continue;
+                }
+                const int segment = qBound(0, static_cast<int>(std::floor(u)), static_cast<int>(ids.size()) - 2);
+                touching.append({id, ids.at(segment)});
+                touching.append({id, ids.at(segment + 1)});
+            }
+        }
+        for (const QPair<quint32, quint32> &link : qAsConst(touching))
+        {
+            outline[link.first].append(link.second);
+            outline[link.second].append(link.first);
         }
         const auto walk = [&inWedge, this](const QHash<quint32, QVector<quint32>> &links)
         {

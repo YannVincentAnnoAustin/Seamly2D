@@ -94,6 +94,7 @@ private slots:
     void partOpensAtAClosedDart() const;
     void turningOnAddsNoThirdLeg() const;
     void hiddenCopiesAreNoDuplicates() const;
+    void lineEndingOnACurveTakesItAlong() const;
 
     // on a real pattern file, see the comment in the .cpp
     void fileFromEnvironment() const;

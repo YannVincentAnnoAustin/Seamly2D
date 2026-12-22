@@ -2787,6 +2787,36 @@ void TST_PivotCut::hiddenCopiesAreNoDuplicates() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/** The shoulder ends beside the armhole (0.05 mm), which runs on a little: both belong to the part that rotates. */
+void TST_PivotCut::lineEndingOnACurveTakesItAlong() const
+{
+    QByteArray xml(bodice);
+    xml.replace("<line id=\"25\" firstPoint=\"3\" secondPoint=\"5\"",
+                "<point id=\"16\" name=\"S2\" type=\"single\" x=\"17.974\" y=\"11.557\"/>"
+                "<point id=\"17\" name=\"S3\" type=\"single\" x=\"18.3\" y=\"13\"/>"
+                "<line id=\"25\" firstPoint=\"3\" secondPoint=\"16\"");
+    const int from = xml.indexOf("<spline id=\"32\"");
+    xml.replace(from, xml.indexOf("/>", from) + 2 - from,
+                "<spline id=\"32\" type=\"pathInteractive\" color=\"green\" penStyle=\"solidLine\">"
+                "<pathPoint pSpline=\"5\" angle1=\"70\" length1=\"0\" angle2=\"250\" length2=\"1\"/>"
+                "<pathPoint pSpline=\"17\" angle1=\"100\" length1=\"0.8\" angle2=\"280\" length2=\"0.6\"/>"
+                "<pathPoint pSpline=\"10\" angle1=\"90\" length1=\"0.6\" angle2=\"270\" length2=\"0\"/></spline>");
+    Fixture f(xml.constData());
+    const QPointF end = f.pos(5);
+    const QPointF shoulder = f.pos(16);
+    QVERIFY(f.apply(dartRequest()));
+
+    const QLineF was(f.pos(1), end);
+    const QLineF is(f.pos(1), f.pos(5));
+    QVERIFY(QLineF(end, f.pos(5)).length() > 1);
+    QVERIFY(QLineF(shoulder, f.pos(16)).length() > 1);
+    QVERIFY(qAbs(was.length() - is.length()) < 1e-4);
+    QVERIFY(QLineF(QPointF(18.3, 13), f.pos(17)).length() > 1);
+    QVERIFY(f.element(32).lastChildElement().attribute(QStringLiteral("pSpline")) != QLatin1String("10"));
+    QCOMPARE(f.element(33).attribute(QStringLiteral("point1")), QStringLiteral("10"));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 /**
  * Cuts a pattern file on disk, to prove the result on real data: the file written here must load in the program
  * (seamly2d --test). Skipped unless these environment variables are set:

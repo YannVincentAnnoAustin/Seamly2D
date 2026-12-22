@@ -8079,6 +8079,14 @@ Der offene Schnitt wurde nicht verändert.</translation>
         <source>Your favorite tools. Right-click a tool to add or remove it.</source>
         <translation>Deine Lieblingswerkzeuge. Rechtsklick auf ein Werkzeug fügt es hinzu oder entfernt es.</translation>
     </message>
+    <message>
+        <source>Clean Up Basic Block</source>
+        <translation>Grundschnitt aufräumen</translation>
+    </message>
+    <message>
+        <source>Remove the construction lines of an independent basic block: outlines, darts and their points stay</source>
+        <translation>Entfernt die Hilfslinien eines unabhängigen Grundschnitts: Außenlinien, Abnäher und ihre Punkte bleiben</translation>
+    </message>
 </context>
 <context>
     <name>MainWindowsNoGUI</name>
@@ -13811,6 +13819,10 @@ wie gewohnt in SeamlyME laden können.
         <source> to </source>
         <translation> zu </translation>
     </message>
+    <message>
+        <source>Delete Selection</source>
+        <translation>Auswahl löschen</translation>
+    </message>
 </context>
 <context>
     <name>VException</name>
@@ -17624,6 +17636,173 @@ An: Der Schritt wird zuerst kopiert und die Änderung in der Kopie gemacht.</tra
     <message>
         <source>Right-click a tool on another page and choose &quot;Add to Favorites&quot;.</source>
         <translation>Klicke auf einer anderen Seite mit rechts auf ein Werkzeug und wähle „Zu Favoriten hinzufügen“.</translation>
+    </message>
+</context>
+<context>
+    <name>BlockCleanupDialog</name>
+    <message>
+        <source>Clean Up Basic Block</source>
+        <translation>Grundschnitt aufräumen</translation>
+    </message>
+    <message>
+        <source>Show in red what will be removed</source>
+        <translation>Rot anzeigen, was entfernt wird</translation>
+    </message>
+    <message>
+        <source>The outlines and darts stay, construction lines go: what is red will be removed. Click a line in the drawing to keep it or to remove it as well.</source>
+        <translation>Außenlinien und Abnäher bleiben, Hilfslinien gehen: Was rot ist, wird entfernt. Klicke in der Zeichnung auf eine Linie, um sie zu behalten oder auch zu entfernen.</translation>
+    </message>
+    <message>
+        <source>There is nothing to remove.</source>
+        <translation>Es gibt nichts zu entfernen.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n line(s) and curve(s),</source>
+        <translation>
+            <numerusform>%n Linie oder Kurve und</numerusform>
+            <numerusform>%n Linien und Kurven und</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n point(s) will be removed.</source>
+        <translation>
+            <numerusform>%n Punkt werden entfernt.</numerusform>
+            <numerusform>%n Punkte werden entfernt.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of them lie(s) under a line that stays and is not shown in red.</source>
+        <translation>
+            <numerusform>%n davon liegt unter einer Linie, die bleibt, und wird nicht rot angezeigt.</numerusform>
+            <numerusform>%n davon liegen unter Linien, die bleiben, und werden nicht rot angezeigt.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>BlockCleanupTool</name>
+    <message>
+        <source>&lt;b&gt;Clean Up Basic Block:&lt;/b&gt; What is red will be removed. Click a line, curve or point to keep it or to remove it as well. &lt;b&gt;Enter&lt;/b&gt; removes, &lt;b&gt;Esc&lt;/b&gt; cancels.</source>
+        <translation>&lt;b&gt;Grundschnitt aufräumen:&lt;/b&gt; Was rot ist, wird entfernt. Klicke auf eine Linie, eine Kurve oder einen Punkt, um sie zu behalten oder auch zu entfernen. &lt;b&gt;Enter&lt;/b&gt; entfernt, &lt;b&gt;Esc&lt;/b&gt; bricht ab.</translation>
+    </message>
+    <message>
+        <source>This draft block is not independent yet. Bake the measurements with &apos;Make everything independent&apos; first.</source>
+        <translation>Dieser Entwurfsblock ist noch nicht unabhängig. Backe zuerst die Maße mit &quot;Alles unabhängig machen&quot;.</translation>
+    </message>
+    <message>
+        <source>The outlines of this block are not drawn with solid lines. Only invisible lines, double lines and loose points are marked: click the lines that should go.</source>
+        <translation>Die Außenlinien dieses Blocks sind nicht durchgezogen gezeichnet. Markiert sind nur unsichtbare Linien, doppelte Linien und lose Punkte: Klicke die Linien an, die weg sollen.</translation>
+    </message>
+    <message>
+        <source>The outlines of this block are not closed, so all solid lines stay.</source>
+        <translation>Die Außenlinien dieses Blocks sind nicht geschlossen, deshalb bleiben alle durchgezogenen Linien.</translation>
+    </message>
+</context>
+<context>
+    <name>CleanupPlan</name>
+    <message>
+        <source>This stays: a pattern piece uses it.</source>
+        <translation>Das bleibt: Ein Schnittteil verwendet es.</translation>
+    </message>
+    <message>
+        <source>This stays: another draft block uses it.</source>
+        <translation>Das bleibt: Ein anderer Entwurfsblock verwendet es.</translation>
+    </message>
+    <message>
+        <source>This stays: a formula uses it.</source>
+        <translation>Das bleibt: Eine Formel verwendet es.</translation>
+    </message>
+    <message>
+        <source>This stays: it is in a hidden group.</source>
+        <translation>Das bleibt: Es liegt in einer ausgeblendeten Gruppe.</translation>
+    </message>
+    <message>
+        <source>This point stays as long as a line or curve that stays hangs on it.</source>
+        <translation>Dieser Punkt bleibt, solange eine Linie oder Kurve, die bleibt, an ihm hängt.</translation>
+    </message>
+</context>
+<context>
+    <name>BlockCleanup</name>
+    <message>
+        <source>There is no draft block to clean up.</source>
+        <translation>Es gibt keinen Entwurfsblock zum Aufräumen.</translation>
+    </message>
+    <message>
+        <source>There is nothing to remove.</source>
+        <translation>Es gibt nichts zu entfernen.</translation>
+    </message>
+    <message>
+        <source>The object %1 is still used and can&apos;t be removed.</source>
+        <translation>Das Objekt %1 wird noch verwendet und kann nicht entfernt werden.</translation>
+    </message>
+    <message>
+        <source>clean up basic block</source>
+        <translation>Grundschnitt aufräumen</translation>
+    </message>
+</context>
+<context>
+    <name>SelectionRemoval</name>
+    <message>
+        <source>Delete</source>
+        <translation>Löschen</translation>
+    </message>
+    <message>
+        <source>delete objects</source>
+        <translation>Objekte löschen</translation>
+    </message>
+    <message>
+        <source>Nothing was deleted. At least one point must stay in the draft block &quot;%1&quot;.</source>
+        <translation>Es wurde nichts gelöscht. Im Entwurfsblock &quot;%1&quot; muss mindestens ein Punkt bleiben.</translation>
+    </message>
+    <message>
+        <source>Delete Draft Block</source>
+        <translation>Entwurfsblock löschen</translation>
+    </message>
+    <message>
+        <source>No point would be left in the draft block &quot;%1&quot;. Delete the whole draft block?</source>
+        <translation>Im Entwurfsblock &quot;%1&quot; bliebe kein Punkt übrig. Den ganzen Entwurfsblock löschen?</translation>
+    </message>
+    <message>
+        <source>In this draft block objects still depend on each other. After &quot;Make Block Independent&quot; (menu Tools) every point can be deleted.</source>
+        <translation>In diesem Entwurfsblock hängen Objekte noch voneinander ab. Nach &quot;Block unabhängig machen&quot; (Menü Werkzeuge) kann jeder Punkt gelöscht werden.</translation>
+    </message>
+</context>
+<context>
+    <name>ObjectRemoval</name>
+    <message>
+        <source>arc around %1</source>
+        <translation>Bogen um %1</translation>
+    </message>
+    <message>
+        <source>curve %1–%2</source>
+        <translation>Kurve %1–%2</translation>
+    </message>
+    <message>
+        <source>line %1–%2</source>
+        <translation>Linie %1–%2</translation>
+    </message>
+    <message>
+        <source>Nothing was deleted. What you selected is still in use:</source>
+        <translation>Es wurde nichts gelöscht. Was du ausgewählt hast, wird noch gebraucht:</translation>
+    </message>
+    <message>
+        <source>These objects were not deleted because they are still in use:</source>
+        <translation>Diese Objekte wurden nicht gelöscht, weil sie noch gebraucht werden:</translation>
+    </message>
+    <message>
+        <source>Used by the pattern piece %1: %2</source>
+        <translation>Gebraucht vom Schnittteil %1: %2</translation>
+    </message>
+    <message>
+        <source>Used by the draft block %1: %2</source>
+        <translation>Gebraucht vom Entwurfsblock %1: %2</translation>
+    </message>
+    <message>
+        <source>Used in a formula: %1</source>
+        <translation>Gebraucht in einer Formel: %1</translation>
+    </message>
+    <message>
+        <source>Used by other objects of this draft block: %1</source>
+        <translation>Gebraucht von anderen Objekten dieses Entwurfsblocks: %1</translation>
     </message>
 </context>
 </TS>
