@@ -226,7 +226,8 @@ bool PivotCutTool::eventFilter(QObject *watched, QEvent *event)
                 back();
                 return true;
             }
-            return false;
+            // Nothing is deleted in the middle of a cut.
+            return key->key() == Qt::Key_Backspace || key->key() == Qt::Key_Delete;
         }
         default:
             return false;

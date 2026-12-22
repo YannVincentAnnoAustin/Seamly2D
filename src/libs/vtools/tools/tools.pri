@@ -70,6 +70,7 @@ HEADERS += \
     $$PWD/drawTools/pattern_folder.h \
     $$PWD/drawTools/object_removal.h \
     $$PWD/drawTools/selection_move.h \
+    $$PWD/drawTools/selection_removal.h \
     $$PWD/drawTools/pivot_cut_clicks.h \
     $$PWD/drawTools/pivot_cut_overlay.h \
     $$PWD/drawTools/trace_out.h \
@@ -149,6 +150,7 @@ SOURCES += \
     $$PWD/drawTools/pattern_folder_run.cpp \
     $$PWD/drawTools/object_removal.cpp \
     $$PWD/drawTools/selection_move.cpp \
+    $$PWD/drawTools/selection_removal.cpp \
     $$PWD/drawTools/pivot_cut_clicks.cpp \
     $$PWD/drawTools/pivot_cut_overlay.cpp \
     $$PWD/drawTools/trace_out.cpp \
