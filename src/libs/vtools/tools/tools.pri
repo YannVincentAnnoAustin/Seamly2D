@@ -63,6 +63,7 @@ HEADERS += \
     $$PWD/drawTools/toolpoint/point_drag.h \
     $$PWD/drawTools/toolpoint/free_point.h \
     $$PWD/drawTools/free_block.h \
+    $$PWD/drawTools/block_use.h \
     $$PWD/drawTools/chosen_part.h \
     $$PWD/drawTools/edge_outline.h \
     $$PWD/drawTools/free_geometry.h \
@@ -140,6 +141,7 @@ SOURCES += \
     $$PWD/drawTools/toolpoint/point_drag.cpp \
     $$PWD/drawTools/toolpoint/free_point.cpp \
     $$PWD/drawTools/free_block.cpp \
+    $$PWD/drawTools/block_use.cpp \
     $$PWD/drawTools/chosen_part.cpp \
     $$PWD/drawTools/edge_outline.cpp \
     $$PWD/drawTools/pivot_cut.cpp \
