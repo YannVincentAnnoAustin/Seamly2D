@@ -209,6 +209,7 @@
      <addaction name="rotation_Action"/>
      <addaction name="pivotCut_Action"/>
      <addaction name="traceOut_Action"/>
+     <addaction name="cleanUpBlock_Action"/>
      <addaction name="mirrorByLine_Action"/>
      <addaction name="mirrorByAxis_Action"/>
      <addaction name="move_Action"/>
@@ -738,6 +739,7 @@
    <addaction name="rotation_Action"/>
    <addaction name="pivotCut_Action"/>
    <addaction name="traceOut_Action"/>
+   <addaction name="cleanUpBlock_Action"/>
    <addaction name="mirrorByLine_Action"/>
    <addaction name="mirrorByAxis_Action"/>
    <addaction name="move_Action"/>
@@ -2216,6 +2218,29 @@
                  </property>
                 </widget>
                </item>
+               <item row="4" column="1">
+                <widget class="QToolButton" name="cleanUpBlock_ToolButton">
+                 <property name="enabled">
+                  <bool>false</bool>
+                 </property>
+                 <property name="text">
+                  <string notr="true">...</string>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="share/resources/toolicon.qrc">
+                   <normaloff>:/toolicon/32x32/clean_up_block.png</normaloff>:/toolicon/32x32/clean_up_block.png</iconset>
+                 </property>
+                 <property name="iconSize">
+                  <size>
+                   <width>32</width>
+                   <height>32</height>
+                  </size>
+                 </property>
+                 <property name="checkable">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
               </layout>
              </widget>
              <widget class="QWidget" name="piece_Page">
@@ -3146,6 +3171,27 @@
    </property>
    <property name="toolTip">
     <string>Trace a part out: Option+click in a closed area copies its outline beside the block</string>
+   </property>
+  </action>
+  <action name="cleanUpBlock_Action">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="share/resources/toolicon.qrc">
+     <normaloff>:/toolicon/32x32/clean_up_block.png</normaloff>:/toolicon/32x32/clean_up_block.png</iconset>
+   </property>
+   <property name="text">
+    <string>Clean Up Basic Block</string>
+   </property>
+   <property name="iconText">
+    <string>Clean Up Basic Block</string>
+   </property>
+   <property name="toolTip">
+    <string>Remove the construction lines of an independent basic block: outlines, darts and their points stay</string>
    </property>
   </action>
   <action name="mirrorByLine_Action">

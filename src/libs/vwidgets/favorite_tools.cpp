@@ -14,6 +14,7 @@
 #include "../vmisc/vcommonsettings.h"
 
 const QString FavoriteTools::settingFavorites = QStringLiteral("toolBox/favorites");
+const QString FavoriteTools::settingOffered = QStringLiteral("toolBox/favoritesOffered");
 
 //---------------------------------------------------------------------------------------------------------------------
 FavoriteTools::FavoriteTools()
@@ -26,7 +27,8 @@ FavoriteTools::FavoriteTools()
 QStringList FavoriteTools::defaults()
 {
     return {QStringLiteral("macro_Action"), QStringLiteral("makeBlockIndependent_Action"),
-            QStringLiteral("pivotCut_Action"), QStringLiteral("traceOut_Action")};
+            QStringLiteral("pivotCut_Action"), QStringLiteral("traceOut_Action"),
+            QStringLiteral("cleanUpBlock_Action")};
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -40,13 +42,29 @@ void FavoriteTools::load()
     }
     m_keys = settings->value(settingFavorites).toString().split(QLatin1Char(' '), Qt::SkipEmptyParts);
     m_keys.removeDuplicates();
+
+    // Lists of the first version do not say what they were offered: these four.
+    const QString first = QStringLiteral("macro_Action makeBlockIndependent_Action pivotCut_Action traceOut_Action");
+    const QStringList offered = settings->value(settingOffered, first).toString().split(QLatin1Char(' '));
+    const QStringList now = defaults();
+    for (const QString &key : now)
+    {
+        if (!offered.contains(key) && !m_keys.contains(key))
+        {
+            m_keys.append(key);
+        }
+    }
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief save store the list as one text. An empty QStringList does not come back as "set, but empty" everywhere.
+/**
+ * @brief save store the list as one text. An empty QStringList does not come back as "set, but empty" everywhere.
+ * From now on the list has had every default there is.
+ */
 void FavoriteTools::save() const
 {
     qApp->Settings()->setValue(settingFavorites, m_keys.join(QLatin1Char(' ')));
+    qApp->Settings()->setValue(settingOffered, defaults().join(QLatin1Char(' ')));
 }
 
 //---------------------------------------------------------------------------------------------------------------------

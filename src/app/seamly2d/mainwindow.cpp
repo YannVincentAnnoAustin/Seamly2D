@@ -110,6 +110,7 @@
 #include "../vwidgets/steps_widget.h"
 #include "../vtools/undocommands/bake_formulas.h"
 #include "../vtools/tools/drawTools/free_block.h"
+#include "../vtools/tools/drawTools/block_cleanup.h"
 #include "../vtools/tools/drawTools/pivot_cut.h"
 #include "../vtools/tools/drawTools/selection_move.h"
 #include "../vtools/tools/drawTools/pattern_folder.h"
@@ -124,6 +125,7 @@
 #include "dialogs/send_to_illustrator_dialog.h"
 #include "../vtools/tools/drawTools/operation/operation_lines.h"
 #include "dialogs/duplicate_draftblock_dialog.h"
+#include "dialogs/block_cleanup_tool.h"
 #include "dialogs/pivot_cut_tool.h"
 #include "dialogs/trace_out_tool.h"
 #include "dialogs/macro_dialog.h"
@@ -3552,9 +3554,10 @@ void MainWindow::initializeToolButtons()
     connect(ui->arrowPointer_ToolButton, &QToolButton::clicked, this, &MainWindow::handleArrowTool);
     connect(ui->arrowPointer_ToolButton, &QToolButton::clicked, this, [this]()
     {
-        // These two do not run as a Tool, so handleArrowTool does not end them.
+        // These do not run as a Tool, so handleArrowTool does not end them.
         stopPivotCut();
         stopTraceOut();
+        stopBlockCleanup();
     });
 
     // This check helps to find missed tools
@@ -3617,6 +3620,7 @@ void MainWindow::initializeToolButtons()
     // These two tools live in their menu action, the buttons only show it.
     ui->pivotCut_ToolButton->setDefaultAction(ui->pivotCut_Action);
     ui->traceOut_ToolButton->setDefaultAction(ui->traceOut_Action);
+    ui->cleanUpBlock_ToolButton->setDefaultAction(ui->cleanUpBlock_Action);
 
     ui->favorites_Page->addToolsOf(ui->draft_ToolBox);
     ui->favorites_Page->addTool(ui->macro_Action);
@@ -4133,6 +4137,7 @@ void MainWindow::CancelTool()
     qCDebug(vMainWindow, "Canceling tool.");
     stopPivotCut();
     stopTraceOut();
+    stopBlockCleanup();
     enableAreaSelection(false);
     dialogTool.clear();
     qCDebug(vMainWindow, "Dialog closed.");
@@ -4370,6 +4375,7 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
     {
         case Qt::Key_Escape:
             stopPivotCut();
+            stopBlockCleanup();
             handleArrowTool(true);
             break;
         case Qt::Key_Return:
@@ -5024,6 +5030,8 @@ void MainWindow::Open()
 void MainWindow::Clear()
 {
     qCDebug(vMainWindow, "Resetting main window.");
+    stopPivotCut(); // they have marks in the scene, which is emptied below
+    stopBlockCleanup();
     m_lock.reset();
     qCDebug(vMainWindow, "Unlocked pattern file.");
     showDraftMode(true);
@@ -5174,6 +5182,7 @@ void MainWindow::fullParseFile()
 {
     qCDebug(vMainWindow, "Full parsing file");
     stopPivotCut(); // it looks at the pattern as it was
+    stopBlockCleanup();
     // Parsing deletes every tool of the scene. Selected tools announce their deselection while they are being
     // destroyed; the selection handler must not touch them then.
     const QScopedValueRollback<bool> ignoreSelection(m_adjustingSelection, true);
@@ -5946,6 +5955,7 @@ void MainWindow::setToolsEnabled(bool enable)
     ui->rotation_Action->setEnabled(draftTools);
     ui->pivotCut_Action->setEnabled(draftTools);
     ui->traceOut_Action->setEnabled(draftTools);
+    ui->cleanUpBlock_Action->setEnabled(draftTools);
     ui->mirrorByLine_Action->setEnabled(draftTools);
     ui->mirrorByAxis_Action->setEnabled(draftTools);
     ui->move_Action->setEnabled(draftTools);
@@ -6992,6 +7002,7 @@ void MainWindow::createActions()
     connect(ui->makeBlockIndependent_Action, &QAction::triggered, this, &MainWindow::makeBlockIndependent);
     connect(ui->pivotCut_Action, &QAction::triggered, this, &MainWindow::togglePivotCut);
     connect(ui->traceOut_Action, &QAction::triggered, this, &MainWindow::toggleTraceOut);
+    connect(ui->cleanUpBlock_Action, &QAction::triggered, this, &MainWindow::toggleBlockCleanup);
     connect(ui->macro_Action, &QAction::triggered, this, &MainWindow::showMacroDialog);
     connect(ui->lineStylePresets_Action, &QAction::triggered, this, [this]() { LineStylePresets::edit(this); });
     connect(ui->areaSelectionBorders_Action, &QAction::triggered, this, [this]()
@@ -8758,6 +8769,7 @@ QString MainWindow::checkPathToMeasurements(const QString &patternPath, const QS
 void MainWindow::changeDraftBlock(int index, bool zoom_best_fit)
 {
     stopPivotCut(); // it works on the block that was active
+    stopBlockCleanup();
     if (index != -1)
     {
         QString name = draft_block_combobox->itemText(index);
@@ -9865,7 +9877,8 @@ void MainWindow::togglePivotCut(bool checked)
         return;
     }
     handleArrowTool(true); // ends any other tool
-    stopTraceOut();        // but not this one, it does not run as a Tool
+    stopTraceOut();        // but not these, they do not run as a Tool
+    stopBlockCleanup();
     if (m_pivotCut == nullptr)
     {
         m_pivotCut = new PivotCutTool(draftScene, doc, this);
@@ -9896,7 +9909,8 @@ void MainWindow::toggleTraceOut(bool checked)
         return;
     }
     handleArrowTool(true); // ends any other tool
-    stopPivotCut();        // but not this one, it does not run as a Tool
+    stopPivotCut();        // but not these, they do not run as a Tool
+    stopBlockCleanup();
     if (m_traceOut == nullptr)
     {
         m_traceOut = new TraceOutTool(draftScene, doc, pattern, this);
@@ -9921,6 +9935,56 @@ void MainWindow::stopTraceOut()
     if (m_traceOut != nullptr && m_traceOut->isActive())
     {
         m_traceOut->stop();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief toggleBlockCleanup start or end the tool "Clean Up Basic Block" on the active draft block. The block must be
+ * independent; else a message says so and nothing changes. The work is done by BlockCleanupTool.
+ */
+void MainWindow::toggleBlockCleanup(bool checked)
+{
+    if (!checked)
+    {
+        stopBlockCleanup();
+        return;
+    }
+    handleArrowTool(true); // ends any other tool
+    stopPivotCut();        // but not these, they do not run as a Tool
+    stopTraceOut();
+    if (m_blockCleanup == nullptr)
+    {
+        m_blockCleanup = new BlockCleanupTool(draftScene, doc, this);
+        connect(m_blockCleanup, &BlockCleanupTool::prompt, this, &MainWindow::setStatusMessage);
+        connect(m_blockCleanup, &BlockCleanupTool::stopped, this,
+                [this]() { ui->cleanUpBlock_Action->setChecked(false); });
+        connect(m_blockCleanup, &BlockCleanupTool::accepted, this, [this](const QSet<quint32> &going)
+        {
+            QString error;
+            if (!BlockCleanup::run(doc, doc->getActiveDraftBlockName(), going, &error))
+            {
+                QMessageBox::warning(this, tr("Clean Up Basic Block"), error);
+            }
+        });
+    }
+    QString message;
+    if (!m_blockCleanup->start(&message))
+    {
+        ui->cleanUpBlock_Action->setChecked(false);
+        QMessageBox::information(this, tr("Clean Up Basic Block"), message);
+        return;
+    }
+    ui->cleanUpBlock_Action->setChecked(true);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief stopBlockCleanup end "Clean Up Basic Block" without changing the pattern. Does nothing when it is not running.
+void MainWindow::stopBlockCleanup()
+{
+    if (m_blockCleanup != nullptr && m_blockCleanup->isActive())
+    {
+        m_blockCleanup->stop();
     }
 }
 
@@ -10757,6 +10821,13 @@ void MainWindow::processCommandLine()
                 // The same for "Cut and Pivot": see PivotCutTool::runScript.
                 togglePivotCut(true);
                 ok = m_pivotCut != nullptr && m_pivotCut->runScript(qEnvironmentVariable("SEAMLY2D_PIVOT_CUT"), &error);
+            }
+            if (ok && qEnvironmentVariableIsSet("SEAMLY2D_CLEAN_UP"))
+            {
+                // And for "Clean Up Basic Block": see BlockCleanupTool::runScript.
+                toggleBlockCleanup(true);
+                ok = m_blockCleanup != nullptr
+                     && m_blockCleanup->runScript(qEnvironmentVariable("SEAMLY2D_CLEAN_UP"), &error);
             }
             if (ok)
             {

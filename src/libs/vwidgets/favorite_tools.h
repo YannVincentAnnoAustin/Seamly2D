@@ -18,6 +18,9 @@
  * @brief The FavoriteTools class is the ordered list of the tools the user picked as favorites. A tool is named by a
  * key, the object name of its button or menu action. Keys this version does not know stay in the list.
  *
+ * A default that a new version brings is added once to a list that is already stored. If the user takes it out, it
+ * stays out.
+ *
  * Every change reads the stored list first and stores the result, so a second window loses nothing.
  */
 class FavoriteTools
@@ -26,6 +29,8 @@ public:
     FavoriteTools();
 
     static const QString settingFavorites;
+    /** The defaults this list has had: one that is not among them came with a newer version and is added once. */
+    static const QString settingOffered;
     /** The favorites of someone who never changed them. */
     static QStringList defaults();
 

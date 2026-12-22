@@ -82,6 +82,7 @@ struct FolderOptions;
 struct FolderStep;
 class PivotCutTool;
 class TraceOutTool;
+class BlockCleanupTool;
 struct AreaNode;
 struct PivotCutRequest;
 struct MacroRequest;
@@ -502,6 +503,9 @@ private:
     void               stopTraceOut();
     void               makePieceFromTrace(const QVector<AreaNode> &nodes);
     TraceOutTool      *m_traceOut{nullptr};
+    void               toggleBlockCleanup(bool checked);
+    void               stopBlockCleanup();
+    BlockCleanupTool  *m_blockCleanup{nullptr};
     int                bakeFormulas(bool onlyActive, int *skipped);
     int                freeBlocks(const QStringList &names, QString *error);
     bool               bakeAndFreeAll(QString *error);
