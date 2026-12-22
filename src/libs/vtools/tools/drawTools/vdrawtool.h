@@ -55,6 +55,7 @@
 #include "line_style_presets.h"
 #include "pattern_folder.h"
 #include "pivot_cut.h"
+#include "selection_removal.h"
 #include "toolcurve/spline_to_curve.h"
 #include "toolpoint/free_point.h"
 #include "../../undocommands/bake_formulas.h"
@@ -121,6 +122,7 @@ public:
 
     virtual bool     isPointNameVisible(quint32 id) const;
     virtual bool     isUsed() const override;
+    virtual bool     canBeDeleted() const;
 
     QString          getDraftBlockName() const;
 
@@ -183,6 +185,8 @@ protected:
 
 private:
     Q_DISABLE_COPY(VDrawTool)
+
+    friend class SelectionRemoval; // calls deleteTool() from outside the events of the item
 
 };
 
@@ -719,13 +723,21 @@ void VDrawTool::ContextMenu(QGraphicsSceneContextMenuEvent *event, quint32 objec
         }
     }
 
-    // Add delete menu item.
-    QAction *delete_action = menu.addAction(QIcon::fromTheme("edit-delete"), VDrawTool::tr("Delete"));
-    if (show_remove == RemoveOption::Enable)
+    // Add delete menu item. For an object that belongs to a selection it means the whole selection.
+    const QSet<quint32> delete_targets = SelectionRemoval::targets(dynamic_cast<QGraphicsItem *>(this), tool_id, doc);
+    const bool delete_by_selection = delete_targets.size() > 1 || SelectionRemoval::isFreeBlock(doc);
+    QAction *delete_action = menu.addAction(QIcon::fromTheme("edit-delete"),
+                                            delete_targets.size() > 1 ? VDrawTool::tr("Delete Selection")
+                                                                      : VDrawTool::tr("Delete"));
+    if (delete_by_selection)
+    {
+        delete_action->setEnabled(true); // what has to stay is told in a message
+    }
+    else if (show_remove == RemoveOption::Enable)
     {
         if (ref == Referens::Follow)
         {
-            if (isUsed())
+            if (!canBeDeleted())
             {
                 qCDebug(vTool, "Delete disabled. Tool has children.");
                 delete_action->setEnabled(false);
@@ -951,6 +963,12 @@ void VDrawTool::ContextMenu(QGraphicsSceneContextMenuEvent *event, quint32 objec
     else if (selected_action == delete_action)
     {
         qCDebug(vTool, "Deleting Object.");
+        if (delete_by_selection)
+        {
+            // Deleting reparses the pattern, which deletes this tool: run it once this event is over.
+            SelectionRemoval::removeLater(doc, delete_targets);
+            return;
+        }
         deleteTool(); // do not catch exception here
         return;       // Leave this method immediately after call!!!
     }

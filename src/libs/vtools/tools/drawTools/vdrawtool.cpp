@@ -120,6 +120,13 @@ bool VDrawTool::isUsed() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/// @brief canBeDeleted check if deleteTool() would delete the tool. A tool may allow it although it is used.
+bool VDrawTool::canBeDeleted() const
+{
+    return !isUsed();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 /// @brief ShowTool  highlight tool.
 /// @param id object id in container.
 /// @param enable enable or disable highlight.

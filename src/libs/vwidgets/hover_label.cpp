@@ -65,8 +65,8 @@ void HoverLabel::show(QGraphicsScene *scene, const QPointF &scenePos, const QStr
         m_box->setBrush(QColor(255, 255, 255, 230));
         m_box->setZValue(10001);
         m_box->setAcceptedMouseButtons(Qt::NoButton);
-        m_box->setEnabled(false);
         m_text = new QGraphicsSimpleTextItem(m_box);
+        m_text->setAcceptedMouseButtons(Qt::NoButton); // not disabled: a disabled item swallows the right click
         QFont font = m_text->font();
         font.setPointSizeF(9);
         m_text->setFont(font);

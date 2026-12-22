@@ -55,6 +55,7 @@ SOURCES += \
     tst_vtoolmove.cpp \
     tst_hitshape.cpp \
     tst_pointdrag.cpp \
+    tst_objectremoval.cpp \
     tst_selectionmove.cpp \
     tst_curvefit.cpp \
     tst_splinetocurve.cpp \
@@ -103,6 +104,7 @@ HEADERS += \
     tst_vtoolmove.h \
     tst_hitshape.h \
     tst_pointdrag.h \
+    tst_objectremoval.h \
     tst_selectionmove.h \
     tst_curvefit.h \
     tst_splinetocurve.h \
