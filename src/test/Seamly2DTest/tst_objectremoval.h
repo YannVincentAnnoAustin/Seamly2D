@@ -32,6 +32,7 @@ private slots:
     void unknownIdsAreIgnored() const;
     void removeUnusedTakesOnlyTheGiven() const;
     void messageNamesObjectsAndUsers() const;
+    void rightClickPassesTheHighlight() const;
 };
 
 #endif // TST_OBJECTREMOVAL_H

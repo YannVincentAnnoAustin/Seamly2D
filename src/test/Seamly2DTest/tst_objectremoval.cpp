@@ -2,8 +2,12 @@
 
 #include "../vtools/tools/drawTools/free_geometry.h"
 #include "../vtools/tools/drawTools/object_removal.h"
+#include "../vwidgets/dependency_overlay.h"
 
 #include <QDomDocument>
+#include <QGraphicsPathItem>
+#include <QGraphicsScene>
+#include <QGraphicsSceneContextMenuEvent>
 #include <QtTest>
 
 namespace
@@ -110,6 +114,28 @@ FreeGeo::Bezier simpleCurve(const QDomElement &block, const QDomElement &spline)
     return {first, FreeGeo::polar(first, nodes.first().l2, nodes.first().a2),
             FreeGeo::polar(last, nodes.last().l1, nodes.last().a1), last};
 }
+
+/** An object of the drawing that opens a menu. */
+class MenuItem : public QGraphicsPathItem
+{
+public:
+    MenuItem()
+    {
+        QPainterPath path;
+        path.addRect(-5, -5, 10, 10);
+        setPath(path);
+        setBrush(Qt::black);
+        setPen(QPen(Qt::black, 20)); // the highlight only has an edge: under the click
+    }
+    int menus{0};
+
+protected:
+    void contextMenuEvent(QGraphicsSceneContextMenuEvent *event) override
+    {
+        ++menus;
+        event->accept();
+    }
+};
 
 const QString pieceOf(const QString &node)
 {
@@ -504,4 +530,21 @@ void TST_ObjectRemoval::messageNamesObjectsAndUsers() const
     QVERIFY(lines.at(1).contains(QStringLiteral("Front")) && lines.at(1).contains(QStringLiteral("A, H")));
     QVERIFY(lines.at(2).contains(QStringLiteral("formula")) && lines.at(2).contains(QStringLiteral("B")));
     QVERIFY(ObjectRemoval::keptText(calculation, {{1, 1, front}}, true) != ObjectRemoval::keptText(calculation, {{1, 1, front}}, false));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_ObjectRemoval::rightClickPassesTheHighlight() const
+{
+    // Selecting a point highlights what is joined to it. The highlight lies on top and must not take the click.
+    QGraphicsScene scene;
+    auto *item = new MenuItem();
+    scene.addItem(item);
+    DependencyOverlay overlay;
+    overlay.show(&scene, {item}, {});
+    QCOMPARE(scene.items().size(), 2);
+    QGraphicsSceneContextMenuEvent event(QEvent::GraphicsSceneContextMenu);
+    event.setScenePos(QPointF(5, 0));
+    QCoreApplication::sendEvent(&scene, &event);
+    QCOMPARE(item->menus, 1);
+    overlay.clear();
 }

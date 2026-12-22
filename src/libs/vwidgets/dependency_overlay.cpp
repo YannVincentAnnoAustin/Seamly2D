@@ -118,8 +118,7 @@ void DependencyOverlay::addFor(QGraphicsScene *scene, QGraphicsItem *item, const
     }
     mark->setZValue(overlayZ);
     mark->setAcceptedMouseButtons(Qt::NoButton);
-    mark->setAcceptHoverEvents(false);
-    mark->setEnabled(false);
+    mark->setAcceptHoverEvents(false); // but not disabled: a disabled item swallows the right click
     mark->setData(0, QStringLiteral("overlay")); // never exported
     scene->addItem(mark);
     m_items.append(mark);
