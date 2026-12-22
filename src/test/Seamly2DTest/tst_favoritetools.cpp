@@ -132,19 +132,22 @@ TST_FavoriteTools::TST_FavoriteTools(QObject *parent)
 void TST_FavoriteTools::init() const
 {
     qApp->Settings()->remove(FavoriteTools::settingFavorites);
+    qApp->Settings()->remove(FavoriteTools::settingOffered);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
 void TST_FavoriteTools::cleanupTestCase() const
 {
     qApp->Settings()->remove(FavoriteTools::settingFavorites);
+    qApp->Settings()->remove(FavoriteTools::settingOffered);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
 void TST_FavoriteTools::firstStartHasDefaults() const
 {
     const QStringList expected{QStringLiteral("macro_Action"), QStringLiteral("makeBlockIndependent_Action"),
-                               QStringLiteral("pivotCut_Action"), QStringLiteral("traceOut_Action")};
+                               QStringLiteral("pivotCut_Action"), QStringLiteral("traceOut_Action"),
+                               QStringLiteral("cleanUpBlock_Action")};
     QCOMPARE(FavoriteTools().keys(), expected);
     // Looking at them does not store them.
     QVERIFY(!qApp->Settings()->contains(FavoriteTools::settingFavorites));
@@ -152,6 +155,30 @@ void TST_FavoriteTools::firstStartHasDefaults() const
     FavoriteTools favorites;
     QVERIFY(favorites.add(line));
     QCOMPARE(FavoriteTools().keys(), expected + QStringList{line});
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_FavoriteTools::newDefaultIsOfferedOnce() const
+{
+    // Stored by the first version: without Trace Out, which the user took out, and without a note what was offered.
+    const QString cleanUp = QStringLiteral("cleanUpBlock_Action");
+    qApp->Settings()->setValue(FavoriteTools::settingFavorites, QStringLiteral("pivotCut_Action line_ToolButton"));
+    const QStringList expected{QStringLiteral("pivotCut_Action"), line, cleanUp};
+    QCOMPARE(FavoriteTools().keys(), expected);
+    QCOMPARE(FavoriteTools().keys(), expected); // looking twice adds nothing
+
+    // Another change keeps it; taken out, it stays out.
+    FavoriteTools favorites;
+    QVERIFY(favorites.add(arc));
+    QCOMPARE(FavoriteTools().keys(), expected + QStringList{arc});
+    QVERIFY(favorites.remove(cleanUp));
+    QCOMPARE(FavoriteTools().keys(), QStringList({QStringLiteral("pivotCut_Action"), line, arc}));
+    QVERIFY(FavoriteTools().keys() == favorites.keys());
+
+    // Who had added it already keeps the place.
+    qApp->Settings()->remove(FavoriteTools::settingOffered);
+    qApp->Settings()->setValue(FavoriteTools::settingFavorites, cleanUp + QLatin1Char(' ') + line);
+    QCOMPARE(FavoriteTools().keys(), QStringList({cleanUp, line}));
 }
 
 //---------------------------------------------------------------------------------------------------------------------

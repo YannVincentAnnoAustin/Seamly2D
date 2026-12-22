@@ -24,6 +24,7 @@ private slots:
     void cleanupTestCase() const;
 
     void firstStartHasDefaults() const;
+    void newDefaultIsOfferedOnce() const;
     void emptiedListStaysEmpty() const;
     void changesSurviveReload() const;
     void moveStepsOverUnknownKeys() const;
