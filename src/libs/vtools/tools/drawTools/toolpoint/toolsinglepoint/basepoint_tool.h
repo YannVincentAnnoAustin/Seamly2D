@@ -74,6 +74,7 @@ public:
     /** True if @p point is the first point of its draft block (deleting it deletes the block). */
     static bool isBlockOrigin(const QDomElement &point);
     bool onlyPlainLinesUse() const;
+    virtual bool canBeDeleted() const override;
     virtual               ~BasePointTool() = default;
     virtual void           setDialog() override;
 

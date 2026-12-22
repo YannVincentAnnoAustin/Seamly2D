@@ -102,6 +102,20 @@ public:
     };
     static BlockNames blockNames(const QDomElement &block);
 
+    /** Names of the attributes that hold an object id, and of those that may hold a formula. */
+    static const QSet<QString> &idAttributes();
+    static const QStringList &formulaAttributes();
+
+    /** Every id an element below @p root defines, the ones Seamly creates implicitly for operations included. */
+    static QVector<quint32> definedIds(const QDomElement &root);
+
+    /**
+     * Passes every object id that @p root and the elements below it define or refer to through @p mapId and writes
+     * the answer back: id attributes, and ids that stand as text (anchors of a piece, children of a union).
+     * Shared by the duplicator and by the macro window, so both know the same set of references.
+     */
+    static void remapIds(const QDomElement &root, const std::function<QString(const QString &)> &mapId);
+
 private:
     static QVector<QDomElement> draftBlocks(const QDomDocument &doc);
 };

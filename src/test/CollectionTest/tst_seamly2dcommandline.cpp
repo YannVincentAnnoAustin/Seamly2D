@@ -317,6 +317,134 @@ void TST_Seamly2DCommandLine::TestOpenCollection()
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+void TST_Seamly2DCommandLine::bakeFreeCollection_data() const
+{
+    TestOpenCollection_data();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * Every pattern of the collection is baked and made independent. The program itself refuses to save when a point,
+ * a curve or a piece outline moved, so a saved file that loads again proves the geometry is unchanged.
+ */
+void TST_Seamly2DCommandLine::bakeFreeCollection()
+{
+    QFETCH(QString, file);
+    QFETCH(QString, arguments);
+    QFETCH(int, exitCode);
+
+    const QString tmp = QCoreApplication::applicationDirPath() + QDir::separator() + tmpTestCollectionFolder;
+    const QString source = tmp + QDir::separator() + file;
+    const QString result = tmp + QDir::separator() + QStringLiteral("free_") + file;
+    QFile::remove(result);
+    QStringList extra = arguments.split(";;");
+    extra.removeAll(QStringLiteral("--test"));
+
+    QString error;
+    int exit = Run(exitCode, Seamly2DPath(),
+                   QStringList() << source << QStringLiteral("--bakeFree") << result << extra, error);
+    QVERIFY2(exit == exitCode, qUtf8Printable(error));
+    QVERIFY2(QFileInfo::exists(result), "No file was saved.");
+
+    QFile saved(result);
+    QVERIFY(saved.open(QIODevice::ReadOnly));
+    const QString text = QString::fromUtf8(saved.readAll());
+    saved.close();
+    QVERIFY2(!text.contains(QStringLiteral("<operation")), "An operation is left.");
+    QVERIFY2(!text.contains(QStringLiteral("type=\"endLine\"")), "A constructed point is left.");
+
+    exit = Run(exitCode, Seamly2DPath(), QStringList() << result << QStringLiteral("--test") << extra, error);
+    QVERIFY2(exit == exitCode, qUtf8Printable(error));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_Seamly2DCommandLine::insertMacroCollection_data() const
+{
+    QTest::addColumn<QString>("file");
+    QTest::addColumn<QString>("arguments");
+    QTest::addColumn<int>("exitCode");
+
+    // A choice of the collection (every insert starts the program twice): linked individual measurements, a
+    // multisize file and an older format given with -m, no measurements at all, united pieces.
+    const QString tmp = QCoreApplication::applicationDirPath() + QDir::separator() + tmpTestCollectionFolder;
+    const QString none = QStringLiteral("--test");
+    QTest::newRow("bra") << "bra.sm2d" << none << V_EX_OK;
+    QTest::newRow("jacket1_52-176")
+        << "jacket1_52-176.sm2d"
+        << QString("--test;;-m;;%1").arg(tmp + QDir::separator() + QLatin1String("gost_man_ru.smms")) << V_EX_OK;
+    QTest::newRow("TShirt_test") << "tshirt_test.sm2d" << none << V_EX_OK;
+    QTest::newRow("TestDart") << "test_dart.sm2d" << none << V_EX_OK;
+    QTest::newRow("Trousers v0.6.8")
+        << "trousers_v0_6_8.sm2d"
+        << QString("--test;;-m;;%1").arg(tmp + QDir::separator() + QLatin1String("trousers_v0_6_8.smis")) << V_EX_OK;
+    QTest::newRow("Steampunk_trousers") << "steampunk_trousers.sm2d" << none << V_EX_OK;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * What the macro window does: every pattern of the collection is taken as a basic block, calculated with its
+ * measurements by a second run of the program, and inserted baked and independent into another pattern - twice, so
+ * ids and names must stay unique. The result has to load, and neither the block nor the pattern it went into may
+ * change.
+ */
+void TST_Seamly2DCommandLine::insertMacroCollection()
+{
+    QFETCH(QString, file);
+    QFETCH(QString, arguments);
+    QFETCH(int, exitCode);
+
+    const QString tmp = QCoreApplication::applicationDirPath() + QDir::separator() + tmpTestCollectionFolder;
+    const QString block = tmp + QDir::separator() + file;
+    const QString target = tmp + QDir::separator() + QStringLiteral("test_dart.sm2d");
+    const QString once = tmp + QDir::separator() + QStringLiteral("macro1_") + file;
+    const QString twice = tmp + QDir::separator() + QStringLiteral("macro2_") + file;
+    QFile::remove(once);
+    QFile::remove(twice);
+
+    // "-m <file>" of the row is the measurement file of the block.
+    QStringList measurements;
+    const QStringList extra = arguments.split(";;");
+    const int m = static_cast<int>(extra.indexOf(QStringLiteral("-m")));
+    if (m != -1 && m + 1 < extra.size())
+    {
+        measurements << QStringLiteral("--macroMeasurements") << extra.at(m + 1);
+    }
+
+    const auto content = [](const QString &path)
+    {
+        QFile f(path);
+        return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+    };
+    const QByteArray blockBefore = content(block);
+    const QByteArray targetBefore = content(target);
+
+    QString error;
+    int exit = Run(exitCode, Seamly2DPath(),
+                   QStringList() << target << QStringLiteral("--insertMacro") << block << measurements
+                                 << QStringLiteral("--macroOutput") << once, error, 240000);
+    QVERIFY2(exit == exitCode, qUtf8Printable(error));
+    QVERIFY2(QFileInfo::exists(once), "No file was saved.");
+    exit = Run(exitCode, Seamly2DPath(),
+               QStringList() << once << QStringLiteral("--insertMacro") << block << measurements
+                             << QStringLiteral("--macroOutput") << twice, error, 240000);
+    QVERIFY2(exit == exitCode, qUtf8Printable(error));
+    QVERIFY2(QFileInfo::exists(twice), "No file was saved.");
+
+    QCOMPARE(content(block), blockBefore);
+    QCOMPARE(content(target), targetBefore);
+
+    const QString text = QString::fromUtf8(content(twice));
+    const int afterTwo = static_cast<int>(text.count(QStringLiteral("<draftBlock ")));
+    const int afterOne = static_cast<int>(QString::fromUtf8(content(once)).count(QStringLiteral("<draftBlock ")));
+    // Both inserts added the same number of blocks, and the pattern's own block is still there.
+    QVERIFY2(afterTwo > afterOne && afterOne > afterTwo - afterOne, "The block is not there twice.");
+    QVERIFY2(!text.contains(QStringLiteral("<operation")), "An operation is left.");
+
+    exit = Run(exitCode, Seamly2DPath(), QStringList() << twice << QStringLiteral("--test"), error);
+    QVERIFY2(exit == exitCode, qUtf8Printable(error));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 void TST_Seamly2DCommandLine::automationDataDirectory_data() const
 {
     QTest::addColumn<bool>("seamlyMe");

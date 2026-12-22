@@ -55,11 +55,23 @@ SOURCES += \
     tst_vtoolmove.cpp \
     tst_hitshape.cpp \
     tst_pointdrag.cpp \
+    tst_objectremoval.cpp \
+    tst_selectionmove.cpp \
     tst_curvefit.cpp \
     tst_splinetocurve.cpp \
     tst_svgframe.cpp \
     tst_illustratorcontrols.cpp \
     tst_freepoint.cpp \
+    tst_freeblock.cpp \
+    tst_pivotcut.cpp \
+    tst_traceout.cpp \
+    tst_blockcleanup.cpp \
+    tst_patternfolder.cpp \
+    tst_reorderdraftblocks.cpp \
+    tst_stepswidget.cpp \
+    tst_favoritetools.cpp \
+    tst_insertbakedblock.cpp \
+    tst_macrovalues.cpp \
     tst_bakedetect.cpp \
     tst_areaoutline.cpp
 
@@ -93,13 +105,29 @@ HEADERS += \
     tst_vtoolmove.h \
     tst_hitshape.h \
     tst_pointdrag.h \
+    tst_objectremoval.h \
+    tst_selectionmove.h \
     tst_curvefit.h \
     tst_splinetocurve.h \
     tst_svgframe.h \
     tst_illustratorcontrols.h \
     tst_freepoint.h \
+    tst_freeblock.h \
+    tst_pivotcut.h \
+    tst_traceout.h \
+    tst_blockcleanup.h \
+    tst_patternfolder.h \
+    tst_reorderdraftblocks.h \
+    tst_stepswidget.h \
+    tst_favoritetools.h \
+    tst_insertbakedblock.h \
+    tst_macrovalues.h \
     tst_bakedetect.h \
     tst_areaoutline.h
+
+# The script of the plain Illustrator export, to prove the pattern folder left it alone.
+RESOURCES += ../../app/seamly2d/share/resources/illustrator.qrc
+OTHER_FILES += illustrator/mock_illustrator.js
 
 include(warnings.pri)
 

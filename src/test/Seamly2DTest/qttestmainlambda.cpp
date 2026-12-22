@@ -78,11 +78,23 @@
 #include "tst_vtoolmove.h"
 #include "tst_hitshape.h"
 #include "tst_pointdrag.h"
+#include "tst_objectremoval.h"
+#include "tst_selectionmove.h"
 #include "tst_curvefit.h"
 #include "tst_splinetocurve.h"
 #include "tst_svgframe.h"
 #include "tst_illustratorcontrols.h"
 #include "tst_freepoint.h"
+#include "tst_freeblock.h"
+#include "tst_pivotcut.h"
+#include "tst_traceout.h"
+#include "tst_blockcleanup.h"
+#include "tst_patternfolder.h"
+#include "tst_reorderdraftblocks.h"
+#include "tst_stepswidget.h"
+#include "tst_favoritetools.h"
+#include "tst_insertbakedblock.h"
+#include "tst_macrovalues.h"
 #include "tst_bakedetect.h"
 #include "tst_areaoutline.h"
 
@@ -196,12 +208,24 @@ int main(int argc, char** argv)
     ASSERT_TEST(new TST_VToolMove());
     ASSERT_TEST(new TST_HitShape());
     ASSERT_TEST(new TST_PointDrag());
+    ASSERT_TEST(new TST_ObjectRemoval());
+    ASSERT_TEST(new TST_SelectionMove());
     ASSERT_TEST(new TST_CurveFit());
     ASSERT_TEST(new TST_SplineToCurve());
     ASSERT_TEST(new TST_SvgFrame());
     ASSERT_TEST(new TST_AreaOutline());
     ASSERT_TEST(new TST_IllustratorControls());
     ASSERT_TEST(new TST_FreePoint());
+    ASSERT_TEST(new TST_FreeBlock());
+    ASSERT_TEST(new TST_PivotCut());
+    ASSERT_TEST(new TST_TraceOut());
+    ASSERT_TEST(new TST_BlockCleanup());
+    ASSERT_TEST(new TST_PatternFolder());
+    ASSERT_TEST(new TST_ReorderDraftBlocks());
+    ASSERT_TEST(new TST_StepsWidget());
+    ASSERT_TEST(new TST_FavoriteTools());
+    ASSERT_TEST(new TST_InsertBakedBlock());
+    ASSERT_TEST(new TST_MacroValues());
     ASSERT_TEST(new TST_BakeDetect());
 
     return status;

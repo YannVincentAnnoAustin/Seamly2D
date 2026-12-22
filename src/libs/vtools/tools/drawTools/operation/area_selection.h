@@ -27,6 +27,7 @@
 #include <QList>
 #include <QMap>
 #include <QPointF>
+#include <QPolygonF>
 #include <QRectF>
 #include <QString>
 #include <QStringList>
@@ -98,6 +99,11 @@ public:
     /** @brief outline points and curves on the border of the found area, clockwise, for a pattern piece. */
     QVector<AreaNode>      outline() const;
     QRectF                 highlightRect() const;
+
+    /** @brief contour the border of the found area in scene coordinates, clockwise, one point per image pixel. */
+    QPolygonF              contour() const;
+    /** @brief pixelSize the size of an image pixel in scene units: how exact contour() is. */
+    qreal                  pixelSize() const { return m_scale > 0 ? 1.0 / m_scale : 1.0; }
 
 private:
     QGraphicsScene    *m_scene;

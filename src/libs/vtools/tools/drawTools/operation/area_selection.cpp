@@ -28,6 +28,7 @@
 #include <QGraphicsPathItem>
 #include <QGraphicsScene>
 #include <QPainter>
+#include <QPair>
 #include <QPainterPath>
 #include <QSettings>
 #include <QSet>
@@ -528,6 +529,7 @@ QVector<QPoint> AreaSelection::traceContour() const
     const QPoint startBack = back;
     contour.append(start);
     const int limit = 4 * w * h;
+    QVector<QPair<QPoint, int>> returns; // how the walk came back to the start: from where, after how many points
     for (int step = 0; step < limit; ++step)
     {
         const int k = ringIndex(back - p);
@@ -550,12 +552,42 @@ QVector<QPoint> AreaSelection::traceContour() const
         }
         if (p == start)
         {   // back at the start from another side: keep going until we enter it the first way (Jacob's rule)
+            // The first way may never come again (the start pixel hangs on the area by a corner only). Then the
+            // walk repeats itself: coming back the same way a second time ends it, without the second round.
+            bool repeated = false;
+            for (const QPair<QPoint, int> &seen : qAsConst(returns))
+            {
+                if (seen.first == back)
+                {
+                    contour.resize(seen.second);
+                    repeated = true;
+                    break;
+                }
+            }
+            if (repeated)
+            {
+                break;
+            }
+            returns.append(qMakePair(back, static_cast<int>(contour.size())));
             continue;
         }
         contour.append(p);
     }
     Q_UNUSED(h)
     return contour;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QPolygonF AreaSelection::contour() const
+{
+    QPolygonF points;
+    const QVector<QPoint> pixels = traceContour();
+    points.reserve(pixels.size());
+    for (const QPoint &pixel : pixels)
+    {
+        points << m_rect.topLeft() + (QPointF(pixel) + QPointF(0.5, 0.5)) / m_scale;
+    }
+    return points;
 }
 
 //---------------------------------------------------------------------------------------------------------------------

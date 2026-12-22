@@ -62,6 +62,21 @@ HEADERS += \
     $$PWD/drawTools/operation/area_selection.h \
     $$PWD/drawTools/toolpoint/point_drag.h \
     $$PWD/drawTools/toolpoint/free_point.h \
+    $$PWD/drawTools/free_block.h \
+    $$PWD/drawTools/block_use.h \
+    $$PWD/drawTools/chosen_part.h \
+    $$PWD/drawTools/edge_outline.h \
+    $$PWD/drawTools/free_geometry.h \
+    $$PWD/drawTools/pivot_cut.h \
+    $$PWD/drawTools/pattern_folder.h \
+    $$PWD/drawTools/object_removal.h \
+    $$PWD/drawTools/selection_move.h \
+    $$PWD/drawTools/selection_removal.h \
+    $$PWD/drawTools/pivot_cut_clicks.h \
+    $$PWD/drawTools/pivot_cut_overlay.h \
+    $$PWD/drawTools/trace_out.h \
+    $$PWD/drawTools/block_cleanup.h \
+    $$PWD/drawTools/container_geometry.h \
     $$PWD/drawTools/toolcurve/spline_to_curve.h \
     $$PWD/drawTools/toolpoint/point_drag_overlay.h \
     $$PWD/drawTools/line_style_presets.h \
@@ -128,6 +143,24 @@ SOURCES += \
     $$PWD/drawTools/operation/area_selection.cpp \
     $$PWD/drawTools/toolpoint/point_drag.cpp \
     $$PWD/drawTools/toolpoint/free_point.cpp \
+    $$PWD/drawTools/free_block.cpp \
+    $$PWD/drawTools/block_use.cpp \
+    $$PWD/drawTools/chosen_part.cpp \
+    $$PWD/drawTools/edge_outline.cpp \
+    $$PWD/drawTools/pivot_cut.cpp \
+    $$PWD/drawTools/pivot_cut_run.cpp \
+    $$PWD/drawTools/pattern_folder.cpp \
+    $$PWD/drawTools/pattern_folder_run.cpp \
+    $$PWD/drawTools/object_removal.cpp \
+    $$PWD/drawTools/selection_move.cpp \
+    $$PWD/drawTools/selection_removal.cpp \
+    $$PWD/drawTools/pivot_cut_clicks.cpp \
+    $$PWD/drawTools/pivot_cut_overlay.cpp \
+    $$PWD/drawTools/trace_out.cpp \
+    $$PWD/drawTools/trace_out_run.cpp \
+    $$PWD/drawTools/block_cleanup.cpp \
+    $$PWD/drawTools/block_cleanup_run.cpp \
+    $$PWD/drawTools/container_geometry.cpp \
     $$PWD/drawTools/toolcurve/spline_to_curve.cpp \
     $$PWD/drawTools/toolpoint/point_drag_overlay.cpp \
     $$PWD/drawTools/line_style_presets.cpp \

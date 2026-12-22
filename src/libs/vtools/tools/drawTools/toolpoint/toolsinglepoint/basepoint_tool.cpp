@@ -354,6 +354,13 @@ bool BasePointTool::onlyPlainLinesUse() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/// @brief canBeDeleted the first point goes with its whole draft block, any other also when only lines hang on it.
+bool BasePointTool::canBeDeleted() const
+{
+    return isBlockOrigin(doc->elementById(m_id, VAbstractPattern::TagPoint)) || !isUsed() || onlyPlainLinesUse();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 /// @brief SaveDialog save options into file after change in dialog.
 //---------------------------------------------------------------------------------------------------------------------
 void BasePointTool::SaveDialog(QDomElement &dom_element)

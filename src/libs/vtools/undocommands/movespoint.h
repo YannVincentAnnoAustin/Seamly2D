@@ -76,11 +76,11 @@ public:
     quint32      getSPointId() const;
     double       getNewX() const;
     double       getNewY() const;
-    void         Do(double x, double y);
+    void         Do(const QString &x, const QString &y);
 private:
     Q_DISABLE_COPY(MoveSPoint)
-    double   oldX;
-    double   oldY;
+    QString  m_oldX;
+    QString  m_oldY;
     double   newX;
     double   newY;
     QGraphicsScene *scene;

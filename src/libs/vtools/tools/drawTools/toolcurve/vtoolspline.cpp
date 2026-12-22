@@ -108,7 +108,6 @@ VToolSpline::VToolSpline(VAbstractPattern *doc, VContainer *data, quint32 id,
 {
     m_sceneType = SceneObject::Spline;
 
-    this->setFlag(QGraphicsItem::ItemIsMovable, true);
     this->setFlag(QGraphicsItem::ItemIsFocusable, true);// For keyboard input focus
 
     const auto spl = VAbstractTool::data.GeometricObject<VSpline>(id);
@@ -394,7 +393,7 @@ void VToolSpline::controlPointPositionChanged(const qint32 &splineIndex, const S
 //---------------------------------------------------------------------------------------------------------------------
 void VToolSpline::EnableToolMove(bool move)
 {
-    this->setFlag(QGraphicsItem::ItemIsMovable, move);
+    m_dragEnabled = move;
 
     for (auto *point : qAsConst(m_controlPoints))
     {
@@ -481,7 +480,7 @@ void VToolSpline::mousePressEvent(QGraphicsSceneMouseEvent *event)
     {
         return;
     }
-    if (flags() & QGraphicsItem::ItemIsMovable)
+    if (m_dragEnabled)
     {
         if (event->button() == Qt::LeftButton && event->type() != QEvent::GraphicsSceneMouseDoubleClick)
         {
@@ -505,7 +504,7 @@ void VToolSpline::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
     {
         return;
     }
-    if (flags() & QGraphicsItem::ItemIsMovable)
+    if (m_dragEnabled)
     {
         if (event->button() == Qt::LeftButton && event->type() != QEvent::GraphicsSceneMouseDoubleClick)
         {
@@ -605,7 +604,7 @@ void VToolSpline::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
 // @param event hover enter event.
 void VToolSpline::hoverEnterEvent(QGraphicsSceneHoverEvent *event)
 {
-    if (flags() & QGraphicsItem::ItemIsMovable)
+    if (m_dragEnabled)
     {
         if (IsMovable())
         {
@@ -620,7 +619,7 @@ void VToolSpline::hoverEnterEvent(QGraphicsSceneHoverEvent *event)
 // @param event hover leave event.
 void VToolSpline::hoverLeaveEvent(QGraphicsSceneHoverEvent *event)
 {
-    if (flags() & QGraphicsItem::ItemIsMovable)
+    if (m_dragEnabled)
     {
         if (IsMovable())
         {

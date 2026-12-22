@@ -266,6 +266,27 @@ QVector<VFormulaField> BakeFormulas::collectFields(const VAbstractPattern *doc)
     };
     addCurveFields(VAbstractPattern::TagSpline);
     addCurveFields(AttrPathPoint);
+
+    // So are the sizes of a piece's labels and of its grainline arrows. A block that goes into another pattern
+    // (macro window) may not keep them: there the points and variables they name do not exist.
+    auto addPieceFields = [doc, &fields](const QString &tag, const QStringList &attributes)
+    {
+        const QDomNodeList pieces = doc->elementsByTagName(VAbstractPattern::TagPiece);
+        for (int i = 0; i < pieces.size(); ++i)
+        {
+            const QDomElement element = pieces.at(i).firstChildElement(tag);
+            for (const QString &attribute : attributes)
+            {
+                if (!element.isNull() && element.hasAttribute(attribute))
+                {
+                    fields.append({element.attribute(attribute), element, attribute});
+                }
+            }
+        }
+    };
+    addPieceFields(VAbstractPattern::TagData, {VAbstractPattern::AttrWidth, VAbstractPattern::AttrHeight});
+    addPieceFields(VAbstractPattern::TagPatternInfo, {VAbstractPattern::AttrWidth, VAbstractPattern::AttrHeight});
+    addPieceFields(VAbstractPattern::TagGrainline, {VAbstractPattern::AttrArrowLength});
     return fields;
 }
 

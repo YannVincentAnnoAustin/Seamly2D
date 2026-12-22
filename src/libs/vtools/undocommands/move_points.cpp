@@ -76,8 +76,8 @@ int MovePoints::id() const
 bool MovePoints::mergeWith(const QUndoCommand *command)
 {
     const auto *other = dynamic_cast<const MovePoints *>(command);
-    if (other == nullptr || !m_mergeable || !other->m_mergeable || keys() != other->keys()
-        || m_timer.elapsed() > mergeIntervalMs)
+    if (other == nullptr || !m_mergeable || !other->m_mergeable || m_gesture != other->m_gesture
+        || (m_gesture == 0 && m_timer.elapsed() > mergeIntervalMs) || keys() != other->keys())
     {
         return false;
     }

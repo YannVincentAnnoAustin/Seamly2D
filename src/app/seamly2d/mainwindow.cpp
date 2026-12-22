@@ -104,8 +104,18 @@
 #include "../vtools/undocommands/rename_draftblock.h"
 #include "../vtools/undocommands/delete_draftblock.h"
 #include "../vtools/undocommands/duplicate_draftblock.h"
+#include "../vtools/undocommands/insert_baked_block.h"
 #include "../vtools/undocommands/arrange_draftblocks.h"
+#include "../vtools/undocommands/reorder_draft_blocks.h"
+#include "../vwidgets/steps_widget.h"
 #include "../vtools/undocommands/bake_formulas.h"
+#include "../vtools/tools/drawTools/free_block.h"
+#include "../vtools/tools/drawTools/block_cleanup.h"
+#include "../vtools/tools/drawTools/pivot_cut.h"
+#include "../vtools/tools/drawTools/selection_move.h"
+#include "../vtools/tools/drawTools/selection_removal.h"
+#include "../vtools/tools/drawTools/pattern_folder.h"
+#include "../vtools/tools/drawTools/container_geometry.h"
 #include "../vtools/tools/drawTools/line_style_presets.h"
 #include "../vtools/tools/drawTools/operation/area_selection.h"
 #include "../vtools/tools/drawTools/vdrawtool.h"
@@ -116,6 +126,11 @@
 #include "dialogs/send_to_illustrator_dialog.h"
 #include "../vtools/tools/drawTools/operation/operation_lines.h"
 #include "dialogs/duplicate_draftblock_dialog.h"
+#include "dialogs/block_cleanup_tool.h"
+#include "dialogs/pivot_cut_tool.h"
+#include "dialogs/trace_out_tool.h"
+#include "dialogs/macro_dialog.h"
+#include "../vmisc/commandoptions.h"
 #include "../vtools/undocommands/label/showpointname.h"
 #include "../vwidgets/global.h"
 #include "../vwidgets/svg_frame_filter.h"
@@ -138,6 +153,8 @@
 #include <QUndoStack>
 #include <QAction>
 #include <QProcess>
+#include <QRegularExpression>
+#include <QTemporaryDir>
 #include <QSettings>
 #include <QtGlobal>
 #include <QDesktopServices>
@@ -233,7 +250,6 @@ MainWindow::MainWindow(QWidget *parent)
     , draft_block_combobox(nullptr)
     , draftBlockLabel(nullptr)
     , currentBlockIndex(0)
-    , currentToolBoxIndex(0)
     , isToolOptionsDockVisible(true)
     , isGroupsDockVisible(true)
     , isPiecesDockVisible(true)
@@ -277,6 +293,8 @@ MainWindow::MainWindow(QWidget *parent)
         //  - draftScene - draft mode scene.
         //  - pieceScene - piece mode scene.
         doc = new VPattern(pattern, draftScene, pieceScene);
+        new SelectionMove(draftScene, doc, this); // drags a selected part as a whole
+        new SelectionRemoval(draftScene, doc, this); // Delete takes the whole selection
 
         // Connect signals to slots for handling application events in the doc VPattern object.
         connect(doc, &VPattern::ClearMainWindow, this, &MainWindow::Clear);
@@ -337,7 +355,15 @@ MainWindow::MainWindow(QWidget *parent)
         connect(qApp->getUndoStack(), &QUndoStack::cleanChanged, this, &MainWindow::patternChangesWereSaved);
 
         initializeAutoSave();                       // Initialize pattern auto-save functionality.
-        ui->draft_ToolBox->setCurrentIndex(0);      // Set the current index for the draft toolbox.
+        // Start with the favorites; when the user wants none, with the points.
+        if (ui->favorites_Page->hasFavorites())
+        {
+            ui->draft_ToolBox->setCurrentWidget(ui->favorites_Page);
+        }
+        else
+        {
+            ui->draft_ToolBox->setCurrentWidget(ui->points_Page);
+        }
 
         // Read application settings and initialize toolbar visibility.
         ReadSettings();
@@ -405,6 +431,7 @@ MainWindow::MainWindow(QWidget *parent)
         ui->pieces_DockWidget->setVisible(false);
         ui->toolProperties_DockWidget->setVisible(false);
         ui->layoutPages_DockWidget->setVisible(false);
+        m_stepsDock->setVisible(false);
 
         // Light icons on a dark theme: swap to the light-stroke set, and again whenever the scheme changes.
         // The Fusion themes set a dark palette without telling the style hints, so look at the palette as well.
@@ -474,6 +501,7 @@ void MainWindow::addDraftBlock(const QString &blockName)
         draft_block_combobox->setCurrentIndex(0);
     }
     draft_block_combobox->blockSignals(false); // Unblock signals.
+    updateStepsDock();
 
     // Adjust the view to fit the new pattern piece.
     VMainGraphicsView::NewSceneRect(ui->view->scene(), ui->view, spoint);
@@ -543,6 +571,34 @@ void applyIconScheme(QWidget *root, bool dark)
         }
     }
 }
+
+const QString settingStepsDockVisible = QStringLiteral("steps/dockVisible");
+
+/** Tells when the user closes a dock with its close button (hiding it from the code is no close), or when it is resized. */
+class DockEventWatcher : public QObject
+{
+public:
+    explicit DockEventWatcher(QObject *parent)
+        : QObject(parent)
+    {}
+
+    std::function<void()> closed;
+    std::function<void()> resized;
+
+protected:
+    virtual bool eventFilter(QObject *watched, QEvent *event) override
+    {
+        if (event->type() == QEvent::Close && closed)
+        {
+            closed();
+        }
+        else if (event->type() == QEvent::Resize && resized)
+        {
+            resized();
+        }
+        return QObject::eventFilter(watched, event);
+    }
+};
 
 /** Names of the objects in other draft blocks that refer to objects of draft block @p blockName (at most 10). */
 QStringList crossBlockUsers(VAbstractPattern *doc, const QString &blockName)
@@ -697,31 +753,8 @@ void MainWindow::duplicateDraftBlock()
 
     if (dialog.placeBeside())
     {
-        // Move the copy to the right of all draft blocks, at the height of the original.
-        const QMap<QString, QRectF> rects = draftBlockSceneRects();
-        const QRectF sourceRect = rects.value(source);
-        if (!sourceRect.isNull())
-        {
-            qreal right = sourceRect.right();
-            for (const QRectF &rect : rects)
-            {
-                right = qMax(right, rect.right());
-            }
-            const qreal dx = right + qApp->toPixel(UnitConvertor(5, Unit::Cm, qApp->patternUnit())) - sourceRect.left();
-            const QVector<ArrangeDraftBlocks::PointMove> moves = basePointMoves(result.block, dx, 0);
-            const QDomNodeList points = result.block.elementsByTagName(VAbstractPattern::TagPoint);
-            for (int i = 0; i < points.size(); ++i)
-            {
-                QDomElement point = points.at(i).toElement();
-                for (const ArrangeDraftBlocks::PointMove &move : moves)
-                {
-                    if (point.attribute(VAbstractPattern::AttrId).toUInt() == move.id)
-                    {
-                        point.setAttribute(AttrX, move.newX);
-                    }
-                }
-            }
-        }
+        QDomElement block = result.block; // the same element, QDomElement is a handle
+        placeCopyBeside(block, source);
     }
 
     auto *command = new DuplicateDraftBlock(doc, result.block, source, insertAfter, draft_block_combobox);
@@ -739,6 +772,37 @@ void MainWindow::duplicateDraftBlock()
                                           .arg(result.foreignNames.mid(0, 6).join(QStringLiteral(", ")));
     }
     setStatusMessage(message);
+}
+
+/// @brief placeCopyBeside move @p block, a copy of draft block @p source that is not in the pattern yet, to the right
+/// of all draft blocks, at the height of the original.
+void MainWindow::placeCopyBeside(QDomElement &block, const QString &source) const
+{
+    const QMap<QString, QRectF> rects = draftBlockSceneRects();
+    const QRectF sourceRect = rects.value(source);
+    if (sourceRect.isNull())
+    {
+        return;
+    }
+    qreal right = sourceRect.right();
+    for (const QRectF &rect : rects)
+    {
+        right = qMax(right, rect.right());
+    }
+    const qreal dx = right + qApp->toPixel(UnitConvertor(5, Unit::Cm, qApp->patternUnit())) - sourceRect.left();
+    const QVector<ArrangeDraftBlocks::PointMove> moves = basePointMoves(block, dx, 0);
+    const QDomNodeList points = block.elementsByTagName(VAbstractPattern::TagPoint);
+    for (int i = 0; i < points.size(); ++i)
+    {
+        QDomElement point = points.at(i).toElement();
+        for (const ArrangeDraftBlocks::PointMove &move : moves)
+        {
+            if (point.attribute(VAbstractPattern::AttrId).toUInt() == move.id)
+            {
+                point.setAttribute(AttrX, move.newX);
+            }
+        }
+    }
 }
 
 /// @brief draftBlockStartPosition Set start position for draft block.
@@ -803,6 +867,7 @@ void MainWindow::initializeScenes()
     qApp->setCurrentScene(&currentScene);
 
     // Option+click area selection in the rotation, move and mirror tools
+    connect(draftScene, &VMainGraphicsScene::contextMenuOnPaper, this, &MainWindow::draftContextMenuOnPaper);
     connect(draftScene, &VMainGraphicsScene::areaSelectionClicked, this, &MainWindow::areaSelectionClicked,
             Qt::DirectConnection);
     connect(draftScene, &VMainGraphicsScene::areaSelectionHover, this, &MainWindow::areaSelectionHover);
@@ -2202,7 +2267,6 @@ void MainWindow::setStatusMessage(const QString &message)
 void MainWindow::handleImageTool()
 {
     qCDebug(vMainWindow, "Add Image");
-    ui->draft_ToolBox->setCurrentWidget(ui->backgroundImage_Page);
     ui->importImage_ToolButton->setChecked(true);
 
     QString filename = getImageFilename(this);
@@ -3050,6 +3114,18 @@ void MainWindow::initializeDraftToolBar()
     connect(draft_block_combobox, QOverload<int>::of(&QComboBox::currentIndexChanged),
             this, [this](int index){changeDraftBlock(index);});
 
+    // The list of steps shows what this combo box holds. The model reports every change of the names, also while
+    // the signals of the combo box are blocked; where the current index is set silently, updateStepsDock() is
+    // called by hand.
+    const QAbstractItemModel *blockNames = draft_block_combobox->model();
+    connect(blockNames, &QAbstractItemModel::rowsInserted, this, &MainWindow::updateStepsDock);
+    connect(blockNames, &QAbstractItemModel::rowsRemoved, this, &MainWindow::updateStepsDock);
+    connect(blockNames, &QAbstractItemModel::rowsMoved, this, &MainWindow::updateStepsDock);
+    connect(blockNames, &QAbstractItemModel::modelReset, this, &MainWindow::updateStepsDock);
+    connect(blockNames, &QAbstractItemModel::dataChanged, this, &MainWindow::updateStepsDock);
+    connect(draft_block_combobox, QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this, &MainWindow::updateStepsDock);
+
     connect(ui->renameDraft_Action, &QAction::triggered, this, [this]()
     {
         const QString activeDraftBlock = doc->getActiveDraftBlockName();
@@ -3478,6 +3554,13 @@ void MainWindow::zoomToObject(const QString &object_name)
 void MainWindow::initializeToolButtons()
 {
     connect(ui->arrowPointer_ToolButton, &QToolButton::clicked, this, &MainWindow::handleArrowTool);
+    connect(ui->arrowPointer_ToolButton, &QToolButton::clicked, this, [this]()
+    {
+        // These do not run as a Tool, so handleArrowTool does not end them.
+        stopPivotCut();
+        stopTraceOut();
+        stopBlockCleanup();
+    });
 
     // This check helps to find missed tools
     Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Check if all tools were connected.");
@@ -3535,6 +3618,15 @@ void MainWindow::initializeToolButtons()
     connect(ui->anchorPoint_ToolButton,    &QToolButton::clicked, this, &MainWindow::handleAnchorPointTool);
     connect(ui->importImage_ToolButton,    &QToolButton::clicked, this, &MainWindow::handleImageTool);
     connect(ui->insertNodes_ToolButton,    &QToolButton::clicked, this, &MainWindow::handleInsertNodesTool);
+
+    // These two tools live in their menu action, the buttons only show it.
+    ui->pivotCut_ToolButton->setDefaultAction(ui->pivotCut_Action);
+    ui->traceOut_ToolButton->setDefaultAction(ui->traceOut_Action);
+    ui->cleanUpBlock_ToolButton->setDefaultAction(ui->cleanUpBlock_Action);
+
+    ui->favorites_Page->addToolsOf(ui->draft_ToolBox);
+    ui->favorites_Page->addTool(ui->macro_Action);
+    ui->favorites_Page->addTool(ui->makeBlockIndependent_Action);
 }
 
 void MainWindow::handlePointsMenu()
@@ -4045,6 +4137,9 @@ void MainWindow::CancelTool()
     Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Not all tools were handled.");
 
     qCDebug(vMainWindow, "Canceling tool.");
+    stopPivotCut();
+    stopTraceOut();
+    stopBlockCleanup();
     enableAreaSelection(false);
     dialogTool.clear();
     qCDebug(vMainWindow, "Dialog closed.");
@@ -4281,6 +4376,8 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
     switch (event->key())
     {
         case Qt::Key_Escape:
+            stopPivotCut();
+            stopBlockCleanup();
             handleArrowTool(true);
             break;
         case Qt::Key_Return:
@@ -4452,6 +4549,7 @@ void MainWindow::showDraftMode(bool checked)
         ui->pieces_DockWidget->setVisible(false);
         ui->toolProperties_DockWidget->setVisible(true);
         ui->layoutPages_DockWidget->setVisible(false);
+        m_stepsDock->setVisible(m_stepsDockWanted);
 
         SaveCurrentScene();
 
@@ -4475,8 +4573,6 @@ void MainWindow::showDraftMode(bool checked)
         //draftScene->setOriginsVisible(qApp->Settings()->getShowAnchorPoints());
 
         ui->useToolColor_Action->setChecked(qApp->Settings()->getUseToolColor());
-
-        ui->draft_ToolBox->setCurrentIndex(currentToolBoxIndex);
 
         if (qApp->patternType() == MeasurementsType::Multisize)
         {
@@ -4522,6 +4618,7 @@ void MainWindow::showPieceMode(bool checked)
         ui->pieces_DockWidget->setVisible(true);
         ui->toolProperties_DockWidget->setVisible(false);
         ui->layoutPages_DockWidget->setVisible(false);
+        m_stepsDock->setVisible(false);
 
         if(!qApp->getOpeningPattern())
         {
@@ -4545,10 +4642,6 @@ void MainWindow::showPieceMode(bool checked)
         ui->view->setScene(currentScene);
         RestoreCurrentScene();
 
-        if (doc->getDraftStage() == Draw::Calculation)
-        {
-            currentToolBoxIndex = ui->piece_ToolBox->currentIndex();
-        }
         doc->setDraftStage(Draw::Modeling);
         setToolsEnabled(true);
         setWidgetsEnabled(true);
@@ -4605,6 +4698,7 @@ void MainWindow::showLayoutMode(bool checked)
         ui->pieces_DockWidget->setVisible(false);
         ui->toolProperties_DockWidget->setVisible(false);
         ui->layoutPages_DockWidget->setVisible(true);
+        m_stepsDock->setVisible(false);
 
         QHash<quint32, VPiece> pieces;
         if(!qApp->getOpeningPattern())
@@ -4666,10 +4760,6 @@ void MainWindow::showLayoutMode(bool checked)
         emit ui->view->itemClicked(nullptr);  // Clear Property Editor with non valid tool selection
         ui->view->setScene(currentScene);
 
-        if (doc->getDraftStage() == Draw::Calculation)
-        {
-            currentToolBoxIndex = ui->layout_ToolBox->currentIndex();
-        }
         doc->setDraftStage(Draw::Layout);
         setToolsEnabled(true);
         setWidgetsEnabled(true);
@@ -4942,6 +5032,8 @@ void MainWindow::Open()
 void MainWindow::Clear()
 {
     qCDebug(vMainWindow, "Resetting main window.");
+    stopPivotCut(); // they have marks in the scene, which is emptied below
+    stopBlockCleanup();
     m_lock.reset();
     qCDebug(vMainWindow, "Unlocked pattern file.");
     showDraftMode(true);
@@ -4977,6 +5069,8 @@ void MainWindow::Clear()
     ui->duplicateDraft_Action->setEnabled(false);
     ui->arrangeDraftBlocks_Action->setEnabled(false);
     ui->bakeMeasurements_Action->setEnabled(false);
+    ui->makeBlockIndependent_Action->setEnabled(false);
+    ui->macro_Action->setEnabled(false);
     ui->sendToIllustrator_Action->setEnabled(false);
     ui->showOnlyActiveDraftBlock_Action->setEnabled(false);
 
@@ -5001,6 +5095,7 @@ void MainWindow::Clear()
     //disable group actions
     ui->groups_DockWidget->setEnabled(false);
     ui->pieces_DockWidget->setEnabled(false);
+    m_stepsDock->setEnabled(false);
 
     //disable history menu actions
     ui->history_Action->setEnabled(false);
@@ -5047,6 +5142,8 @@ void MainWindow::Clear()
     ui->pieces_DockWidget->setVisible(false);
     ui->toolProperties_DockWidget->setVisible(false);
     ui->layoutPages_DockWidget->setVisible(false);
+    m_stepsDock->setVisible(false);
+    updateStepsDock();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -5086,6 +5183,8 @@ void MainWindow::FileClosedCorrect()
 void MainWindow::fullParseFile()
 {
     qCDebug(vMainWindow, "Full parsing file");
+    stopPivotCut(); // it looks at the pattern as it was
+    stopBlockCleanup();
     // Parsing deletes every tool of the scene. Selected tools announce their deselection while they are being
     // destroyed; the selection handler must not touch them then.
     const QScopedValueRollback<bool> ignoreSelection(m_adjustingSelection, true);
@@ -5214,6 +5313,7 @@ void MainWindow::fullParseFile()
     ui->patternPreferences_Action->setEnabled(true);
 
     changeDraftBlockGlobally(draftBlock);
+    updateStepsDock();
 
     setToolsEnabled(draft_block_combobox->count() > 0);
     piecesWidget->updateList();
@@ -5259,6 +5359,7 @@ void MainWindow::changeDraftBlockGlobally(const QString &draftBlock)
         {
             changeDraftBlock(0, false);
         }
+        updateStepsDock();
     }
 
     catch (VExceptionBadId &exception)
@@ -5374,6 +5475,8 @@ void MainWindow::setWidgetsEnabled(bool enable)
     ui->duplicateDraft_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->arrangeDraftBlocks_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 1));
     ui->bakeMeasurements_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
+    ui->makeBlockIndependent_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
+    ui->macro_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->sendToIllustrator_Action->setEnabled(enable && draftStage && (doc->draftBlockCount() > 0));
     ui->showOnlyActiveDraftBlock_Action->setEnabled(enable && draftStage);
 
@@ -5404,6 +5507,8 @@ void MainWindow::setWidgetsEnabled(bool enable)
     actionDockWidgetGroups->setEnabled(enable && draftStage);
     actionDockWidgetPieces->setEnabled(enable && pieceStage);
     actionDockWidgetLayouts->setEnabled(enable && layoutStage);
+    m_stepsDock->setEnabled(enable && draftStage);
+    actionDockWidgetSteps->setEnabled(enable && draftStage);
 
     //Now we don't want allow user call context menu
     draftScene->setToolsDisabled(!enable, doc->getActiveDraftBlockName());
@@ -5850,6 +5955,9 @@ void MainWindow::setToolsEnabled(bool enable)
     //Operations
     ui->group_Action->setEnabled(draftTools);
     ui->rotation_Action->setEnabled(draftTools);
+    ui->pivotCut_Action->setEnabled(draftTools);
+    ui->traceOut_Action->setEnabled(draftTools);
+    ui->cleanUpBlock_Action->setEnabled(draftTools);
     ui->mirrorByLine_Action->setEnabled(draftTools);
     ui->mirrorByAxis_Action->setEnabled(draftTools);
     ui->move_Action->setEnabled(draftTools);
@@ -6199,6 +6307,12 @@ void MainWindow::createMenus()
         isToolboxDockVisible  = visible;
     });
 
+    actionDockWidgetSteps = m_stepsDock->toggleViewAction();
+    actionDockWidgetSteps->setEnabled(false);
+    ui->view_Menu->addAction(actionDockWidgetSteps);
+    // Only what the user does counts: the dock is also hidden when the mode changes.
+    connect(actionDockWidgetSteps, &QAction::triggered, this, [this](bool checked) { setStepsDockWanted(checked); });
+
     // Add separator
     separatorAct = new QAction(this);
     separatorAct->setSeparator(true);
@@ -6484,7 +6598,207 @@ void MainWindow::initializeDocksContain()
 
     tabifyDockWidget(ui->groups_DockWidget, ui->toolProperties_DockWidget);
 
+    initializeStepsDock();
+
     ui->toolbox_StackedWidget->setCurrentIndex(0);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief initializeStepsDock The dock "Steps": every draft block is a step, listed in file order.
+///
+/// The dock sits beside the toolbox and is shown in draft mode. The list only mirrors the draft block combo box
+/// (see updateStepsDock); everything the user asks for there runs through the same code as the menu actions.
+void MainWindow::initializeStepsDock()
+{
+    m_stepsDock = new QDockWidget(tr("Steps"), this);
+    m_stepsDock->setObjectName(QStringLiteral("steps_DockWidget"));
+    m_stepsDock->setAllowedAreas(Qt::LeftDockWidgetArea|Qt::RightDockWidgetArea);
+    m_stepsWidget = new StepsWidget(m_stepsDock);
+    m_stepsDock->setWidget(m_stepsWidget);
+    // Beside the toolbox, not below it: the toolbox needs 530 pixels of height, and both on top of each other
+    // would make the window too tall for a small screen.
+    addDockWidget(Qt::LeftDockWidgetArea, m_stepsDock);
+    splitDockWidget(ui->toolbox_DockWidget, m_stepsDock, Qt::Horizontal);
+    m_stepsDock->setEnabled(false);
+
+    m_stepsDockWanted = qApp->Seamly2DSettings()->value(settingStepsDockVisible, true).toBool();
+    auto *watcher = new DockEventWatcher(m_stepsDock);
+    watcher->closed = [this]() { setStepsDockWanted(false); };
+    m_stepsDock->installEventFilter(watcher);
+
+    // When the dock goes away (other mode, closed) Qt gives its width to the toolbox beside it. The drawing should
+    // get the room instead: the toolbox is set back to the width it had as soon as it has grown.
+    connect(m_stepsDock, &QDockWidget::visibilityChanged, this, [this](bool visible)
+    {
+        m_toolboxWidthToKeep = -1;
+        if (visible || m_stepsDock->isFloating() || ui->toolbox_DockWidget->isFloating()
+            || !ui->toolbox_DockWidget->isVisible()
+            || dockWidgetArea(m_stepsDock) != dockWidgetArea(ui->toolbox_DockWidget))
+        {
+            return;
+        }
+        m_toolboxWidthToKeep = ui->toolbox_DockWidget->width();
+        // Only the growth caused by this very change is taken back, not what the user does later.
+        QTimer::singleShot(1000, this, [this]() { m_toolboxWidthToKeep = -1; });
+    });
+    auto *toolboxWatcher = new DockEventWatcher(ui->toolbox_DockWidget);
+    toolboxWatcher->resized = [this]()
+    {
+        if (m_toolboxWidthToKeep <= 0 || m_stepsDock->isVisible()
+            || ui->toolbox_DockWidget->width() <= m_toolboxWidthToKeep)
+        {
+            return;
+        }
+        const int width = m_toolboxWidthToKeep;
+        m_toolboxWidthToKeep = -1;
+        QTimer::singleShot(0, this, [this, width]()
+        {
+            if (!m_stepsDock->isVisible() && ui->toolbox_DockWidget->isVisible()
+                && !ui->toolbox_DockWidget->isFloating())
+            {
+                resizeDocks({ui->toolbox_DockWidget}, {width}, Qt::Horizontal);
+            }
+        });
+    };
+    ui->toolbox_DockWidget->installEventFilter(toolboxWatcher);
+
+    connect(m_stepsWidget, &StepsWidget::stepChosen, this, &MainWindow::chooseStep);
+    connect(m_stepsWidget, &StepsWidget::newStepRequested, this, [this](int row)
+    {
+        if (chooseStep(row))
+        {
+            duplicateDraftBlock();
+        }
+    });
+    connect(m_stepsWidget, &StepsWidget::renameRequested, this, [this](int row)
+    {
+        if (chooseStep(row))
+        {
+            ui->renameDraft_Action->trigger();
+        }
+    });
+    connect(m_stepsWidget, &StepsWidget::deleteRequested, this, [this](int row)
+    {
+        if (chooseStep(row))
+        {
+            deleteDraftBlock();
+        }
+    });
+    connect(m_stepsWidget, &StepsWidget::moveRequested, this, &MainWindow::moveStep);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief updateStepsDock Fill the list of steps from the draft block combo box: same names, same order, same
+/// current block.
+void MainWindow::updateStepsDock()
+{
+    if (m_stepsWidget == nullptr || draft_block_combobox == nullptr)
+    {
+        return;
+    }
+    QStringList names;
+    for (int i = 0; i < draft_block_combobox->count(); ++i)
+    {
+        names.append(draft_block_combobox->itemText(i));
+    }
+    m_stepsWidget->setSteps(names, draft_block_combobox->currentIndex());
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief chooseStep Open the draft block of row @p row, as if it was picked in the draft block combo box.
+/// @return true if that block is the open one afterwards.
+bool MainWindow::chooseStep(int row)
+{
+    if (!drawMode || row < 0 || row >= draft_block_combobox->count())
+    {
+        updateStepsDock();
+        return false;
+    }
+    if (draft_block_combobox->currentIndex() != row)
+    {
+        draft_block_combobox->setCurrentIndex(row);
+    }
+    else if (doc->getActiveDraftBlockName() != draft_block_combobox->itemText(row))
+    {
+        // The combo box shows this block but another one is open (after undoing a delete, for example).
+        changeDraftBlock(row);
+    }
+    updateStepsDock();
+    return draft_block_combobox->currentIndex() == row
+           && doc->getActiveDraftBlockName() == draft_block_combobox->itemText(row);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief moveStep Move the draft block of row @p from to row @p to in the pattern file. One undo step.
+///
+/// A draft block cannot be placed above a block it is built on; the user is told which blocks are in the way.
+void MainWindow::moveStep(int from, int to)
+{
+    QStringList shown;
+    for (int i = 0; i < draft_block_combobox->count(); ++i)
+    {
+        shown.append(draft_block_combobox->itemText(i));
+    }
+    const QStringList names = ReorderDraftBlocks::blockNames(doc->documentElement());
+    if (!drawMode || names != shown)
+    {
+        updateStepsDock();
+        return;
+    }
+
+    QString error;
+    ReorderDraftBlocks *command = ReorderDraftBlocks::create(doc, ReorderDraftBlocks::moved(names, from, to), &error);
+    if (command == nullptr)
+    {
+        if (!error.isEmpty())
+        {
+            QMessageBox::information(this, tr("Steps"), error);
+        }
+        updateStepsDock();
+        return;
+    }
+
+    qApp->getSceneView()->itemClicked(nullptr);
+    const bool wasModified = isWindowModified();
+    connect(command, &ReorderDraftBlocks::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
+    qApp->getUndoStack()->push(command);
+    if (!guiEnabled)
+    {
+        // The pattern cannot be calculated in this order although the check found nothing. Put the blocks back.
+        restoreStepOrder(names, wasModified);
+        QMessageBox::warning(this, tr("Steps"),
+                             tr("The pattern cannot be calculated with the steps in this order. The order was put "
+                                "back as it was."));
+        return;
+    }
+    setWidgetsEnabled(true);
+    updateStepsDock();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief restoreStepOrder Put the draft blocks back into the order @p names after a new order could not be parsed.
+///
+/// A failed parse disables the window and empties the undo stack, so undo cannot do this.
+/// @return true if the pattern is calculated again.
+bool MainWindow::restoreStepOrder(const QStringList &names, bool wasModified)
+{
+    ReorderDraftBlocks::apply(doc->documentElement(), names);
+    fullParseFile();
+    if (guiEnabled)
+    {
+        setWidgetsEnabled(true);
+        patternChangesWereSaved(!wasModified);
+    }
+    updateStepsDock();
+    return guiEnabled;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief setStepsDockWanted Remember whether the user wants to see the steps in draft mode.
+void MainWindow::setStepsDockWanted(bool wanted)
+{
+    m_stepsDockWanted = wanted;
+    qApp->Seamly2DSettings()->setValue(settingStepsDockVisible, wanted);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -6687,6 +7001,11 @@ void MainWindow::createActions()
     connect(ui->arrangeDraftBlocks_Action, &QAction::triggered, this, &MainWindow::arrangeDraftBlocks);
     connect(ui->sendToIllustrator_Action, &QAction::triggered, this, &MainWindow::sendToIllustrator);
     connect(ui->bakeMeasurements_Action, &QAction::triggered, this, &MainWindow::bakeMeasurements);
+    connect(ui->makeBlockIndependent_Action, &QAction::triggered, this, &MainWindow::makeBlockIndependent);
+    connect(ui->pivotCut_Action, &QAction::triggered, this, &MainWindow::togglePivotCut);
+    connect(ui->traceOut_Action, &QAction::triggered, this, &MainWindow::toggleTraceOut);
+    connect(ui->cleanUpBlock_Action, &QAction::triggered, this, &MainWindow::toggleBlockCleanup);
+    connect(ui->macro_Action, &QAction::triggered, this, &MainWindow::showMacroDialog);
     connect(ui->lineStylePresets_Action, &QAction::triggered, this, [this]() { LineStylePresets::edit(this); });
     connect(ui->areaSelectionBorders_Action, &QAction::triggered, this, [this]()
     {
@@ -8451,6 +8770,8 @@ QString MainWindow::checkPathToMeasurements(const QString &patternPath, const QS
 //---------------------------------------------------------------------------------------------------------------------
 void MainWindow::changeDraftBlock(int index, bool zoom_best_fit)
 {
+    stopPivotCut(); // it works on the block that was active
+    stopBlockCleanup();
     if (index != -1)
     {
         QString name = draft_block_combobox->itemText(index);
@@ -8774,6 +9095,29 @@ void MainWindow::sendToIllustrator()
         return;
     }
 
+    if (dialog.patternFolder())
+    {
+        // The pattern folder is drawn by its script alone: one artboard per step, the marks on their layers.
+        FolderOptions options;
+        options.margin = dialog.margin();
+        options.pointNames = dialog.pointNames();
+        FolderTarget target;
+        target.newDocument = dialog.newDocument();
+        target.file = dialog.illustratorFile();
+        target.gap = qApp->toPixel(UnitConvertor(2, Unit::Cm, qApp->patternUnit())) * 72.0 / PrintDPI;
+        const QString scriptPath = QDir(folder).filePath(QStringLiteral("seamly_pattern_folder.jsx"));
+        QFile scriptFile(scriptPath);
+        if (!scriptFile.open(QIODevice::WriteOnly)
+            || scriptFile.write(PatternFolder::jsx(patternFolderSteps(options), target).toUtf8()) < 0)
+        {
+            QMessageBox::warning(this, tr("Send to Illustrator"), tr("Could not write %1.").arg(scriptPath));
+            return;
+        }
+        scriptFile.close();
+        runIllustratorScript(scriptPath, QStringList());
+        return;
+    }
+
     // Draw every block like the active one: black on nothing, without selection and origins.
     draftScene->clearSelection();
     m_hoverLabel.hide();
@@ -8800,7 +9144,7 @@ void MainWindow::sendToIllustrator()
     const QMap<QString, QRectF> rects = draftBlockSceneRects();
     const qreal marginPx = qApp->toPixel(dialog.margin());
     const qreal pointsPerPixel = 72.0 / PrintDPI;
-    QJsonArray jsonBlocks;
+    QVector<IllustratorBlock> exported;
     QStringList failed;
     const QStringList selected = dialog.selectedBlocks();
     for (int n = 0; n < selected.size(); ++n)
@@ -8828,12 +9172,12 @@ void MainWindow::sendToIllustrator()
         }
         svgFile.close();
 
-        QJsonObject jsonBlock;
-        jsonBlock.insert(QStringLiteral("name"), block);
-        jsonBlock.insert(QStringLiteral("svg"), svgPath);
-        jsonBlock.insert(QStringLiteral("width"), rect.width() * pointsPerPixel);
-        jsonBlock.insert(QStringLiteral("height"), rect.height() * pointsPerPixel);
-        jsonBlocks.append(jsonBlock);
+        IllustratorBlock done;
+        done.name = block;
+        done.svg = svgPath;
+        done.width = rect.width() * pointsPerPixel;
+        done.height = rect.height() * pointsPerPixel;
+        exported.append(done);
     }
 
     // Back to the normal view.
@@ -8852,23 +9196,17 @@ void MainWindow::sendToIllustrator()
     draftScene->setOriginsVisible(qApp->Settings()->getShowAxisOrigin());
     updateDraftBlockStacking();
 
-    if (jsonBlocks.isEmpty())
+    if (exported.isEmpty())
     {
         QMessageBox::warning(this, tr("Send to Illustrator"), tr("No draft block could be exported."));
         return;
     }
 
-    QJsonObject config;
-    config.insert(QStringLiteral("newDocument"), dialog.newDocument());
-    config.insert(QStringLiteral("file"), dialog.illustratorFile());
-    config.insert(QStringLiteral("gap"), qApp->toPixel(UnitConvertor(2, Unit::Cm, qApp->patternUnit())) * pointsPerPixel);
-    config.insert(QStringLiteral("blocks"), jsonBlocks);
-
     QFile scriptResource(QStringLiteral(":/illustrator/seamly_to_illustrator.jsx"));
     scriptResource.open(QIODevice::ReadOnly);
-    QString script = QString::fromUtf8(scriptResource.readAll());
-    script.replace(QStringLiteral("/*@CONFIG@*/null"),
-                   QString::fromUtf8(QJsonDocument(config).toJson(QJsonDocument::Compact)));
+    const QString script = PatternFolder::blocksJsx(
+        QString::fromUtf8(scriptResource.readAll()), dialog.newDocument(), dialog.illustratorFile(),
+        qApp->toPixel(UnitConvertor(2, Unit::Cm, qApp->patternUnit())) * pointsPerPixel, exported);
     const QString scriptPath = QDir(folder).filePath(QStringLiteral("seamly_to_illustrator.jsx"));
     QFile scriptFile(scriptPath);
     if (!scriptFile.open(QIODevice::WriteOnly) || scriptFile.write(script.toUtf8()) < 0)
@@ -8877,7 +9215,16 @@ void MainWindow::sendToIllustrator()
         return;
     }
     scriptFile.close();
+    runIllustratorScript(scriptPath, failed);
+}
 
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief runIllustratorScript let Illustrator run the script at @p scriptPath (macOS), or tell where it is.
+ * @p failed are the draft blocks that could not be exported.
+ */
+void MainWindow::runIllustratorScript(const QString &scriptPath, const QStringList &failed)
+{
     const QString skipped = failed.isEmpty()
         ? QString()
         : QStringLiteral("\n\n") + tr("Not exported: %1").arg(failed.join(QStringLiteral(", ")));
@@ -8947,6 +9294,115 @@ void MainWindow::sendToIllustrator()
                              tr("Illustrator can only be controlled automatically on macOS.") + skipped
                              + QStringLiteral("\n\n") + manual);
 #endif
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief patternFolderSteps the sheets of the pattern folder: every draft block as one step, in file order.
+ * An independent block is read from the file. For any other block the calculated objects are asked, and those end
+ * at the active draft block: such a block is made the active one while it is read.
+ */
+QVector<FolderStep> MainWindow::patternFolderSteps(const FolderOptions &options)
+{
+    const QString activeBefore = doc->getActiveDraftBlockName();
+    const QDomElement root = doc->documentElement();
+    const DomBlockGeometry fromFile(root);
+    QVector<FolderStep> steps;
+    int number = 0;
+    for (const QDomElement &block : PatternFolder::blocks(root))
+    {
+        ++number;
+        if (FreeBlock::isFree(block.firstChildElement(VAbstractPattern::TagCalculation)))
+        {
+            steps.append(PatternFolder::step(block, number, fromFile, options));
+            continue;
+        }
+        const QString name = block.attribute(VAbstractPattern::AttrName);
+        if (doc->getActiveDraftBlockName() != name)
+        {
+            changeDraftBlockGlobally(name);
+        }
+        const ContainerGeometry calculated(pattern, root);
+        // The parse may have replaced the elements: take the block as the pattern holds it now.
+        steps.append(PatternFolder::step(doc->getDraftBlockElement(name), number, calculated, options));
+    }
+    if (doc->getActiveDraftBlockName() != activeBefore)
+    {
+        changeDraftBlockGlobally(activeBefore);
+    }
+    return steps;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief writePatternFolderScript write the Illustrator script of the pattern folder (into a new document) to
+ * @p path, without sending it. For the command line.
+ */
+bool MainWindow::writePatternFolderScript(const QString &path, QString *error)
+{
+    FolderTarget target;
+    target.gap = qApp->toPixel(UnitConvertor(2, Unit::Cm, qApp->patternUnit())) * 72.0 / PrintDPI;
+    QFile file(path);
+    if (!file.open(QIODevice::WriteOnly)
+        || file.write(PatternFolder::jsx(patternFolderSteps(FolderOptions()), target).toUtf8()) < 0)
+    {
+        if (error != nullptr)
+        {
+            *error = tr("Could not write %1.").arg(path);
+        }
+        return false;
+    }
+    return true;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief draftContextMenuOnPaper right click between the lines of the draft: what can be done with the closed area
+ * around the click. Nothing is shown where there is no such area or while a tool is at work.
+ */
+void MainWindow::draftContextMenuOnPaper(const QPointF &scenePos, const QPoint &screenPos, bool *handled)
+{
+    if (doc->getDraftStage() != Draw::Calculation || currentTool != Tool::Arrow || VAbstractTool::m_suppressContextMenu
+        || doc->draftBlockCount() == 0)
+    {
+        return;
+    }
+    const QString blockName = doc->getActiveDraftBlockName();
+    AreaSelection area(draftScene, pattern, blockName, AreaSelection::borderWeights());
+    if (!area.find(scenePos))
+    {
+        return;
+    }
+    QVector<quint32> outline;
+    for (const AreaNode &node : area.outline())
+    {
+        outline.append(node.id);
+    }
+    // The active block is the one whose calculated objects are at hand.
+    const QVector<quint32> border = PatternFolder::borderObjects(
+        doc->getDraftBlockElement(blockName).firstChildElement(VAbstractPattern::TagCalculation), outline,
+        ContainerGeometry(pattern, doc->documentElement()));
+
+    if (handled != nullptr)
+    {
+        *handled = true; // no second menu from the window behind
+    }
+    QMenu menu;
+    QAction *colour = menu.addAction(PatternFolder::colourAreaText());
+    colour->setEnabled(!border.isEmpty());
+    if (menu.exec(screenPos) != colour)
+    {
+        return;
+    }
+    if (PatternFolder::colourArea(doc, blockName, border))
+    {
+        ui->statusBar->showMessage(tr("The area is coloured in the pattern folder (Send to Illustrator). In the draft "
+                                      "it looks as before."), 8000);
+    }
+    else
+    {
+        ui->statusBar->showMessage(tr("This area is already coloured for the pattern folder."), 5000);
+    }
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -9258,6 +9714,9 @@ void MainWindow::bakeMeasurements()
                                        : tr("Save a copy first: %1").arg(QFileInfo(copyPath).fileName()), &dialog);
     saveCopy->setChecked(!filePath.isEmpty());
     saveCopy->setEnabled(!filePath.isEmpty());
+    auto *makeFree = new QCheckBox(tr("Make everything independent: points, lines and curves no longer hang on "
+                                      "each other"), &dialog);
+    makeFree->setChecked(QSettings().value(QStringLiteral("bake/makeIndependent"), true).toBool());
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
     buttons->button(QDialogButtonBox::Ok)->setText(tr("Bake"));
     connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
@@ -9268,6 +9727,7 @@ void MainWindow::bakeMeasurements()
     layout->addWidget(allBlocks);
     layout->addWidget(activeOnly);
     layout->addSpacing(6);
+    layout->addWidget(makeFree);
     layout->addWidget(saveCopy);
     layout->addWidget(buttons);
     dialog.resize(520, dialog.sizeHint().height());
@@ -9291,8 +9751,66 @@ void MainWindow::bakeMeasurements()
     }
 
     const bool onlyActive = activeOnly->isChecked();
-    QVector<BakeFormulas::Change> changes;
+    const bool free = makeFree->isChecked();
+    QSettings().setValue(QStringLiteral("bake/makeIndependent"), free);
+
+    qApp->getUndoStack()->beginMacro(free ? tr("bake and make independent") : tr("bake measurements"));
     int skipped = 0;
+    const int baked = bakeFormulas(onlyActive, &skipped);
+    QString error;
+    int freed = 0;
+    if (free)
+    {
+        freed = freeBlocks(onlyActive ? QStringList{activeBlock} : doc->getPatternPieces(), &error);
+    }
+    qApp->getUndoStack()->endMacro();
+
+    if (freed < 0)
+    {
+        // Nothing may be half done: take back the baking, too.
+        qApp->getUndoStack()->undo();
+        QMessageBox::warning(this, tr("Bake Measurements"),
+                             tr("The pattern could not be made independent:\n%1\n\nNothing was changed.")
+                                 .arg(error));
+        return;
+    }
+    if (baked == 0 && freed == 0)
+    {
+        // An empty step would only clutter the undo list.
+        qApp->getUndoStack()->undo();
+        QMessageBox::information(this, tr("Bake Measurements"),
+                                 free ? tr("There are no formulas to bake and nothing left to make independent.")
+                                      : tr("There are no formulas to bake."));
+        return;
+    }
+
+    QString message = tr("%n formula(s) replaced by their values.", "", baked);
+    if (skipped > 0)
+    {
+        message += QLatin1Char('\n') + tr("%n formula(s) kept because they could not be calculated.", "",
+                                          skipped);
+    }
+    if (freed > 0)
+    {
+        message += QLatin1Char('\n') + tr("%n draft block(s) made independent: every point, line and curve can "
+                                          "now be moved on its own.", "", freed);
+    }
+    if (saveCopy->isChecked() && !copyPath.isEmpty())
+    {
+        message += QLatin1Char('\n') + tr("The original is saved as %1.").arg(QFileInfo(copyPath).fileName());
+    }
+    QMessageBox::information(this, tr("Bake Measurements"), message);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief bakeFormulas replace the formulas by their values in one undo command.
+ * @return the number of formulas replaced.
+ */
+int MainWindow::bakeFormulas(bool onlyActive, int *skipped)
+{
+    const QString activeBlock = doc->getActiveDraftBlockName();
+    QVector<BakeFormulas::Change> changes;
     const QVector<VFormulaField> fields = BakeFormulas::collectFields(doc);
 
     QSet<QString> seen;
@@ -9328,7 +9846,10 @@ void MainWindow::bakeMeasurements()
         QString baked;
         if (!BakeFormulas::bake(pattern, field.element, field.expression, baked))
         {
-            ++skipped;
+            if (skipped != nullptr)
+            {
+                ++*skipped;
+            }
             continue;
         }
         changes.append({path, field.attribute, field.expression, baked});
@@ -9336,25 +9857,613 @@ void MainWindow::bakeMeasurements()
 
     if (changes.isEmpty())
     {
-        QMessageBox::information(this, tr("Bake Measurements"), tr("There are no formulas to bake."));
-        return;
+        return 0;
     }
 
     auto *command = new BakeFormulas(doc, changes, tr("bake measurements"));
     connect(command, &BakeFormulas::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
     qApp->getUndoStack()->push(command);
+    return static_cast<int>(changes.size());
+}
 
-    QString message = tr("%n formula(s) replaced by their values.", "", static_cast<int>(changes.size()));
-    if (skipped > 0)
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief togglePivotCut start or end the tool "Cut and Pivot" on the active draft block. The block must be
+ * independent (baked with "Make everything independent"); else a message says so and nothing changes.
+ */
+void MainWindow::togglePivotCut(bool checked)
+{
+    if (!checked)
     {
-        message += QLatin1Char('\n') + tr("%n formula(s) kept because they could not be calculated.", "",
-                                          skipped);
+        stopPivotCut();
+        return;
     }
-    if (saveCopy->isChecked() && !copyPath.isEmpty())
+    handleArrowTool(true); // ends any other tool
+    stopTraceOut();        // but not these, they do not run as a Tool
+    stopBlockCleanup();
+    if (m_pivotCut == nullptr)
     {
-        message += QLatin1Char('\n') + tr("The original is saved as %1.").arg(QFileInfo(copyPath).fileName());
+        m_pivotCut = new PivotCutTool(draftScene, doc, this);
+        connect(m_pivotCut, &PivotCutTool::prompt, this, &MainWindow::setStatusMessage);
+        connect(m_pivotCut, &PivotCutTool::accepted, this, &MainWindow::applyPivotCut);
+        connect(m_pivotCut, &PivotCutTool::stopped, this, [this]() { ui->pivotCut_Action->setChecked(false); });
     }
-    QMessageBox::information(this, tr("Bake Measurements"), message);
+    QString message;
+    if (!m_pivotCut->start(&message))
+    {
+        ui->pivotCut_Action->setChecked(false);
+        QMessageBox::information(this, tr("Cut and Pivot"), message);
+        return;
+    }
+    ui->pivotCut_Action->setChecked(true);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief toggleTraceOut start or end the tool "Trace Out" on the active draft block. The block must be independent;
+ * else a message says so and nothing changes. The work is done by TraceOutTool.
+ */
+void MainWindow::toggleTraceOut(bool checked)
+{
+    if (!checked)
+    {
+        stopTraceOut();
+        return;
+    }
+    handleArrowTool(true); // ends any other tool
+    stopPivotCut();        // but not these, they do not run as a Tool
+    stopBlockCleanup();
+    if (m_traceOut == nullptr)
+    {
+        m_traceOut = new TraceOutTool(draftScene, doc, pattern, this);
+        connect(m_traceOut, &TraceOutTool::prompt, this, &MainWindow::setStatusMessage);
+        connect(m_traceOut, &TraceOutTool::makePiece, this, &MainWindow::makePieceFromTrace);
+        connect(m_traceOut, &TraceOutTool::stopped, this, [this]() { ui->traceOut_Action->setChecked(false); });
+    }
+    QString message;
+    if (!m_traceOut->start(&message))
+    {
+        ui->traceOut_Action->setChecked(false);
+        QMessageBox::information(this, tr("Trace Out"), message);
+        return;
+    }
+    ui->traceOut_Action->setChecked(true);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief stopTraceOut end "Trace Out". Does nothing when it is not running.
+void MainWindow::stopTraceOut()
+{
+    if (m_traceOut != nullptr && m_traceOut->isActive())
+    {
+        m_traceOut->stop();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief toggleBlockCleanup start or end the tool "Clean Up Basic Block" on the active draft block. The block must be
+ * independent; else a message says so and nothing changes. The work is done by BlockCleanupTool.
+ */
+void MainWindow::toggleBlockCleanup(bool checked)
+{
+    if (!checked)
+    {
+        stopBlockCleanup();
+        return;
+    }
+    handleArrowTool(true); // ends any other tool
+    stopPivotCut();        // but not these, they do not run as a Tool
+    stopTraceOut();
+    if (m_blockCleanup == nullptr)
+    {
+        m_blockCleanup = new BlockCleanupTool(draftScene, doc, this);
+        connect(m_blockCleanup, &BlockCleanupTool::prompt, this, &MainWindow::setStatusMessage);
+        connect(m_blockCleanup, &BlockCleanupTool::stopped, this,
+                [this]() { ui->cleanUpBlock_Action->setChecked(false); });
+        connect(m_blockCleanup, &BlockCleanupTool::accepted, this, [this](const QSet<quint32> &going)
+        {
+            QString error;
+            if (!BlockCleanup::run(doc, doc->getActiveDraftBlockName(), going, &error))
+            {
+                QMessageBox::warning(this, tr("Clean Up Basic Block"), error);
+            }
+        });
+    }
+    QString message;
+    if (!m_blockCleanup->start(&message))
+    {
+        ui->cleanUpBlock_Action->setChecked(false);
+        QMessageBox::information(this, tr("Clean Up Basic Block"), message);
+        return;
+    }
+    ui->cleanUpBlock_Action->setChecked(true);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief stopBlockCleanup end "Clean Up Basic Block" without changing the pattern. Does nothing when it is not running.
+void MainWindow::stopBlockCleanup()
+{
+    if (m_blockCleanup != nullptr && m_blockCleanup->isActive())
+    {
+        m_blockCleanup->stop();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief makePieceFromTrace open the new pattern piece window with a traced outline as the main path, the way an
+ * Option+click in a closed shape fills it. OK in that window adds the piece (one undo step).
+ */
+void MainWindow::makePieceFromTrace(const QVector<AreaNode> &nodes)
+{
+    if (ui->draft_ToolBox->currentWidget() != ui->favorites_Page)
+    {
+        ui->draft_ToolBox->setCurrentWidget(ui->piece_Page);
+    }
+    ui->addPatternPiece_ToolButton->setChecked(true);
+    handlePatternPieceTool(true); // ends "Trace Out"
+    if (PatternPieceDialog *piece = pieceDialogSelecting())
+    {
+        piece->appendNodes(nodes);
+        EndVisualization();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief stopPivotCut end "Cut and Pivot" without changing the pattern. Does nothing when it is not running.
+void MainWindow::stopPivotCut()
+{
+    if (m_pivotCut != nullptr && m_pivotCut->isActive())
+    {
+        m_pivotCut->stop();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief applyPivotCut make the cut the tool was asked for, as one undo step.
+ * @param newStep cut a copy of the active draft block instead (a new step); the active block stays as it is.
+ */
+void MainWindow::applyPivotCut(const PivotCutRequest &request, bool newStep)
+{
+    const QString source = doc->getActiveDraftBlockName();
+    QString error;
+    if (!newStep)
+    {
+        if (!PivotCut::run(doc, source, request, &error))
+        {
+            QMessageBox::warning(this, tr("Cut and Pivot"), error);
+        }
+        return;
+    }
+
+    DraftBlockDuplicator::Options options;
+    options.sourceBlock = source;
+    options.newBlock = DraftBlockDuplicator::suggestBlockName(*doc, source);
+    options.affix = DraftBlockDuplicator::suggestAffix(*doc, source, false);
+    options.copyPieces = false; // the pieces stay with the block they were made from
+    options.copyGroups = true;
+    DraftBlockDuplicator::Result copy = DraftBlockDuplicator::duplicate(*doc, options, VContainer::getId() + 1);
+    if (!copy.error.isEmpty() || copy.block.isNull())
+    {
+        QMessageBox::warning(this, tr("Cut and Pivot"), copy.error);
+        return;
+    }
+    // What the last step left for the pattern folder belongs to that step, not to this one.
+    PivotCut::clearFolderMarks(copy.block);
+
+    // The same cut in the copy: every id is the old one plus the offset of the copy.
+    PivotCutRequest inCopy = request;
+    const auto shifted = [&copy](quint32 id) { return id == 0 ? 0 : id + copy.offset; };
+    inCopy.pivot = shifted(request.pivot);
+    inCopy.cutPoint = shifted(request.cutPoint);
+    inCopy.cutObject = shifted(request.cutObject);
+    inCopy.sidePoint = shifted(request.sidePoint);
+    for (quint32 &id : inCopy.selection)
+    {
+        id = shifted(id);
+    }
+    for (TraceEdge &edge : inCopy.edges)
+    {
+        edge.object = shifted(edge.object);
+    }
+    // The copy is not in the pattern yet, so the ids it uses are not taken there: count on from its highest one.
+    quint32 nextId = qMax(VContainer::getId(), PivotCut::highestId(copy.block));
+    if (!PivotCut::apply(copy.block, inCopy, [&nextId]() { return ++nextId; },
+                         PivotCut::pointNames(doc->documentElement(), copy.block), &error))
+    {
+        QMessageBox::warning(this, tr("Cut and Pivot"), error);
+        return;
+    }
+    placeCopyBeside(copy.block, source);
+
+    // Behind the original and the copies of it that directly follow.
+    const QStringList blocks = doc->getPatternPieces();
+    QString insertAfter = source;
+    for (int i = blocks.indexOf(source) + 1; i >= 1 && i < blocks.size(); ++i)
+    {
+        if (!blocks.at(i).startsWith(source + QLatin1Char(' ')))
+        {
+            break;
+        }
+        insertAfter = blocks.at(i);
+    }
+    auto *command = new DuplicateDraftBlock(doc, copy.block, source, insertAfter, draft_block_combobox);
+    command->setText(tr("cut and pivot in a new step"));
+    connect(command, &DuplicateDraftBlock::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
+    qApp->getUndoStack()->push(command);
+    setWidgetsEnabled(true);
+    setStatusMessage(tr("New step \"%1\": the cut was made in a copy of \"%2\".").arg(options.newBlock, source));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief freeBlocks make every object of the draft blocks @p names independent and prove that nothing moved.
+ * @return the number of blocks changed, or -1 with @p error set. After -1 the caller has to undo.
+ */
+int MainWindow::freeBlocks(const QStringList &names, QString *error)
+{
+    const QString activeBefore = doc->getActiveDraftBlockName();
+    const qreal mm = 96.0 / 25.4;
+    int freed = 0;
+    QString problem;
+    for (const QString &name : names)
+    {
+        // The calculated objects at hand end at the active draft block, so every block is done while it is active.
+        if (doc->getActiveDraftBlockName() != name)
+        {
+            changeDraftBlockGlobally(name);
+        }
+        const GeometrySnapshot before = takeSnapshot(pattern);
+        if (!FreeBlock::run(doc, pattern, name, &problem))
+        {
+            if (!problem.isEmpty())
+            {
+                break;
+            }
+            continue;
+        }
+        ++freed;
+        if (doc->getActiveDraftBlockName() != name)
+        {
+            changeDraftBlockGlobally(name);
+        }
+        const GeometrySnapshot after = takeSnapshot(pattern);
+        QStringList wrong = movedObjects(before, after, 0.001 * mm, 0.05 * mm);
+        for (auto it = before.constBegin(); it != before.constEnd(); ++it)
+        {
+            // A point or a piece that is gone means the pattern no longer reads.
+            if (!after.contains(it.key()) && (it.value().size() == 1 || it.key().startsWith(QLatin1Char('p'))))
+            {
+                wrong.append(it.key());
+            }
+        }
+        if (!wrong.isEmpty())
+        {
+            problem = tr("%n object(s) of \"%1\" would have moved (%2).", "", static_cast<int>(wrong.size()))
+                          .arg(name, wrong.mid(0, 8).join(QStringLiteral(", ")));
+            break;
+        }
+    }
+    if (doc->getActiveDraftBlockName() != activeBefore)
+    {
+        changeDraftBlockGlobally(activeBefore);
+    }
+    if (!problem.isEmpty())
+    {
+        if (error != nullptr)
+        {
+            *error = problem;
+        }
+        // Take back what was done so far; a caller inside an undo macro does it for the whole macro.
+        m_freeBlocksDone = freed;
+        return -1;
+    }
+    return freed;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief makeBlockIndependent free the active draft block without the bake dialog.
+ */
+void MainWindow::makeBlockIndependent()
+{
+    const QString block = doc->getActiveDraftBlockName();
+    if (!BakeFormulas::blockIsBaked(doc, block))
+    {
+        QMessageBox::information(this, tr("Make Block Independent"),
+                                 tr("This draft block still uses measurements or variables. Bake the measurements "
+                                    "first (Draft Block > Bake Measurements)."));
+        return;
+    }
+    QString error;
+    const int freed = freeBlocks({block}, &error);
+    if (freed < 0)
+    {
+        for (int i = 0; i < m_freeBlocksDone; ++i)
+        {
+            qApp->getUndoStack()->undo();
+        }
+        QMessageBox::warning(this, tr("Make Block Independent"),
+                             tr("The draft block could not be made independent:\n%1\n\nNothing was changed.")
+                                 .arg(error));
+    }
+    else if (freed == 0)
+    {
+        QMessageBox::information(this, tr("Make Block Independent"),
+                                 tr("Everything in this draft block is already independent."));
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief bakeAndFreeAll bake every formula and make every draft block independent, without questions. For the
+ * command line and for inserting a block from another pattern.
+ */
+bool MainWindow::bakeAndFreeAll(QString *error)
+{
+    qApp->getUndoStack()->beginMacro(tr("bake and make independent"));
+    bakeFormulas(false, nullptr);
+    const int freed = freeBlocks(doc->getPatternPieces(), error);
+    qApp->getUndoStack()->endMacro();
+    if (freed < 0)
+    {
+        qApp->getUndoStack()->undo();
+        return false;
+    }
+    return true;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief showMacroDialog the "Macro" window: choose a basic block and its values, insert it baked and independent.
+ */
+void MainWindow::showMacroDialog()
+{
+    if (doc->draftBlockCount() == 0)
+    {
+        return;
+    }
+    qApp->getSceneView()->itemClicked(nullptr);
+
+    MacroDialog dialog(this);
+    // After a failure the window comes back as it was, so a wrong value or measurement file can be corrected.
+    while (dialog.exec() == QDialog::Accepted)
+    {
+        QString error;
+        QStringList inserted;
+        QApplication::setOverrideCursor(Qt::WaitCursor);
+        setStatusMessage(tr("Calculating the basic block..."));
+        const bool ok = insertMacroBlock(dialog.request(), &error, &inserted);
+        QApplication::restoreOverrideCursor();
+        if (ok)
+        {
+            setWidgetsEnabled(true);
+            ui->view->zoomToFit();
+            setStatusMessage(tr("Basic block inserted as \"%1\": no formulas, every object is independent.")
+                                 .arg(inserted.join(QStringLiteral("\", \""))));
+            return;
+        }
+        setStatusMessage(QString());
+        QMessageBox::warning(this, tr("Macro"),
+                             tr("The basic block could not be inserted:\n\n%1\n\nThe open pattern was not changed.")
+                                 .arg(error));
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief calculateMacroBlock let a second run of the program calculate the basic block of @p request: copies of the
+ * block and of the measurement file (with the edited values) go into @p folder, and "--bakeFree" turns them into a
+ * baked, independent pattern there. The basic block, its measurement file and the open pattern are not touched.
+ * @param result the file the calculated block was saved to
+ */
+bool MainWindow::calculateMacroBlock(const MacroRequest &request, const QString &folder, QString *result,
+                                     QString *error) const
+{
+    const QDir dir(folder);
+    const QString blockSuffix = QFileInfo(request.blockFile).suffix().isEmpty() ? sm2dExt
+                                                                                : QFileInfo(request.blockFile).suffix();
+    const QString measurementSuffix = QFileInfo(request.measurementFile).suffix().isEmpty()
+                                          ? smisExt : QFileInfo(request.measurementFile).suffix();
+    const QString blockCopy = dir.filePath(QStringLiteral("block.") + blockSuffix);
+    const QString measurementCopy = dir.filePath(QStringLiteral("measurements.") + measurementSuffix);
+    *result = dir.filePath(QStringLiteral("result.") + sm2dExt);
+
+    // A block that is not linked to a measurement file is calculated without one.
+    const bool withMeasurements = !request.measurementFile.isEmpty();
+    if (!MacroValues::writeBlockCopy(request.blockFile, blockCopy, request.block, error)
+        || (withMeasurements && !MacroValues::writeMeasurementCopy(request.measurementFile, measurementCopy,
+                                                                   request.measurements, error)))
+    {
+        return false;
+    }
+
+    QStringList arguments{QStringLiteral("--") + LONG_OPTION_BAKEFREE, *result};
+    if (withMeasurements)
+    {
+        arguments << QStringLiteral("-") + SINGLE_OPTION_MEASUREFILE << measurementCopy;
+    }
+    arguments << blockCopy;
+    QProcess process;
+    process.setProgram(QCoreApplication::applicationFilePath());
+    process.setArguments(arguments);
+    process.setWorkingDirectory(folder);
+    process.setProcessChannelMode(QProcess::SeparateChannels);
+    process.setStandardOutputFile(QProcess::nullDevice());
+    // The output is kept in a file: a pipe nobody reads while waiting would block a talkative child.
+    const QString log = dir.filePath(QStringLiteral("messages.txt"));
+    process.setStandardErrorFile(log);
+    process.start();
+
+    const int timeout = 180000;
+    if (!process.waitForStarted(15000))
+    {
+        *error = tr("The program could not start a second time to calculate the basic block (%1).")
+                     .arg(process.errorString());
+        return false;
+    }
+    if (!process.waitForFinished(timeout))
+    {
+        process.kill();
+        process.waitForFinished(5000);
+        *error = tr("Calculating the basic block took longer than %n second(s) and was stopped.", "",
+                    timeout / 1000);
+        return false;
+    }
+
+    if (process.exitStatus() == QProcess::NormalExit && process.exitCode() == V_EX_OK && QFileInfo::exists(*result))
+    {
+        return true;
+    }
+
+    // What the second run said: its warnings and errors, without the debug chatter.
+    QStringList messages;
+    QFile file(log);
+    if (file.open(QIODevice::ReadOnly))
+    {
+        bool keep = false;
+        const QStringList lines = QString::fromUtf8(file.readAll()).split(QLatin1Char('\n'));
+        for (const QString &line : lines)
+        {
+            static const QRegularExpression level(QStringLiteral("^(DEBUG|INFO|WARNING|CRITICAL|FATAL):"));
+            const QRegularExpressionMatch match = level.match(line);
+            if (match.hasMatch())
+            {
+                keep = match.captured(1) == QLatin1String("CRITICAL") || match.captured(1) == QLatin1String("FATAL");
+                if (keep)
+                {
+                    messages.append(line.mid(match.capturedLength()).trimmed());
+                }
+            }
+            else if (keep && !line.trimmed().isEmpty())
+            {
+                messages.append(line.trimmed());
+            }
+        }
+    }
+    messages.removeAll(QString());
+    // Paths of the copies mean nothing to the user: name the files they stand for.
+    QString text = messages.join(QLatin1Char('\n'));
+    text.replace(measurementCopy, QDir::toNativeSeparators(request.measurementFile));
+    text.replace(blockCopy, QDir::toNativeSeparators(request.blockFile));
+    if (text.isEmpty())
+    {
+        text = process.exitStatus() == QProcess::NormalExit
+                   ? tr("The calculation ended with error code %1.").arg(process.exitCode())
+                   : tr("The calculation ended unexpectedly.");
+    }
+    *error = text;
+    return false;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief insertMacroBlock calculate the basic block of @p request and put it into the open pattern as new draft
+ * blocks: baked, independent, with new ids and unique names, to the right of the existing blocks. One undo step.
+ * On an error the open pattern is as before. Nothing is saved.
+ * @param inserted the names of the new draft blocks
+ */
+bool MainWindow::insertMacroBlock(const MacroRequest &request, QString *error, QStringList *inserted)
+{
+    QString problem;
+    const auto fail = [&problem, error]()
+    {
+        if (error != nullptr)
+        {
+            *error = problem;
+        }
+        return false;
+    };
+
+    if (request.blockFile.isEmpty() || !request.block.error.isEmpty() || !request.measurements.error.isEmpty())
+    {
+        problem = request.blockFile.isEmpty() ? tr("No basic block was chosen.")
+                  : !request.block.error.isEmpty() ? request.block.error : request.measurements.error;
+        return fail();
+    }
+
+    QTemporaryDir folder;
+    if (!folder.isValid())
+    {
+        problem = tr("No temporary folder could be created (%1).").arg(folder.errorString());
+        return fail();
+    }
+    QString resultFile;
+    if (!calculateMacroBlock(request, folder.path(), &resultFile, &problem))
+    {
+        return fail();
+    }
+
+    QDomDocument source;
+    {
+        QFile file(resultFile);
+        QString message;
+        if (!file.open(QIODevice::ReadOnly) || !source.setContent(&file, &message))
+        {
+            problem = tr("The calculated basic block can not be read (%1).").arg(message);
+            return fail();
+        }
+    }
+
+    InsertBakedBlock::Options options;
+    options.minFreeId = VContainer::getId() + 1;
+    const QString sourceUnit = source.documentElement().firstChildElement(QStringLiteral("unit")).text().trimmed();
+    if (!sourceUnit.isEmpty())
+    {
+        options.scale = UnitConvertor(1.0, StrToUnits(sourceUnit), qApp->patternUnit());
+    }
+    // To the right of everything that is there, at the height of its top edge.
+    const QMap<QString, QRectF> rects = draftBlockSceneRects();
+    QRectF all;
+    for (const QRectF &rect : rects)
+    {
+        all = all.isNull() ? rect : all.united(rect);
+    }
+    if (!all.isNull())
+    {
+        options.place = true;
+        options.topLeft = QPointF(qApp->fromPixel(all.right()) + UnitConvertor(5, Unit::Cm, qApp->patternUnit()),
+                                  qApp->fromPixel(all.top()));
+    }
+
+    const InsertBakedBlock::Prepared prepared = InsertBakedBlock::prepare(source, *doc, options);
+    if (!prepared.error.isEmpty())
+    {
+        problem = prepared.error;
+        return fail();
+    }
+
+    const QString previousBlock = doc->getActiveDraftBlockName();
+    auto *command = new InsertBakedBlock(doc, prepared.blocks, previousBlock, draft_block_combobox);
+    connect(command, &InsertBakedBlock::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
+    qApp->getUndoStack()->push(command);
+
+    // The pattern must read with the new blocks. If it does not, they are taken out again by hand: a failed parse
+    // has emptied the undo list.
+    bool complete = guiEnabled;
+    for (const QString &name : prepared.names)
+    {
+        complete = complete && doc->getPatternPieces().contains(name);
+    }
+    if (!complete)
+    {
+        InsertBakedBlock::removeBlocks(doc->documentElement(), prepared.names);
+        fullParseFile();
+        if (draft_block_combobox->findText(previousBlock) != -1)
+        {
+            draft_block_combobox->setCurrentIndex(draft_block_combobox->findText(previousBlock));
+        }
+        problem = tr("The pattern could not be read with the new draft block; it was taken out again.");
+        return fail();
+    }
+
+    if (inserted != nullptr)
+    {
+        *inserted = prepared.names;
+    }
+    return true;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -9696,6 +10805,86 @@ void MainWindow::processCommandLine()
             {
                 hSetted = setHeight(cmd->gradationHeightOption());
             }
+        }
+
+        if (loaded && !cmd->bakeFreePath().isEmpty())
+        {
+            // Bake, make everything independent, check that nothing moved, and save under the given name.
+            QString error;
+            bool ok = bakeAndFreeAll(&error);
+            if (ok && qEnvironmentVariableIsSet("SEAMLY2D_TRACE_OUT"))
+            {
+                // For trying "Trace Out" without a screen: see TraceOutTool::runScript.
+                toggleTraceOut(true);
+                ok = m_traceOut != nullptr && m_traceOut->runScript(qEnvironmentVariable("SEAMLY2D_TRACE_OUT"), &error);
+            }
+            if (ok && qEnvironmentVariableIsSet("SEAMLY2D_PIVOT_CUT"))
+            {
+                // The same for "Cut and Pivot": see PivotCutTool::runScript.
+                togglePivotCut(true);
+                ok = m_pivotCut != nullptr && m_pivotCut->runScript(qEnvironmentVariable("SEAMLY2D_PIVOT_CUT"), &error);
+            }
+            if (ok && qEnvironmentVariableIsSet("SEAMLY2D_CLEAN_UP"))
+            {
+                // And for "Clean Up Basic Block": see BlockCleanupTool::runScript.
+                toggleBlockCleanup(true);
+                ok = m_blockCleanup != nullptr
+                     && m_blockCleanup->runScript(qEnvironmentVariable("SEAMLY2D_CLEAN_UP"), &error);
+            }
+            if (ok)
+            {
+                ok = doc->SaveDocument(cmd->bakeFreePath(), error);
+            }
+            if (!ok)
+            {
+                qCritical() << tr("Could not bake and make independent: %1").arg(error);
+            }
+            qApp->exit(ok ? V_EX_OK : V_EX_DATAERR);
+            return;
+        }
+
+        if (loaded && !cmd->insertMacroPath().isEmpty())
+        {
+            // What the macro window does, without the window: calculate the basic block with its measurements,
+            // insert it baked and independent, and save the pattern under the given name.
+            MacroRequest request;
+            request.blockFile = cmd->insertMacroPath();
+            request.block = MacroValues::readBlock(request.blockFile);
+            request.measurementFile = cmd->macroMeasurementsPath().isEmpty() ? request.block.measurementFile
+                                                                             : cmd->macroMeasurementsPath();
+            if (!request.measurementFile.isEmpty())
+            {
+                request.measurements = MacroValues::readMeasurements(request.measurementFile);
+            }
+            QString error = !request.block.error.isEmpty() ? request.block.error : request.measurements.error;
+            bool ok = error.isEmpty() && !cmd->macroOutputPath().isEmpty();
+            if (ok)
+            {
+                ok = insertMacroBlock(request, &error);
+            }
+            if (ok)
+            {
+                ok = doc->SaveDocument(cmd->macroOutputPath(), error);
+            }
+            if (!ok)
+            {
+                qCritical() << tr("Could not insert the basic block: %1").arg(error);
+            }
+            qApp->exit(ok ? V_EX_OK : V_EX_DATAERR);
+            return;
+        }
+
+        if (loaded && !cmd->patternFolderPath().isEmpty())
+        {
+            // The script "Send to Illustrator" writes for the pattern folder, without a window.
+            QString error;
+            const bool ok = writePatternFolderScript(cmd->patternFolderPath(), &error);
+            if (!ok)
+            {
+                qCritical() << tr("Could not write the pattern folder: %1").arg(error);
+            }
+            qApp->exit(ok ? V_EX_OK : V_EX_DATAERR);
+            return;
         }
 
         if (!cmd->isTestModeEnabled())

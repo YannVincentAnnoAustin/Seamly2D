@@ -78,6 +78,14 @@ class MeasurementDoc;
 class QFileSystemWatcher;
 class VAbstractOperation;
 class AreaSelection;
+struct FolderOptions;
+struct FolderStep;
+class PivotCutTool;
+class TraceOutTool;
+class BlockCleanupTool;
+struct AreaNode;
+struct PivotCutRequest;
+struct MacroRequest;
 class QGraphicsPixmapItem;
 class QLabel;
 class QTimer;
@@ -92,6 +100,8 @@ class LogViewerDialog;
 class ShowInfoDialog;
 class ShortcutsDialog;
 class GroupsWidget;
+class StepsWidget;
+class QDockWidget;
 class PiecesWidget;
 class DraftToolBox;
 class PieceToolBox;
@@ -332,12 +342,16 @@ private:
     QComboBox                        *draft_block_combobox;  /// @brief draft_block_combobox stores names of draft blocks.
     QLabel                           *draftBlockLabel;
     qint32                            currentBlockIndex;   /// @brief currentBlockIndex  current selected draft block.
-    qint32                            currentToolBoxIndex; /// @brief currentToolBoxIndex  current set of tools.
     bool                              isToolOptionsDockVisible;
     bool                              isGroupsDockVisible;
     bool                              isPiecesDockVisible;
     bool                              isLayoutsDockVisible;
     bool                              isToolboxDockVisible;
+    QDockWidget                      *m_stepsDock{nullptr};        /// The dock "Steps": one row per draft block.
+    StepsWidget                      *m_stepsWidget{nullptr};
+    QAction                          *actionDockWidgetSteps{nullptr};
+    bool                              m_stepsDockWanted{true};     /// The user wants the dock in draft mode.
+    int                               m_toolboxWidthToKeep{-1};    /// See initializeStepsDock().
     bool                              drawMode;            /// @brief drawMode true if draft scene active.
 
     enum { MaxRecentFiles = 5 };
@@ -455,6 +469,12 @@ private:
     void               UpdateSizesList(const QStringList &list);
 
     void               initializeDocksContain();
+    void               initializeStepsDock();
+    void               updateStepsDock();
+    bool               chooseStep(int row);
+    void               moveStep(int from, int to);
+    bool               restoreStepOrder(const QStringList &names, bool wasModified);
+    void               setStepsDockWanted(bool wanted);
     bool               startNewSeamly2D(const QString &fileName = QString())const;
     void               FileClosedCorrect();
     QStringList        getUnlockedRestoreFileList()const;
@@ -468,7 +488,33 @@ private:
     void               arrangeDraftBlocks();
     QByteArray         draftBlockSvg(const QRectF &rect, bool pointNames) const;
     void               sendToIllustrator();
+    void               runIllustratorScript(const QString &scriptPath, const QStringList &failed);
+    QVector<FolderStep> patternFolderSteps(const FolderOptions &options);
+    bool               writePatternFolderScript(const QString &path, QString *error);
+    void               draftContextMenuOnPaper(const QPointF &scenePos, const QPoint &screenPos, bool *handled);
     void               bakeMeasurements();
+    void               makeBlockIndependent();
+    void               togglePivotCut(bool checked);
+    void               stopPivotCut();
+    void               applyPivotCut(const PivotCutRequest &request, bool newStep);
+    void               placeCopyBeside(QDomElement &block, const QString &source) const;
+    PivotCutTool      *m_pivotCut{nullptr};
+    void               toggleTraceOut(bool checked);
+    void               stopTraceOut();
+    void               makePieceFromTrace(const QVector<AreaNode> &nodes);
+    TraceOutTool      *m_traceOut{nullptr};
+    void               toggleBlockCleanup(bool checked);
+    void               stopBlockCleanup();
+    BlockCleanupTool  *m_blockCleanup{nullptr};
+    int                bakeFormulas(bool onlyActive, int *skipped);
+    int                freeBlocks(const QStringList &names, QString *error);
+    bool               bakeAndFreeAll(QString *error);
+    void               showMacroDialog();
+    bool               insertMacroBlock(const MacroRequest &request, QString *error, QStringList *inserted = nullptr);
+    bool               calculateMacroBlock(const MacroRequest &request, const QString &folder, QString *result,
+                                           QString *error) const;
+    /** How many blocks freeBlocks changed before it failed. */
+    int                m_freeBlocksDone{0};
     void               areaSelectionClicked(const QPointF &scenePos, bool *handled);
     void               areaSelectionHover(const QPointF &scenePos, bool active);
 

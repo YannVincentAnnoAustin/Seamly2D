@@ -58,6 +58,8 @@
 
 #include <QDir>
 #include <QFileDialog>
+
+#include "../macro_dialog.h"
 #include <QFileInfo>
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -101,6 +103,7 @@ void PreferencesPathPage::Apply()
     settings->SetPathLabelTemplate(ui->pathTable->item(5, 1)->text());
     settings->setImageFilePath(ui->pathTable->item(6, 1)->text());
     settings->setBackupFilePath(ui->pathTable->item(7, 1)->text());
+    MacroDialog::setBasicBlockFolder(ui->pathTable->item(8, 1)->text());
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -137,6 +140,9 @@ void PreferencesPathPage::defaultPath()
             break;
         case 7: // backups
             path = VSettings::getDefaultBackupFilePath();
+            break;
+        case 8: // basic blocks of the macro window: none until the user chooses a folder
+            path.clear();
             break;
         default:
             break;
@@ -181,6 +187,9 @@ void PreferencesPathPage::editPath()
         case 7: // backups
                 path = qApp->Seamly2DSettings()->getBackupFilePath();
                 break;
+        case 8: // basic blocks of the macro window
+                path = item->text().isEmpty() ? qApp->Seamly2DSettings()->getPatternPath() : item->text();
+                break;
         default:
             break;
     }
@@ -218,7 +227,7 @@ void PreferencesPathPage::editPath()
 //---------------------------------------------------------------------------------------------------------------------
 void PreferencesPathPage::initializeTable()
 {
-    ui->pathTable->setRowCount(8);
+    ui->pathTable->setRowCount(9);
     ui->pathTable->setColumnCount(2);
 
     const VSettings *settings = qApp->Seamly2DSettings();
@@ -293,6 +302,15 @@ void PreferencesPathPage::initializeTable()
         item = new QTableWidgetItem(settings->getBackupFilePath());
         item->setToolTip(settings->getBackupFilePath());
         ui->pathTable->setItem(7, 1, item);
+    }
+
+    {
+        QTableWidgetItem *item = new QTableWidgetItem(tr("My Basic Blocks (Macro)"));
+        item->setIcon(QIcon("://icon/32x32/seamly2d_file.png"));
+        ui->pathTable->setItem(8, 0, item);
+        item = new QTableWidgetItem(MacroDialog::basicBlockFolder());
+        item->setToolTip(MacroDialog::basicBlockFolder());
+        ui->pathTable->setItem(8, 1, item);
     }
 
     ui->pathTable->verticalHeader()->setDefaultSectionSize(20);

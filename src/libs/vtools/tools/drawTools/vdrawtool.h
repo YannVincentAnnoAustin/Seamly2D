@@ -53,6 +53,9 @@
 
 
 #include "line_style_presets.h"
+#include "pattern_folder.h"
+#include "pivot_cut.h"
+#include "selection_removal.h"
 #include "toolcurve/spline_to_curve.h"
 #include "toolpoint/free_point.h"
 #include "../../undocommands/bake_formulas.h"
@@ -119,6 +122,7 @@ public:
 
     virtual bool     isPointNameVisible(quint32 id) const;
     virtual bool     isUsed() const override;
+    virtual bool     canBeDeleted() const;
 
     QString          getDraftBlockName() const;
 
@@ -181,6 +185,8 @@ protected:
 
 private:
     Q_DISABLE_COPY(VDrawTool)
+
+    friend class SelectionRemoval; // calls deleteTool() from outside the events of the item
 
 };
 
@@ -717,13 +723,21 @@ void VDrawTool::ContextMenu(QGraphicsSceneContextMenuEvent *event, quint32 objec
         }
     }
 
-    // Add delete menu item.
-    QAction *delete_action = menu.addAction(QIcon::fromTheme("edit-delete"), VDrawTool::tr("Delete"));
-    if (show_remove == RemoveOption::Enable)
+    // Add delete menu item. For an object that belongs to a selection it means the whole selection.
+    const QSet<quint32> delete_targets = SelectionRemoval::targets(dynamic_cast<QGraphicsItem *>(this), tool_id, doc);
+    const bool delete_by_selection = delete_targets.size() > 1 || SelectionRemoval::isFreeBlock(doc);
+    QAction *delete_action = menu.addAction(QIcon::fromTheme("edit-delete"),
+                                            delete_targets.size() > 1 ? VDrawTool::tr("Delete Selection")
+                                                                      : VDrawTool::tr("Delete"));
+    if (delete_by_selection)
+    {
+        delete_action->setEnabled(true); // what has to stay is told in a message
+    }
+    else if (show_remove == RemoveOption::Enable)
     {
         if (ref == Referens::Follow)
         {
-            if (isUsed())
+            if (!canBeDeleted())
             {
                 qCDebug(vTool, "Delete disabled. Tool has children.");
                 delete_action->setEnabled(false);
@@ -839,6 +853,16 @@ void VDrawTool::ContextMenu(QGraphicsSceneContextMenuEvent *event, quint32 objec
         menu.insertAction(show_point_name_action, make_free_action);
     }
 
+    // A line can be marked as scissors line for the pattern folder.
+    QAction *scissors_action = nullptr;
+    if (tool_type == Tool::Line)
+    {
+        scissors_action = new QAction(PatternFolder::markScissorsText(), &menu);
+        scissors_action->setEnabled(!PatternFolder::members(doc->getDraftBlockElement(getDraftBlockName()),
+                                                            PivotCut::groupScissors()).contains(tool_id));
+        menu.insertAction(show_point_name_action, scissors_action);
+    }
+
     // The properties open in the docked panel; the dialog stays available.
     QAction *dialog_action = new QAction(VDrawTool::tr("Properties (Dialog)…"), &menu);
     menu.insertAction(show_point_name_action, dialog_action);
@@ -861,6 +885,17 @@ void VDrawTool::ContextMenu(QGraphicsSceneContextMenuEvent *event, quint32 objec
         QTimer::singleShot(0, qApp, [pattern, snapshot, tool_id]()
         {
             SplineToCurve::run(pattern, &snapshot, tool_id, qApp->getMainWindow());
+        });
+        return;
+    }
+    if (scissors_action != nullptr && selected_action == scissors_action)
+    {
+        // Marking reparses the pattern, which deletes this tool: run it once this event is over.
+        VAbstractPattern *pattern = doc;
+        const QString block = getDraftBlockName();
+        QTimer::singleShot(0, qApp, [pattern, block, tool_id]()
+        {
+            PatternFolder::markScissors(pattern, block, tool_id);
         });
         return;
     }
@@ -928,6 +963,12 @@ void VDrawTool::ContextMenu(QGraphicsSceneContextMenuEvent *event, quint32 objec
     else if (selected_action == delete_action)
     {
         qCDebug(vTool, "Deleting Object.");
+        if (delete_by_selection)
+        {
+            // Deleting reparses the pattern, which deletes this tool: run it once this event is over.
+            SelectionRemoval::removeLater(doc, delete_targets);
+            return;
+        }
         deleteTool(); // do not catch exception here
         return;       // Leave this method immediately after call!!!
     }
