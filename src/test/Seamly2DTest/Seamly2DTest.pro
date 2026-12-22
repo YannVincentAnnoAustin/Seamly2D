@@ -64,6 +64,7 @@ SOURCES += \
     tst_freeblock.cpp \
     tst_pivotcut.cpp \
     tst_traceout.cpp \
+    tst_blockcleanup.cpp \
     tst_patternfolder.cpp \
     tst_reorderdraftblocks.cpp \
     tst_stepswidget.cpp \
@@ -112,6 +113,7 @@ HEADERS += \
     tst_freeblock.h \
     tst_pivotcut.h \
     tst_traceout.h \
+    tst_blockcleanup.h \
     tst_patternfolder.h \
     tst_reorderdraftblocks.h \
     tst_stepswidget.h \
