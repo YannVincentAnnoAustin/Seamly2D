@@ -78,6 +78,23 @@ private slots:
     void choiceClicksToggleAndFinish() const;
     void choiceCanBeSwitchedAnyTime() const;
 
+    // small gaps, lines on each other, and what is left of the darts
+    void cutBesideTheEdgeIsClosed_data() const;
+    void cutBesideTheEdgeIsClosed() const;
+    void otherLinesAtTheCutPointStay() const;
+    void gapsBetweenNeighboursAreClosed() const;
+    void cutLineMayBeChosenAnywhere() const;
+    void shorterLineOnTheLegStandsForTheLeg() const;
+    void secondArmholeTurnsWithTheFirst() const;
+    void chordOfTheArmholeTurnsWithIt() const;
+    void newDartHasTwoLegs() const;
+    void closedDartIsOneLine_data() const;
+    void closedDartIsOneLine() const;
+    void closedDartKeepsWhatIsNeeded() const;
+    void partOpensAtAClosedDart() const;
+    void turningOnAddsNoThirdLeg() const;
+    void hiddenCopiesAreNoDuplicates() const;
+
     // on a real pattern file, see the comment in the .cpp
     void fileFromEnvironment() const;
 };

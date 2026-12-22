@@ -241,8 +241,14 @@ bool PivotCutClicks::click(const QDomElement &calculation, const PivotCutPick &p
             {
                 return refuse(tr("There is no line or curve here."));
             }
-            const auto known = std::find_if(m_chosen.begin(), m_chosen.end(), [&pick](const TraceEdge &edge)
-                                            { return edge.object == pick.object; });
+            // Of lines that lie on each other the click may find another one than the last time.
+            auto known = std::find_if(m_chosen.begin(), m_chosen.end(), [&pick](const TraceEdge &edge)
+                                      { return edge.object == pick.object; });
+            if (known == m_chosen.end())
+            {
+                known = std::find_if(m_chosen.begin(), m_chosen.end(), [&](const TraceEdge &edge)
+                                     { return PivotCut::isSameLine(calculation, {edge.object, pick.pos}, pick.object); });
+            }
             if (known != m_chosen.end())
             {
                 m_chosen.erase(known);

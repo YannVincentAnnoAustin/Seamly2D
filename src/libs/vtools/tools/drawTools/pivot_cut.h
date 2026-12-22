@@ -104,6 +104,14 @@ public:
     /** The line, curve or arc @p object as points, in pattern units. */
     static QPolygonF outline(const QDomElement &calculation, quint32 object);
 
+    /**
+     * What to colour for each of the chosen edges of @p request: once they close, the stretch that rotates, on the line
+     * that is used where several lie on each other; before that the longest of these.
+     */
+    static QVector<QPolygonF> chosenOutlines(const QDomElement &calculation, const PivotCutRequest &request);
+    /** True if a click on the line or curve @p clicked stands for @p other too, because they lie on each other. */
+    static bool isSameLine(const QDomElement &calculation, const TraceEdge &clicked, quint32 other);
+
     enum class Pick { Any, Lines };
     /**
      * The free point within @p radius of @p pos, else the nearest line or curve within it. With Pick::Lines points are
