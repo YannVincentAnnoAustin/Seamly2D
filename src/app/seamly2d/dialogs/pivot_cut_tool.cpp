@@ -358,16 +358,17 @@ void PivotCutTool::showChosen()
     QVector<QPair<QPolygonF, QPointF>> lines;
     if (m_clicks.step() == PivotCutClicks::Step::Choose)
     {
-        const QDomElement calc = calculation();
-        for (const TraceEdge &edge : m_clicks.chosen())
+        PivotCutRequest request = m_clicks.request();
+        request.edges = m_clicks.chosen();
+        const QVector<QPolygonF> outlines = PivotCut::chosenOutlines(calculation(), request);
+        for (int i = 0; i < outlines.size(); ++i)
         {
             QPolygonF scene;
-            const QPolygonF outline = PivotCut::outline(calc, edge.object);
-            for (const QPointF &p : outline)
+            for (const QPointF &p : outlines.at(i))
             {
                 scene << toScene(p);
             }
-            lines.append({scene, toScene(edge.pos)});
+            lines.append({scene, toScene(request.edges.at(i).pos)});
         }
     }
     m_overlay->setChosen(lines);
